@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#142647">
+<meta name="theme-color" content="#0a0e1a">
 <meta name="robots" content="noindex">
 <title>Cykelkarta</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,9 +11,12 @@
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.css" rel="stylesheet">
 <style>
 :root{
-  --bg:#142647; --raised:#20365f; --line:#40598a; --text:#f1f5ff; --muted:#afc0e0;
+  --bg:#0a0e1a; --raised:#111827; --line:#1e293b; --text:#f1f5f9; --muted:#94a3b8;
   --cykel:#48dba0; --bilfri:#86bdf5; --lugn:#f3cd68; --falt:#f59a4c; --vag:#ff6b6b; --farja:#b9a4f2;
   --radius:14px;
+  /* Samma bakgrund som emelielitwin.com (src/styles/design-tokens.css) */
+  --edge:rgba(0,240,255,.2);
+  --panel:radial-gradient(120% 90% at 0 60%,rgba(59,130,246,.09),transparent 70%),linear-gradient(135deg,#0a0e1a,#111827);
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -23,7 +26,7 @@ body{background:var(--bg);color:var(--text);font:400 16px/1.4 Overpass,system-ui
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px}
 :focus-visible{outline:3px solid var(--text);outline-offset:2px}
-#map{position:fixed;inset:0;background:#14233f}
+#map{position:fixed;inset:0;background:#0a0e1a}
 .num{font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -108,8 +111,7 @@ p{margin:0 0 10px}
 #reroute{width:100%;margin-top:12px}
 #locate{position:fixed;z-index:1;right:12px;top:calc(env(safe-area-inset-top) + 128px);background:var(--bg);box-shadow:0 3px 12px #0008;border-radius:50%}
 #locate[aria-pressed=true]{color:#5aa9ff}
-#layer{position:fixed;z-index:1;right:12px;top:calc(env(safe-area-inset-top) + 186px);padding:0 14px;background:var(--bg);box-shadow:0 3px 12px #0008;border-radius:22px;font-weight:600;font-size:15px}
-#layer[aria-pressed=true]{background:var(--text);color:var(--bg)}
+#layer{position:fixed;z-index:1;right:12px;top:calc(env(safe-area-inset-top) + 186px);background:var(--bg);box-shadow:0 3px 12px #0008;border-radius:50%}
 #sort{display:flex;margin:2px 0 14px;padding:3px;border:0;background:var(--raised);border-radius:var(--radius)}
 #sort label{flex:auto;position:relative;text-align:center;cursor:pointer}
 #sort input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
@@ -120,7 +122,7 @@ p{margin:0 0 10px}
 .split>span{display:flex;align-items:center;gap:10px;padding:3px 0}
 .split .v{margin-left:auto;color:var(--muted)}
 .split b{min-width:48px;text-align:right;font-weight:600}
-#cta{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));z-index:1;background:var(--bg);padding:8px 0 calc(16px + env(safe-area-inset-bottom));margin:4px 0 -16px}
+#cta{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));z-index:1;background:linear-gradient(transparent,#0c1220 16px);padding:16px 16px calc(16px + env(safe-area-inset-bottom));margin:-4px -16px -16px}
 #more{width:100%;margin-top:4px;font-weight:600;color:var(--muted)}
 #debug{font-size:12px;margin:0;white-space:pre-wrap}
 #pinask{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 24px);display:flex;gap:8px;background:var(--bg);padding:8px;border-radius:18px;box-shadow:0 4px 18px #000a}
@@ -132,9 +134,16 @@ p{margin:0 0 10px}
 .goal-pin{width:34px;height:44px;filter:drop-shadow(0 3px 4px #0008)}
 .goal-pin svg{display:block;width:100%;height:100%}
 .maplibregl-ctrl-top-left{top:calc(env(safe-area-inset-top) + 120px)!important}
-.maplibregl-ctrl-attrib{max-width:calc(100vw - 96px);background:#142647e6!important;color:var(--text)!important}
+.maplibregl-ctrl-attrib{max-width:calc(100vw - 96px);background:#0a0e1ae6!important;color:var(--text)!important}
 .maplibregl-ctrl-attrib-button{filter:invert(1)}
 .maplibregl-ctrl-attrib a{color:var(--muted)!important}
+#search,#sheet,#ride,#rideBar,#pinask{background:var(--panel);border:1px solid var(--edge)}
+#sheet,#rideBar{border-width:1px 0 0}
+#ride{border-left:8px solid var(--c,var(--cykel))}
+#locate,#layer{border:1px solid var(--edge)}
+.route,.second,#sort{border:1px solid var(--edge)}
+.route{border-width:2px}
+.field+.field,#hits{border-color:var(--edge)}
 @media (min-width:800px){#sheet,#rideBar{left:10px;bottom:10px;border-radius:20px;max-height:calc(100dvh - 150px)}#locate{top:12px}#layer{top:70px}}
 </style>
 </head>
@@ -152,7 +161,7 @@ p{margin:0 0 10px}
 
 <button id="locate" class="icon" aria-label="Följ min position" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
 
-<button id="layer" aria-pressed="false">Satellit</button>
+<button id="layer" class="icon"></button>
 
 <section id="sheet" aria-label="Ruttplanering">
   <button id="grip" aria-label="Minimera rutan" aria-expanded="true" aria-controls="body"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 6 7-6"/></svg><span id="mini" class="num"></span></button>
@@ -257,19 +266,19 @@ const mapReady = (async () => {
   catch { status('Kartbilden kunde inte laddas. Kontrollera nätet och ladda om.', true); style = {version:8,sources:{},layers:[]}; }
   const setP = (l, k, v) => { l.paint = {...l.paint, [k]:v}; };
   for (const l of style.layers) {
-    if (l.id === 'background') setP(l, 'background-color', '#1a2b4a');
-    if (l.id === 'water') setP(l, 'fill-color', '#0c4472');
-    if (l.id === 'waterway') setP(l, 'line-color', '#0c4472');
-    if (/landuse_park|landcover_wood/.test(l.id)) { delete l.paint['fill-pattern']; setP(l, 'fill-color', '#1d3b4c'); }
-    if (l.id === 'building') { setP(l, 'fill-color', '#22365a'); setP(l, 'fill-outline-color', '#2b426b'); }
-    if (/^highway_(minor|major_inner|major_subtle)$/.test(l.id)) setP(l, 'line-color', '#3d5484');
-    if (l.id === 'highway_motorway_inner') setP(l, 'line-color', '#5069a0');
-    if (l.id === 'highway_path') setP(l, 'line-color', '#465e90');
+    if (l.id === 'background') setP(l, 'background-color', '#0f1626');
+    if (l.id === 'water') setP(l, 'fill-color', '#0c2c49');
+    if (l.id === 'waterway') setP(l, 'line-color', '#0c2c49');
+    if (/landuse_park|landcover_wood/.test(l.id)) { delete l.paint['fill-pattern']; setP(l, 'fill-color', '#12262f'); }
+    if (l.id === 'building') { setP(l, 'fill-color', '#172135'); setP(l, 'fill-outline-color', '#202c44'); }
+    if (/^highway_(minor|major_inner|major_subtle)$/.test(l.id)) setP(l, 'line-color', '#2b3a55');
+    if (l.id === 'highway_motorway_inner') setP(l, 'line-color', '#3b4d6e');
+    if (l.id === 'highway_path') setP(l, 'line-color', '#33445f');
     if (l.type === 'symbol' && l.layout?.['text-field']) {
       if (/^(place|highway_name_other|water_name)/.test(l.id)) l.layout['text-field'] = ['get','name'];
       l.layout['text-transform'] = 'none';
       setP(l, 'text-color', /^place/.test(l.id) ? '#d3def5' : '#a5b6d8');
-      setP(l, 'text-halo-color', '#142647'); setP(l, 'text-halo-width', 1.4);
+      setP(l, 'text-halo-color', '#0a0e1a'); setP(l, 'text-halo-width', 1.4);
       if (/^highway_name/.test(l.id)) l.layout['text-size'] = 12;
     }
   }
@@ -294,7 +303,7 @@ const mapReady = (async () => {
       const round = {'line-cap':'round','line-join':'round'};
       const w = d => ['interpolate',['linear'],['zoom'],10,3+d,14,6+d,18,12+d];
       map.addLayer({id:'others',type:'line',source:'others',layout:round,paint:{'line-color':'#b4c3e2','line-width':3,'line-opacity':.75}});
-      map.addLayer({id:'route-edge',type:'line',source:'route',layout:round,paint:{'line-color':'#0c1833','line-width':w(5)}});
+      map.addLayer({id:'route-edge',type:'line',source:'route',layout:round,paint:{'line-color':'#05070e','line-width':w(5)}});
       map.addLayer({id:'route',type:'line',source:'route',layout:round,paint:{'line-width':w(0),
         'line-color':['match',['get','kind'],...Object.entries(KINDS).flatMap(([k,v]) => [k,v.color]),'#fff']}});
       // Bilväg markeras även med mönster, inte bara färg
@@ -305,7 +314,11 @@ const mapReady = (async () => {
   });
 })();
 
-function showLayer(){ $('layer').setAttribute('aria-pressed', satellite); }
+// Ikonen visar vart du kommer: satellit från kartan, karta från satellitbilden
+function showLayer(){
+  $('layer').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${satellite ? 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15' : 'M13 7 9 3 5 7l4 4M17 11l4 4-4 4-4-4M8 12l4 4 6-6-4-4zM16 8l3-3M9 21a6 6 0 0 0-6-6'}"/></svg>`;
+  $('layer').setAttribute('aria-label', satellite ? 'Visa vanlig karta' : 'Visa satellitbild'); $('layer').title = $('layer').getAttribute('aria-label');
+}
 showLayer();
 $('layer').onclick = async () => {
   satellite = !satellite; store.set('satellite', satellite); showLayer(); await mapReady;
@@ -577,7 +590,7 @@ function elevation(r){
   let up = 0, ref = h[0][1]; for (const [, y] of h) { if (y - ref >= 3) { up += y - ref; ref = y; } else if (y < ref) ref = y; }
   const pts = h.map(([x, y]) => `${(x/X*400).toFixed(1)},${(92 - (y - min)/span*80).toFixed(1)}`).join(' ');
   const strip = r.runs.map(x => `<rect x="${x.from/r.total*400}" y="100" width="${x.m/r.total*400 + .3}" height="8" fill="${KINDS[x.kind].color}"/>`).join('');
-  box.innerHTML = `<svg viewBox="0 0 400 110" preserveAspectRatio="none" role="img" aria-label="Höjdprofil, ${min} till ${max} meter, ${Math.round(up)} meter stigning"><polygon points="0,96 ${pts} 400,96" fill="#40598a"/><polyline points="${pts}" fill="none" stroke="#f1f5ff" stroke-width="2" vector-effect="non-scaling-stroke"/>${strip}</svg>`;
+  box.innerHTML = `<svg viewBox="0 0 400 110" preserveAspectRatio="none" role="img" aria-label="Höjdprofil, ${min} till ${max} meter, ${Math.round(up)} meter stigning"><polygon points="0,96 ${pts} 400,96" fill="#1e293b"/><polyline points="${pts}" fill="none" stroke="#f1f5f9" stroke-width="2" vector-effect="non-scaling-stroke"/>${strip}</svg>`;
   const row = el('div', 'row num'); row.append(el('span', '', `${min} till ${max} m.ö.h.`), el('span', '', `${Math.round(up)} m stigning`)); box.append(row);
 }
 const feature = (coords, kind) => ({type:'Feature', properties:{kind}, geometry:{type:'LineString', coordinates:coords}});
@@ -779,7 +792,7 @@ function progress(){
   if (!lost) at = n.m;
   const left = r.total - at, sec = r.time*left/r.total;
   $('left').textContent = dist(left); $('eta').textContent = new Date(Date.now() + sec*1000).toLocaleTimeString('sv-SE', {hour:'2-digit', minute:'2-digit'});
-  if (lost) { $('now').textContent = `${dist(n.d)} från rutten`; $('next').textContent = ''; $('ride').style.setProperty('--c', '#afc0e0'); return; }
+  if (lost) { $('now').textContent = `${dist(n.d)} från rutten`; $('next').textContent = ''; $('ride').style.setProperty('--c', '#94a3b8'); return; }
   if (left < 30) { $('now').textContent = 'Framme'; $('next').textContent = ''; return; }
   const run = r.runs.find(x => at < x.from + x.m) || r.runs.at(-1); const car = x => x.kind === 'vag' || x.kind === 'falt';
   $('now').textContent = run.names[0] && run.kind !== 'cykel' ? `${KINDS[run.kind].name}, ${run.names[0]}` : KINDS[run.kind].name;
