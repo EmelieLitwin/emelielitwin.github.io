@@ -52,13 +52,13 @@
 [data-theme="sunset"] body {
   background: linear-gradient(
     var(--sunset-blue) 0,
-    var(--sunset-purple) 20lvh,
+    var(--sunset-purple) 15lvh,
     var(--sunset-pink) 52lvh,
     var(--sunset-coral) 90lvh,
     var(--sunset-orange) 150lvh,
     var(--sunset-coral) 50%,
     var(--sunset-pink) 72%,
-    var(--sunset-purple) 100%
+    var(--sunset-purple) 106%
   );
 }
 
