@@ -38,7 +38,7 @@
   --color-accent-alpha-20: transparent;
 
   --color-bg: #fbb5dd;
-  --color-bg-elevated: #a5b6ec;
+  --color-bg-elevated: var(--sunset-blue);
   --color-bg-secondary: transparent;
   --color-surface: var(--sunset-glass);
   --color-text: #000;
@@ -51,7 +51,7 @@
 /* Blue only sits at the very top, since black text is hard to read on it */
 [data-theme="sunset"] body {
   background: linear-gradient(
-    var(--sunset-blue) 0,
+    var(--sunset-blue) 70px,
     var(--sunset-purple) 15lvh,
     var(--sunset-pink) 52lvh,
     var(--sunset-coral) 90lvh,
@@ -79,9 +79,38 @@
 
 /* Header and menu -------------------------------------------------------- */
 
+/* Same blue as the top of the sky. White text here, black is too hard to read on it */
 [data-theme="sunset"] .header {
+  background: var(--sunset-blue);
   backdrop-filter: none;
+  border-bottom: 0;
   box-shadow: none;
+}
+
+[data-theme="sunset"] .nav-links a {
+  color: #fff;
+}
+
+[data-theme="sunset"] .nav-links a::after {
+  background: #fff;
+  box-shadow: none;
+}
+
+[data-theme="sunset"] .header :focus-visible {
+  outline-color: #fff;
+}
+
+[data-theme="sunset"] .hamburger:not(.active) .hamburger-line {
+  background: #fff;
+}
+
+[data-theme="sunset"] .nav-right > :is(.language-toggle, .theme-toggle):not(:hover) {
+  color: #fff;
+  border-color: #fff;
+}
+
+[data-theme="sunset"] .mobile-menu :focus-visible {
+  outline-color: #000;
 }
 
 [data-theme="sunset"] .scroll-progress-bar {
