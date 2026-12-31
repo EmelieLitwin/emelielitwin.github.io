@@ -3,11 +3,9 @@ import { translations, type Language } from '../translations/translations'
 import { readStorage, writeStorage } from '../utils/storage'
 import { TranslationContext } from './translation'
 
-/** A saved choice wins. Otherwise Swedish browsers get Swedish and all others English. */
+/** English is the default. A choice made with the language button is remembered. */
 function getInitialLanguage(): Language {
-  const saved = readStorage('language')
-  if (saved === 'en' || saved === 'sv') return saved
-  return navigator.language.toLowerCase().startsWith('sv') ? 'sv' : 'en'
+  return readStorage('language') === 'sv' ? 'sv' : 'en'
 }
 
 export function TranslationProvider({ children }: { children: ReactNode }) {
