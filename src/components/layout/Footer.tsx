@@ -24,7 +24,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer-content">
         <p className="footer-text">
-          {t.footer.madeWith} <span role="img" aria-label={t.footer.coffee}>☕</span> {t.footer.and} <span role="img" aria-label={t.footer.sparkles}>✨</span> {t.footer.by} Emelie Litwin © {currentYear}
+          {t.footer.madeWith} <span role="img" aria-label={t.footer.coffee}>☕</span> {t.footer.and} <span className="footer-sparkles" role="img" aria-label={t.footer.sparkles}>✨</span> {t.footer.by} Emelie Litwin © {currentYear}
         </p>
       </div>
     </footer>
