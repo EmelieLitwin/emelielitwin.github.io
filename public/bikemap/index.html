@@ -39,6 +39,15 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 .icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #hits{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-height:44vh;overflow:auto}
 #hits button{width:100%;text-align:left;padding:10px 14px}
+#hits li{display:flex;align-items:center}
+#hits li>button:first-child{flex:1;min-width:0}
+#hits .head{padding:10px 14px 2px;font-size:14px;color:var(--muted)}
+#hits .icon{width:48px;text-align:center;padding:0}
+.star[aria-pressed=true]{color:var(--lugn)}
+.star[aria-pressed=true] svg{fill:currentColor}
+.naming{display:flex;flex:1;gap:8px;padding:8px 14px;align-items:center;min-width:0}
+.naming input{flex:1;min-width:0;height:44px;padding:0 12px;background:var(--raised);border:1px solid var(--line);border-radius:10px}
+#hits .naming button,.naming button{width:auto;flex:none;background:var(--cykel);color:#06231a;font-weight:800;border-radius:10px;padding:0 14px}
 #hits a{display:block;padding:12px 14px;color:var(--text);font-weight:600}
 #hits a small{display:block;font-weight:400}
 #hits b{display:block;font-weight:600}
@@ -149,6 +158,7 @@ p{margin:0 0 10px}
       <h2>Höjd</h2><div id="elev"></div>
       <h2>Underlag</h2><ul class="legend" id="surf"></ul>
     </div>
+    <div class="deep" id="favBox" hidden><h2>Favoriter</h2><div id="favs"></div></div>
     <div class="deep" id="savedBox" hidden><h2>Sparade rutter</h2><div id="saved"></div></div>
   </div>
 </section>
@@ -165,8 +175,10 @@ p{margin:0 0 10px}
 /* ---------- Inställningar du kan ändra ---------- */
 const CONFIG = {
   routing: 'https://valhalla1.openstreetmap.de',   // öppen Valhalla-server (FOSSGIS), max ca 1 anrop/s
-  geocode: 'https://nominatim.openstreetmap.org/search',
-  geocodeBackup: 'https://photon.komoot.io/api/',
+  geocode: 'https://photon.komoot.io/api/',        // förslag och sökning
+  // Reserv, bara när du trycker på sök. Aldrig för förslag medan man skriver, högst 1 anrop/s:
+  // https://operations.osmfoundation.org/policies/nominatim/  Sätt till '' för att stänga av.
+  geocodeBackup: 'https://nominatim.openstreetmap.org/search',
   style:   'https://tiles.openfreemap.org/styles/dark',
   area:    [17.2, 58.75, 19.3, 60.1],              // Storstockholm: väst, syd, öst, nord
   satellite: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
@@ -305,35 +317,38 @@ function valhalla(path, body){ // ett anrop i taget, med paus emellan
   gate = run.catch(() => {}).then(() => new Promise(ok => setTimeout(ok, 700)));
   return run;
 }
-const wait = ms => new Promise(ok => setTimeout(ok, ms));
 async function nominatim(q, [w, s, e, n], limit){
-  const u = new URL(CONFIG.geocode);
+  const u = new URL(CONFIG.geocodeBackup);
   u.search = new URLSearchParams({q, format:'jsonv2', limit, viewbox:[w,n,e,s].join(), bounded:1, addressdetails:1, 'accept-language':'sv'});
   const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status);
   return (await r.json()).map(h => place(h.name, h.address || {}, h.display_name, [+h.lon, +h.lat]));
 }
+const cache = new Map();
 async function photon(q, near){
-  const u = new URL(CONFIG.geocodeBackup);
+  const key = q.toLowerCase() + near.map(x => x.toFixed(2)); if (cache.has(key)) return cache.get(key);
+  const u = new URL(CONFIG.geocode);
   u.search = new URLSearchParams({q, limit:30, lon:near[0], lat:near[1], bbox:CONFIG.area.join()});
   const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status);
-  return (await r.json()).features.map(f => { const p = f.properties; return place(p.name, {road:p.street, house_number:p.housenumber, suburb:p.district, city:p.city}, p.street || q, f.geometry.coordinates); });
+  const list = (await r.json()).features.map(f => { const p = f.properties; return place(p.name, {road:p.street, house_number:p.housenumber, suburb:p.district, city:p.city}, p.street || q, f.geometry.coordinates); });
+  cache.set(key, list); return list;
 }
 function place(name, a, full, at){
   const street = [a.road, a.house_number].filter(Boolean).join(' '); name = name || street || full.split(',')[0];
   return {name, at, sub:[street !== name && street, a.suburb || a.neighbourhood || a.village, a.city || a.town || a.municipality].filter(Boolean).join(', ')};
 }
-/* Söker först nära dig och vidgar sedan till hela Storstockholm. Närmast överst. */
+const fits = (name, q) => (' ' + name.toLowerCase()).includes(' ' + q.trim().toLowerCase()); // ett ord börjar med söktexten
+/* Sökning när du trycker på sök. Närmast överst. */
 async function geocode(q, near){
   const c = q.match(/^\s*(5\d\.\d+)[,\s]+(1\d\.\d+)\s*$/); // inklistrade koordinater: lat, lon
   if (c) { const at = [+c[2], +c[1]]; return [{name:q.trim(), at, sub:'Koordinater', away:metres(near, at)}]; }
   const isAddress = /\d/.test(q), hits = [];
   const add = list => { for (const h of list) if (!hits.some(o => o.name === h.name && metres(o.at, h.at) < 80)) hits.push(h); };
-  try {
-    if (!isAddress) { add(await nominatim(q, [near[0] - .06, near[1] - .03, near[0] + .06, near[1] + .03], 40)); if (hits.length < 5) await wait(1100); }
-    if (hits.length < 5) add(await nominatim(q, CONFIG.area, isAddress ? 8 : 40));
-  } catch (e) { if (!hits.length) add(await photon(q, near)); }
+  let failed = false;
+  try { add(await photon(q, near)); } catch { failed = true; }
+  const good = isAddress ? hits.some(h => /\d/.test(h.name + h.sub)) : hits.some(h => fits(h.name, q));
+  if (!good && CONFIG.geocodeBackup) { try { const extra = hits.splice(0); add(await nominatim(q, CONFIG.area, isAddress ? 8 : 40)); add(extra); } catch (e) { if (failed) throw e; } }
   for (const h of hits) h.away = metres(near, h.at);
-  if (!isAddress) { const word = q.toLowerCase(), fits = h => (' ' + h.name.toLowerCase()).includes(' ' + word); hits.sort((a, b) => fits(b) - fits(a) || a.away - b.away); }
+  if (!isAddress) hits.sort((a, b) => fits(b.name, q) - fits(a.name, q) || a.away - b.away);
   return hits.slice(0, 8);
 }
 
@@ -553,29 +568,97 @@ function ends(){
   [[from, 'end'], [to, 'end b']].forEach(([p, c]) => { if (p && !p.live) pins.push(new maplibregl.Marker({element:el('div', c)}).setLngLat(p.at).addTo(map)); });
 }
 
+/* ---------- Favoriter och senaste (bara i den här webbläsaren) ---------- */
+const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const ICON = {star:'M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.3L12 17.400l-5.500 3 1-6.300L3 9.700l6.200-.9z', edit:'M4 20l1-4L16 5l3 3L8 19z', del:'M5 5l14 14M19 5 5 19'};
+const same = (a, b) => metres(a.at, b.at) < 25;
+const favs = () => store.get('favs', []), recent = () => store.get('recent', []);
+const isFav = p => favs().some(f => same(f, p));
+function saveFav(p, name){
+  const all = favs(), i = all.findIndex(f => same(f, p)), sub = p.sub && p.name !== name && !p.sub.includes(p.name) ? `${p.name}, ${p.sub}` : p.sub || p.name;
+  if (i < 0) all.unshift({name, sub, at:p.at}); else all[i].name = name;
+  if (!store.set('favs', all)) status('Favoriten kunde inte sparas i den här webbläsaren.', true);
+  listFavs();
+}
+function dropFav(p){ store.set('favs', favs().filter(f => !same(f, p))); listFavs(); }
+function naming(p, done){ // litet fält för att döpa favoriten
+  const box = el('div', 'naming'), i = el('input'), b = el('button', '', 'Spara'); b.type = 'button'; i.value = p.name; i.setAttribute('aria-label', 'Namn på favoriten'); i.maxLength = 60;
+  const ok = () => { saveFav(p, i.value.trim() || p.name); done(); };
+  b.onclick = ok; i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); ok(); } }; box.append(i, b); setTimeout(() => { i.focus(); i.select(); }); return box;
+}
+function iconButton(d, label, onclick, cls = ''){ const b = el('button', 'icon ' + cls); b.type = 'button'; b.innerHTML = svg(d); b.setAttribute('aria-label', label); b.onclick = onclick; return b; }
+function listFavs(){
+  const all = favs(); $('favBox').hidden = !all.length;
+  $('favs').replaceChildren(...all.map(f => {
+    const row = el('div', 'saved'), go = el('button', '', f.name); go.append(el('small', '', f.sub)); go.onclick = () => { $('body').scrollTop = 0; setPlace('to', f); };
+    row.append(go, iconButton(ICON.edit, `Byt namn på ${f.name}`, () => row.replaceChildren(naming(f, () => {}))), iconButton(ICON.del, `Ta bort ${f.name}`, () => dropFav(f)));
+    return row;
+  }));
+}
+
 /* ---------- Sök ---------- */
+function hitRow(which, p){
+  const li = el('li'), b = el('button'); b.type = 'button';
+  b.append(el('b', '', p.name), el('small', 'num', [p.away != null && dist(p.away), p.sub].filter(Boolean).join(', '))); b.onclick = () => setPlace(which, p);
+  const on = isFav(p), star = iconButton(ICON.star, on ? `Ta bort ${p.name} från favoriter` : `Spara ${p.name} som favorit`, () => {
+    if (isFav(p)) { dropFav(p); li.replaceWith(hitRow(which, p)); }
+    else li.replaceChildren(naming(p, () => li.replaceWith(hitRow(which, {...p, name:favs().find(f => same(f, p))?.name || p.name}))));
+  }, 'star'); star.setAttribute('aria-pressed', on);
+  li.append(b, star); return li;
+}
+function googleRow(q){ // Kartdatan saknar många företag. Kopiera adressen från Google Maps och klistra in den här.
+  const li = el('li'), a = el('a', '', `Sök ”${q}” på Google Maps`); a.target = '_blank'; a.rel = 'noopener';
+  a.href = 'https://www.google.com/maps/search/?' + new URLSearchParams({api:1, query:/stockholm/i.test(q) ? q : q + ' Stockholm'});
+  a.append(el('small', '', 'Kopiera adressen där och klistra in den här')); li.append(a); return li;
+}
+function showHits(which, groups){ // [[rubrik, platser], ...]
+  const rows = groups.filter(g => g[1].length).flatMap(([head, list]) => [...(head ? [el('li', 'head', head)] : []), ...list.map(p => hitRow(which, p))]);
+  if (which === 'from' && !$('from').value.trim().replace(/^min position$/i, '')) {
+    const li = el('li'), b = el('button'); b.type = 'button'; b.append(el('b', '', 'Min position'));
+    b.onclick = async () => { $('hits').hidden = true; $('from').value = 'Min position'; document.activeElement?.blur(); await useMe(); if (from) { ends(); to ? plan() : status('Välj vart du ska.'); } };
+    li.append(b); rows.unshift(li);
+  }
+  $('hits').replaceChildren(...rows); $('hits').hidden = !rows.length;
+}
+const nearOf = which => which === 'to' && from?.at || me?.at || (mapOk ? map.getCenter().toArray() : [18.06, 59.31]);
+const withAway = (list, near) => list.map(p => ({...p, away:metres(near, p.at)}));
+function own(q, near){ // egna platser som passar det du skrivit
+  const f = favs().filter(p => !q || fits(p.name, q) || fits(p.sub || '', q)), r = recent().filter(p => (!q || fits(p.name, q)) && !f.some(x => same(x, p)));
+  return [withAway(f, near).slice(0, 5), withAway(r, near).slice(0, q ? 2 : 4)];
+}
+let typing;
+function suggest(which){ // förslag medan du skriver
+  clearTimeout(typing); const n = ++searching, q = $(which).value.trim().replace(/^min position$/i, ''), near = nearOf(which), [f, r] = own(q, near);
+  showHits(which, [['Favoriter', f], ['Senaste', r]]);
+  if (q.length < 2) return;
+  typing = setTimeout(async () => {
+    try {
+      let list = await photon(q, near); if (n !== searching) return;
+      list = withAway(list, near).filter((p, i, all) => all.findIndex(o => o.name === p.name && metres(o.at, p.at) < 80) === i && ![...f, ...r].some(o => same(o, p)));
+      if (!/\d/.test(q)) list.sort((a, b) => fits(b.name, q) - fits(a.name, q) || a.away - b.away);
+      showHits(which, [['Favoriter', f], ['Senaste', r], [f.length || r.length ? 'Förslag' : '', list.slice(0, 7)]]);
+      if (q.length > 2 && ![...f, ...r, ...list].some(p => fits(p.name, q))) { $('hits').append(googleRow(q)); $('hits').hidden = false; }
+    } catch { /* förslagen är ett tillägg, sökknappen fungerar ändå */ }
+  }, 300);
+}
 let searching = 0;
 async function search(which){
   const q = $(which).value.trim(); if (!q) return;
-  const n = ++searching; status('Söker plats…');
+  clearTimeout(typing); const n = ++searching; status('Söker plats…');
   try {
     if (which === 'to' && !from && /^min position$/i.test($('from').value.trim())) { await useMe(); if (n !== searching) return; if (from) status('Söker plats…'); }
-    const near = which === 'to' && from?.at || me?.at || (mapOk ? map.getCenter().toArray() : [18.06, 59.31]);
-    const hits = await geocode(q, near); if (n !== searching) return;
-    if (!hits.length) {
-      // Kartdatan saknar många företag. Öppna Google Maps, kopiera adressen dit och klistra in den här.
-      const li = el('li'), a = el('a', '', 'Sök på Google Maps'); a.target = '_blank'; a.rel = 'noopener';
-      a.href = 'https://www.google.com/maps/search/?' + new URLSearchParams({api:1, query:/stockholm/i.test(q) ? q : q + ' Stockholm'});
-      a.append(el('small', '', 'Kopiera adressen där och klistra in den här')); li.append(a);
-      $('hits').replaceChildren(li); $('hits').hidden = false;
+    const near = nearOf(which), mine = own(q, near)[0];
+    const hits = (await geocode(q, near)).filter(h => !mine.some(f => same(f, h))); if (n !== searching) return;
+    if (!hits.length && !mine.length) {
+      $('hits').replaceChildren(googleRow(q)); $('hits').hidden = false;
       return status(`”${q}” finns inte i kartdatan. Prova ett annat namn eller en gatuadress.`, true);
     }
-    status(''); $('hits').hidden = false;
-    $('hits').replaceChildren(...hits.map(h => { const li = el('li'), b = el('button'); b.type = 'button'; b.append(el('b', '', h.name), el('small', 'num', [dist(h.away), h.sub].filter(Boolean).join(', '))); b.onclick = () => setPlace(which, h); li.append(b); return li; }));
+    status(''); showHits(which, [['Favoriter', mine], [mine.length ? 'Sökresultat' : '', hits]]);
   } catch { if (n === searching) status('Sökningen svarar inte. Prova igen, eller håll fingret på kartan.', true); }
 }
 async function setPlace(which, p){
-  $('hits').hidden = true; $(which).value = p.name; document.activeElement?.blur();
+  clearTimeout(typing); searching++; $('hits').hidden = true; $(which).value = p.name; document.activeElement?.blur();
+  if (p.sub) store.set('recent', [{name:p.name, sub:p.sub, at:p.at}, ...recent().filter(r => !same(r, p))].slice(0, 8));
   if (which === 'to') to = p; else from = p;
   if (!from && $('from').value === 'Min position') await useMe();
   ends(); if (from && to) plan(); else if (!$('status').classList.contains('err')) status(to ? 'Välj var du startar.' : 'Välj vart du ska.');
@@ -593,7 +676,11 @@ $('search').onsubmit = e => {
   if (active === 'from' && /^min position$/i.test($('from').value.trim())) { useMe().then(() => from && plan()); return; }
   search(active);
 };
-for (const k of ['from', 'to']) { $(k).onfocus = () => $(k).select(); $(k).oninput = () => { if (k === 'to') to = null; else from = null; $('hits').hidden = true; }; }
+for (const k of ['from', 'to']) {
+  $(k).onfocus = () => { $(k).select(); if (k === 'from' || !$(k).value.trim()) { const near = nearOf(k), [f, r] = own('', near); showHits(k, [['Favoriter', f], ['Senaste', r]]); } };
+  $(k).oninput = () => { if (k === 'to') to = null; else from = null; suggest(k); };
+}
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#search')) $('hits').hidden = true; });
 $('from').onblur = () => { if (!$('from').value.trim()) { $('from').value = 'Min position'; from = null; } };
 $('swap').onclick = () => { [from, to] = [to, from]; const v = $('from').value; $('from').value = $('to').value || 'Min position'; $('to').value = v; if (from?.live) from.name = 'Min position'; plan(); };
 { const s = document.querySelector(`[name=sort][value="${store.get('sort', 'bike')}"]`); if (s) s.checked = true; }
@@ -680,7 +767,7 @@ $('save').onclick = () => {
   all.unshift({from:start, to, route:{...chosen, height:h}});
   $('save').textContent = store.set('routes', all.slice(0, 30)) ? 'Sparad' : 'Kunde inte spara'; listSaved();
 };
-listSaved();
+listSaved(); listFavs();
 </script>
 </body>
 </html>
