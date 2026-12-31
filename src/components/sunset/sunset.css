@@ -336,9 +336,9 @@ html[data-theme="sunset"] .modal-close {
 @media (min-width: 969px) {
   .sunset-hud {
     position: fixed;
-    inset: 0 10px 12px;
-    /* Above the header, where the stars are */
-    z-index: 1001;
+    /* Below the header, which is 70px high */
+    inset: 80px 10px 12px;
+    z-index: 900;
     display: flex;
     justify-content: space-between;
     pointer-events: none;
@@ -367,30 +367,27 @@ html[data-theme="sunset"] .modal-close {
 
 .sunset-stars {
   display: flex;
+  align-self: flex-start;
   gap: 4px;
-  align-items: center;
-  height: 70px;
-}
-
-/* Room for the stars at the end of the menu */
-@media (min-width: 969px) {
-  html[data-theme="sunset"] .nav-right {
-    margin-right: 150px;
-  }
+  padding: 6px 10px;
+  /* Text scrolls behind them, so they need a background */
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid #000;
+  border-radius: 999px;
 }
 
 .sunset-star {
   width: 18px;
   height: 18px;
   fill: transparent;
-  stroke: #fff;
+  stroke: #000;
   stroke-width: 1.5;
   stroke-linejoin: round;
   transition: fill 0.4s ease;
 }
 
 .sunset-star-on {
-  fill: #fff;
+  fill: #e0102b;
 }
 
 /* Narrow desktops: move the content in a little, so the map never covers it */
@@ -403,11 +400,7 @@ html[data-theme="sunset"] .modal-close {
 /* Wide margins leave room for a larger map */
 @media (min-width: 1440px) {
   .sunset-hud {
-    inset: 0 20px 20px;
-  }
-
-  html[data-theme="sunset"] .nav-right {
-    margin-right: 176px;
+    inset: 84px 20px 20px;
   }
 
   .sunset-map {

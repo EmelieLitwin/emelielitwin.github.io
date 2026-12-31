@@ -14,10 +14,9 @@ const STOPS = [
 
 const STAR = 'M12 2.5l2.9 6.2 6.800.8-5 4.600 1.300 6.700L12 17.500l-6 3.300 1.300-6.700-5-4.600 6.800-.800z'
 
-/** Two quiet corner details: a map that follows the page, and one star for each section found. */
+/** Two quiet corner details: a map that follows the page, and stars that follow it up and down. */
 export default function SunsetHud() {
   const [current, setCurrent] = useState(0)
-  const [found, setFound] = useState<ReadonlySet<number>>(() => new Set([0]))
 
   useEffect(() => {
     let frame = 0
@@ -28,9 +27,7 @@ export default function SunsetHud() {
         const rect = document.getElementById(id)?.getBoundingClientRect()
         return rect && rect.top <= middle && rect.bottom >= middle
       })
-      if (index < 0) return
-      setCurrent(index)
-      setFound((previous) => (previous.has(index) ? previous : new Set(previous).add(index)))
+      if (index >= 0) setCurrent(index)
     }
     const request = () => {
       if (!frame) frame = requestAnimationFrame(update)
@@ -54,7 +51,7 @@ export default function SunsetHud() {
       </svg>
       <div className="sunset-stars">
         {SECTIONS.map((id, i) => (
-          <svg key={id} viewBox="0 0 24 24" className={i < found.size ? 'sunset-star sunset-star-on' : 'sunset-star'}>
+          <svg key={id} viewBox="0 0 24 24" className={i <= current ? 'sunset-star sunset-star-on' : 'sunset-star'}>
             <path d={STAR} />
           </svg>
         ))}
