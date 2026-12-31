@@ -43,6 +43,10 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 #hits li>button:first-child{flex:1;min-width:0}
 #hits .head{padding:10px 14px 2px;font-size:14px;color:var(--muted)}
 #hits .icon{width:48px;text-align:center;padding:0}
+#favBtn{width:44px}
+#favBtn[aria-expanded=true]{color:var(--lugn)}
+#favBtn[aria-expanded=true] svg{fill:currentColor}
+#hits .empty{padding:14px;color:var(--muted)}
 .star[aria-pressed=true]{color:var(--lugn)}
 .star[aria-pressed=true] svg{fill:currentColor}
 .naming{display:flex;flex:1;gap:8px;padding:8px 14px;align-items:center;min-width:0}
@@ -141,6 +145,7 @@ p{margin:0 0 10px}
   <div class="field"><label for="from">Från</label><input id="from" enterkeyhint="search" placeholder="Adress, plats eller företag" value="Min position">
     <button type="button" class="icon" id="swap" aria-label="Byt håll"><svg viewBox="0 0 24 24"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></button></div>
   <div class="field"><label for="to">Till</label><input id="to" enterkeyhint="search" placeholder="Adress, plats eller företag">
+    <button type="button" class="icon" id="favBtn" aria-label="Favoriter" aria-expanded="false" aria-controls="hits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.3L12 17.4l-5.500 3 1-6.300L3 9.700l6.200-.9z"/></svg></button>
     <button class="icon" aria-label="Sök"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 5 5"/></svg></button></div>
   <ul id="hits" hidden></ul>
 </form>
@@ -165,7 +170,6 @@ p{margin:0 0 10px}
       <h2>Höjd</h2><div id="elev"></div>
       <h2>Underlag</h2><ul class="legend" id="surf"></ul>
     </div>
-    <div class="deep" id="favBox" hidden><h2>Favoriter</h2><div id="favs"></div></div>
     <div class="deep" id="savedBox" hidden><h2>Sparade rutter</h2><div id="saved"></div></div>
   </div>
 </section>
@@ -612,14 +616,24 @@ function naming(p, done){ // litet fält för att döpa favoriten
   b.onclick = ok; i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); ok(); } }; box.append(i, b); setTimeout(() => { i.focus(); i.select(); }); return box;
 }
 function iconButton(d, label, onclick, cls = ''){ const b = el('button', 'icon ' + cls); b.type = 'button'; b.innerHTML = svg(d); b.setAttribute('aria-label', label); b.onclick = onclick; return b; }
-function listFavs(){
-  const all = favs(); $('favBox').hidden = !all.length;
-  $('favs').replaceChildren(...all.map(f => {
-    const row = el('div', 'saved'), go = el('button', '', f.name); go.append(el('small', '', f.sub)); go.onclick = () => { $('body').scrollTop = 0; setPlace('to', f); };
-    row.append(go, iconButton(ICON.edit, `Byt namn på ${f.name}`, () => row.replaceChildren(naming(f, () => {}))), iconButton(ICON.del, `Ta bort ${f.name}`, () => dropFav(f)));
-    return row;
-  }));
+/* Stjärnknappen i sökrutan öppnar listan */
+const favOpen = on => $('favBtn').setAttribute('aria-expanded', on);
+function listFavs(){ if ($('favBtn').getAttribute('aria-expanded') === 'true') openFavs(); }
+function openFavs(){
+  clearTimeout(typing); searching++; const near = from?.at || me?.at, rows = [];
+  if (to?.sub && !isFav(to)) { // spara målet du redan valt
+    const li = el('li'), b = el('button'); b.type = 'button'; b.append(el('b', '', `Spara ${to.name}`), el('small', '', 'Lägg till målet som favorit'));
+    b.onclick = () => li.replaceChildren(naming(to, () => {})); li.append(b); rows.push(li);
+  }
+  for (const f of favs()) {
+    const li = el('li'), go = el('button'); go.type = 'button'; go.append(el('b', '', f.name), el('small', 'num', [near && dist(metres(near, f.at)), f.sub].filter(Boolean).join(', '))); go.onclick = () => setPlace('to', f);
+    li.append(go, iconButton(ICON.edit, `Byt namn på ${f.name}`, () => li.replaceChildren(naming(f, () => {}))), iconButton(ICON.del, `Ta bort ${f.name}`, () => dropFav(f))); rows.push(li);
+  }
+  if (!favs().length) rows.push(el('li', 'empty', rows.length ? 'Inga favoriter än.' : 'Inga favoriter än. Sök en plats och tryck på stjärnan bredvid.'));
+  $('hits').replaceChildren(...rows); $('hits').hidden = false; favOpen(true);
 }
+function closeHits(){ $('hits').hidden = true; favOpen(false); }
+$('favBtn').onclick = () => { if ($('favBtn').getAttribute('aria-expanded') === 'true') return closeHits(); document.activeElement?.blur(); openFavs(); };
 
 /* ---------- Sök ---------- */
 function hitRow(which, p){
@@ -636,11 +650,12 @@ function googleRow(q){ // Kartdatan saknar många företag. Kopiera adressen fr�
   a.href = 'https://www.google.com/maps/search/?' + new URLSearchParams({api:1, query:/stockholm/i.test(q) ? q : q + ' Stockholm'});
   a.append(el('small', '', 'Kopiera adressen där och klistra in den här')); li.append(a); return li;
 }
-function showHits(which, groups){ // [[rubrik, platser], ...]
+function showHits(which, groups){
+  favOpen(false); // [[rubrik, platser], ...]
   const rows = groups.filter(g => g[1].length).flatMap(([head, list]) => [...(head ? [el('li', 'head', head)] : []), ...list.map(p => hitRow(which, p))]);
   if (which === 'from' && !$('from').value.trim().replace(/^min position$/i, '')) {
     const li = el('li'), b = el('button'); b.type = 'button'; b.append(el('b', '', 'Min position'));
-    b.onclick = async () => { $('hits').hidden = true; $('from').value = 'Min position'; document.activeElement?.blur(); await useMe(); if (from) { ends(); to ? plan() : status('Välj vart du ska.'); } };
+    b.onclick = async () => { closeHits(); $('from').value = 'Min position'; document.activeElement?.blur(); await useMe(); if (from) { ends(); to ? plan() : status('Välj vart du ska.'); } };
     li.append(b); rows.unshift(li);
   }
   $('hits').replaceChildren(...rows); $('hits').hidden = !rows.length;
@@ -675,14 +690,14 @@ async function search(which){
     const near = nearOf(which), mine = own(q, near)[0];
     const hits = (await geocode(q, near)).filter(h => !mine.some(f => same(f, h))); if (n !== searching) return;
     if (!hits.length && !mine.length) {
-      $('hits').replaceChildren(googleRow(q)); $('hits').hidden = false;
+      favOpen(false); $('hits').replaceChildren(googleRow(q)); $('hits').hidden = false;
       return status(`”${q}” finns inte i kartdatan. Prova ett annat namn eller en gatuadress.`, true);
     }
     status(''); showHits(which, [['Favoriter', mine], [mine.length ? 'Sökresultat' : '', hits]]);
   } catch { if (n === searching) status('Sökningen svarar inte. Prova igen, eller håll fingret på kartan.', true); }
 }
 async function setPlace(which, p){
-  clearTimeout(typing); searching++; $('hits').hidden = true; $(which).value = p.name; document.activeElement?.blur();
+  clearTimeout(typing); searching++; closeHits(); $(which).value = p.name; document.activeElement?.blur();
   if (p.sub) store.set('recent', [{name:p.name, sub:p.sub, at:p.at}, ...recent().filter(r => !same(r, p))].slice(0, 8));
   if (which === 'to') to = p; else from = p;
   if (!from && $('from').value === 'Min position') await useMe();
@@ -705,7 +720,7 @@ for (const k of ['from', 'to']) {
   $(k).onfocus = () => { $(k).select(); if (k === 'from' || !$(k).value.trim()) { const near = nearOf(k), [f, r] = own('', near); showHits(k, [['Favoriter', f], ['Senaste', r]]); } };
   $(k).oninput = () => { if (k === 'to') to = null; else from = null; suggest(k); };
 }
-document.addEventListener('pointerdown', e => { if (!e.target.closest('#search')) $('hits').hidden = true; });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#search')) closeHits(); });
 $('from').onblur = () => { if (!$('from').value.trim()) { $('from').value = 'Min position'; from = null; } };
 $('swap').onclick = () => { [from, to] = [to, from]; const v = $('from').value; $('from').value = $('to').value || 'Min position'; $('to').value = v; if (from?.live) from.name = 'Min position'; plan(); };
 { const s = document.querySelector(`[name=sort][value="${store.get('sort', 'bike')}"]`); if (s) s.checked = true; }
@@ -800,7 +815,7 @@ $('save').onclick = () => {
   all.unshift({from:start, to, route:{...chosen, height:h}});
   $('save').textContent = store.set('routes', all.slice(0, 30)) ? 'Sparad' : 'Kunde inte spara'; listSaved();
 };
-listSaved(); listFavs();
+listSaved();
 </script>
 </body>
 </html>
