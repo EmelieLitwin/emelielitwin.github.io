@@ -276,6 +276,8 @@ html[data-theme="sunset"] .timeline-marker {
 }
 
 html[data-theme="sunset"] .timeline-icon {
+  width: 26px;
+  height: 26px;
   color: #fff;
 }
 
@@ -334,9 +336,9 @@ html[data-theme="sunset"] .modal-close {
 @media (min-width: 969px) {
   .sunset-hud {
     position: fixed;
-    /* Below the header, which is 70px high */
-    inset: 86px 10px 12px;
-    z-index: 900;
+    inset: 0 10px 12px;
+    /* Above the header, where the stars are */
+    z-index: 1001;
     display: flex;
     justify-content: space-between;
     pointer-events: none;
@@ -365,23 +367,30 @@ html[data-theme="sunset"] .modal-close {
 
 .sunset-stars {
   display: flex;
-  flex-direction: column;
-  align-self: flex-start;
-  gap: 6px;
+  gap: 4px;
+  align-items: center;
+  height: 70px;
+}
+
+/* Room for the stars at the end of the menu */
+@media (min-width: 969px) {
+  html[data-theme="sunset"] .nav-right {
+    margin-right: 150px;
+  }
 }
 
 .sunset-star {
   width: 18px;
   height: 18px;
   fill: transparent;
-  stroke: #000;
+  stroke: #fff;
   stroke-width: 1.5;
   stroke-linejoin: round;
   transition: fill 0.4s ease;
 }
 
 .sunset-star-on {
-  fill: #000;
+  fill: #fff;
 }
 
 /* Narrow desktops: move the content in a little, so the map never covers it */
@@ -394,7 +403,11 @@ html[data-theme="sunset"] .modal-close {
 /* Wide margins leave room for a larger map */
 @media (min-width: 1440px) {
   .sunset-hud {
-    inset: 90px 20px 20px;
+    inset: 0 20px 20px;
+  }
+
+  html[data-theme="sunset"] .nav-right {
+    margin-right: 176px;
   }
 
   .sunset-map {
