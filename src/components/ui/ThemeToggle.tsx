@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react'
+import { useTheme } from '../../hooks/useTheme'
+import { useTranslation } from '../../hooks/useTranslation'
 import './ThemeToggle.css'
 
 /**
@@ -19,27 +20,17 @@ import './ThemeToggle.css'
  * - Keyboard accessible (native button element)
  */
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark')
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') as 'dark' | 'light' || 'dark'
-    setTheme(savedTheme)
-    document.documentElement.setAttribute('data-theme', savedTheme)
-  }, [])
-
-  const toggleTheme = () => {
-    const newTheme = theme === 'dark' ? 'light' : 'dark'
-    setTheme(newTheme)
-    document.documentElement.setAttribute('data-theme', newTheme)
-    localStorage.setItem('theme', newTheme)
-  }
+  const { theme, toggleTheme } = useTheme()
+  const { t } = useTranslation()
+  const label = theme === 'dark' ? t.a11y.lightMode : t.a11y.darkMode
 
   return (
-    <button 
+    <button
+      type="button"
       className="theme-toggle" 
       onClick={toggleTheme}
-      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+      aria-label={label}
+      title={label}
     >
       {theme === 'dark' ? (
         <svg 

@@ -1,9 +1,9 @@
 
 [data-theme="light"] {
   --font-display-light: 'Chakra Petch', sans-serif;
-  --font-body-light: 'Roboto Mono', monospace;
-  --font-ui-light: 'Orbitron', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-body-light: 'Roboto Mono Variable', monospace;
+  --font-ui-light: 'Orbitron Variable', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', monospace;
   
   --font-weight-body: 300;
   --font-weight-emphasis: 400;
@@ -94,9 +94,9 @@
   --hud-trace-speed: 8s;
   --hud-jitter-speed: 0.15s;
   --hud-font-label: 'IBM Plex Sans Condensed', 'Chakra Petch', sans-serif;
-  --hud-font-data: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+  --hud-font-data: 'IBM Plex Mono', 'JetBrains Mono Variable', monospace;
   --hud-font-body: 'IBM Plex Sans', system-ui, sans-serif;
-  --hud-font-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+  --hud-font-mono: 'IBM Plex Mono', 'JetBrains Mono Variable', monospace;
 }
 
 
@@ -992,15 +992,15 @@
 }
 
 [data-theme="light"] .contact-methods {
-  gap: 2.5rem !important;
+  gap: 1.25rem !important;
 }
 
 [data-theme="light"] .contact-link {
   background: var(--surface-white) !important;
   border: 2px solid var(--surface-line-light) !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
-  padding: var(--spacing-lg) var(--spacing-lg) !important;
-  gap: var(--spacing-md) !important;
+  padding: var(--spacing-lg) var(--spacing-md) !important;
+  gap: 0.75rem !important;
 }
 
 [data-theme="light"] .contact-link:hover,
@@ -1145,4 +1145,22 @@
 
 [data-theme="light"] .education::after {
   display: none;
+}
+
+/* Long Swedish headings must fit on small screens */
+@media (max-width: 640px) {
+  [data-theme="light"] .section-title,
+  [data-theme="light"] .timeline-content h3 {
+    letter-spacing: 0.04em;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  [data-theme="light"] .section-title {
+    font-size: clamp(1.25rem, 6.5vw, 1.75rem);
+  }
+
+  [data-theme="light"] .timeline-content h3 {
+    font-size: 1.1rem;
+  }
 }

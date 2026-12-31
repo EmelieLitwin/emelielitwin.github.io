@@ -3,10 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     
-    <!-- Preconnect to Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    
     <!-- Favicons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
@@ -39,18 +35,13 @@
     <meta property="og:site_name" content="Emelie Litwin Portfolio" />
     
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://emelielitwin.com/" />
-    <meta property="twitter:title" content="Emelie Litwin - Design Technologist" />
-    <meta property="twitter:description" content="Design Technologist specializing in design systems, web components, and accessible digital experiences." />
-    <meta property="twitter:image" content="https://emelielitwin.com/images/og-image.png" />
-    <meta property="twitter:image:alt" content="Emelie Litwin - Design Technologist Portfolio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://emelielitwin.com/" />
+    <meta name="twitter:title" content="Emelie Litwin - Design Technologist" />
+    <meta name="twitter:description" content="Design Technologist specializing in design systems, web components, and accessible digital experiences." />
+    <meta name="twitter:image" content="https://emelielitwin.com/images/og-image.png" />
+    <meta name="twitter:image:alt" content="Emelie Litwin - Design Technologist Portfolio" />
     <meta name="twitter:creator" content="@emelielitwin" />
-    
-    <!-- Multi-domain SEO: hreflang for language/region targeting -->
-    <link rel="alternate" hreflang="en" href="https://emelielitwin.com/" />
-    <link rel="alternate" hreflang="sv" href="https://emelielitwin.com/" />
-    <link rel="alternate" hreflang="x-default" href="https://emelielitwin.com/" />
     
     <!-- Canonical URL points to primary domain (.com) -->
     <link rel="canonical" href="https://emelielitwin.com/" />
@@ -59,13 +50,6 @@
     <meta name="theme-color" content="#0A0E1A" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
     
-    <!-- DNS Prefetch & Preconnect for Performance -->
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
-    
-    <!-- Security -->
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     
     <!-- Structured Data (JSON-LD) for SEO -->
@@ -123,8 +107,15 @@
     
     <!-- Set default theme to dark before page loads to prevent flash -->
     <script>
-      const savedTheme = localStorage.getItem('theme') || 'dark';
-      document.documentElement.setAttribute('data-theme', savedTheme);
+      (function () {
+        let theme = 'dark';
+        try {
+          if (localStorage.getItem('theme') === 'light') theme = 'light';
+        } catch {
+          // Site data is blocked, keep the default
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
     </script>
   </head>
   <body>

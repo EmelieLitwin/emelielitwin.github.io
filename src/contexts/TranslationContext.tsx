@@ -1,54 +1,31 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { translations, Language } from '../translations/translations';
+import { useEffect, useState, type ReactNode } from 'react'
+import { translations, type Language } from '../translations/translations'
+import { readStorage, writeStorage } from '../utils/storage'
+import { TranslationContext } from './translation'
 
-interface TranslationContextType {
-  t: typeof translations.en | typeof translations.sv;
-  language: Language;
-  setLanguage: (lang: Language) => void;
+/** A saved choice wins. Otherwise Swedish browsers get Swedish and all others English. */
+function getInitialLanguage(): Language {
+  const saved = readStorage('language')
+  if (saved === 'en' || saved === 'sv') return saved
+  return navigator.language.toLowerCase().startsWith('sv') ? 'sv' : 'en'
 }
-
-const TranslationContext = createContext<TranslationContextType | undefined>(undefined);
 
 export function TranslationProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>('en');
+  const [language, setLanguage] = useState<Language>(getInitialLanguage)
 
   useEffect(() => {
-    const savedLang = localStorage.getItem('language') as Language | null;
-    if (savedLang && (savedLang === 'en' || savedLang === 'sv')) {
-      setLanguage(savedLang);
-      document.documentElement.lang = savedLang;
-    }
+    document.documentElement.lang = language
+  }, [language])
 
-    const handleLanguageChange = (e: Event) => {
-      const customEvent = e as CustomEvent<{ language: Language }>;
-      setLanguage(customEvent.detail.language);
-      document.documentElement.lang = customEvent.detail.language;
-    };
-
-    window.addEventListener('languagechange', handleLanguageChange);
-
-    return () => {
-      window.removeEventListener('languagechange', handleLanguageChange);
-    };
-  }, []);
-
-  const value = {
-    t: translations[language],
-    language,
-    setLanguage
-  };
+  const toggleLanguage = () => {
+    const next = language === 'en' ? 'sv' : 'en'
+    setLanguage(next)
+    writeStorage('language', next)
+  }
 
   return (
-    <TranslationContext.Provider value={value}>
+    <TranslationContext.Provider value={{ t: translations[language], language, toggleLanguage }}>
       {children}
     </TranslationContext.Provider>
-  );
-}
-
-export function useTranslation() {
-  const context = useContext(TranslationContext);
-  if (!context) {
-    throw new Error('useTranslation must be used within TranslationProvider');
-  }
-  return context;
+  )
 }

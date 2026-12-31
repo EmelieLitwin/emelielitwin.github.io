@@ -1,7 +1,7 @@
 import './Header.css'
 import ThemeToggle from '../ui/ThemeToggle'
 import LanguageToggle from '../ui/LanguageToggle'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from '../../hooks/useTranslation'
 
 /**
@@ -25,6 +25,12 @@ import { useTranslation } from '../../hooks/useTranslation'
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { t } = useTranslation()
+  const hamburgerRef = useRef<HTMLButtonElement>(null)
+  const menuRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (mobileMenuOpen) menuRef.current?.querySelector('a')?.focus()
+  }, [mobileMenuOpen])
 
   const toggleMobileMenu = () => {
     setMobileMenuOpen(!mobileMenuOpen)
@@ -37,18 +43,30 @@ export default function Header() {
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Escape' && mobileMenuOpen) {
       closeMobileMenu()
+      hamburgerRef.current?.focus()
     }
   }
+
+  // Close the menu when keyboard focus moves on to the page behind it
+  const handleMenuBlur = (e: React.FocusEvent) => {
+    if (e.relatedTarget && !e.currentTarget.closest('header')?.contains(e.relatedTarget)) {
+      closeMobileMenu()
+    }
+  }
+
   return (
     <header className="header" onKeyDown={handleKeyDown}>
-      <a href="#main" className="skip-link">Skip to main content</a>
-      <nav className="nav" aria-label="Main navigation">
+      <a href="#main" className="skip-link">{t.a11y.skip}</a>
+      <nav className="nav" aria-label={t.a11y.mainNav}>
         {/* Mobile hamburger button - replaces logo on mobile */}
-        <button 
+        <button
+          ref={hamburgerRef}
+          type="button"
           className={`hamburger ${mobileMenuOpen ? 'active' : ''}`}
           onClick={toggleMobileMenu}
-          aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-label={mobileMenuOpen ? t.a11y.closeMenu : t.a11y.openMenu}
           aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-menu"
         >
           <span className="hamburger-line"></span>
           <span className="hamburger-line"></span>
@@ -56,7 +74,7 @@ export default function Header() {
         </button>
         
         {/* Desktop logo - hidden on mobile */}
-        <a href="#hero" className="logo logo-desktop" aria-label="Emelie Litwin - Home" onClick={closeMobileMenu}>
+        <a href="#hero" className="logo logo-desktop" aria-label={`Emelie Litwin, ${t.nav.home}`} onClick={closeMobileMenu}>
           <svg 
             className="logo-svg" 
             width="60" 
@@ -111,7 +129,7 @@ export default function Header() {
           </ul>
           
           {/* Mobile unicorn - only visible on mobile */}
-          <a href="#hero" className="mobile-unicorn" aria-label="Back to top" onClick={closeMobileMenu}>
+          <a href="#hero" className="mobile-unicorn" aria-label={t.a11y.backToTop} onClick={closeMobileMenu}>
             <svg 
               className="mobile-unicorn-svg" 
               viewBox="0 0 1000 1000" 
@@ -157,11 +175,12 @@ export default function Header() {
       </nav>
       
       {/* Mobile slide-in menu */}
-      <div 
+      <nav
+        ref={menuRef}
+        id="mobile-menu"
         className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Mobile navigation"
+        aria-label={t.a11y.mobileNav}
+        onBlur={handleMenuBlur}
       >
         <ul className="mobile-menu-links">
           <li><a href="#hero" onClick={closeMobileMenu}>{t.nav.home}</a></li>
@@ -177,7 +196,7 @@ export default function Header() {
           <LanguageToggle />
           <ThemeToggle />
         </div>
-      </div>
+      </nav>
       
       {/* Overlay backdrop */}
       {mobileMenuOpen && (

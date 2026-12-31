@@ -2,9 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from '../../hooks/useTranslation';
 import './Projects.css';
 
-import scaniaImg from '../../assets/scania.jpg';
-import arbetsformedlingenImg from '../../assets/arbetsformedligen.jpeg';
-import frisqImg from '../../assets/frisq.png';
+import scaniaImg from '../../assets/scania.webp';
+import arbetsformedlingenImg from '../../assets/arbetsformedlingen.webp';
+import frisqImg from '../../assets/frisq.webp';
 
 interface Job {
   role: string
@@ -34,7 +34,7 @@ export default function Projects() {
   const { t } = useTranslation()
   const [selectedJob, setSelectedJob] = useState<Job | null>(null)
   const itemRefs = useRef<(HTMLElement | null)[]>([])
-  const modalRef = useRef<HTMLDivElement>(null)
+  const modalRef = useRef<HTMLDialogElement>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
@@ -59,7 +59,8 @@ export default function Projects() {
   useEffect(() => {
     if (selectedJob) {
       previousFocusRef.current = document.activeElement as HTMLElement
-      modalRef.current?.focus()
+      // showModal keeps focus inside the dialog and makes the page behind it inert
+      if (!modalRef.current?.open) modalRef.current?.showModal()
       document.body.style.overflow = 'hidden'
     } else {
       document.body.style.overflow = ''
@@ -69,17 +70,6 @@ export default function Projects() {
     return () => {
       document.body.style.overflow = ''
     }
-  }, [selectedJob])
-
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && selectedJob) {
-        setSelectedJob(null)
-      }
-    }
-
-    document.addEventListener('keydown', handleEscape)
-    return () => document.removeEventListener('keydown', handleEscape)
   }, [selectedJob])
 
   const timeline: Job[] = [
@@ -112,8 +102,8 @@ export default function Projects() {
         images: [
           {
             src: scaniaImg,
-            alt: 'Scania Tegel Design System',
-            caption: 'Working with the Tegel Design System at Scania'
+            alt: t.work.jobs.scania.imageAlt,
+            caption: t.work.jobs.scania.imageCaption
           }
         ],
         links: t.work.jobs.scania.links
@@ -134,8 +124,8 @@ export default function Projects() {
         images: [
           {
             src: arbetsformedlingenImg,
-            alt: 'Arbetsförmedlingen Design System',
-            caption: 'Government design system with WCAG AAA compliance'
+            alt: t.work.jobs.arbetsformedlingen.imageAlt,
+            caption: t.work.jobs.arbetsformedlingen.imageCaption
           }
         ],
         links: t.work.jobs.arbetsformedlingen.links
@@ -156,8 +146,8 @@ export default function Projects() {
         images: [
           {
             src: frisqImg,
-            alt: 'FRISQ Healthcare Patient Portal',
-            caption: 'Patient portal design for healthcare application'
+            alt: t.work.jobs.frisq.imageAlt,
+            caption: t.work.jobs.frisq.imageCaption
           }
         ]
       }
@@ -220,10 +210,11 @@ export default function Projects() {
                   {job.icon === 'diamond' && <rect x="6" y="6" width="8" height="8" transform="rotate(45 10 10)" fill="currentColor" />}
                 </svg>
               </div>
-              <button 
+              <button
+                type="button"
+                aria-haspopup="dialog"
                 className="timeline-content"
                 onClick={() => setSelectedJob(job)}
-                aria-label={`${t.work.viewDetails} ${job.role} ${t.work.at} ${job.company}`}
               >
                 <div className="timeline-header">
                   <div>
@@ -241,20 +232,19 @@ export default function Projects() {
       </div>
 
       {selectedJob && (
-        <div 
-          className="modal-overlay" 
+        <dialog
+          ref={modalRef}
+          className="modal-overlay"
           onClick={() => setSelectedJob(null)}
-          role="dialog"
-          aria-modal="true"
+          onClose={() => setSelectedJob(null)}
           aria-labelledby="modal-title"
         >
           <div 
             className="modal-content" 
             onClick={(e) => e.stopPropagation()}
-            ref={modalRef}
-            tabIndex={-1}
           >
-            <button 
+            <button
+              type="button"
               className="modal-close" 
               onClick={() => setSelectedJob(null)}
               aria-label={t.work.closeDialog}
@@ -267,7 +257,7 @@ export default function Projects() {
               <span className="modal-period">{selectedJob.period}</span>
             </div>
 
-            <div className="modal-body">
+            <div className="modal-body" tabIndex={0} role="group" aria-labelledby="modal-title">
               {selectedJob.details?.images && selectedJob.details.images.length > 0 && (
                 <section className="modal-section modal-images">
                   <div className="modal-image-grid">
@@ -344,7 +334,7 @@ export default function Projects() {
               )}
             </div>
           </div>
-        </div>
+        </dialog>
       )}
     </section>
   )

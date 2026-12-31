@@ -78,9 +78,9 @@
 :root,
 [data-theme="dark"],
 [data-theme="cyberpunk"] {
-  --font-heading: 'Space Grotesk', sans-serif;     /* Rounded, soft geometric */
-  --font-body: 'Inter', sans-serif;                /* Humanist, readable */
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-heading: 'Space Grotesk Variable', sans-serif;     /* Rounded, soft geometric */
+  --font-body: 'Inter Variable', sans-serif;                /* Humanist, readable */
+  --font-mono: 'JetBrains Mono Variable', monospace;
   
   --font-weight-normal: 400;
   --font-weight-medium: 500;
