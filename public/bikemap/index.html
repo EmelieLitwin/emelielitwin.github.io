@@ -39,6 +39,8 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 .icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #hits{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-height:44vh;overflow:auto}
 #hits button{width:100%;text-align:left;padding:10px 14px}
+#hits a{display:block;padding:12px 14px;color:var(--text);font-weight:600}
+#hits a small{display:block;font-weight:400}
 #hits b{display:block;font-weight:600}
 #hits small{color:var(--muted);font-size:14px}
 
@@ -560,7 +562,14 @@ async function search(which){
     if (which === 'to' && !from && /^min position$/i.test($('from').value.trim())) { await useMe(); if (n !== searching) return; if (from) status('Söker plats…'); }
     const near = which === 'to' && from?.at || me?.at || (mapOk ? map.getCenter().toArray() : [18.06, 59.31]);
     const hits = await geocode(q, near); if (n !== searching) return;
-    if (!hits.length) { $('hits').hidden = true; return status(`Hittade inte ”${q}” i Storstockholm. Prova ett annat namn eller en gatuadress.`, true); }
+    if (!hits.length) {
+      // Kartdatan saknar många företag. Öppna Google Maps, kopiera adressen dit och klistra in den här.
+      const li = el('li'), a = el('a', '', 'Sök på Google Maps'); a.target = '_blank'; a.rel = 'noopener';
+      a.href = 'https://www.google.com/maps/search/?' + new URLSearchParams({api:1, query:/stockholm/i.test(q) ? q : q + ' Stockholm'});
+      a.append(el('small', '', 'Kopiera adressen där och klistra in den här')); li.append(a);
+      $('hits').replaceChildren(li); $('hits').hidden = false;
+      return status(`”${q}” finns inte i kartdatan. Prova ett annat namn eller en gatuadress.`, true);
+    }
     status(''); $('hits').hidden = false;
     $('hits').replaceChildren(...hits.map(h => { const li = el('li'), b = el('button'); b.type = 'button'; b.append(el('b', '', h.name), el('small', 'num', [dist(h.away), h.sub].filter(Boolean).join(', '))); b.onclick = () => setPlace(which, h); li.append(b); return li; }));
   } catch { if (n === searching) status('Sökningen svarar inte. Prova igen, eller håll fingret på kartan.', true); }
