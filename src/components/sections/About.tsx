@@ -3,6 +3,13 @@ import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
 import profileImage from '../../assets/profile-cyberpunk.webp'
 import profileImageLight from '../../assets/profile-cyberpunk-light.webp'
+import profileImageSunset from '../../assets/profile-sunset.webp'
+
+const PROFILE_IMAGES = {
+  dark: profileImage,
+  light: profileImageLight,
+  sunset: profileImageSunset,
+}
 
 export default function About() {
   const { t } = useTranslation()
@@ -17,7 +24,7 @@ export default function About() {
           <div className="about-image-wrapper">
             <div className="about-image-glow"></div>
             <img 
-              src={theme === 'light' ? profileImageLight : profileImage}
+              src={PROFILE_IMAGES[theme]}
               alt={t.about.imageAlt}
               width={800}
               height={800}
