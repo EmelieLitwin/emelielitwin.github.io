@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import '@fontsource-variable/outfit'
 import { useTranslation } from '../../hooks/useTranslation'
-import CornerDetails from '../ui/CornerDetails'
+import CornerDetails from './CornerDetails'
 import { getPalm } from './palmShape'
 import './sunset.css'
 

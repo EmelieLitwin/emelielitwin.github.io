@@ -1,3 +1,4 @@
+import { fern, plate, stalk, threads, type Plate } from './fungus'
 import { growVine, hangingVine, randomFrom } from './ivy'
 import IvyVine from './IvyVine'
 
@@ -17,23 +18,19 @@ const LOOSE = ['M320 806C318 760 300 742 280 730C258 716 262 690 284 700', 'M340
 
 const HOLE = { x: 330, y: 648 }
 
-interface Mushroom {
-  x: number
-  y: number
-  size: number
-  lean: number
-}
-
-/** Growing out of the cracks in the wood, and in the grass. */
-const MUSHROOMS: Mushroom[] = [
-  { x: 446, y: 742, size: 1, lean: 50 },
-  { x: 474, y: 766, size: 0.72, lean: 66 },
-  { x: 418, y: 728, size: 0.62, lean: 22 },
-  { x: 346, y: 640, size: 0.85, lean: 14 },
-  { x: 320, y: 652, size: 0.6, lean: -20 },
-  { x: 556, y: 1016, size: 1.15, lean: 8 },
-  { x: 592, y: 1022, size: 0.75, lean: 20 },
-  { x: 86, y: 1020, size: 0.9, lean: -12 },
+/** Points along the right edge of the body, where the plates break out: x, y, direction, width. */
+const EDGE: [number, number, number, number][] = [
+  [452, 526, -8, 44],
+  [456, 562, 4, 58],
+  [444, 604, 30, 50],
+  [426, 646, 4, 44],
+  [428, 688, -24, 56],
+  [456, 726, -48, 72],
+  [490, 758, -40, 64],
+  [512, 796, -22, 78],
+  [521, 842, 0, 66],
+  [514, 884, 16, 52],
+  [498, 918, 30, 38],
 ]
 
 function draw() {
@@ -63,7 +60,47 @@ function draw() {
     return `M${x - 5} 1040Q${Math.round((x + tip) / 2 - 6)} ${Math.round(1040 - height * 0.6)} ${Math.round(tip)} ${Math.round(1040 - height)}Q${Math.round((x + tip) / 2 + 5)} ${Math.round(1040 - height * 0.5)} ${x + 5} 1040Z`
   }).join('')
 
-  return { climber, low, hanging, grass }
+  // Pushes up through one side of the sound hole and spreads in uneven folds, never as a neat flower
+  const burst = [
+    [292, 598, 236, 46], [318, 584, 282, 40], [352, 588, 300, 62], [384, 606, 330, 54],
+    [400, 640, 352, 70], [396, 676, 24, 52], [376, 704, 62, 66], [346, 712, 104, 44], [404, 712, 40, 40],
+    [330, 604, 262, 48], [362, 622, 316, 74], [384, 658, 10, 60], [356, 690, 84, 58],
+    [340, 636, 214, 40], [366, 648, 340, 50], [350, 668, 128, 46], [374, 676, 48, 38],
+  ].map(([x, y, angle, width]) => plate(x, y, angle + (random() - 0.5) * 34, width * (0.85 + random() * 0.3), random))
+  const edge = EDGE.flatMap(([x, y, angle, width]) => [
+    plate(x - 9, y, angle, width, random),
+    plate(x - 26 - random() * 8, y + 13, angle + 12, width * 0.72, random),
+  ])
+  const neck = [[356, 300, -10, 32], [357, 326, 4, 42], [357, 356, 10, 30], [357, 440, 0, 36], [359, 466, 8, 28]].map(([x, y, angle, width]) =>
+    plate(x - 5, y, angle, width, random),
+  )
+  const creep = [
+    threads(HOLE.x + 16, HOLE.y, 13, 15, random),
+    threads(470, 800, 8, 14, random, 120, 260),
+    threads(446, 560, 6, 9, random, 130, 260),
+    threads(352, 330, 5, 8, random, 60, 280),
+  ]
+  const stalks = [
+    stalk(372, 610, -58, 150, 34),
+    stalk(356, 600, -82, 118, -26),
+    stalk(402, 640, -28, 118, -30),
+    stalk(470, 734, -62, 136, 30),
+    stalk(500, 764, -44, 104, -34),
+    stalk(516, 820, -14, 92, -40),
+    stalk(456, 540, -46, 96, -28),
+    stalk(358, 318, -34, 84, -36),
+    stalk(290, 660, 164, 70, 40),
+  ]
+  const ferns = [
+    fern(120, 1036, -118, 230, -58),
+    fern(150, 1036, -96, 270, -34),
+    fern(196, 1038, -78, 170, 30),
+    fern(500, 1036, -70, 210, 44),
+    fern(540, 1036, -52, 250, 52),
+    fern(574, 1038, -30, 170, 40),
+  ]
+
+  return { climber, low, hanging, grass, burst, edge, neck, creep, stalks, ferns }
 }
 
 let drawing: ReturnType<typeof draw> | undefined
@@ -87,7 +124,7 @@ export default function Guitar({ className, small = false }: GuitarProps) {
   }
 
   drawing ??= draw()
-  const { climber, low, hanging, grass } = drawing
+  const { climber, low, hanging, grass, burst, edge, neck, creep, stalks, ferns } = drawing
 
   return (
     <svg className={`guitar ${className}`} viewBox={VIEW_BOX} aria-hidden="true" focusable="false">
@@ -110,25 +147,35 @@ export default function Guitar({ className, small = false }: GuitarProps) {
             <IvyVine vine={vine} />
           </g>
         ))}
-        {MUSHROOMS.slice(0, 5).map((mushroom) => (
-          <MushroomShape key={mushroom.x} {...mushroom} />
+        {creep.map(({ thick, thin }, i) => (
+          <g key={i} className="fungus-threads">
+            <path d={thin} />
+            <path className="fungus-threads-thick" d={thick} />
+          </g>
         ))}
+        {stalks.map(({ stem, tip }) => (
+          <g key={stem} className="fungus-stalk">
+            <path d={stem} />
+            <path className="fungus-tip" d={tip} />
+          </g>
+        ))}
+        <Plates plates={[...edge, ...neck, ...burst]} />
       </g>
+      {ferns.map((d, i) => (
+        <path key={i} className={`fern fern-${i % 2}`} d={d} />
+      ))}
       <path className="guitar-wood" d={grass} />
       <IvyVine vine={low} />
-      {MUSHROOMS.slice(5).map((mushroom) => (
-        <MushroomShape key={mushroom.x} {...mushroom} />
-      ))}
     </svg>
   )
 }
 
-function MushroomShape({ x, y, size, lean }: Mushroom) {
-  return (
-    <g className="mushroom" transform={`translate(${x} ${y}) rotate(${lean}) scale(${size})`}>
-      <path className="mushroom-stem" d="M-8 6C-5 -14 -7 -34 -5 -50H7C6 -34 6 -14 10 6Z" />
-      <path className="mushroom-cap" d="M-34 -46C-30 -76 -14 -88 2 -88C20 -88 34 -72 37 -46C16 -38 -14 -38 -34 -46Z" />
-      <path className="mushroom-lines" d="M-24 -44L-6 -52M-12 -42L-2 -52M2 -41V-52M14 -42L6 -52M26 -44L10 -52" />
+function Plates({ plates }: { plates: Plate[] }) {
+  return plates.map(({ x, y, angle, d, rim, folds, tone }) => (
+    <g key={`${x} ${y}`} className={`fungus-plate fungus-tone-${tone}`} transform={`translate(${x} ${y}) rotate(${angle})`}>
+      <path d={d} />
+      <path className="fungus-rim" d={rim} />
+      <path className="fungus-folds" d={folds} />
     </g>
-  )
+  ))
 }

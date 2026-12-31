@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import '@fontsource-variable/oswald'
 import '@fontsource/special-elite'
 import { useTranslation } from '../../hooks/useTranslation'
-import CornerDetails from '../ui/CornerDetails'
 import { hangingVine, randomFrom } from './ivy'
 import IvyVine from './IvyVine'
 import './overgrown.css'
@@ -45,7 +44,6 @@ export default function OvergrownTheme({ announce }: { announce: boolean }) {
         <Corner side="left" vines={LEFT} />
         <Corner side="right" vines={RIGHT} />
       </div>
-      <CornerDetails />
       {announce && (
         <p className="visually-hidden" role="status">
           {t.overgrown.unlocked}

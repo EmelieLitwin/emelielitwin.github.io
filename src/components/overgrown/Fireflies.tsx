@@ -1,6 +1,6 @@
 /** Where the fireflies are in the hero, in percent, and how large. The first ones are close enough to see. */
 const FIREFLIES = [
-  { x: 60, y: 34, size: 46, turn: -18 },
+  { x: 60, y: 34, size: 42, turn: -18 },
   { x: 90, y: 58, size: 38, turn: 24 },
   { x: 72, y: 16, size: 28, turn: 12 },
   { x: 54, y: 62, size: 8 },
@@ -28,9 +28,42 @@ function Beetle() {
   )
 }
 
+const MOTHS = [
+  { x: 67, y: 50, size: 46, turn: 28 },
+  { x: 88, y: 20, size: 34, turn: -36 },
+  { x: 57, y: 14, size: 28, turn: 52 },
+]
+
+/** A plain pale night moth, seen from above. */
+function Moth() {
+  const wing = (
+    <>
+      <path d="M31 16C38 6 50 3 57 7C57 16 50 23 32 22Z" />
+      <path d="M32 21C42 22 48 27 46 35C39 37 33 31 31 25Z" />
+      <path className="moth-lines" d="M46 8C46 14 44 18 41 21M41 25C41 29 40 32 38 34" />
+    </>
+  )
+  return (
+    <svg viewBox="0 0 60 44">
+      <g className="moth-wing">
+        {wing}
+        <g transform="matrix(-1 0 0 1 60 0)">{wing}</g>
+      </g>
+      <path className="moth-body" d="M30 11C34 14 33 28 30 34C27 28 26 14 30 11Z" />
+      <path className="moth-lines" d="M29 12C27 7 25 5 22 4M31 12C33 7 35 5 38 4" />
+    </svg>
+  )
+}
+
+/** The insects that fly around the guitar. */
 export default function Fireflies() {
   return (
     <div className="fireflies">
+      {MOTHS.map(({ x, y, size, turn }, i) => (
+        <span key={i} className="moth" style={{ position: 'absolute', left: `${x}%`, top: `${y}%`, width: size, rotate: `${turn}deg`, animationDelay: `${i * -4}s` }}>
+          <Moth />
+        </span>
+      ))}
       {FIREFLIES.map(({ x, y, size, turn }, i) => (
         <span
           key={i}

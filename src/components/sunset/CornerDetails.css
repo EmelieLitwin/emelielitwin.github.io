@@ -1,4 +1,4 @@
-/* A map and six stars in the corners of the hidden themes. The colors come from the theme.
+/* A map and six stars in the corners of the hidden sunset theme.
    Only on desktop, since they would cover the content on small screens. */
 
 .corner-details {
@@ -41,9 +41,6 @@
   display: flex;
   flex-direction: column-reverse;
   gap: 6px;
-  padding: 6px 3px;
-  background: var(--corner-stars, transparent);
-  border-radius: 999px;
 }
 
 .corner-star {
@@ -62,7 +59,7 @@
 
 /* Narrow desktops: move the content in a little, so the map never covers it */
 @media (min-width: 969px) and (max-width: 1365px) {
-  html:is([data-theme="sunset"], [data-theme="overgrown"]) :is(.projects, .skills, .education, .about, .contact) {
+  html[data-theme="sunset"] :is(.projects, .skills, .education, .about, .contact) {
     padding-inline: 72px;
   }
 }
