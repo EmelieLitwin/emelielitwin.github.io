@@ -1,0 +1,17 @@
+{
+  "id": "/bikemap/",
+  "name": "Cykelkarta",
+  "short_name": "Cykelkarta",
+  "description": "Cykelrutter i Storstockholm med mest cykelväg",
+  "lang": "sv",
+  "start_url": "/bikemap/",
+  "scope": "/bikemap/",
+  "display": "standalone",
+  "background_color": "#0a0e1a",
+  "theme_color": "#0a0e1a",
+  "icons": [
+    { "src": "/bikemap/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/bikemap/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/bikemap/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
