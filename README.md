@@ -5,7 +5,7 @@ Portfolio site built with React, TypeScript and Vite. Live at [emelielitwin.com]
 ## Features
 
 - Two themes: dark sci-fi and light monochrome
-- Swedish and English. Swedish browsers start in Swedish, and the choice is remembered
+- English by default, with Swedish as an option. The choice is remembered
 - Keyboard and screen reader support, and reduced motion
 - Self-hosted fonts, no requests to third parties
 

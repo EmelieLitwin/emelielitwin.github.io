@@ -110,7 +110,8 @@
       (function () {
         let theme = 'dark';
         try {
-          if (localStorage.getItem('theme') === 'light') theme = 'light';
+          const saved = localStorage.getItem('theme');
+          if (saved === 'light' || saved === 'sunset') theme = saved;
         } catch {
           // Site data is blocked, keep the default
         }
