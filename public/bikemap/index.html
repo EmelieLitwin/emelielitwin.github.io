@@ -17,6 +17,7 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+html{color-scheme:dark}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--text);font:400 16px/1.4 Overpass,system-ui,sans-serif;overflow:hidden}
 button,input{font:inherit;color:inherit}
@@ -359,16 +360,21 @@ async function plan(){
       status('Jämför andel cykelväg…');
     }
     if (!routes.length) throw new Error('ingen analys');
-    // Nytt försök som spärrar bilvägarna i den bästa rutten
-    const best = [...routes].sort((a, b) => a.cars - b.cars)[0];
-    const block = best.runs.filter(r => (r.kind === 'vag' || r.kind === 'falt') && r.m > 40 && r.from > 150 && r.from + r.m < best.total - 150)
-      .sort((a, b) => b.m - a.m).slice(0, 15)
-      .flatMap(r => { const out = []; for (let f = .25; f < 1; f += .25) out.push(pointAt(best, r.from + r.m*f)); return out; });
-    if (block.length) {
-      status('Letar en väg runt bilvägarna…');
-      try { const res2 = await ask({exclude_locations:block.map(at => ({lat:at[1], lon:at[0]}))}); if (id !== job) return;
-        const r = await analyse(res2.trip); if (id !== job) return; if (r.total < best.total*1.8) add(r);
-      } catch { if (id !== job) return; }
+    // Nya försök som spärrar bilvägar, och sedan även lugna gator, i de bästa rutterna
+    const detour = async (base, kinds, min, text) => {
+      const block = base.runs.filter(r => kinds.includes(r.kind) && r.m > min && r.from > 150 && r.from + r.m < base.total - 150)
+        .sort((a, b) => b.m - a.m).slice(0, 15).flatMap(r => [.25, .5, .75].map(f => pointAt(base, r.from + r.m*f)));
+      if (!block.length) return;
+      status(text);
+      try { const res = await ask({exclude_locations:block.map(at => ({lat:at[1], lon:at[0]}))}); if (id !== job) return;
+        const r = await analyse(res.trip); if (id === job && r.total < base.total*1.8) add(r);
+      } catch {}
+    };
+    await detour([...routes].sort((a, b) => a.cars - b.cars)[0], ['vag', 'falt'], 40, 'Letar en väg runt bilvägarna…'); if (id !== job) return;
+    for (let n = 0; n < 2; n++) {
+      const best = [...routes].sort((a, b) => b.pct - a.pct || a.cars - b.cars)[0]; if (best.pct >= 97) break;
+      await detour(best, ['vag', 'falt', 'lugn'], 60, 'Letar en omväg med mer cykelväg…'); if (id !== job) return;
+      if ([...routes].sort((a, b) => b.pct - a.pct || a.cars - b.cars)[0] === best) break;
     }
     // Kortaste vägen, som jämförelse
     status('Kollar den kortaste vägen…');
@@ -391,7 +397,7 @@ function summary(){
 }
 function rank(){
   const g = goal(), by = sortBy();
-  routes.sort((a, b) => by === 'short' ? a.total - b.total : by === 'bike' ? b.pct - a.pct || a.total - b.total : (b.pct >= g) - (a.pct >= g) || (a.pct >= g ? a.total - b.total : b.pct - a.pct));
+  routes.sort((a, b) => by === 'short' ? a.total - b.total : by === 'bike' ? b.pct - a.pct || a.cars - b.cars : (b.pct >= g) - (a.pct >= g) || (a.pct >= g ? a.total - b.total : b.pct - a.pct || a.cars - b.cars));
   if (!picked && routes.length) select(routes[0], true); else cards();
 }
 function bar(r){
