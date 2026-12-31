@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10191c">
+<meta name="robots" content="noindex">
+<title>Cykelkarta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#10191c; --raised:#1a272b; --line:#33474d; --text:#eef5f3; --muted:#a3b7b8;
+  --cykel:#48dba0; --bilfri:#86bdf5; --lugn:#f3cd68; --falt:#f59a4c; --vag:#ff6b6b; --farja:#b9a4f2;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:400 16px/1.4 Overpass,system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+#map{position:fixed;inset:0;background:#0d1416}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Sök */
+#search{position:fixed;z-index:3;top:calc(env(safe-area-inset-top) + 10px);left:10px;right:10px;max-width:460px;background:var(--bg);border-radius:var(--radius);box-shadow:0 4px 18px #0008}
+.field{display:flex;align-items:center;gap:4px;padding-left:14px}
+.field+.field{border-top:1px solid var(--line)}
+.field label{width:38px;color:var(--muted);font-size:14px}
+.field input{flex:1;min-width:0;height:50px;background:none;border:0;outline-offset:-3px}
+.field input::placeholder{color:var(--muted)}
+.icon{width:48px;height:48px;display:grid;place-items:center;flex:none;border-radius:var(--radius)}
+.icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#hits{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-height:44vh;overflow:auto}
+#hits button{width:100%;text-align:left;padding:10px 14px}
+#hits b{display:block;font-weight:600}
+#hits small{color:var(--muted);font-size:14px}
+
+/* Panel */
+#sheet{position:fixed;z-index:2;left:0;right:0;bottom:0;max-width:480px;max-height:58dvh;display:flex;flex-direction:column;background:var(--bg);border-radius:20px 20px 0 0;box-shadow:0 -4px 22px #0008}
+#grip{width:100%;flex:none;display:grid;place-items:center;min-height:32px}
+#grip::before{content:"";width:40px;height:4px;border-radius:2px;background:var(--line)}
+#body{overflow:auto;padding:0 16px calc(env(safe-area-inset-bottom) + 16px)}
+#sheet.low .deep{display:none}
+h2{font-size:16px;font-weight:600;margin:22px 0 8px}
+p{margin:0 0 10px}
+.goal{display:flex;justify-content:space-between;align-items:baseline}
+.goal output{font-weight:800;font-size:22px}
+input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--cykel)}
+#status{min-height:22px;margin:4px 0 8px;font-size:15px;color:var(--muted)}
+#status.err{color:var(--vag)}
+#routes{display:grid;gap:8px}
+.route{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;width:100%;text-align:left;padding:12px 14px;background:var(--raised);border-radius:var(--radius);border:2px solid transparent}
+.route[aria-pressed=true]{border-color:var(--text)}
+.pct{font-weight:800;font-size:32px;line-height:1;min-width:74px}
+.pct small{font-size:18px}
+.route .facts{font-weight:600}
+.route .cars{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:1px;background:var(--line)}
+.route .bar{grid-column:1/-1;margin-top:10px}
+.bar i{display:block;height:100%}
+.cta{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}
+.primary{background:var(--cykel);color:#06231a;font-weight:800;border-radius:var(--radius);padding:0 18px;min-height:52px}
+.second{background:var(--raised);border-radius:var(--radius);padding:0 18px;font-weight:600}
+.legend{list-style:none;margin:0;padding:0}
+.legend li{display:flex;align-items:center;gap:10px;padding:5px 0}
+.legend .v{margin-left:auto;color:var(--muted)}
+.sw{width:14px;height:14px;border-radius:4px;flex:none}
+.stretch{display:flex;width:100%;gap:10px;align-items:center;text-align:left;border-bottom:1px solid var(--line);padding:8px 0}
+.stretch .v{margin-left:auto;color:var(--muted);white-space:nowrap}
+#elev svg{display:block;width:100%;height:110px}
+.row{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.saved{display:flex;border-bottom:1px solid var(--line)}
+.saved button:first-child{flex:1;text-align:left;padding:8px 0}
+.saved small{display:block;color:var(--muted);font-size:14px}
+
+/* Åkläge */
+#ride{position:fixed;z-index:3;top:calc(env(safe-area-inset-top) + 10px);left:10px;right:10px;max-width:460px;background:var(--bg);border-radius:var(--radius);padding:14px 16px;box-shadow:0 4px 18px #0008;border-left:8px solid var(--c,var(--cykel))}
+#now{font-weight:800;font-size:24px;line-height:1.15}
+#next{color:var(--muted);margin-top:2px}
+#rideBar{position:fixed;z-index:3;left:0;right:0;bottom:0;max-width:480px;background:var(--bg);border-radius:20px 20px 0 0;padding:14px 16px calc(env(safe-area-inset-bottom) + 14px)}
+#rideBar .stats{display:flex;gap:24px;align-items:center}
+#rideBar .stats div{font-weight:800;font-size:24px;line-height:1.1}
+#rideBar .stats span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+#rideBar .stats button{margin-left:auto}
+#reroute{width:100%;margin-top:12px}
+#locate{position:fixed;z-index:1;right:12px;top:calc(env(safe-area-inset-top) + 128px);background:var(--bg);box-shadow:0 3px 12px #0008;border-radius:50%}
+#locate[aria-pressed=true]{color:#5aa9ff}
+#layer{position:fixed;z-index:1;right:12px;top:calc(env(safe-area-inset-top) + 186px);padding:0 14px;background:var(--bg);box-shadow:0 3px 12px #0008;border-radius:22px;font-weight:600;font-size:15px}
+#layer[aria-pressed=true]{background:var(--text);color:var(--bg)}
+#sort{display:flex;margin:2px 0 14px;padding:3px;border:0;background:var(--raised);border-radius:var(--radius)}
+#sort label{flex:auto;position:relative;text-align:center;cursor:pointer}
+#sort input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#sort span{display:grid;place-items:center;min-height:44px;padding:0 8px;border-radius:11px;font-size:15px;font-weight:600}
+#sort :checked+span{background:var(--text);color:var(--bg)}
+#sort :focus-visible+span{outline:3px solid var(--cykel);outline-offset:2px}
+#share .big{font-weight:800;font-size:22px;margin:0}
+#share .bar{margin-top:8px;height:12px;border-radius:6px}
+#pinask{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 24px);display:flex;gap:8px;background:var(--bg);padding:8px;border-radius:18px;box-shadow:0 4px 18px #000a}
+#pinask button{white-space:nowrap}
+
+.me{width:24px;height:24px;border-radius:50%;background:#3d97ff;border:4px solid #fff;box-shadow:0 1px 6px #000a}
+.me.dir::before{content:"";position:absolute;left:50%;top:-13px;transform:translateX(-50%);border:8px solid transparent;border-bottom:12px solid #fff;border-top:0}
+.end{width:20px;height:20px;border-radius:50%;background:var(--bg);border:5px solid #fff}
+.end.b{border-radius:4px}
+.maplibregl-ctrl-top-left{top:calc(env(safe-area-inset-top) + 120px)!important}
+.maplibregl-ctrl-attrib{max-width:calc(100vw - 96px);background:#10191ce6!important;color:var(--text)!important}
+.maplibregl-ctrl-attrib-button{filter:invert(1)}
+.maplibregl-ctrl-attrib a{color:var(--muted)!important}
+@media (min-width:800px){#sheet,#rideBar{left:10px;bottom:10px;border-radius:20px;max-height:calc(100dvh - 150px)}#locate{top:12px}#layer{top:70px}}
+</style>
+</head>
+<body>
+<div id="map" role="region" aria-label="Karta"></div>
+
+<form id="search" autocomplete="off">
+  <div class="field"><label for="from">Från</label><input id="from" enterkeyhint="search" placeholder="Adress eller plats" value="Min position">
+    <button type="button" class="icon" id="swap" aria-label="Byt håll"><svg viewBox="0 0 24 24"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></button></div>
+  <div class="field"><label for="to">Till</label><input id="to" enterkeyhint="search" placeholder="Adress eller plats">
+    <button class="icon" aria-label="Sök"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 5 5"/></svg></button></div>
+  <ul id="hits" hidden></ul>
+</form>
+
+<button id="locate" class="icon" aria-label="Följ min position" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+
+<button id="layer" aria-pressed="false">Satellit</button>
+
+<section id="sheet" aria-label="Ruttplanering">
+  <button id="grip" aria-label="Visa mindre" aria-expanded="true"></button>
+  <div id="body">
+    <fieldset id="sort"><legend class="sr">Sortera rutter</legend>
+      <label><input type="radio" name="sort" value="goal" checked><span>Mitt mål</span></label>
+      <label><input type="radio" name="sort" value="short"><span>Kortast</span></label>
+      <label><input type="radio" name="sort" value="bike"><span>Mest cykelväg</span></label>
+    </fieldset>
+    <div id="goalBox"><div class="goal"><label for="goal">Minst andel cykelväg</label><output id="goalOut" class="num" for="goal">80 %</output></div>
+    <input id="goal" type="range" min="30" max="100" step="5" value="80"></div>
+    <p id="status" role="status">Sök en adress eller håll fingret på kartan.</p>
+    <div id="routes"></div>
+    <div id="cta" class="cta" hidden><button class="primary" id="start">Börja cykla</button><button class="second" id="save">Spara</button></div>
+    <div class="deep" id="detail" hidden>
+      <h2>Cykelväg på vald rutt</h2><div id="share"></div>
+      <h2 id="carsH">Här cyklar du bland bilar</h2><div id="cars"></div>
+      <h2>Vägtyper</h2><ul class="legend" id="types"></ul>
+      <h2>Höjd</h2><div id="elev"></div>
+      <h2>Underlag</h2><ul class="legend" id="surf"></ul>
+    </div>
+    <div class="deep" id="savedBox" hidden><h2>Sparade rutter</h2><div id="saved"></div></div>
+  </div>
+</section>
+
+<div id="ride" hidden><div id="now"></div><div id="next" class="num"></div></div>
+<div id="rideBar" hidden>
+  <div class="stats num"><div><b id="left"></b><span>kvar</span></div><div><b id="eta"></b><span>framme</span></div><button class="second" id="stop">Avsluta</button></div>
+  <button id="reroute" class="primary" hidden>Du är utanför rutten. Räkna om</button>
+</div>
+<div id="pinask" hidden><button class="primary" id="pinTo">Cykla hit</button><button class="second" id="pinFrom">Starta här</button><button class="icon" id="pinNo" aria-label="Stäng"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+<script>
+/* ---------- Inställningar du kan ändra ---------- */
+const CONFIG = {
+  routing: 'https://valhalla1.openstreetmap.de',   // öppen Valhalla-server (FOSSGIS), max ca 1 anrop/s
+  geocode: 'https://nominatim.openstreetmap.org/search',
+  style:   'https://tiles.openfreemap.org/styles/dark',
+  area:    [17.2, 58.75, 19.3, 60.1],              // Storstockholm: väst, syd, öst, nord
+  satellite: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+  offRouteMeters: 60
+};
+const KINDS = {
+  cykel:  {name:'Cykelväg',            color:'#48dba0'},
+  bilfri: {name:'Annan bilfri väg',    color:'#86bdf5'},
+  lugn:   {name:'Lugn gata',           color:'#f3cd68'},
+  falt:   {name:'Cykelfält i bilväg',  color:'#f59a4c'},
+  vag:    {name:'Bilväg',              color:'#ff6b6b'},
+  farja:  {name:'Färja',               color:'#b9a4f2'}
+};
+const SURF = {paved_smooth:'Asfalt',paved:'Belagd',paved_rough:'Ojämn beläggning',compacted:'Packat grus',gravel:'Grus',dirt:'Jord',path:'Stig',impassable:'Ej farbar'};
+
+/* ---------- Småsaker ---------- */
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const sv = (n, d=0) => n.toLocaleString('sv-SE', {minimumFractionDigits:d, maximumFractionDigits:d});
+const dist = m => m >= 995 ? sv(m/1000, 1) + ' km' : sv(m < 100 ? Math.round(m/5)*5 : Math.round(m/10)*10) + ' m';
+const mins = s => s >= 3600 ? Math.floor(s/3600) + ' h ' + Math.round(s%3600/60) + ' min' : Math.max(1, Math.round(s/60)) + ' min';
+const store = {
+  get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
+};
+const status = (t, err) => { $('status').textContent = t; $('status').classList.toggle('err', !!err); };
+const rad = Math.PI/180;
+const metres = (a, b) => { const x = (b[0]-a[0])*rad*Math.cos((a[1]+b[1])/2*rad), y = (b[1]-a[1])*rad; return Math.hypot(x, y)*6371000; };
+function decode(s){ // Valhalla: 6 decimaler
+  let i = 0, lat = 0, lon = 0; const out = [];
+  const next = () => { let r = 0, sh = 0, b; do { b = s.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32); return r & 1 ? ~(r >> 1) : r >> 1; };
+  while (i < s.length) { lat += next(); lon += next(); out.push([lon/1e6, lat/1e6]); }
+  return out;
+}
+
+/* ---------- Karta ---------- */
+const [W,S,E,N] = CONFIG.area;
+const map = new maplibregl.Map({
+  container:'map', center:[18.06,59.31], zoom:11, minZoom:8, maxBounds:[[W-.3,S-.2],[E+.3,N+.2]],
+  attributionControl:false
+});
+map.addControl(new maplibregl.AttributionControl({compact:true, customAttribution:'© OpenStreetMap'}), 'top-left');
+map.touchPitch.disable();
+map.once('idle', () => document.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'));
+let satellite = store.get('satellite', false);
+const mapReady = (async () => {
+  let style;
+  try { const r = await fetch(CONFIG.style); if (!r.ok) throw 0; style = await r.json(); }
+  catch { status('Kartbilden kunde inte laddas. Kontrollera nätet och ladda om.', true); style = {version:8,sources:{},layers:[]}; }
+  const setP = (l, k, v) => { l.paint = {...l.paint, [k]:v}; };
+  for (const l of style.layers) {
+    if (l.id === 'background') setP(l, 'background-color', '#141d20');
+    if (l.id === 'water') setP(l, 'fill-color', '#0d3040');
+    if (l.id === 'waterway') setP(l, 'line-color', '#0d3040');
+    if (/landuse_park|landcover_wood/.test(l.id)) { delete l.paint['fill-pattern']; setP(l, 'fill-color', '#182b24'); }
+    if (l.id === 'building') { setP(l, 'fill-color', '#1a2529'); setP(l, 'fill-outline-color', '#223035'); }
+    if (/^highway_(minor|major_inner|major_subtle)$/.test(l.id)) setP(l, 'line-color', '#33444a');
+    if (l.id === 'highway_motorway_inner') setP(l, 'line-color', '#40545b');
+    if (l.id === 'highway_path') setP(l, 'line-color', '#3c5054');
+    if (l.type === 'symbol' && l.layout?.['text-field']) {
+      if (/^(place|highway_name_other|water_name)/.test(l.id)) l.layout['text-field'] = ['get','name'];
+      l.layout['text-transform'] = 'none';
+      setP(l, 'text-color', /^place/.test(l.id) ? '#c3d2d2' : '#94a9ab');
+      setP(l, 'text-halo-color', '#10191c'); setP(l, 'text-halo-width', 1.4);
+      if (/^highway_name/.test(l.id)) l.layout['text-size'] = 12;
+    }
+  }
+  const firstLabel = style.layers.findIndex(l => l.type === 'symbol');
+  const at = firstLabel < 0 ? style.layers.length : firstLabel;
+  style.sources.sat = {type:'raster', tiles:[CONFIG.satellite], tileSize:256, maxzoom:18, attribution:'Satellit: Esri, Maxar, Earthstar'};
+  // Satellitbilden täcker baskartan men ligger under cykelvägar, namn och rutt
+  style.layers.splice(at, 0, {id:'sat', type:'raster', source:'sat', layout:{visibility:satellite ? 'visible' : 'none'}});
+  if (style.sources.openmaptiles) {
+    style.layers.splice(at + 1, 0, {
+      id:'cycleways', type:'line', source:'openmaptiles', 'source-layer':'transportation',
+      filter:['all',['==',['get','class'],'path'],['any',['==',['get','subclass'],'cycleway'],['==',['get','bicycle'],'designated']]],
+      layout:{'line-cap':'round','line-join':'round'},
+      paint:{'line-color':satellite ? '#48dba0' : '#2b8f6b','line-width':['interpolate',['linear'],['zoom'],11,1,14,2,18,6]}
+    });
+  }
+  await new Promise(ok => {
+    const add = () => {
+      const empty = {type:'FeatureCollection',features:[]};
+      map.addSource('others', {type:'geojson', data:empty});
+      map.addSource('route', {type:'geojson', data:empty});
+      const round = {'line-cap':'round','line-join':'round'};
+      const w = d => ['interpolate',['linear'],['zoom'],10,3+d,14,6+d,18,12+d];
+      map.addLayer({id:'others',type:'line',source:'others',layout:round,paint:{'line-color':'#8fa5a7','line-width':3,'line-opacity':.75}});
+      map.addLayer({id:'route-edge',type:'line',source:'route',layout:round,paint:{'line-color':'#0a1012','line-width':w(5)}});
+      map.addLayer({id:'route',type:'line',source:'route',layout:round,paint:{'line-width':w(0),
+        'line-color':['match',['get','kind'],...Object.entries(KINDS).flatMap(([k,v]) => [k,v.color]),'#fff']}});
+      // Bilväg markeras även med mönster, inte bara färg
+      map.addLayer({id:'route-cars',type:'line',source:'route',filter:['==',['get','kind'],'vag'],
+        paint:{'line-color':'#fff','line-width':w(-1),'line-dasharray':[.35,1.6]}});
+      ok(); };
+    map.once('style.load', add); map.setStyle(style);
+  });
+})();
+
+function showLayer(){ $('layer').setAttribute('aria-pressed', satellite); }
+showLayer();
+$('layer').onclick = async () => {
+  satellite = !satellite; store.set('satellite', satellite); showLayer(); await mapReady;
+  if (map.getLayer('sat')) map.setLayoutProperty('sat', 'visibility', satellite ? 'visible' : 'none');
+  if (map.getLayer('cycleways')) map.setPaintProperty('cycleways', 'line-color', satellite ? '#48dba0' : '#2b8f6b');
+};
+
+/* ---------- Tjänster ---------- */
+let gate = Promise.resolve();
+function valhalla(path, body){ // ett anrop i taget, med paus emellan
+  const run = gate.then(async () => {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
+    try {
+      const r = await fetch(CONFIG.routing + path, {method:'POST', body:JSON.stringify(body), signal:c.signal});
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw Object.assign(new Error(j.error || 'HTTP ' + r.status), {code:r.status});
+      return j;
+    } finally { clearTimeout(t); }
+  });
+  gate = run.catch(() => {}).then(() => new Promise(ok => setTimeout(ok, 700)));
+  return run;
+}
+async function geocode(q){
+  const u = new URL(CONFIG.geocode);
+  u.search = new URLSearchParams({q, format:'jsonv2', limit:6, viewbox:[W,N,E,S].join(), bounded:1, addressdetails:1, 'accept-language':'sv'});
+  const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status);
+  return (await r.json()).map(h => {
+    const a = h.address || {}, street = [a.road, a.house_number].filter(Boolean).join(' ');
+    const name = h.name || street || h.display_name.split(',')[0];
+    return {name, sub:[street !== name && street, a.suburb || a.neighbourhood || a.village, a.city || a.town || a.municipality].filter(Boolean).join(', '), at:[+h.lon, +h.lat]};
+  });
+}
+
+/* ---------- Vägtyp per bit ---------- */
+function kindOf(e){
+  const u = e.use, lane = e.cycle_lane;
+  if (/ferry/.test(u)) return 'farja';
+  if (u === 'cycleway' || u === 'mountain_bike' || lane === 'separated') return 'cykel';
+  if (['footway','sidewalk','pedestrian','path','steps','pedestrian_crossing','track','bridleway'].includes(u)) return 'bilfri';
+  if (lane === 'dedicated') return 'falt';
+  if (['living_street','service_road','driveway','alley','parking_aisle','culdesac'].includes(u) || ['residential','service_other'].includes(e.road_class)) return 'lugn';
+  return 'vag';
+}
+async function analyse(trip){
+  const shape = trip.legs[0].shape;
+  const t = await valhalla('/trace_attributes', {encoded_polyline:shape, costing:'bicycle', shape_match:'walk_or_snap',
+    filters:{action:'include', attributes:['edge.use','edge.length','edge.surface','edge.road_class','edge.cycle_lane','edge.names','edge.begin_shape_index','edge.end_shape_index','edge.unpaved','shape']}});
+  const line = decode(t.shape), cum = [0];
+  for (let i = 1; i < line.length; i++) cum.push(cum[i-1] + metres(line[i-1], line[i]));
+  const total = cum.at(-1), kinds = {}, surf = {}, runs = []; let unpaved = 0;
+  for (const e of t.edges) {
+    const a = e.begin_shape_index, b = e.end_shape_index, m = cum[b] - cum[a], kind = kindOf(e);
+    kinds[kind] = (kinds[kind] || 0) + m; surf[e.surface] = (surf[e.surface] || 0) + m;
+    if (e.unpaved) unpaved += m;
+    const last = runs.at(-1), name = e.names?.[0];
+    if (last && last.kind === kind) { last.b = b; if (name && !last.names.includes(name)) last.names.push(name); }
+    else runs.push({kind, a, b, names:name ? [name] : []});
+  }
+  for (const r of runs) { r.from = cum[r.a]; r.m = cum[r.b] - cum[r.a]; }
+  return {shape, line, cum, total, kinds, surf, unpaved, runs, time:trip.summary.time, pct:Math.round((kinds.cykel || 0)/total*100), cars:(kinds.vag || 0) + (kinds.falt || 0)};
+}
+
+/* ---------- Planering ---------- */
+let from = null, to = null, routes = [], chosen = null, picked = false, job = 0;
+const bike = {bicycle_type:'Hybrid', use_roads:0, use_ferry:.1};
+const loc = p => ({lat:p.at[1], lon:p.at[0]});
+async function plan(){
+  if (!from || !to) return;
+  const id = ++job; routes = []; chosen = null; picked = false; draw(); ends();
+  $('detail').hidden = $('cta').hidden = true; $('sheet').classList.remove('low'); status('Söker rutter…');
+  const ask = extra => valhalla('/route', {locations:[loc(from), loc(to)], costing:'bicycle', costing_options:{bicycle:bike}, directions_type:'none', ...extra});
+  const add = r => {
+    if (routes.some(o => Math.abs(o.total - r.total) < 30 && o.pct === r.pct && Math.abs(o.cars - r.cars) < 20)) return;
+    routes.push(r); rank();
+  };
+  try {
+    const res = await ask({alternates:2}); if (id !== job) return;
+    for (const trip of [res.trip, ...(res.alternates || []).map(a => a.trip)]) {
+      try { const r = await analyse(trip); if (id !== job) return; add(r); }
+      catch (e) { if (id !== job) return; if (!routes.length && trip !== res.trip) throw e; }
+      status('Jämför andel cykelväg…');
+    }
+    if (!routes.length) throw new Error('ingen analys');
+    // Nytt försök som spärrar bilvägarna i den bästa rutten
+    const best = [...routes].sort((a, b) => a.cars - b.cars)[0];
+    const block = best.runs.filter(r => (r.kind === 'vag' || r.kind === 'falt') && r.m > 40 && r.from > 150 && r.from + r.m < best.total - 150)
+      .sort((a, b) => b.m - a.m).slice(0, 15)
+      .flatMap(r => { const out = []; for (let f = .25; f < 1; f += .25) out.push(pointAt(best, r.from + r.m*f)); return out; });
+    if (block.length) {
+      status('Letar en väg runt bilvägarna…');
+      try { const res2 = await ask({exclude_locations:block.map(at => ({lat:at[1], lon:at[0]}))}); if (id !== job) return;
+        const r = await analyse(res2.trip); if (id !== job) return; if (r.total < best.total*1.8) add(r);
+      } catch { if (id !== job) return; }
+    }
+    // Kortaste vägen, som jämförelse
+    status('Kollar den kortaste vägen…');
+    try { const res3 = await ask({costing_options:{bicycle:{...bike, use_roads:.5, shortest:true}}}); if (id !== job) return;
+      const r = await analyse(res3.trip); if (id !== job) return; add(r);
+    } catch { if (id !== job) return; }
+    summary();
+  } catch (e) {
+    if (id !== job) return;
+    status(e.code === 400 ? 'Hittade ingen cykelrutt dit. Prova en punkt närmare en väg.' : e.code === 429 ? 'Ruttjänsten är överbelastad. Vänta en stund och prova igen.' : 'Ruttjänsten svarar inte. Kontrollera nätet och prova igen.', true);
+  }
+}
+const goal = () => +$('goal').value;
+const sortBy = () => document.querySelector('[name=sort]:checked').value;
+function summary(){
+  if (!routes.length) return;
+  if (sortBy() !== 'goal') return status(`${routes.length} ${routes.length === 1 ? 'rutt' : 'rutter'}. ${sortBy() === 'short' ? 'Kortast' : 'Mest cykelväg'} först.`);
+  const ok = routes.filter(r => r.pct >= goal()).length;
+  status(ok ? `${ok} av ${routes.length} ${routes.length === 1 ? 'rutt' : 'rutter'} når ditt mål. Kortast först.` : `Ingen rutt når ${goal()} %. Mest cykelväg först.`);
+}
+function rank(){
+  const g = goal(), by = sortBy();
+  routes.sort((a, b) => by === 'short' ? a.total - b.total : by === 'bike' ? b.pct - a.pct || a.total - b.total : (b.pct >= g) - (a.pct >= g) || (a.pct >= g ? a.total - b.total : b.pct - a.pct));
+  if (!picked && routes.length) select(routes[0], true); else cards();
+}
+function bar(r){
+  const b = el('span', 'bar'); b.setAttribute('aria-hidden', 'true');
+  for (const k in KINDS) if (r.kinds[k]) { const i = el('i'); i.style.cssText = `width:${r.kinds[k]/r.total*100}%;background:${KINDS[k].color}`; b.append(i); }
+  return b;
+}
+function cards(){
+  $('routes').replaceChildren(...routes.map(r => {
+    const b = el('button', 'route num'); b.type = 'button'; b.setAttribute('aria-pressed', r === chosen);
+    const p = el('span', 'pct', r.pct); p.append(el('small', '', ' %'), el('span', 'sr', ' cykelväg'));
+    const f = el('span', 'facts', `${dist(r.total)}, ${mins(r.time)}`);
+    f.append(el('span', 'cars', (r.cars < 30 ? 'Ingen bilväg' : `${dist(r.cars)} bilväg`) + (r.kinds.lugn >= 30 ? `, ${dist(r.kinds.lugn)} lugn gata` : '')));
+    b.append(p, f, bar(r)); b.onclick = () => { picked = true; select(r); };
+    return b;
+  }));
+}
+function select(r, fit){
+  const isNew = chosen !== r; chosen = r; cards(); draw(); $('cta').hidden = $('detail').hidden = false; $('save').textContent = 'Spara'; detail(r);
+  if (isNew || fit) frame(r.line);
+  if (!r.height) height(r);
+}
+function frame(line, zoom){
+  const b = line.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(line[0], line[0]));
+  const wide = innerWidth >= 800;
+  follow(false);
+  map.fitBounds(b, {padding:wide ? {left:520,top:50,right:60,bottom:50} : {top:135,left:36,right:76,bottom:Math.min($('sheet').offsetHeight, innerHeight*.58) + 24}, maxZoom:zoom || 16, duration:matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 600});
+}
+function legend(rows, total){
+  return rows.map(([name, m, color]) => { const li = el('li'); if (color) { const s = el('span', 'sw'); s.style.background = color; li.append(s); }
+    li.append(el('span', '', name), el('span', 'v num', `${dist(m)}, ${m/total < .01 ? 'under 1' : sv(m/total*100)} %`)); return li; });
+}
+function detail(r){
+  const car = (r.cars || 0) + (r.kinds.lugn || 0), free = (r.kinds.cykel || 0) + (r.kinds.bilfri || 0);
+  $('share').replaceChildren(el('p', 'big num', `${dist(r.kinds.cykel || 0)} av ${dist(r.total)} (${r.pct} %)`),
+    el('p', 'muted num', `Helt bilfritt: ${dist(free)}. Tillsammans med bilar: ${dist(car)}.`), bar(r));
+  const cars = r.runs.filter(x => (x.kind === 'vag' || x.kind === 'falt') && x.m >= 30);
+  $('carsH').textContent = cars.length ? 'Här cyklar du bland bilar' : 'Ingen sträcka på bilväg';
+  $('cars').replaceChildren(...cars.map(x => {
+    const b = el('button', 'stretch'), s = el('span', 'sw'); s.style.background = KINDS[x.kind].color;
+    b.append(s, el('span', '', `${x.names[0] || 'Namnlös väg'}${x.kind === 'falt' ? ' (cykelfält)' : ''}`), el('span', 'v num', `${dist(x.m)}, efter ${dist(x.from)}`));
+    b.onclick = () => frame(r.line.slice(x.a, x.b + 1), 17); return b;
+  }));
+  $('types').replaceChildren(...legend(Object.keys(KINDS).filter(k => r.kinds[k]).map(k => [KINDS[k].name, r.kinds[k], KINDS[k].color]), r.total));
+  $('surf').replaceChildren(...legend(Object.entries(r.surf).sort((a, b) => b[1] - a[1]).map(([k, m]) => [SURF[k] || k, m]), r.total));
+  elevation(r);
+}
+async function height(r){
+  r.height = 'wait'; elevation(r);
+  try { const h = await valhalla('/height', {range:true, encoded_polyline:r.shape, resample_distance:60}); r.height = h.range_height.filter(p => p[1] != null); if (r.height.length < 2) throw 0; }
+  catch { r.height = 'none'; }
+  if (r === chosen) elevation(r);
+}
+function elevation(r){
+  const box = $('elev');
+  if (!Array.isArray(r.height)) { box.replaceChildren(el('p', 'muted', r.height === 'none' ? 'Höjddata saknas just nu.' : 'Hämtar höjddata…')); return; }
+  const h = r.height, max = Math.max(...h.map(p => p[1])), min = Math.min(...h.map(p => p[1])), X = h.at(-1)[0] || 1, span = Math.max(max - min, 30);
+  let up = 0, ref = h[0][1]; for (const [, y] of h) { if (y - ref >= 3) { up += y - ref; ref = y; } else if (y < ref) ref = y; }
+  const pts = h.map(([x, y]) => `${(x/X*400).toFixed(1)},${(92 - (y - min)/span*80).toFixed(1)}`).join(' ');
+  const strip = r.runs.map(x => `<rect x="${x.from/r.total*400}" y="100" width="${x.m/r.total*400 + .3}" height="8" fill="${KINDS[x.kind].color}"/>`).join('');
+  box.innerHTML = `<svg viewBox="0 0 400 110" preserveAspectRatio="none" role="img" aria-label="Höjdprofil, ${min} till ${max} meter, ${Math.round(up)} meter stigning"><polygon points="0,96 ${pts} 400,96" fill="#33474d"/><polyline points="${pts}" fill="none" stroke="#eef5f3" stroke-width="2" vector-effect="non-scaling-stroke"/>${strip}</svg>`;
+  const row = el('div', 'row num'); row.append(el('span', '', `${min} till ${max} m.ö.h.`), el('span', '', `${Math.round(up)} m stigning`)); box.append(row);
+}
+const feature = (coords, kind) => ({type:'Feature', properties:{kind}, geometry:{type:'LineString', coordinates:coords}});
+async function draw(){
+  await mapReady; if (!map.getSource('route')) return;
+  map.getSource('others').setData({type:'FeatureCollection', features:riding ? [] : routes.filter(r => r !== chosen).map(r => feature(r.line))});
+  map.getSource('route').setData({type:'FeatureCollection', features:chosen ? chosen.runs.filter(x => x.b > x.a).map(x => feature(chosen.line.slice(x.a, x.b + 1), x.kind)) : []});
+}
+const pins = [];
+function ends(){
+  pins.splice(0).forEach(p => p.remove());
+  [[from, 'end'], [to, 'end b']].forEach(([p, c]) => { if (p && !p.live) pins.push(new maplibregl.Marker({element:el('div', c)}).setLngLat(p.at).addTo(map)); });
+}
+
+/* ---------- Sök ---------- */
+let searching = 0;
+async function search(which){
+  const q = $(which).value.trim(); if (!q) return;
+  const n = ++searching; status('Söker plats…');
+  try {
+    const hits = await geocode(q); if (n !== searching) return;
+    if (!hits.length) { $('hits').hidden = true; return status(`Hittade inte ”${q}” i Storstockholm. Prova med gatuadress.`, true); }
+    status(''); $('hits').hidden = false;
+    $('hits').replaceChildren(...hits.map(h => { const li = el('li'), b = el('button'); b.type = 'button'; b.append(el('b', '', h.name), el('small', '', h.sub)); b.onclick = () => setPlace(which, h); li.append(b); return li; }));
+  } catch { if (n === searching) status('Sökningen svarar inte. Prova igen, eller håll fingret på kartan.', true); }
+}
+async function setPlace(which, p){
+  $('hits').hidden = true; $(which).value = p.name; document.activeElement?.blur();
+  if (which === 'to') to = p; else from = p;
+  if (!from && $('from').value === 'Min position') await useMe();
+  ends(); if (from && to) plan(); else if (!$('status').classList.contains('err')) status(to ? 'Välj var du startar.' : 'Välj vart du ska.');
+}
+async function useMe(){
+  status('Hämtar din position…');
+  try { const at = me?.at || await new Promise((ok, no) => navigator.geolocation.getCurrentPosition(p => ok([p.coords.longitude, p.coords.latitude]), no, {enableHighAccuracy:true, timeout:15000}));
+    if (at[0] < W || at[0] > E || at[1] < S || at[1] > N) { from = null; return status('Du verkar vara utanför Storstockholm. Skriv en startadress.', true); }
+    from = {name:'Min position', at, live:true}; watch();
+  } catch (e) { from = null; geoError(e); }
+}
+function geoError(e){ status(!isSecureContext ? 'Position kräver att sidan ligger på en https-adress. Skriv en startadress så länge.' : e?.code === 1 ? 'Du har inte gett tillgång till din position. Tillåt den i webbläsaren eller skriv en startadress.' : 'Hittar inte din position just nu. Skriv en startadress.', true); }
+$('search').onsubmit = e => {
+  e.preventDefault(); const active = document.activeElement === $('from') ? 'from' : 'to';
+  if (active === 'from' && /^min position$/i.test($('from').value.trim())) { useMe().then(() => from && plan()); return; }
+  search(active);
+};
+for (const k of ['from', 'to']) { $(k).onfocus = () => $(k).select(); $(k).oninput = () => { if (k === 'to') to = null; else from = null; $('hits').hidden = true; }; }
+$('from').onblur = () => { if (!$('from').value.trim()) { $('from').value = 'Min position'; from = null; } };
+$('swap').onclick = () => { [from, to] = [to, from]; const v = $('from').value; $('from').value = $('to').value || 'Min position'; $('to').value = v; if (from?.live) from.name = 'Min position'; plan(); };
+$('goal').value = store.get('goal', 80);
+const showGoal = () => $('goalOut').textContent = goal() + ' %';
+showGoal();
+$('goal').oninput = () => { showGoal(); picked = false; if (routes.length) { rank(); summary(); } };
+const showSort = () => $('goalBox').hidden = sortBy() !== 'goal';
+{ const s = document.querySelector(`[name=sort][value="${store.get('sort', 'goal')}"]`); if (s) s.checked = true; }
+showSort();
+$('sort').onchange = () => { store.set('sort', sortBy()); showSort(); picked = false; if (routes.length) { rank(); summary(); } };
+$('goal').onchange = () => store.set('goal', goal());
+$('grip').onclick = () => { const low = $('sheet').classList.toggle('low'); $('grip').setAttribute('aria-expanded', !low); $('grip').setAttribute('aria-label', low ? 'Visa mer' : 'Visa mindre'); };
+
+/* Håll fingret på kartan */
+let pin = null, hold;
+function ask(at){ if (riding) return; pin = at; $('pinask').hidden = false; }
+map.on('contextmenu', e => ask(e.lngLat.toArray()));
+map.on('touchstart', e => { clearTimeout(hold); if (e.points.length === 1) hold = setTimeout(() => ask(e.lngLat.toArray()), 550); });
+['touchend', 'touchmove', 'touchcancel', 'movestart'].forEach(n => map.on(n, () => clearTimeout(hold)));
+const usePin = w => { $('pinask').hidden = true; setPlace(w, {name:'Punkt på kartan', at:pin}); };
+$('pinTo').onclick = () => usePin('to'); $('pinFrom').onclick = () => usePin('from'); $('pinNo').onclick = () => $('pinask').hidden = true;
+
+/* ---------- Live-position ---------- */
+let me = null, dot = null, watchId = null, following = false, riding = false, lock = null, at = 0, off = 0;
+function follow(on){ following = on; $('locate').setAttribute('aria-pressed', on); if (on && me) centre(); }
+function centre(){ map.easeTo({center:me.at, zoom:Math.max(map.getZoom(), riding ? 16.5 : 15), bearing:riding && me.dir != null ? me.dir : map.getBearing(), offset:riding ? [0, innerHeight*.14] : [0, 0], duration:700}); }
+function watch(){
+  if (watchId != null || !navigator.geolocation) return;
+  watchId = navigator.geolocation.watchPosition(p => {
+    const c = p.coords; me = {at:[c.longitude, c.latitude], acc:c.accuracy, dir:c.speed > 1 && Number.isFinite(c.heading) ? c.heading : me?.dir ?? null};
+    if (!dot) dot = new maplibregl.Marker({element:el('div', 'me'), rotationAlignment:'map'}).setLngLat(me.at).addTo(map);
+    dot.setLngLat(me.at); if (me.dir != null) { dot.getElement().classList.add('dir'); dot.setRotation(me.dir); }
+    if (riding) progress(); if (following) centre();
+  }, e => { if (e.code === 1) { navigator.geolocation.clearWatch(watchId); watchId = null; follow(false); geoError(e); } else if (riding) $('next').textContent = 'Väntar på GPS-signal…'; }, {enableHighAccuracy:true, maximumAge:1000, timeout:20000});
+}
+$('locate').onclick = () => { if (following) return follow(false); if (!navigator.geolocation || !isSecureContext) return geoError(); watch(); follow(true); };
+map.on('dragstart', () => follow(false));
+
+/* ---------- Åkläge ---------- */
+function pointAt(r, m){ let i = r.cum.findIndex(c => c >= m); if (i < 1) return r.line[i < 0 ? r.line.length - 1 : 0]; const f = (m - r.cum[i-1])/((r.cum[i] - r.cum[i-1]) || 1), a = r.line[i-1], b = r.line[i]; return [a[0] + (b[0]-a[0])*f, a[1] + (b[1]-a[1])*f]; }
+function nearest(r, p, lo = 0, hi = Infinity){ // närmaste punkt på rutten
+  let best = {d:Infinity, m:0}; const kx = Math.cos(p[1]*rad)*rad*6371000, ky = rad*6371000;
+  for (let i = 1; i < r.line.length; i++) {
+    if (r.cum[i] < lo || r.cum[i-1] > hi) continue;
+    const ax = (r.line[i-1][0]-p[0])*kx, ay = (r.line[i-1][1]-p[1])*ky, dx = (r.line[i][0]-r.line[i-1][0])*kx, dy = (r.line[i][1]-r.line[i-1][1])*ky;
+    const f = Math.max(0, Math.min(1, -(ax*dx + ay*dy)/((dx*dx + dy*dy) || 1))), d = Math.hypot(ax + dx*f, ay + dy*f);
+    if (d < best.d) best = {d, m:r.cum[i-1] + (r.cum[i]-r.cum[i-1])*f};
+  }
+  return best;
+}
+function progress(){
+  const r = chosen; let n = nearest(r, me.at, at - 80, at + 400); if (n.d > 40) { const all = nearest(r, me.at); if (all.d < n.d - 15) n = all; }
+  const lost = n.d > CONFIG.offRouteMeters + Math.min(me.acc || 0, 60); off = lost ? off + 1 : 0;
+  $('reroute').hidden = off < 3;
+  if (!lost) at = n.m;
+  const left = r.total - at, sec = r.time*left/r.total;
+  $('left').textContent = dist(left); $('eta').textContent = new Date(Date.now() + sec*1000).toLocaleTimeString('sv-SE', {hour:'2-digit', minute:'2-digit'});
+  if (lost) { $('now').textContent = `${dist(n.d)} från rutten`; $('next').textContent = ''; $('ride').style.setProperty('--c', '#a3b7b8'); return; }
+  if (left < 30) { $('now').textContent = 'Framme'; $('next').textContent = ''; return; }
+  const run = r.runs.find(x => at < x.from + x.m) || r.runs.at(-1); const car = x => x.kind === 'vag' || x.kind === 'falt';
+  $('now').textContent = run.names[0] && run.kind !== 'cykel' ? `${KINDS[run.kind].name}, ${run.names[0]}` : KINDS[run.kind].name;
+  $('ride').style.setProperty('--c', KINDS[run.kind].color);
+  if (car(run)) $('next').textContent = `${dist(run.from + run.m - at)} kvar bland bilar`;
+  else { const x = r.runs.find(x => x.from > at && car(x) && x.m >= 30); $('next').textContent = x ? `Bilväg om ${dist(x.from - at)}, i ${dist(x.m)}` : 'Ingen mer bilväg på rutten'; }
+}
+async function keepAwake(){ try { lock = await navigator.wakeLock?.request('screen'); } catch {} }
+document.addEventListener('visibilitychange', () => { if (riding && document.visibilityState === 'visible') keepAwake(); });
+$('start').onclick = () => {
+  if (!navigator.geolocation || !isSecureContext) return geoError();
+  riding = true; at = off = 0; $('search').hidden = $('sheet').hidden = true; $('ride').hidden = $('rideBar').hidden = false; $('reroute').hidden = true;
+  $('now').textContent = 'Väntar på GPS-signal…'; $('next').textContent = ''; $('left').textContent = dist(chosen.total); $('eta').textContent = '–';
+  draw(); watch(); follow(true); keepAwake(); if (me) progress();
+};
+function endRide(){ riding = false; lock?.release?.(); lock = null; $('search').hidden = $('sheet').hidden = false; $('ride').hidden = $('rideBar').hidden = true; map.easeTo({bearing:0, duration:0}); draw(); }
+$('stop').onclick = () => { endRide(); if (chosen) frame(chosen.line); };
+$('reroute').onclick = () => { endRide(); from = {name:'Min position', at:me.at, live:true}; $('from').value = 'Min position'; plan(); };
+
+/* ---------- Sparat (bara i den här webbläsaren) ---------- */
+function listSaved(){
+  const all = store.get('routes', []); $('savedBox').hidden = !all.length;
+  $('saved').replaceChildren(...all.map((s, i) => {
+    const d = el('div', 'saved'), b = el('button', '', `${s.from.name} till ${s.to.name}`); b.append(el('small', 'num', `${s.route.pct} % cykelväg, ${dist(s.route.total)}`));
+    b.onclick = () => { job++; from = s.from; to = s.to; $('from').value = from.name; $('to').value = to.name; routes = [s.route]; picked = true; ends(); select(s.route, true); status('Sparad rutt.'); $('body').scrollTop = 0; };
+    const x = el('button', 'icon'); x.setAttribute('aria-label', `Ta bort ${s.from.name} till ${s.to.name}`); x.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>';
+    x.onclick = () => { all.splice(i, 1); store.set('routes', all); listSaved(); };
+    d.append(b, x); return d;
+  }));
+}
+$('save').onclick = () => {
+  const all = store.get('routes', []), start = {...from, live:false}; const h = Array.isArray(chosen.height) ? chosen.height : undefined;
+  all.unshift({from:start, to, route:{...chosen, height:h}});
+  $('save').textContent = store.set('routes', all.slice(0, 30)) ? 'Sparad' : 'Kunde inte spara'; listSaved();
+};
+listSaved();
+</script>
+</body>
+</html>
