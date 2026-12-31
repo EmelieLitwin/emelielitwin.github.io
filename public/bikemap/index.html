@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#10191c">
+<meta name="theme-color" content="#142647">
 <meta name="robots" content="noindex">
 <title>Cykelkarta</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +11,7 @@
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.css" rel="stylesheet">
 <style>
 :root{
-  --bg:#10191c; --raised:#1a272b; --line:#33474d; --text:#eef5f3; --muted:#a3b7b8;
+  --bg:#142647; --raised:#20365f; --line:#40598a; --text:#f1f5ff; --muted:#afc0e0;
   --cykel:#48dba0; --bilfri:#86bdf5; --lugn:#f3cd68; --falt:#f59a4c; --vag:#ff6b6b; --farja:#b9a4f2;
   --radius:14px;
 }
@@ -23,7 +23,7 @@ body{background:var(--bg);color:var(--text);font:400 16px/1.4 Overpass,system-ui
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px}
 :focus-visible{outline:3px solid var(--text);outline-offset:2px}
-#map{position:fixed;inset:0;background:#0d1416}
+#map{position:fixed;inset:0;background:#14233f}
 .num{font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -122,12 +122,13 @@ p{margin:0 0 10px}
 #pinask{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 24px);display:flex;gap:8px;background:var(--bg);padding:8px;border-radius:18px;box-shadow:0 4px 18px #000a}
 #pinask button{white-space:nowrap}
 
-.me{width:24px;height:24px;border-radius:50%;background:#3d97ff;border:4px solid #fff;box-shadow:0 1px 6px #000a}
-.me.dir::before{content:"";position:absolute;left:50%;top:-13px;transform:translateX(-50%);border:8px solid transparent;border-bottom:12px solid #fff;border-top:0}
-.end{width:20px;height:20px;border-radius:50%;background:var(--bg);border:5px solid #fff}
-.end.b{border-radius:4px}
+.me{width:20px;height:20px;border-radius:50%;background:#2f8cff;border:3px solid #fff;box-shadow:0 0 0 9px #2f8cff40,0 2px 6px #0007}
+.me.dir::before{content:"";position:absolute;left:50%;top:-17px;transform:translateX(-50%);border:7px solid transparent;border-bottom:10px solid #2f8cff;border-top:0;filter:drop-shadow(0 0 1px #fff)}
+.start{width:18px;height:18px;border-radius:50%;background:var(--cykel);border:3px solid #fff;box-shadow:0 2px 6px #0007}
+.goal-pin{width:34px;height:44px;filter:drop-shadow(0 3px 4px #0008)}
+.goal-pin svg{display:block;width:100%;height:100%}
 .maplibregl-ctrl-top-left{top:calc(env(safe-area-inset-top) + 120px)!important}
-.maplibregl-ctrl-attrib{max-width:calc(100vw - 96px);background:#10191ce6!important;color:var(--text)!important}
+.maplibregl-ctrl-attrib{max-width:calc(100vw - 96px);background:#142647e6!important;color:var(--text)!important}
 .maplibregl-ctrl-attrib-button{filter:invert(1)}
 .maplibregl-ctrl-attrib a{color:var(--muted)!important}
 @media (min-width:800px){#sheet,#rideBar{left:10px;bottom:10px;border-radius:20px;max-height:calc(100dvh - 150px)}#locate{top:12px}#layer{top:70px}}
@@ -252,19 +253,19 @@ const mapReady = (async () => {
   catch { status('Kartbilden kunde inte laddas. Kontrollera nätet och ladda om.', true); style = {version:8,sources:{},layers:[]}; }
   const setP = (l, k, v) => { l.paint = {...l.paint, [k]:v}; };
   for (const l of style.layers) {
-    if (l.id === 'background') setP(l, 'background-color', '#141d20');
-    if (l.id === 'water') setP(l, 'fill-color', '#0d3040');
-    if (l.id === 'waterway') setP(l, 'line-color', '#0d3040');
-    if (/landuse_park|landcover_wood/.test(l.id)) { delete l.paint['fill-pattern']; setP(l, 'fill-color', '#182b24'); }
-    if (l.id === 'building') { setP(l, 'fill-color', '#1a2529'); setP(l, 'fill-outline-color', '#223035'); }
-    if (/^highway_(minor|major_inner|major_subtle)$/.test(l.id)) setP(l, 'line-color', '#33444a');
-    if (l.id === 'highway_motorway_inner') setP(l, 'line-color', '#40545b');
-    if (l.id === 'highway_path') setP(l, 'line-color', '#3c5054');
+    if (l.id === 'background') setP(l, 'background-color', '#1a2b4a');
+    if (l.id === 'water') setP(l, 'fill-color', '#0c4472');
+    if (l.id === 'waterway') setP(l, 'line-color', '#0c4472');
+    if (/landuse_park|landcover_wood/.test(l.id)) { delete l.paint['fill-pattern']; setP(l, 'fill-color', '#1d3b4c'); }
+    if (l.id === 'building') { setP(l, 'fill-color', '#22365a'); setP(l, 'fill-outline-color', '#2b426b'); }
+    if (/^highway_(minor|major_inner|major_subtle)$/.test(l.id)) setP(l, 'line-color', '#3d5484');
+    if (l.id === 'highway_motorway_inner') setP(l, 'line-color', '#5069a0');
+    if (l.id === 'highway_path') setP(l, 'line-color', '#465e90');
     if (l.type === 'symbol' && l.layout?.['text-field']) {
       if (/^(place|highway_name_other|water_name)/.test(l.id)) l.layout['text-field'] = ['get','name'];
       l.layout['text-transform'] = 'none';
-      setP(l, 'text-color', /^place/.test(l.id) ? '#c3d2d2' : '#94a9ab');
-      setP(l, 'text-halo-color', '#10191c'); setP(l, 'text-halo-width', 1.4);
+      setP(l, 'text-color', /^place/.test(l.id) ? '#d3def5' : '#a5b6d8');
+      setP(l, 'text-halo-color', '#142647'); setP(l, 'text-halo-width', 1.4);
       if (/^highway_name/.test(l.id)) l.layout['text-size'] = 12;
     }
   }
@@ -288,8 +289,8 @@ const mapReady = (async () => {
       map.addSource('route', {type:'geojson', data:empty});
       const round = {'line-cap':'round','line-join':'round'};
       const w = d => ['interpolate',['linear'],['zoom'],10,3+d,14,6+d,18,12+d];
-      map.addLayer({id:'others',type:'line',source:'others',layout:round,paint:{'line-color':'#8fa5a7','line-width':3,'line-opacity':.75}});
-      map.addLayer({id:'route-edge',type:'line',source:'route',layout:round,paint:{'line-color':'#0a1012','line-width':w(5)}});
+      map.addLayer({id:'others',type:'line',source:'others',layout:round,paint:{'line-color':'#b4c3e2','line-width':3,'line-opacity':.75}});
+      map.addLayer({id:'route-edge',type:'line',source:'route',layout:round,paint:{'line-color':'#0c1833','line-width':w(5)}});
       map.addLayer({id:'route',type:'line',source:'route',layout:round,paint:{'line-width':w(0),
         'line-color':['match',['get','kind'],...Object.entries(KINDS).flatMap(([k,v]) => [k,v.color]),'#fff']}});
       // Bilväg markeras även med mönster, inte bara färg
@@ -542,7 +543,7 @@ function frame(line, zoom){
   const b = line.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(line[0], line[0]));
   const wide = innerWidth >= 800;
   follow(false);
-  map.fitBounds(b, {padding:wide ? {left:520,top:50,right:60,bottom:50} : {top:135,left:36,right:76,bottom:Math.min($('sheet').offsetHeight, innerHeight*.58) + 24}, maxZoom:zoom || 16, duration:matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 600});
+  map.fitBounds(b, {padding:wide ? {left:520,top:70,right:60,bottom:50} : {top:175,left:36,right:76,bottom:Math.min($('sheet').offsetHeight, innerHeight*.58) + 24}, maxZoom:zoom || 16, duration:matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 600});
 }
 function legend(rows, total){
   return rows.map(([name, m, color]) => { const li = el('li'); if (color) { const s = el('span', 'sw'); s.style.background = color; li.append(s); }
@@ -572,7 +573,7 @@ function elevation(r){
   let up = 0, ref = h[0][1]; for (const [, y] of h) { if (y - ref >= 3) { up += y - ref; ref = y; } else if (y < ref) ref = y; }
   const pts = h.map(([x, y]) => `${(x/X*400).toFixed(1)},${(92 - (y - min)/span*80).toFixed(1)}`).join(' ');
   const strip = r.runs.map(x => `<rect x="${x.from/r.total*400}" y="100" width="${x.m/r.total*400 + .3}" height="8" fill="${KINDS[x.kind].color}"/>`).join('');
-  box.innerHTML = `<svg viewBox="0 0 400 110" preserveAspectRatio="none" role="img" aria-label="Höjdprofil, ${min} till ${max} meter, ${Math.round(up)} meter stigning"><polygon points="0,96 ${pts} 400,96" fill="#33474d"/><polyline points="${pts}" fill="none" stroke="#eef5f3" stroke-width="2" vector-effect="non-scaling-stroke"/>${strip}</svg>`;
+  box.innerHTML = `<svg viewBox="0 0 400 110" preserveAspectRatio="none" role="img" aria-label="Höjdprofil, ${min} till ${max} meter, ${Math.round(up)} meter stigning"><polygon points="0,96 ${pts} 400,96" fill="#40598a"/><polyline points="${pts}" fill="none" stroke="#f1f5ff" stroke-width="2" vector-effect="non-scaling-stroke"/>${strip}</svg>`;
   const row = el('div', 'row num'); row.append(el('span', '', `${min} till ${max} m.ö.h.`), el('span', '', `${Math.round(up)} m stigning`)); box.append(row);
 }
 const feature = (coords, kind) => ({type:'Feature', properties:{kind}, geometry:{type:'LineString', coordinates:coords}});
@@ -585,7 +586,11 @@ const pins = [];
 function ends(){
   if (!mapOk) return;
   pins.splice(0).forEach(p => p.remove());
-  [[from, 'end'], [to, 'end b']].forEach(([p, c]) => { if (p && !p.live) pins.push(new maplibregl.Marker({element:el('div', c)}).setLngLat(p.at).addTo(map)); });
+  if (from && !from.live) pins.push(new maplibregl.Marker({element:el('div', 'start')}).setLngLat(from.at).addTo(map));
+  if (to) { // kartnål med spetsen på målet
+    const pin = el('div', 'goal-pin'); pin.innerHTML = '<svg viewBox="0 0 34 44" aria-hidden="true"><path d="M17 42.500C17 42.500 32 27.500 32 17A15 15 0 1 0 2 17C2 27.500 17 42.500 17 42.500Z" fill="#ff5c9a" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/><circle cx="17" cy="17" r="5.500" fill="#fff"/></svg>';
+    pins.push(new maplibregl.Marker({element:pin, anchor:'bottom'}).setLngLat(to.at).addTo(map));
+  }
 }
 
 /* ---------- Favoriter och senaste (bara i den här webbläsaren) ---------- */
@@ -759,7 +764,7 @@ function progress(){
   if (!lost) at = n.m;
   const left = r.total - at, sec = r.time*left/r.total;
   $('left').textContent = dist(left); $('eta').textContent = new Date(Date.now() + sec*1000).toLocaleTimeString('sv-SE', {hour:'2-digit', minute:'2-digit'});
-  if (lost) { $('now').textContent = `${dist(n.d)} från rutten`; $('next').textContent = ''; $('ride').style.setProperty('--c', '#a3b7b8'); return; }
+  if (lost) { $('now').textContent = `${dist(n.d)} från rutten`; $('next').textContent = ''; $('ride').style.setProperty('--c', '#afc0e0'); return; }
   if (left < 30) { $('now').textContent = 'Framme'; $('next').textContent = ''; return; }
   const run = r.runs.find(x => at < x.from + x.m) || r.runs.at(-1); const car = x => x.kind === 'vag' || x.kind === 'falt';
   $('now').textContent = run.names[0] && run.kind !== 'cykel' ? `${KINDS[run.kind].name}, ${run.names[0]}` : KINDS[run.kind].name;
