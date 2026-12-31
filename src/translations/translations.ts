@@ -115,12 +115,12 @@ animatedTitles: ['Developer', 'Designer', 'Design Technologist'],
           role: 'UX Designer',
           company: 'FRISQ',
           period: '2020',
-          description: 'Designed healthcare patient portal experiences. Conducted user research and improved patient engagement by 40% through intuitive interface design.',
+          description: 'Designed healthcare patient portal experiences. Conducted user research and improved user flows through iterative UX and UI design.',
           myRole: 'UX/UI Designer',
           achievements: [
             'Designed patient portal interface',
             'Conducted user interviews with patients',
-            'Improved engagement through user-centered design'
+            'Improved flows and clarity through user-centered design'
           ],
           process: [
             'User research synthesis',
