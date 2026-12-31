@@ -55,10 +55,14 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 
 /* Panel */
 #sheet{position:fixed;z-index:2;left:0;right:0;bottom:0;max-width:480px;max-height:58dvh;display:flex;flex-direction:column;background:var(--bg);border-radius:20px 20px 0 0;box-shadow:0 -4px 22px #0008}
-#grip{width:100%;flex:none;display:grid;place-items:center;min-height:32px}
-#grip::before{content:"";width:40px;height:4px;border-radius:2px;background:var(--line)}
+#grip{width:100%;flex:none;display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:0 16px;color:var(--muted);touch-action:none}
+#grip svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#mini{display:none;color:var(--text);font-weight:600}
+#sheet.low #grip{min-height:60px;padding-bottom:env(safe-area-inset-bottom);justify-content:space-between;flex-direction:row-reverse}
+#sheet.low #grip svg{transform:rotate(180deg)}
+#sheet.low #mini{display:block}
 #body{overflow:auto;padding:0 16px calc(env(safe-area-inset-bottom) + 16px)}
-#sheet.low .deep{display:none}
+#sheet.low #body{display:none}
 h2{font-size:16px;font-weight:600;margin:22px 0 8px}
 p{margin:0 0 10px}
 #status{min-height:22px;margin:4px 0 8px;font-size:15px;color:var(--muted)}
@@ -145,7 +149,7 @@ p{margin:0 0 10px}
 <button id="layer" aria-pressed="false">Satellit</button>
 
 <section id="sheet" aria-label="Ruttplanering">
-  <button id="grip" aria-label="Visa mindre" aria-expanded="true"></button>
+  <button id="grip" aria-label="Minimera rutan" aria-expanded="true" aria-controls="body"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 6 7-6"/></svg><span id="mini" class="num"></span></button>
   <div id="body">
     <fieldset id="sort"><legend class="sr">Sortera rutter</legend>
       <label><input type="radio" name="sort" value="bike" checked><span>Mest cykelväg</span></label>
@@ -206,7 +210,7 @@ const store = {
   get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
 };
-const status = (t, err) => { $('status').textContent = t; $('status').classList.toggle('err', !!err); };
+const status = (t, err) => { $('status').textContent = t; $('status').classList.toggle('err', !!err); if (err && $('sheet').classList.contains('low')) minimise(false); };
 const rad = Math.PI/180;
 const metres = (a, b) => { const x = (b[0]-a[0])*rad*Math.cos((a[1]+b[1])/2*rad), y = (b[1]-a[1])*rad; return Math.hypot(x, y)*6371000; };
 function decode(s){ // Valhalla: 6 decimaler
@@ -419,7 +423,7 @@ async function plan(){
 }
 async function findRoutes(){
   const id = ++job; routes = []; chosen = null; picked = expanded = false; cards(); draw(); ends();
-  $('detail').hidden = $('cta').hidden = true; $('sheet').classList.remove('low'); status('Söker rutter…');
+  $('detail').hidden = $('cta').hidden = true; minimise(false); status('Söker rutter…');
   const ask = extra => valhalla('/route', {locations:[loc(from), loc(to)], costing:'bicycle', costing_options:{bicycle:bike}, directions_type:'none', ...extra});
   const known = [];
   const log = t => { if (new URLSearchParams(location.search).has('debug')) $('debug').textContent += t + '\n'; };
@@ -516,6 +520,7 @@ function split(r){ // hur mycket av varje vägtyp
   return box;
 }
 function cards(){
+  if ($('sheet').classList.contains('low')) minimise(true);
   const n = best3().length - 1;
   $('more').hidden = n < 1; $('more').textContent = expanded ? 'Visa färre' : 'Visa fler'; $('more').setAttribute('aria-expanded', expanded);
   $('routes').replaceChildren(...visible().map(r => {
@@ -700,7 +705,15 @@ $('from').onblur = () => { if (!$('from').value.trim()) { $('from').value = 'Min
 $('swap').onclick = () => { [from, to] = [to, from]; const v = $('from').value; $('from').value = $('to').value || 'Min position'; $('to').value = v; if (from?.live) from.name = 'Min position'; plan(); };
 { const s = document.querySelector(`[name=sort][value="${store.get('sort', 'bike')}"]`); if (s) s.checked = true; }
 $('sort').onchange = () => { store.set('sort', sortBy()); picked = expanded = false; if (routes.length) { rank(); if (!busy) summary(); } };
-$('grip').onclick = () => { const low = $('sheet').classList.toggle('low'); $('grip').setAttribute('aria-expanded', !low); $('grip').setAttribute('aria-label', low ? 'Visa mer' : 'Visa mindre'); };
+function minimise(low){
+  $('sheet').classList.toggle('low', low); $('grip').setAttribute('aria-expanded', !low);
+  if (low) $('grip').removeAttribute('aria-label'); else $('grip').setAttribute('aria-label', 'Minimera rutan');
+  $('mini').textContent = chosen ? `${chosen.pct} % cykelväg, ${dist(chosen.total)}, ${mins(chosen.time)}` : 'Planera rutt';
+}
+{ let y = null, swiped = false; // tryck, eller dra uppåt och nedåt
+  $('grip').onpointerdown = e => { y = e.clientY; swiped = false; $('grip').setPointerCapture(e.pointerId); };
+  $('grip').onpointerup = e => { const d = e.clientY - y; if (Math.abs(d) > 24) { swiped = true; minimise(d > 0); } };
+  $('grip').onclick = () => { if (swiped) { swiped = false; return; } minimise(!$('sheet').classList.contains('low')); }; }
 
 /* Håll fingret på kartan */
 let pin = null, hold;
