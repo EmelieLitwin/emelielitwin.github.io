@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useTheme } from '../../hooks/useTheme';
 import { useTranslation } from '../../hooks/useTranslation';
 import './HudBackground.css';
 
@@ -14,11 +15,12 @@ import './HudBackground.css';
  * Accessibility:
  * - Marked as aria-hidden to prevent screen reader interference
  * - pointer-events: none to allow interaction with underlying content
- * - Hidden on light theme for cleaner appearance
+ * - Shown in the light theme only
  * - Respects prefers-reduced-motion user preference
  */
 export default function HudBackground() {
   const { t } = useTranslation();
+  const { theme } = useTheme();
   const hudRef = useRef<HTMLDivElement>(null);
   const targetRef = useRef<HTMLDivElement>(null);
   const mouseXRef = useRef<HTMLSpanElement>(null);
@@ -29,17 +31,11 @@ export default function HudBackground() {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const theme = document.documentElement.getAttribute('data-theme');
-    if (theme === 'light') {
-      return; // Don't run RAF loop in light mode
+    // The data panels are only visible in the light theme on wide screens (see HudBackground.css)
+    if (theme !== 'light' || !window.matchMedia('(min-width: 1501px)').matches) {
+      return;
     }
 
-    let rafId: number;
-    let lastMouseX = 0;
-    let lastMouseY = 0;
-    let lastMoveTime = Date.now();
-    let lastClickTime = Date.now();
-    let velocity = 0;
     let hoverTarget = '';
     
     const sessionStart = Date.now();
@@ -86,18 +82,9 @@ export default function HudBackground() {
       if (clicksRef.current) clicksRef.current.textContent = String(clickCount);
       if (sessionRef.current) sessionRef.current.textContent = formatTime(sessionTime);
       if (sectionsRef.current) sectionsRef.current.textContent = `${visitedSections.size}/6`;
-      
-      rafId = requestAnimationFrame(updateHudMetrics);
     };
 
     const handleMouseMove = (e: MouseEvent) => {
-      const dx = e.clientX - lastMouseX;
-      const dy = e.clientY - lastMouseY;
-      velocity = Math.sqrt(dx * dx + dy * dy);
-      lastMouseX = e.clientX;
-      lastMouseY = e.clientY;
-      lastMoveTime = Date.now();
-
       const mouseX = ((e.clientX / window.innerWidth) * 100).toFixed(1);
       const mouseY = ((e.clientY / window.innerHeight) * 100).toFixed(1);
       if (mouseXRef.current) mouseXRef.current.textContent = `X: ${mouseX}%`;
@@ -203,25 +190,20 @@ export default function HudBackground() {
 
     const handleClick = () => {
       clickCount++;
-      lastClickTime = Date.now();
-    };
-
-    const handleScroll = () => {
     };
 
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('click', handleClick);
-    window.addEventListener('scroll', handleScroll, { passive: true });
     
-    rafId = requestAnimationFrame(updateHudMetrics);
+    updateHudMetrics();
+    const timer = window.setInterval(updateHudMetrics, 200);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('click', handleClick);
-      window.removeEventListener('scroll', handleScroll);
-      cancelAnimationFrame(rafId);
+      window.clearInterval(timer);
     };
-  }, [t]);
+  }, [t, theme]);
 
   return (
     <div ref={hudRef} className="hud" aria-hidden="true" role="presentation">

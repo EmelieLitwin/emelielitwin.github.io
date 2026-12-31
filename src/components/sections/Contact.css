@@ -53,13 +53,13 @@
 
 .contact-methods {
   display: grid;
-  grid-template-columns: repeat(3, minmax(320px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--spacing-lg);
   max-width: 1100px;
   margin: 0 auto;
 }
 
-@media (max-width: 968px) {
+@media (max-width: 1100px) {
   .contact-methods {
     grid-template-columns: 1fr;
     gap: var(--spacing-xl);
@@ -288,5 +288,28 @@
   
   .link-value {
     font-size: 0.95rem !important;
+  }
+}
+
+.contact-text {
+  min-width: 0;
+}
+
+.link-value {
+  overflow-wrap: anywhere;
+}
+
+/* Three cards side by side need the full container so addresses fit on one line */
+@media (min-width: 1101px) {
+  .contact-content {
+    max-width: 1100px;
+  }
+
+  .contact-link {
+    padding-inline: var(--spacing-md);
+  }
+
+  .link-value {
+    font-size: 0.9rem;
   }
 }

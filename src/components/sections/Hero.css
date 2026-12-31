@@ -219,7 +219,7 @@
 }
 
 .hero-title-desktop {
-  display: none;
+  display: inline;
 }
 
 .hero-title-mobile {
@@ -454,5 +454,11 @@
   
   .unicorn-glow {
     animation: none;
+  }
+}
+
+@media (min-width: 969px) {
+  .hero-title {
+    margin-bottom: 0.75rem;
   }
 }

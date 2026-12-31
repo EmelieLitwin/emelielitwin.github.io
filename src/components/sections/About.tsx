@@ -1,34 +1,12 @@
 import './About.css'
-import { useEffect, useState } from 'react'
+import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
 import profileImage from '../../assets/profile-cyberpunk.webp'
 import profileImageLight from '../../assets/profile-cyberpunk-light.webp'
 
-function useTheme() {
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
-    return (document.documentElement.getAttribute('data-theme') as 'dark' | 'light') || 'dark'
-  })
-
-  useEffect(() => {
-    const observer = new MutationObserver(() => {
-      const newTheme = (document.documentElement.getAttribute('data-theme') as 'dark' | 'light') || 'dark'
-      setTheme(newTheme)
-    })
-
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme']
-    })
-
-    return () => observer.disconnect()
-  }, [])
-
-  return theme
-}
-
 export default function About() {
   const { t } = useTranslation()
-  const theme = useTheme()
+  const { theme } = useTheme()
 
   return (
     <section className="about" id="about-me">
@@ -40,7 +18,10 @@ export default function About() {
             <div className="about-image-glow"></div>
             <img 
               src={theme === 'light' ? profileImageLight : profileImage}
-              alt="Emelie Litwin - Design Technologist"
+              alt={t.about.imageAlt}
+              width={800}
+              height={800}
+              loading="lazy"
               className="about-image"
             />
           </div>

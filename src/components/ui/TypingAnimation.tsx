@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import './TypingAnimation.css'
 
 interface TypingAnimationProps {
@@ -19,39 +19,24 @@ export default function TypingAnimation({
   const [currentWordIndex, setCurrentWordIndex] = useState(0)
   const [currentText, setCurrentText] = useState('')
   const [isDeleting, setIsDeleting] = useState(false)
-  const [isPaused, setIsPaused] = useState(false)
-  const prefersReducedMotion = useRef(
-    typeof window !== 'undefined' 
-      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches 
-      : false
-  )
+  const [reducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   useEffect(() => {
-    if (prefersReducedMotion.current) {
-      setCurrentText(words.join(' / '))
-      return
-    }
+    if (reducedMotion) return
 
     const currentWord = words[currentWordIndex]
     
-    if (isPaused) {
-      const pauseTimer = setTimeout(() => {
-        setIsPaused(false)
-        setIsDeleting(true)
-      }, delayBetweenWords)
-      
-      return () => clearTimeout(pauseTimer)
-    }
-
     if (!isDeleting && currentText === currentWord) {
-      setIsPaused(true)
-      return
+      const pause = setTimeout(() => setIsDeleting(true), delayBetweenWords)
+      return () => clearTimeout(pause)
     }
 
     if (isDeleting && currentText === '') {
-      setIsDeleting(false)
-      setCurrentWordIndex((prev) => (prev + 1) % words.length)
-      return
+      const next = setTimeout(() => {
+        setIsDeleting(false)
+        setCurrentWordIndex((prev) => (prev + 1) % words.length)
+      }, typingSpeed)
+      return () => clearTimeout(next)
     }
 
     const timeout = setTimeout(
@@ -68,7 +53,7 @@ export default function TypingAnimation({
     )
 
     return () => clearTimeout(timeout)
-  }, [currentText, currentWordIndex, isDeleting, isPaused, words, typingSpeed, deletingSpeed, delayBetweenWords])
+  }, [reducedMotion, currentText, currentWordIndex, isDeleting, words, typingSpeed, deletingSpeed, delayBetweenWords])
 
   const fullText = prefix ? `${prefix} ${words.join(', ')}` : words.join(', ')
 
@@ -81,8 +66,8 @@ export default function TypingAnimation({
       <span aria-hidden="true">
         {prefix && <span className="typing-prefix">{prefix} </span>}
         <span className="typing-text">
-          {currentText}
-          {!prefersReducedMotion.current && (
+          {reducedMotion ? words.join(' / ') : currentText}
+          {!reducedMotion && (
             <span className="typing-cursor">|</span>
           )}
         </span>

@@ -1,45 +1,21 @@
-import { useState, useEffect } from 'react';
-import './LanguageToggle.css';
+import { useTranslation } from '../../hooks/useTranslation'
+import './LanguageToggle.css'
 
-/**
- * LanguageToggle Component
- * 
- * A toggle button for switching between English and Swedish.
- * Stores language preference in localStorage.
- * 
- * Accessibility:
- * - Semantic button with clear aria-label
- * - Keyboard accessible
- * - Visual indicators for current language
- */
+/** Switches between English and Swedish. The label is written in the language it switches to. */
 export default function LanguageToggle() {
-  const [language, setLanguage] = useState<'en' | 'sv'>('en');
-
-  useEffect(() => {
-    const savedLang = localStorage.getItem('language') as 'en' | 'sv' | null;
-    if (savedLang) {
-      setLanguage(savedLang);
-      document.documentElement.lang = savedLang;
-    }
-  }, []);
-
-  const toggleLanguage = () => {
-    const newLang = language === 'en' ? 'sv' : 'en';
-    setLanguage(newLang);
-    localStorage.setItem('language', newLang);
-    document.documentElement.lang = newLang;
-    
-    window.dispatchEvent(new CustomEvent('languagechange', { detail: { language: newLang } }));
-  };
+  const { language, toggleLanguage } = useTranslation()
+  const label = language === 'en' ? 'SV: Byt till svenska' : 'EN: Switch to English'
 
   return (
     <button
+      type="button"
       className="language-toggle"
       onClick={toggleLanguage}
-      aria-label={language === 'en' ? 'Switch to Swedish' : 'Byt till engelska'}
-      title={language === 'en' ? 'Switch to Swedish' : 'Byt till engelska'}
+      lang={language === 'en' ? 'sv' : 'en'}
+      aria-label={label}
+      title={label}
     >
       {language === 'en' ? 'SV' : 'EN'}
     </button>
-  );
+  )
 }

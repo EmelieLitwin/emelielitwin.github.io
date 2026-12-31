@@ -188,6 +188,12 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  color: inherit;
   background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(10px);
   display: flex;
@@ -630,4 +636,9 @@
   .modal-links {
     gap: 0.6rem;
   }
+}
+
+.modal-body:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
 }
