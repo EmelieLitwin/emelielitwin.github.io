@@ -322,6 +322,8 @@ function place(name, a, full, at){
 }
 /* Söker först nära dig och vidgar sedan till hela Storstockholm. Närmast överst. */
 async function geocode(q, near){
+  const c = q.match(/^\s*(5\d\.\d+)[,\s]+(1\d\.\d+)\s*$/); // inklistrade koordinater: lat, lon
+  if (c) { const at = [+c[2], +c[1]]; return [{name:q.trim(), at, sub:'Koordinater', away:metres(near, at)}]; }
   const isAddress = /\d/.test(q), hits = [];
   const add = list => { for (const h of list) if (!hits.some(o => o.name === h.name && metres(o.at, h.at) < 80)) hits.push(h); };
   try {
