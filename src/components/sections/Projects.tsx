@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from '../../hooks/useTranslation';
+import ThemeShape from '../sunset/ThemeShape';
 import './Projects.css';
 
 import scaniaImg from '../../assets/scania.webp';
@@ -199,15 +200,17 @@ export default function Projects() {
             >
               <div className="timeline-marker" aria-hidden="true">
                 <svg className="timeline-icon" width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                  {job.icon === 'triangle' && <polygon points="10,4 16,16 4,16" fill="currentColor" />}
-                  {job.icon === 'cross' && (
-                    <>
-                      <line x1="4" y1="4" x2="16" y2="16" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                      <line x1="16" y1="4" x2="4" y2="16" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                    </>
-                  )}
-                  {job.icon === 'circle' && <circle cx="10" cy="10" r="6" fill="currentColor" />}
-                  {job.icon === 'diamond' && <rect x="6" y="6" width="8" height="8" transform="rotate(45 10 10)" fill="currentColor" />}
+                  <ThemeShape index={index} size={20}>
+                    {job.icon === 'triangle' && <polygon points="10,4 16,16 4,16" fill="currentColor" />}
+                    {job.icon === 'cross' && (
+                      <>
+                        <line x1="4" y1="4" x2="16" y2="16" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                        <line x1="16" y1="4" x2="4" y2="16" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                      </>
+                    )}
+                    {job.icon === 'circle' && <circle cx="10" cy="10" r="6" fill="currentColor" />}
+                    {job.icon === 'diamond' && <rect x="6" y="6" width="8" height="8" transform="rotate(45 10 10)" fill="currentColor" />}
+                  </ThemeShape>
                 </svg>
               </div>
               <button

@@ -1,0 +1,25 @@
+import type { ReactNode } from 'react'
+import { useTheme } from '../../hooks/useTheme'
+
+/** G, T and A cut from a circle, a block and a triangle, then a star. Drawn on 48 x 48. */
+const SHAPES = [
+  'M35.5 16A14 14 0 1 0 38 24H25V29.5H28A6.8 6.8 0 1 1 29.6 20.1Z',
+  'M9 11H39L35.5 19.5H28.5V38H19.5V19.5H12.5Z',
+  'M24 9L39 38H30L24 25.5L18 38H9ZM24 30L27.8 38H20.2Z',
+  'M24 9L28.4 19L39 20L31 27.3L33.5 38L24 32.3L14.5 38L17 27.3L9 20L19.6 19Z',
+]
+
+interface ThemeShapeProps {
+  index: number
+  /** Width of the drawing it sits in. */
+  size: number
+  /** The ordinary shape. */
+  children: ReactNode
+}
+
+/** Swaps the shapes in the lists for letters in the hidden sunset theme. */
+export default function ThemeShape({ index, size, children }: ThemeShapeProps) {
+  const { theme } = useTheme()
+  if (theme !== 'sunset' || !SHAPES[index]) return children
+  return <path d={SHAPES[index]} fill="currentColor" transform={`scale(${size / 48})`} />
+}
