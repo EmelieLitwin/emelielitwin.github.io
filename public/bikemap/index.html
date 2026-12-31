@@ -50,9 +50,6 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 #sheet.low .deep{display:none}
 h2{font-size:16px;font-weight:600;margin:22px 0 8px}
 p{margin:0 0 10px}
-.goal{display:flex;justify-content:space-between;align-items:baseline}
-.goal output{font-weight:800;font-size:22px}
-input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--cykel)}
 #status{min-height:22px;margin:4px 0 8px;font-size:15px;color:var(--muted)}
 #status.err{color:var(--vag)}
 #routes{display:grid;gap:8px}
@@ -121,9 +118,9 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--cykel)}
 <div id="map" role="region" aria-label="Karta"></div>
 
 <form id="search" autocomplete="off">
-  <div class="field"><label for="from">Från</label><input id="from" enterkeyhint="search" placeholder="Adress eller plats" value="Min position">
+  <div class="field"><label for="from">Från</label><input id="from" enterkeyhint="search" placeholder="Adress, plats eller företag" value="Min position">
     <button type="button" class="icon" id="swap" aria-label="Byt håll"><svg viewBox="0 0 24 24"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></button></div>
-  <div class="field"><label for="to">Till</label><input id="to" enterkeyhint="search" placeholder="Adress eller plats">
+  <div class="field"><label for="to">Till</label><input id="to" enterkeyhint="search" placeholder="Adress, plats eller företag">
     <button class="icon" aria-label="Sök"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 5 5"/></svg></button></div>
   <ul id="hits" hidden></ul>
 </form>
@@ -136,12 +133,10 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--cykel)}
   <button id="grip" aria-label="Visa mindre" aria-expanded="true"></button>
   <div id="body">
     <fieldset id="sort"><legend class="sr">Sortera rutter</legend>
-      <label><input type="radio" name="sort" value="goal" checked><span>Mitt mål</span></label>
+      <label><input type="radio" name="sort" value="bike" checked><span>Mest cykelväg</span></label>
+      <label><input type="radio" name="sort" value="calm"><span>Minst bilväg</span></label>
       <label><input type="radio" name="sort" value="short"><span>Kortast</span></label>
-      <label><input type="radio" name="sort" value="bike"><span>Mest cykelväg</span></label>
     </fieldset>
-    <div id="goalBox"><div class="goal"><label for="goal">Minst andel cykelväg</label><output id="goalOut" class="num" for="goal">80 %</output></div>
-    <input id="goal" type="range" min="30" max="100" step="5" value="80"></div>
     <p id="status" role="status">Sök en adress eller håll fingret på kartan.</p>
     <div id="routes"></div><pre id="debug"></pre>
     <div id="cta" class="cta" hidden><button class="primary" id="start">Börja cykla</button><button class="second" id="save">Spara</button></div>
@@ -169,6 +164,7 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--cykel)}
 const CONFIG = {
   routing: 'https://valhalla1.openstreetmap.de',   // öppen Valhalla-server (FOSSGIS), max ca 1 anrop/s
   geocode: 'https://nominatim.openstreetmap.org/search',
+  geocodeBackup: 'https://photon.komoot.io/api/',
   style:   'https://tiles.openfreemap.org/styles/dark',
   area:    [17.2, 58.75, 19.3, 60.1],              // Storstockholm: väst, syd, öst, nord
   satellite: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
@@ -307,15 +303,34 @@ function valhalla(path, body){ // ett anrop i taget, med paus emellan
   gate = run.catch(() => {}).then(() => new Promise(ok => setTimeout(ok, 700)));
   return run;
 }
-async function geocode(q){
+const wait = ms => new Promise(ok => setTimeout(ok, ms));
+async function nominatim(q, [w, s, e, n], limit){
   const u = new URL(CONFIG.geocode);
-  u.search = new URLSearchParams({q, format:'jsonv2', limit:6, viewbox:[W,N,E,S].join(), bounded:1, addressdetails:1, 'accept-language':'sv'});
+  u.search = new URLSearchParams({q, format:'jsonv2', limit, viewbox:[w,n,e,s].join(), bounded:1, addressdetails:1, 'accept-language':'sv'});
   const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status);
-  return (await r.json()).map(h => {
-    const a = h.address || {}, street = [a.road, a.house_number].filter(Boolean).join(' ');
-    const name = h.name || street || h.display_name.split(',')[0];
-    return {name, sub:[street !== name && street, a.suburb || a.neighbourhood || a.village, a.city || a.town || a.municipality].filter(Boolean).join(', '), at:[+h.lon, +h.lat]};
-  });
+  return (await r.json()).map(h => place(h.name, h.address || {}, h.display_name, [+h.lon, +h.lat]));
+}
+async function photon(q, near){
+  const u = new URL(CONFIG.geocodeBackup);
+  u.search = new URLSearchParams({q, limit:30, lon:near[0], lat:near[1], bbox:CONFIG.area.join()});
+  const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status);
+  return (await r.json()).features.map(f => { const p = f.properties; return place(p.name, {road:p.street, house_number:p.housenumber, suburb:p.district, city:p.city}, p.street || q, f.geometry.coordinates); });
+}
+function place(name, a, full, at){
+  const street = [a.road, a.house_number].filter(Boolean).join(' '); name = name || street || full.split(',')[0];
+  return {name, at, sub:[street !== name && street, a.suburb || a.neighbourhood || a.village, a.city || a.town || a.municipality].filter(Boolean).join(', ')};
+}
+/* Söker först nära dig och vidgar sedan till hela Storstockholm. Närmast överst. */
+async function geocode(q, near){
+  const isAddress = /\d/.test(q), hits = [];
+  const add = list => { for (const h of list) if (!hits.some(o => o.name === h.name && metres(o.at, h.at) < 80)) hits.push(h); };
+  try {
+    if (!isAddress) { add(await nominatim(q, [near[0] - .06, near[1] - .03, near[0] + .06, near[1] + .03], 40)); if (hits.length < 5) await wait(1100); }
+    if (hits.length < 5) add(await nominatim(q, CONFIG.area, isAddress ? 8 : 40));
+  } catch (e) { if (!hits.length) add(await photon(q, near)); }
+  for (const h of hits) h.away = metres(near, h.at);
+  if (!isAddress) { const word = q.toLowerCase(), fits = h => h.name.toLowerCase().includes(word); hits.sort((a, b) => fits(b) - fits(a) || a.away - b.away); }
+  return hits.slice(0, 8);
 }
 
 /* ---------- Vägtyp per bit ---------- */
@@ -440,17 +455,14 @@ async function findRoutes(){
     status(e.code === 400 ? 'Hittade ingen cykelrutt dit. Prova en punkt närmare en väg.' : e.code === 429 ? 'Ruttjänsten är överbelastad. Vänta en stund och prova igen.' : 'Ruttjänsten svarar inte. Kontrollera nätet och prova igen.', true);
   }
 }
-const goal = () => +$('goal').value;
 const sortBy = () => document.querySelector('[name=sort]:checked').value;
 function summary(){
   if (!routes.length) return;
-  if (sortBy() !== 'goal') return status(`${routes.length} ${routes.length === 1 ? 'rutt' : 'rutter'}. ${sortBy() === 'short' ? 'Kortast' : 'Mest cykelväg'} först.`);
-  const ok = routes.filter(r => r.pct >= goal()).length;
-  status(ok ? `${ok} av ${routes.length} ${routes.length === 1 ? 'rutt' : 'rutter'} når ditt mål. Kortast först.` : `Ingen rutt når ${goal()} %. Mest cykelväg först.`);
+  status(`${routes.length} ${routes.length === 1 ? 'rutt' : 'rutter'}. ${{bike:'Mest cykelväg', calm:'Minst bilväg', short:'Kortast'}[sortBy()]} först.`);
 }
 function rank(){
-  const g = goal(), by = sortBy();
-  routes.sort((a, b) => by === 'short' ? a.total - b.total : by === 'bike' ? b.pct - a.pct || a.cars - b.cars : (b.pct >= g) - (a.pct >= g) || (a.pct >= g ? a.total - b.total : b.pct - a.pct || a.cars - b.cars));
+  const by = sortBy(), step = r => Math.round(r.cars/50), calm = r => r.kinds.lugn || 0;
+  routes.sort((a, b) => by === 'short' ? a.total - b.total : by === 'calm' ? step(a) - step(b) || calm(a) - calm(b) : b.pct - a.pct || a.cars - b.cars);
   if (!picked && routes.length) select(routes[0], true); else cards();
 }
 function bar(r){
@@ -485,9 +497,8 @@ function legend(rows, total){
     li.append(el('span', '', name), el('span', 'v num', `${dist(m)}, ${m/total < .01 ? 'under 1' : sv(m/total*100)} %`)); return li; });
 }
 function detail(r){
-  const car = (r.cars || 0) + (r.kinds.lugn || 0), free = (r.kinds.cykel || 0) + (r.kinds.bilfri || 0);
   $('share').replaceChildren(el('p', 'big num', `${dist(r.kinds.cykel || 0)} av ${dist(r.total)} (${r.pct} %)`),
-    el('p', 'muted num', `Helt bilfritt: ${dist(free)}. Tillsammans med bilar: ${dist(car)}.`), bar(r));
+    el('p', 'muted num', `${Math.round((r.total - r.cars)/r.total*100)} % om du räknar med lugna gator och annan bilfri väg. ${dist(r.cars)} är bilväg.`), bar(r));
   const cars = r.runs.filter(x => (x.kind === 'vag' || x.kind === 'falt') && x.m >= 30);
   $('carsH').textContent = cars.length ? 'Här cyklar du bland bilar' : 'Ingen sträcka på bilväg';
   $('cars').replaceChildren(...cars.map(x => {
@@ -534,10 +545,12 @@ async function search(which){
   const q = $(which).value.trim(); if (!q) return;
   const n = ++searching; status('Söker plats…');
   try {
-    const hits = await geocode(q); if (n !== searching) return;
-    if (!hits.length) { $('hits').hidden = true; return status(`Hittade inte ”${q}” i Storstockholm. Prova med gatuadress.`, true); }
+    if (which === 'to' && !from && /^min position$/i.test($('from').value.trim())) { await useMe(); if (n !== searching) return; if (from) status('Söker plats…'); }
+    const near = which === 'to' && from?.at || me?.at || (mapOk ? map.getCenter().toArray() : [18.06, 59.31]);
+    const hits = await geocode(q, near); if (n !== searching) return;
+    if (!hits.length) { $('hits').hidden = true; return status(`Hittade inte ”${q}” i Storstockholm. Prova ett annat namn eller en gatuadress.`, true); }
     status(''); $('hits').hidden = false;
-    $('hits').replaceChildren(...hits.map(h => { const li = el('li'), b = el('button'); b.type = 'button'; b.append(el('b', '', h.name), el('small', '', h.sub)); b.onclick = () => setPlace(which, h); li.append(b); return li; }));
+    $('hits').replaceChildren(...hits.map(h => { const li = el('li'), b = el('button'); b.type = 'button'; b.append(el('b', '', h.name), el('small', 'num', [dist(h.away), h.sub].filter(Boolean).join(', '))); b.onclick = () => setPlace(which, h); li.append(b); return li; }));
   } catch { if (n === searching) status('Sökningen svarar inte. Prova igen, eller håll fingret på kartan.', true); }
 }
 async function setPlace(which, p){
@@ -562,15 +575,8 @@ $('search').onsubmit = e => {
 for (const k of ['from', 'to']) { $(k).onfocus = () => $(k).select(); $(k).oninput = () => { if (k === 'to') to = null; else from = null; $('hits').hidden = true; }; }
 $('from').onblur = () => { if (!$('from').value.trim()) { $('from').value = 'Min position'; from = null; } };
 $('swap').onclick = () => { [from, to] = [to, from]; const v = $('from').value; $('from').value = $('to').value || 'Min position'; $('to').value = v; if (from?.live) from.name = 'Min position'; plan(); };
-$('goal').value = store.get('goal', 80);
-const showGoal = () => $('goalOut').textContent = goal() + ' %';
-showGoal();
-$('goal').oninput = () => { showGoal(); picked = false; if (routes.length) { rank(); summary(); } };
-const showSort = () => $('goalBox').hidden = sortBy() !== 'goal';
-{ const s = document.querySelector(`[name=sort][value="${store.get('sort', 'goal')}"]`); if (s) s.checked = true; }
-showSort();
-$('sort').onchange = () => { store.set('sort', sortBy()); showSort(); picked = false; if (routes.length) { rank(); summary(); } };
-$('goal').onchange = () => store.set('goal', goal());
+{ const s = document.querySelector(`[name=sort][value="${store.get('sort', 'bike')}"]`); if (s) s.checked = true; }
+$('sort').onchange = () => { store.set('sort', sortBy()); picked = false; if (routes.length) { rank(); summary(); } };
 $('grip').onclick = () => { const low = $('sheet').classList.toggle('low'); $('grip').setAttribute('aria-expanded', !low); $('grip').setAttribute('aria-label', low ? 'Visa mer' : 'Visa mindre'); };
 
 /* Håll fingret på kartan */
