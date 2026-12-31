@@ -157,6 +157,8 @@ html[data-theme="sunset"] :is(.language-toggle, .theme-toggle):hover {
 .palm-logo {
   width: 44px;
   height: 60px;
+  /* White like the rest of the header */
+  fill: #fff;
 }
 
 .palm-logo .palm-frond {
