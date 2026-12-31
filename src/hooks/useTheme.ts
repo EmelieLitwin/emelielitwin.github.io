@@ -1,12 +1,13 @@
 import { useSyncExternalStore } from 'react'
 import { writeStorage } from '../utils/storage'
 
-export type Theme = 'dark' | 'light'
+export type Theme = 'dark' | 'light' | 'sunset'
 
 // The data-theme attribute on <html> is the single source of truth.
 // index.html sets it before first paint.
 function getTheme(): Theme {
-  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'
+  const theme = document.documentElement.getAttribute('data-theme')
+  return theme === 'light' || theme === 'sunset' ? theme : 'dark'
 }
 
 function subscribe(onChange: () => void) {
@@ -15,10 +16,13 @@ function subscribe(onChange: () => void) {
   return () => observer.disconnect()
 }
 
-function toggleTheme() {
-  const next: Theme = getTheme() === 'dark' ? 'light' : 'dark'
+export function setTheme(next: Theme) {
   document.documentElement.setAttribute('data-theme', next)
   writeStorage('theme', next)
+}
+
+function toggleTheme() {
+  setTheme(getTheme() === 'dark' ? 'light' : 'dark')
 }
 
 export function useTheme() {

@@ -98,6 +98,7 @@
 }
 
 .timeline-content {
+  font-family: var(--font-body);
   background: var(--color-surface);
   padding: 2rem;
   border-radius: 12px;

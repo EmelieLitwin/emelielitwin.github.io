@@ -4,6 +4,7 @@ import Footer from './components/layout/Footer'
 import Hero from './components/sections/Hero'
 import ScrollProgress from './components/ui/ScrollProgress'
 import HudBackground from './components/ui/HudBackground'
+import { loadSunset, useSecretTheme } from './hooks/useSecretTheme'
 import { TranslationProvider } from './contexts/TranslationContext'
 
 const About = lazy(() => import('./components/sections/About'))
@@ -11,11 +12,19 @@ const Projects = lazy(() => import('./components/sections/Projects'))
 const Skills = lazy(() => import('./components/sections/Skills'))
 const Education = lazy(() => import('./components/sections/Education'))
 const Contact = lazy(() => import('./components/sections/Contact'))
+const SunsetTheme = lazy(loadSunset)
 
 function App() {
+  const { isSunset, justUnlocked } = useSecretTheme()
+
   return (
     <TranslationProvider>
       <HudBackground />
+      {isSunset && (
+        <Suspense fallback={null}>
+          <SunsetTheme showIntro={justUnlocked} />
+        </Suspense>
+      )}
       <ScrollProgress />
       <Header />
       <main id="main">
