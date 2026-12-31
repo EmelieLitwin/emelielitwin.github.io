@@ -204,15 +204,24 @@ function decode(s){ // Valhalla: 6 decimaler
 
 /* ---------- Karta ---------- */
 const [W,S,E,N] = CONFIG.area;
-const map = new maplibregl.Map({
+let mapOk = true, map;
+try { map = new maplibregl.Map({
   container:'map', center:[18.06,59.31], zoom:11, minZoom:8, maxBounds:[[W-.3,S-.2],[E+.3,N+.2]],
   attributionControl:false
-});
+}); }
+catch { // t.ex. WebGL avstängt: planeringen ska fungera ändå
+  mapOk = false; map = new Proxy({}, {get:() => () => undefined});
+  $('map').replaceChildren(); $('layer').hidden = $('locate').hidden = true;
+  status('Kartan kan inte visas i den här webbläsaren (WebGL saknas), men du kan söka rutter.', true);
+}
+if (mapOk) {
 map.addControl(new maplibregl.AttributionControl({compact:true, customAttribution:'© OpenStreetMap'}), 'top-left');
 map.touchPitch.disable();
 map.once('idle', () => document.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'));
+}
 let satellite = store.get('satellite', false);
 const mapReady = (async () => {
+  if (!mapOk) return;
   let style;
   try { const r = await fetch(CONFIG.style); if (!r.ok) throw 0; style = await r.json(); }
   catch { status('Kartbilden kunde inte laddas. Kontrollera nätet och ladda om.', true); style = {version:8,sources:{},layers:[]}; }
@@ -406,6 +415,7 @@ function select(r, fit){
   if (!r.height) height(r);
 }
 function frame(line, zoom){
+  if (!mapOk) return;
   const b = line.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(line[0], line[0]));
   const wide = innerWidth >= 800;
   follow(false);
@@ -454,6 +464,7 @@ async function draw(){
 }
 const pins = [];
 function ends(){
+  if (!mapOk) return;
   pins.splice(0).forEach(p => p.remove());
   [[from, 'end'], [to, 'end b']].forEach(([p, c]) => { if (p && !p.live) pins.push(new maplibregl.Marker({element:el('div', c)}).setLngLat(p.at).addTo(map)); });
 }
@@ -515,13 +526,13 @@ $('pinTo').onclick = () => usePin('to'); $('pinFrom').onclick = () => usePin('fr
 /* ---------- Live-position ---------- */
 let me = null, dot = null, watchId = null, following = false, riding = false, lock = null, at = 0, off = 0;
 function follow(on){ following = on; $('locate').setAttribute('aria-pressed', on); if (on && me) centre(); }
-function centre(){ map.easeTo({center:me.at, zoom:Math.max(map.getZoom(), riding ? 16.5 : 15), bearing:riding && me.dir != null ? me.dir : map.getBearing(), offset:riding ? [0, innerHeight*.14] : [0, 0], duration:700}); }
+function centre(){ if (!mapOk) return; map.easeTo({center:me.at, zoom:Math.max(map.getZoom(), riding ? 16.5 : 15), bearing:riding && me.dir != null ? me.dir : map.getBearing(), offset:riding ? [0, innerHeight*.14] : [0, 0], duration:700}); }
 function watch(){
   if (watchId != null || !navigator.geolocation) return;
   watchId = navigator.geolocation.watchPosition(p => {
     const c = p.coords; me = {at:[c.longitude, c.latitude], acc:c.accuracy, dir:c.speed > 1 && Number.isFinite(c.heading) ? c.heading : me?.dir ?? null};
-    if (!dot) dot = new maplibregl.Marker({element:el('div', 'me'), rotationAlignment:'map'}).setLngLat(me.at).addTo(map);
-    dot.setLngLat(me.at); if (me.dir != null) { dot.getElement().classList.add('dir'); dot.setRotation(me.dir); }
+    if (mapOk && !dot) dot = new maplibregl.Marker({element:el('div', 'me'), rotationAlignment:'map'}).setLngLat(me.at).addTo(map);
+    if (dot) dot.setLngLat(me.at); if (dot && me.dir != null) { dot.getElement().classList.add('dir'); dot.setRotation(me.dir); }
     if (riding) progress(); if (following) centre();
   }, e => { if (e.code === 1) { navigator.geolocation.clearWatch(watchId); watchId = null; follow(false); geoError(e); } else if (riding) $('next').textContent = 'Väntar på GPS-signal…'; }, {enableHighAccuracy:true, maximumAge:1000, timeout:20000});
 }
