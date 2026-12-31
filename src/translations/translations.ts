@@ -37,10 +37,30 @@ animatedTitles: ['Developer', 'Designer', 'Design Technologist'],
       tools: 'Tools & Technologies',
       links: 'Links',
       jobs: {
+        svea: {
+          role: 'Frontend Developer',
+          company: 'Svea Bank',
+          period: '2026 - Present',
+          description: 'Part of the team starting up Orbit, the design system at Svea. Building components in React with React Aria and Vanilla Extract.',
+          myRole: 'I work as a frontend developer in a team of developers and designers. My focus areas are accessibility and AI integration, so that both developers and AI tools use the components correctly.',
+          achievements: [
+            'Build components in React with React Aria and Vanilla Extract',
+            'Work with design tokens and component APIs',
+            'Created context files that tell AI tools how to use the design system',
+            'Write documentation in Storybook'
+          ],
+          process: [
+            'Define component APIs and naming',
+            'Build components in code',
+            'Document usage guidelines',
+            'Release versions with Changesets'
+          ],
+          tools: ['React', 'TypeScript', 'React Aria', 'Vanilla Extract', 'Storybook', 'Figma', 'GitHub Copilot']
+        },
         scania: {
           role: 'Design Technologist',
           company: 'Scania Group',
-          period: '2022 - Present',
+          period: '2022 - 2026',
           description: 'Led the Tegel Design System development with StencilJS and TypeScript. Created reusable web components used across 50+ applications globally.',
           myRole: 'As Design Technologist, I bridged the gap between design and development, building and maintaining the Tegel Design System. I worked cross-functionally with designers, developers, and stakeholders to create a cohesive component library.',
           achievements: [
@@ -95,12 +115,12 @@ animatedTitles: ['Developer', 'Designer', 'Design Technologist'],
           role: 'UX Designer',
           company: 'FRISQ',
           period: '2020',
-          description: 'Designed healthcare patient portal experiences. Conducted user research and improved patient engagement by 40% through intuitive interface design.',
+          description: 'Designed healthcare patient portal experiences. Conducted user research and improved user flows through iterative UX and UI design.',
           myRole: 'UX/UI Designer',
           achievements: [
             'Designed patient portal interface',
             'Conducted user interviews with patients',
-            'Improved engagement through user-centered design'
+            'Improved flows and clarity through user-centered design'
           ],
           process: [
             'User research synthesis',
@@ -215,6 +235,7 @@ animatedTitles: ['Developer', 'Designer', 'Design Technologist'],
         'TypeScript',
         'UI Architecture',
         'AI-assisted Development',
+        'AI Integration in Design Systems',
         'Accessibility'
       ],
       processSkills: [
@@ -322,10 +343,30 @@ animatedTitles: ['Utvecklare', 'Designer', 'Designteknolog'],
       tools: 'Verktyg & Teknologier',
       links: 'Länkar',
       jobs: {
+  svea: {
+    role: 'Systemutvecklare',
+    company: 'Svea Bank',
+    period: '2026 - nuvarande',
+    description: 'Med i teamet som startar upp Orbit, designsystemet på Svea. Bygger komponenter i React med React Aria och Vanilla Extract.',
+    myRole: 'Jag jobbar som frontendutvecklare i ett team med utvecklare och designers. Mina fokusområden är accessibility och AI-integrering, så att både utvecklare och AI-verktyg använder komponenterna rätt.',
+    achievements: [
+      'Bygger komponenter i React med React Aria och Vanilla Extract',
+      'Jobbar med design tokens och komponenternas API:er',
+      'Har tagit fram kontextfiler så att AI-verktyg vet hur designsystemet ska användas',
+      'Skriver dokumentation i Storybook'
+    ],
+    process: [
+      'Bestämmer komponenternas API:er och namn',
+      'Bygger komponenterna i kod',
+      'Dokumenterar hur de ska användas',
+      'Släpper versioner med Changesets'
+    ],
+    tools: ['React', 'TypeScript', 'React Aria', 'Vanilla Extract', 'Storybook', 'Figma', 'GitHub Copilot']
+  },
   scania: {
     role: 'Designteknolog',
     company: 'Scania',
-    period: '2022 - nuvarande',
+    period: '2022 - 2026',
     description: 'Drev utveckling och förvaltning av Tegel designsystem i StencilJS och TypeScript. Skapade återanvändbara webbkomponenter som användes i över 50 applikationer inom koncernen.',
     myRole: 'Som designteknolog arbetade jag i skärningspunkten mellan design och utveckling och utvecklade och förvaltade Tegel designsystem. Jag samarbetade tvärfunktionellt med designers, utvecklare och intressenter för att bygga ett sammanhållet och skalbart komponentbibliotek.',
     achievements: [
@@ -500,6 +541,7 @@ animatedTitles: ['Utvecklare', 'Designer', 'Designteknolog'],
         'TypeScript',
         'UI-arkitektur',
         'AI-assisterad Utveckling',
+        'AI-integrering i Designsystem',
         'Tillgänglighet'
       ],
       processSkills: [
