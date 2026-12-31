@@ -100,6 +100,7 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--cykel)}
 #sort span{display:grid;place-items:center;min-height:44px;padding:0 8px;border-radius:11px;font-size:15px;font-weight:600}
 #sort :checked+span{background:var(--text);color:var(--bg)}
 #sort :focus-visible+span{outline:3px solid var(--cykel);outline-offset:2px}
+#debug{font-size:12px;margin:0;white-space:pre-wrap}
 #share .big{font-weight:800;font-size:22px;margin:0}
 #share .bar{margin-top:8px;height:12px;border-radius:6px}
 #pinask{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 24px);display:flex;gap:8px;background:var(--bg);padding:8px;border-radius:18px;box-shadow:0 4px 18px #000a}
@@ -142,7 +143,7 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--cykel)}
     <div id="goalBox"><div class="goal"><label for="goal">Minst andel cykelväg</label><output id="goalOut" class="num" for="goal">80 %</output></div>
     <input id="goal" type="range" min="30" max="100" step="5" value="80"></div>
     <p id="status" role="status">Sök en adress eller håll fingret på kartan.</p>
-    <div id="routes"></div>
+    <div id="routes"></div><pre id="debug"></pre>
     <div id="cta" class="cta" hidden><button class="primary" id="start">Börja cykla</button><button class="second" id="save">Spara</button></div>
     <div class="deep" id="detail" hidden>
       <h2>Cykelväg på vald rutt</h2><div id="share"></div>
@@ -200,6 +201,13 @@ function decode(s){ // Valhalla: 6 decimaler
   let i = 0, lat = 0, lon = 0; const out = [];
   const next = () => { let r = 0, sh = 0, b; do { b = s.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32); return r & 1 ? ~(r >> 1) : r >> 1; };
   while (i < s.length) { lat += next(); lon += next(); out.push([lon/1e6, lat/1e6]); }
+  return out;
+}
+
+function encode(line){
+  let out = '', pla = 0, plo = 0;
+  const put = v => { v = v < 0 ? ~(v << 1) : v << 1; while (v >= 32) { out += String.fromCharCode((32 | (v & 31)) + 63); v >>= 5; } out += String.fromCharCode(v + 63); };
+  for (const [lo, la] of line) { const a = Math.round(la*1e6), o = Math.round(lo*1e6); put(a - pla); put(o - plo); pla = a; plo = o; }
   return out;
 }
 
@@ -324,33 +332,70 @@ async function analyse(trip){
   const shape = trip.legs[0].shape;
   const t = await valhalla('/trace_attributes', {encoded_polyline:shape, costing:'bicycle', shape_match:'walk_or_snap',
     filters:{action:'include', attributes:['edge.use','edge.length','edge.surface','edge.road_class','edge.cycle_lane','edge.names','edge.begin_shape_index','edge.end_shape_index','edge.unpaved','shape']}});
-  const line = decode(t.shape), cum = [0];
-  for (let i = 1; i < line.length; i++) cum.push(cum[i-1] + metres(line[i-1], line[i]));
-  const total = cum.at(-1), kinds = {}, surf = {}, runs = []; let unpaved = 0;
-  for (const e of t.edges) {
-    const a = e.begin_shape_index, b = e.end_shape_index, m = cum[b] - cum[a], kind = kindOf(e);
-    kinds[kind] = (kinds[kind] || 0) + m; surf[e.surface] = (surf[e.surface] || 0) + m;
-    if (e.unpaved) unpaved += m;
-    const last = runs.at(-1), name = e.names?.[0];
-    if (last && last.kind === kind) { last.b = b; if (name && !last.names.includes(name)) last.names.push(name); }
-    else runs.push({kind, a, b, names:name ? [name] : []});
+  const line = decode(t.shape), segs = [];
+  for (const e of t.edges) { const seg = {kind:kindOf(e), name:e.names?.[0], surface:e.surface}; for (let i = e.begin_shape_index; i < e.end_shape_index; i++) segs[i] = seg; }
+  for (let i = 0; i < line.length - 1; i++) segs[i] ||= segs[i-1] || {kind:'vag', surface:'paved'};
+  return build(line, segs, trip.summary.time);
+}
+function build(line, segs, time){ // segs[i] beskriver biten mellan punkt i och i+1
+  const cum = [0], kinds = {}, surf = {}, runs = [];
+  for (let i = 0; i < segs.length; i++) {
+    const m = metres(line[i], line[i+1]), {kind, name, surface} = segs[i]; cum.push(cum[i] + m);
+    kinds[kind] = (kinds[kind] || 0) + m; surf[surface] = (surf[surface] || 0) + m;
+    let r = runs.at(-1); if (!r || r.kind !== kind) runs.push(r = {kind, a:i, b:i, names:[]});
+    r.b = i + 1; if (name && !r.names.includes(name)) r.names.push(name);
   }
   for (const r of runs) { r.from = cum[r.a]; r.m = cum[r.b] - cum[r.a]; }
-  return {shape, line, cum, total, kinds, surf, unpaved, runs, time:trip.summary.time, pct:Math.round((kinds.cykel || 0)/total*100), cars:(kinds.vag || 0) + (kinds.falt || 0)};
+  const total = cum.at(-1);
+  return {line, segs, cum, total, kinds, surf, runs, time, pct:Math.round((kinds.cykel || 0)/total*100), cars:(kinds.vag || 0) + (kinds.falt || 0)};
+}
+/* Slår ihop alla kända rutter till ett nät och hittar den bästa kombinationen i det */
+function combine(known, weight){
+  const id = p => p[0].toFixed(5) + ',' + p[1].toFixed(5), net = new Map(), at = new Map();
+  for (const r of known) r.segs.forEach((seg, i) => {
+    const a = id(r.line[i]), b = id(r.line[i+1]); if (a === b) return;
+    at.set(a, at.get(a) || r.line[i]); at.set(b, at.get(b) || r.line[i+1]);
+    if (!net.has(a)) net.set(a, []);
+    const m = metres(r.line[i], r.line[i+1]); net.get(a).push({b, seg, cost:m*weight[seg.kind], t:m*r.time/r.total});
+  });
+  const start = id(known[0].line[0]), goal = id(known[0].line.at(-1)), best = new Map([[start, 0]]), prev = new Map(), done = new Set(), heap = [[0, start]];
+  const push = x => { let i = heap.push(x) - 1; while (i) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
+  const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { let c = 2*i + 1; if (c >= heap.length) break; if (c + 1 < heap.length && heap[c+1][0] < heap[c][0]) c++; if (heap[i][0] <= heap[c][0]) break; [heap[c], heap[i]] = [heap[i], heap[c]]; i = c; } } return top; };
+  while (heap.length) {
+    const [d, a] = pop(); if (done.has(a)) continue; done.add(a); if (a === goal) break;
+    for (const e of net.get(a) || []) { const c = d + e.cost; if (c < (best.get(e.b) ?? Infinity)) { best.set(e.b, c); prev.set(e.b, {a, e}); push([c, e.b]); } }
+  }
+  if (!prev.has(goal)) return null;
+  const line = [at.get(goal)], segs = []; let time = 0;
+  for (let n = goal; n !== start;) { const {a, e} = prev.get(n); segs.push(e.seg); time += e.t; line.push(at.get(a)); n = a; }
+  return build(line.reverse(), segs.reverse(), time);
 }
 
 /* ---------- Planering ---------- */
-let from = null, to = null, routes = [], chosen = null, picked = false, job = 0;
+let busy = false, from = null, to = null, routes = [], chosen = null, picked = false, job = 0;
 const bike = {bicycle_type:'Hybrid', use_roads:0, use_ferry:.1};
 const loc = p => ({lat:p.at[1], lon:p.at[0]});
 async function plan(){
   if (!from || !to) return;
+  busy = true; const mine = job + 1;
+  await findRoutes();
+  if (job === mine) { busy = false; if (chosen && !chosen.height) height(chosen); }
+}
+async function findRoutes(){
   const id = ++job; routes = []; chosen = null; picked = false; draw(); ends();
   $('detail').hidden = $('cta').hidden = true; $('sheet').classList.remove('low'); status('Söker rutter…');
   const ask = extra => valhalla('/route', {locations:[loc(from), loc(to)], costing:'bicycle', costing_options:{bicycle:bike}, directions_type:'none', ...extra});
+  const known = [];
+  const log = t => { if (new URLSearchParams(location.search).has('debug')) $('debug').textContent += t + '\n'; };
+  $('debug').textContent = '';
   const add = r => {
+    if (!known.includes(r)) known.push(r); log(`${r.pct} % ${Math.round(r.total)} m, bil ${Math.round(r.cars)}, lugn ${Math.round(r.kinds.lugn || 0)}`);
     if (routes.some(o => Math.abs(o.total - r.total) < 30 && o.pct === r.pct && Math.abs(o.cars - r.cars) < 20)) return;
-    routes.push(r); rank();
+    routes.push(r);
+    // Göm rutter som är sämre på allt än någon annan
+    const worse = (a, b) => a !== b && b.total <= a.total + 20 && b.pct >= a.pct && b.cars <= a.cars + 20;
+    routes = routes.filter(a => (picked && a === chosen) || !routes.some(b => worse(a, b)));
+    rank();
   };
   try {
     const res = await ask({alternates:2}); if (id !== job) return;
@@ -360,27 +405,35 @@ async function plan(){
       status('Jämför andel cykelväg…');
     }
     if (!routes.length) throw new Error('ingen analys');
-    // Nya försök som spärrar bilvägar, och sedan även lugna gator, i de bästa rutterna
-    const detour = async (base, kinds, min, text) => {
-      const block = base.runs.filter(r => kinds.includes(r.kind) && r.m > min && r.from > 150 && r.from + r.m < base.total - 150)
-        .sort((a, b) => b.m - a.m).slice(0, 15).flatMap(r => [.25, .5, .75].map(f => pointAt(base, r.from + r.m*f)));
-      if (!block.length) return;
-      status(text);
-      try { const res = await ask({exclude_locations:block.map(at => ({lat:at[1], lon:at[0]}))}); if (id !== job) return;
-        const r = await analyse(res.trip); if (id === job && r.total < base.total*1.8) add(r);
-      } catch {}
-    };
-    await detour([...routes].sort((a, b) => a.cars - b.cars)[0], ['vag', 'falt'], 40, 'Letar en väg runt bilvägarna…'); if (id !== job) return;
-    for (let n = 0; n < 2; n++) {
-      const best = [...routes].sort((a, b) => b.pct - a.pct || a.cars - b.cars)[0]; if (best.pct >= 97) break;
-      await detour(best, ['vag', 'falt', 'lugn'], 60, 'Letar en omväg med mer cykelväg…'); if (id !== job) return;
-      if ([...routes].sort((a, b) => b.pct - a.pct || a.cars - b.cars)[0] === best) break;
-    }
     // Kortaste vägen, som jämförelse
-    status('Kollar den kortaste vägen…');
-    try { const res3 = await ask({costing_options:{bicycle:{...bike, use_roads:.5, shortest:true}}}); if (id !== job) return;
-      const r = await analyse(res3.trip); if (id !== job) return; add(r);
-    } catch { if (id !== job) return; }
+    try { const r = await analyse((await ask({costing_options:{bicycle:{...bike, use_roads:.5, shortest:true}}})).trip); if (id !== job) return; add(r); }
+    catch { if (id !== job) return; }
+    // Spärra gatorna i den bästa rutten, fråga om en ny, kombinera allt vi vet. Upprepa.
+    const mix = () => { for (const w of [{cykel:1, bilfri:1.2, lugn:4, falt:7, vag:10, farja:20}, {cykel:1, bilfri:1.1, lugn:2, falt:3, vag:4, farja:20}]) { const r = combine(known, w); if (r) { r.mix = true; add(r); } } };
+    const top = () => [...routes].sort((a, b) => b.pct - a.pct || a.cars - b.cars)[0];
+    const limit = Math.min(...known.map(r => r.total))*1.7, blocked = []; let misses = 0;
+    mix();
+    for (let n = 0; n < 8 && top().pct < 97 && misses < 3; n++) {
+      status(`Letar mer cykelväg… (${n + 1})`);
+      const best = top(), before = best.pct, fresh = [];
+      for (const r of best.runs.filter(r => ['vag', 'falt', 'lugn'].includes(r.kind) && r.m > 40).sort((a, b) => b.m - a.m)) {
+        const k = Math.min(3, Math.ceil(r.m/250));
+        for (let i = 1; i <= k; i++) { const m = r.from + r.m*i/(k + 1), p = pointAt(best, m);
+          if (m > 150 && m < best.total - 150 && !blocked.some(q => metres(p, q) < 15)) fresh.push(p); }
+      }
+      blocked.unshift(...fresh.slice(0, 20)); blocked.length = Math.min(blocked.length, 48);
+      if (!blocked.length) break;
+      try {
+        const r = await analyse((await ask({exclude_locations:blocked.map(at => ({lat:at[1], lon:at[0]}))})).trip); if (id !== job) return;
+        if (r.total < limit) add(r); else { known.push(r); log(`för lång: ${r.pct} % ${Math.round(r.total)} m`); }
+        mix();
+      } catch (e) { if (id !== job) return; log(`stopp med ${blocked.length} spärrar: ${e.message}`);
+        if (e.code === 429) break;
+        const near = blocked.filter(p => metres(p, best.line[0]) > 700 && metres(p, best.line.at(-1)) > 700);
+        blocked.splice(0, blocked.length, ...(near.length < blocked.length ? near : blocked.filter((_, i) => i % 2)));
+      }
+      misses = top().pct > before ? 0 : misses + 1;
+    }
     summary();
   } catch (e) {
     if (id !== job) return;
@@ -418,7 +471,7 @@ function cards(){
 function select(r, fit){
   const isNew = chosen !== r; chosen = r; cards(); draw(); $('cta').hidden = $('detail').hidden = false; $('save').textContent = 'Spara'; detail(r);
   if (isNew || fit) frame(r.line);
-  if (!r.height) height(r);
+  if (!r.height && !busy) height(r);
 }
 function frame(line, zoom){
   if (!mapOk) return;
@@ -448,7 +501,7 @@ function detail(r){
 }
 async function height(r){
   r.height = 'wait'; elevation(r);
-  try { const h = await valhalla('/height', {range:true, encoded_polyline:r.shape, resample_distance:60}); r.height = h.range_height.filter(p => p[1] != null); if (r.height.length < 2) throw 0; }
+  try { const h = await valhalla('/height', {range:true, encoded_polyline:encode(r.line), resample_distance:60}); r.height = h.range_height.filter(p => p[1] != null); if (r.height.length < 2) throw 0; }
   catch { r.height = 'none'; }
   if (r === chosen) elevation(r);
 }
@@ -589,7 +642,7 @@ function listSaved(){
   const all = store.get('routes', []); $('savedBox').hidden = !all.length;
   $('saved').replaceChildren(...all.map((s, i) => {
     const d = el('div', 'saved'), b = el('button', '', `${s.from.name} till ${s.to.name}`); b.append(el('small', 'num', `${s.route.pct} % cykelväg, ${dist(s.route.total)}`));
-    b.onclick = () => { job++; from = s.from; to = s.to; $('from').value = from.name; $('to').value = to.name; routes = [s.route]; picked = true; ends(); select(s.route, true); status('Sparad rutt.'); $('body').scrollTop = 0; };
+    b.onclick = () => { job++; busy = false; from = s.from; to = s.to; $('from').value = from.name; $('to').value = to.name; routes = [s.route]; picked = true; ends(); select(s.route, true); status('Sparad rutt.'); $('body').scrollTop = 0; };
     const x = el('button', 'icon'); x.setAttribute('aria-label', `Ta bort ${s.from.name} till ${s.to.name}`); x.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>';
     x.onclick = () => { all.splice(i, 1); store.set('routes', all); listSaved(); };
     d.append(b, x); return d;
