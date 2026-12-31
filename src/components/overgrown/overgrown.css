@@ -254,70 +254,62 @@ html[data-theme="overgrown"] :is(.language-toggle, .theme-toggle):hover {
   45%, 60% { opacity: 1; }
 }
 
-/* Lantern ---------------------------------------------------------------- */
+/* Guitar ----------------------------------------------------------------- */
 
-.lantern {
+.guitar {
   overflow: visible;
 }
 
-.lantern-iron,
-.lantern-flower {
+.guitar-wood {
   fill: #12160f;
 }
 
-.lantern-glass {
-  fill: #f3d58a;
-  opacity: 0.55;
+.guitar-hole {
+  fill: #050704;
 }
 
-.lantern-broken {
-  fill: #cfc49a;
-}
-
-.lantern-flame {
-  fill: #fff3c4;
-  transform-origin: 330px 440px;
-  animation: flame 2.6s ease-in-out infinite alternate;
-}
-
-.lantern-light {
-  animation: lantern-light 5s ease-in-out infinite;
-}
-
-.lantern-flower ellipse {
-  fill: #f1ead6;
-  stroke: #12160f;
+.guitar-line {
+  fill: none;
+  stroke: #a9a27f;
   stroke-width: 2.5;
+  stroke-linejoin: round;
 }
 
-.lantern-flower-eye {
-  fill: #a84c28;
+.guitar-string {
+  fill: none;
+  stroke: #d9cfab;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.mushroom-stem {
+  fill: #cfc3a0;
   stroke: #12160f;
-  stroke-width: 2.5;
+  stroke-width: 3;
 }
 
-@keyframes flame {
-  0% { transform: scale(1, 1); }
-  40% { transform: scale(0.94, 1.1) rotate(2deg); }
-  100% { transform: scale(1.04, 0.95) rotate(-2deg); }
+.mushroom-cap {
+  fill: #a98556;
+  stroke: #12160f;
+  stroke-width: 3;
 }
 
-@keyframes lantern-light {
-  0%, 46%, 54%, 100% { opacity: 0.9; }
-  50% { opacity: 0.55; }
-  52% { opacity: 0.8; }
+.mushroom-lines {
+  fill: none;
+  stroke: #12160f;
+  stroke-width: 2;
 }
 
-.lantern-logo {
+.guitar-logo {
   width: 40px;
   height: 58px;
 }
 
-.lantern-logo .lantern-iron {
+.guitar-logo .guitar-wood {
   fill: var(--cream);
 }
 
-.lantern-hero {
+.guitar-hero {
   position: absolute;
   right: clamp(-2rem, 7vw, 12rem);
   bottom: 7vh;
@@ -331,8 +323,8 @@ html[data-theme="overgrown"] .hero {
   background:
     linear-gradient(90deg, rgba(27, 34, 26, 0.92) 22%, rgba(27, 34, 26, 0.72) 42%, transparent 62%),
     url('../../assets/ruins.webp') 70% calc(100% + 13vh) / auto 84vh repeat-x,
-    radial-gradient(circle at 74% 52%, #fff2c9, transparent 46vh),
-    linear-gradient(#77857a, #b9b592 45%, #e3cf9f 75%);
+    radial-gradient(circle at 74% 52%, #e9e0bd, transparent 50vh),
+    linear-gradient(#5f6c68, #98a08d 45%, #cdbf9a 75%);
   animation: mist-in 1s ease-out both;
 }
 
@@ -340,7 +332,7 @@ html[data-theme="overgrown"] .hero {
   from { opacity: 0; }
 }
 
-/* Lets the lantern be placed in relation to the whole hero */
+/* Lets the guitar be placed in relation to the whole hero */
 html[data-theme="overgrown"] :is(.hero-content, .hero-visual) {
   position: static;
 }
@@ -518,7 +510,7 @@ html[data-theme="overgrown"] .footer-text {
 /* Small screens ---------------------------------------------------------- */
 
 @media (max-width: 968px) {
-  /* The text takes the height it needs and the lantern gets the rest */
+  /* The text takes the height it needs and the guitar gets the rest */
   html[data-theme="overgrown"] .hero {
     align-items: stretch;
     height: 100svh;
@@ -541,7 +533,7 @@ html[data-theme="overgrown"] .footer-text {
     margin: 0;
   }
 
-  /* The ruins follow the lantern, and the text stands on the dark ground below */
+  /* The ruins follow the guitar, and the text stands on the dark ground below */
   html[data-theme="overgrown"] .hero-visual::before {
     content: '';
     position: absolute;
@@ -549,11 +541,11 @@ html[data-theme="overgrown"] .footer-text {
     background:
       linear-gradient(transparent 88%, var(--moss-dark)),
       url('../../assets/ruins.webp') 46% 100% / auto 74% repeat-x,
-      radial-gradient(circle at 50% 50%, #fff2c9, transparent 60%),
-      linear-gradient(#77857a, #b9b592 45%, #e3cf9f 75%);
+      radial-gradient(circle at 50% 50%, #e9e0bd, transparent 60%),
+      linear-gradient(#5f6c68, #98a08d 45%, #cdbf9a 75%);
   }
 
-  .lantern-hero {
+  .guitar-hero {
     position: relative;
     inset: 0;
     width: 100%;
@@ -584,7 +576,7 @@ html[data-theme="overgrown"] .footer-text {
   }
 }
 
-/* Phones held sideways have no room for the lantern */
+/* Phones held sideways have no room for the guitar */
 @media (max-width: 968px) and (max-height: 540px) {
   html[data-theme="overgrown"] .hero {
     height: auto;
@@ -603,7 +595,7 @@ html[data-theme="overgrown"] .footer-text {
 }
 
 @media (max-width: 768px) {
-  .lantern-logo {
+  .guitar-logo {
     width: 32px;
     height: 48px;
   }

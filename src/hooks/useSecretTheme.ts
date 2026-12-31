@@ -9,7 +9,7 @@ export const SECRET_THEMES = {
     load: () => import('../components/sunset/SunsetTheme'),
   },
   overgrown: {
-    words: ['tlou', 'spores', 'firefly', 'lantern'],
+    words: ['tlou', 'spores', 'firefly', 'guitar'],
     link: '#overgrown',
     load: () => import('../components/overgrown/OvergrownTheme'),
   },

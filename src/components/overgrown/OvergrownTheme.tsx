@@ -8,7 +8,7 @@ import IvyVine from './IvyVine'
 import './overgrown.css'
 
 const ICON =
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="21" fill="#1b221a"/><circle cx="50" cy="52" r="34" fill="#ffc65a" opacity=".35"/><path d="M47 10H53L55 20C66 25 74 30 80 36V42H20V36C26 30 34 25 45 20ZM26 46H74L64 80H36Z" fill="#f1ead6"/><path d="M50 52C56 60 58 64 58 68A8 8 0 0 1 42 68C42 64 44 60 50 52Z" fill="#b5562f"/><path d="M40 83H60V92H40Z" fill="#f1ead6"/></svg>'
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1040"><rect width="1040" height="1040" rx="220" fill="#1b221a"/><g transform="translate(190 10) rotate(16 330 560)" fill="#f1ead6"><path fill-rule="evenodd" d="M330 462C400 450 458 488 458 555C458 610 426 625 426 665C426 715 522 730 522 838C522 946 430 988 330 988C230 988 138 946 138 838C138 730 234 715 234 665C234 625 202 610 202 555C202 488 260 450 330 462ZM330 580A62 62 0 1 0 330 704A62 62 0 1 0 330 580Z"/><path d="M300 470L304 150L280 60H380L356 150L360 470Z"/></g></svg>'
 
 const random = randomFrom(5)
 const LEFT = [14, 52, 88, 128].map((x, i) => hangingVine(x, 0, [150, 86, 44, 26][i], 0.62, random))

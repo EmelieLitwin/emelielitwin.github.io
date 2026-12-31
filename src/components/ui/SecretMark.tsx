@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTheme } from '../../hooks/useTheme'
 import Fireflies from '../overgrown/Fireflies'
-import Lantern from '../overgrown/Lantern'
+import Guitar from '../overgrown/Guitar'
 import Palm from '../sunset/Palm'
 
 interface SecretMarkProps {
@@ -10,7 +10,7 @@ interface SecretMarkProps {
   children: ReactNode
 }
 
-/** Swaps the unicorn for the palm or the lantern in the hidden themes. */
+/** Swaps the unicorn for the palm or the guitar in the hidden themes. */
 export default function SecretMark({ size, children }: SecretMarkProps) {
   const { theme } = useTheme()
   const small = size === 'logo'
@@ -19,7 +19,7 @@ export default function SecretMark({ size, children }: SecretMarkProps) {
   if (theme === 'overgrown') {
     return (
       <>
-        <Lantern className={`lantern-${size}`} small={small} />
+        <Guitar className={`guitar-${size}`} small={small} />
         {!small && <Fireflies />}
       </>
     )
