@@ -2,24 +2,29 @@
    This file is only loaded when somebody finds it. */
 
 [data-theme="sunset"] {
-  --sunset-black: #0d0616;
-  --sunset-card: #1a0e29;
+  --sunset-blue: #3b63d6;
+  --sunset-purple: #9b55c6;
+  --sunset-pink: #f648ac;
+  --sunset-coral: #eb6a7c;
+  --sunset-orange: #e28f48;
+  --sunset-black: #000;
+  --sunset-card: #141216;
 
   --font-heading: 'Outfit Variable', sans-serif;
   --font-body: 'Outfit Variable', sans-serif;
 
-  --color-primary: #ff8fb8;
-  --color-secondary: #ffb27a;
-  --color-accent: #ff8fb8;
+  --color-primary: var(--sunset-pink);
+  --color-secondary: var(--sunset-orange);
+  --color-accent: var(--sunset-pink);
 
-  --color-primary-alpha-05: rgba(255, 143, 184, 0.05);
-  --color-primary-alpha-10: rgba(255, 143, 184, 0.1);
-  --color-primary-alpha-15: rgba(255, 143, 184, 0.15);
-  --color-primary-alpha-20: rgba(255, 143, 184, 0.2);
+  --color-primary-alpha-05: rgba(246, 72, 172, 0.05);
+  --color-primary-alpha-10: rgba(246, 72, 172, 0.1);
+  --color-primary-alpha-15: rgba(246, 72, 172, 0.15);
+  --color-primary-alpha-20: rgba(246, 72, 172, 0.2);
   --color-primary-alpha-30: transparent;
-  --color-primary-alpha-40: rgba(255, 143, 184, 0.4);
+  --color-primary-alpha-40: rgba(246, 72, 172, 0.4);
   --color-primary-alpha-50: transparent;
-  --color-primary-alpha-60: rgba(255, 143, 184, 0.6);
+  --color-primary-alpha-60: rgba(246, 72, 172, 0.6);
   --color-primary-alpha-80: transparent;
   --color-secondary-alpha-05: transparent;
   --color-secondary-alpha-10: transparent;
@@ -33,14 +38,14 @@
   --color-accent-alpha-20: transparent;
 
   --color-bg: var(--sunset-black);
-  --color-bg-elevated: rgba(13, 6, 22, 0.94);
+  --color-bg-elevated: rgba(0, 0, 0, 0.92);
   --color-bg-secondary: var(--sunset-black);
   --color-surface: var(--sunset-card);
-  --color-text: #fff8f3;
-  --color-text-muted: #cfc0d8;
-  --color-text-secondary: #cfc0d8;
+  --color-text: #fff;
+  --color-text-muted: #c9c4cf;
+  --color-text-secondary: #c9c4cf;
   --color-border: rgba(255, 255, 255, 0.12);
-  --gradient-primary: linear-gradient(100deg, #f0569a, #ff7f5c 60%, #ffb765);
+  --gradient-primary: linear-gradient(100deg, var(--sunset-pink), var(--sunset-coral) 55%, var(--sunset-orange));
 }
 
 [data-theme="sunset"] .hud,
@@ -61,14 +66,13 @@
 }
 
 .palm-frond {
-  transform-origin: 300px 214px;
   animation: palm-sway 5s ease-in-out infinite alternate;
 }
 
 .palm-logo {
-  width: 46px;
-  height: 52px;
-  fill: #ff8fb8;
+  width: 44px;
+  height: 60px;
+  fill: var(--sunset-pink);
 }
 
 .palm-logo .palm-frond {
@@ -77,9 +81,9 @@
 
 .palm-hero {
   position: absolute;
-  right: clamp(-6rem, 3vw, 9rem);
-  bottom: -2vh;
-  height: 91vh;
+  right: clamp(-4rem, 5vw, 10rem);
+  bottom: -7vh;
+  height: 98vh;
 }
 
 @keyframes palm-sway {
@@ -92,7 +96,7 @@
 [data-theme="sunset"] .hero {
   background:
     linear-gradient(transparent 84%, var(--sunset-black) 99%),
-    linear-gradient(112deg, #2a0f52 0%, #6a1b7a 26%, #cf2f80 54%, #ff705e 76%, #ffb765 100%);
+    linear-gradient(112deg, var(--sunset-blue) 0%, var(--sunset-purple) 52%, var(--sunset-pink) 70%, var(--sunset-coral) 84%, var(--sunset-orange) 100%);
   animation: sky-in 1s ease-out both;
 }
 
@@ -282,8 +286,8 @@
 }
 
 .sunset-star-on {
-  fill: #ffb765;
-  stroke: #ffb765;
+  fill: var(--sunset-orange);
+  stroke: var(--sunset-orange);
 }
 
 /* Small screens ---------------------------------------------------------- */
@@ -293,18 +297,20 @@
     align-items: flex-end;
     padding-bottom: 96px;
     background: linear-gradient(
-      #4a1670 0,
-      #b32a80 calc((100% - 370px) * 0.42),
-      #f2557a calc((100% - 370px) * 0.68),
-      #ff9a5f calc((100% - 370px) * 0.86),
+      var(--sunset-blue) 0,
+      var(--sunset-purple) calc((100% - 370px) * 0.32),
+      var(--sunset-pink) calc((100% - 370px) * 0.58),
+      var(--sunset-coral) calc((100% - 370px) * 0.74),
+      var(--sunset-orange) calc((100% - 370px) * 0.86),
       var(--sunset-black) calc(100% - 370px)
     );
   }
 
   .palm-hero {
     right: 50%;
-    bottom: 368px;
-    height: calc(100% - 368px - 80px);
+    /* Black on black, so the trunk can continue behind the text */
+    bottom: 250px;
+    height: calc(100% - 250px - 68px);
     transform: translateX(50%);
   }
 
@@ -328,8 +334,8 @@
 
 @media (max-width: 768px) {
   .palm-logo {
-    width: 38px;
-    height: 44px;
+    width: 34px;
+    height: 48px;
   }
 
   [data-theme="sunset"] .footer {

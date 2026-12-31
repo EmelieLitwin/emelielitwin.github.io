@@ -1,50 +1,118 @@
-type Point = [number, number]
+export const VIEW_BOX = '0 0 700 1040'
+export const CROWN = { x: 372, y: 350 }
 
-const CROWN: Point = [300, 215]
-
-/** Angle in degrees (0 = right, -90 = up), length, and how much the tip hangs down. */
+/** Start direction in degrees (0 = right, -90 = up), length, and how far the frond bends towards the ground. */
 const FRONDS: [number, number, number][] = [
-  [-168, 235, 150],
-  [-12, 235, 150],
-  [-146, 250, 95],
-  [-34, 250, 95],
-  [172, 175, 165],
-  [8, 175, 165],
-  [-118, 225, 55],
-  [-62, 225, 55],
-  [-90, 190, 20],
+  [-112, 296, -46],
+  [-90, 236, 40],
+  [-64, 338, 26],
+  [-41, 286, 74],
+  [-143, 300, -72],
+  [-165, 342, -76],
+  [-19, 350, 74],
+  [174, 296, -62],
+  [4, 318, 70],
+  [148, 238, -44],
+  [36, 272, 42],
 ]
 
+const RAD = Math.PI / 180
 const f = (n: number) => n.toFixed(1)
 
-/** One frond: a curved spine with leaflets that get shorter towards the tip. */
-function frondPath(angle: number, length: number, droop: number): string {
-  const rad = (angle * Math.PI) / 180
-  const [x0, y0] = CROWN
-  const end: Point = [x0 + Math.cos(rad) * length, y0 + Math.sin(rad) * length + droop]
-  const mid: Point = [x0 + Math.cos(rad) * length * 0.6, y0 + Math.sin(rad) * length * 0.6 - droop * 0.22]
-  const at = (t: number): Point => [
-    (1 - t) ** 2 * x0 + 2 * (1 - t) * t * mid[0] + t * t * end[0],
-    (1 - t) ** 2 * y0 + 2 * (1 - t) * t * mid[1] + t * t * end[1],
-  ]
-  let path = `M${f(x0)} ${f(y0)}Q${f(mid[0])} ${f(mid[1])} ${f(end[0])} ${f(end[1])}Q${f(mid[0])} ${f(mid[1] + 11)} ${f(x0)} ${f(y0 + 9)}Z`
-  const steps = 15
-  for (let i = 1; i < steps; i++) {
-    const t = i / steps
-    const [x, y] = at(t)
-    const [nx, ny] = at(Math.min(1, t + 0.05))
-    const dir = Math.atan2(ny - y, nx - x)
-    const size = 74 * Math.sin(Math.PI * (0.2 + t * 0.72))
+/** Deterministic, so the palm looks the same every time. */
+function seeded(seed: number) {
+  let state = seed
+  return () => {
+    state = (state * 16807) % 2147483647
+    return state / 2147483647
+  }
+}
+
+/**
+ * A frond is a bending spine with narrow leaflets. Gravity pulls the leaflets down,
+ * so level fronds hang like a curtain while upright ones stay feathery.
+ */
+function frondPath([angle, length, bend]: [number, number, number], leaflets: number, blade: number, seed: number): string {
+  const random = seeded(seed)
+  const step = length / leaflets
+  let { x, y } = CROWN
+  const spine = [{ x, y, a: angle }]
+  for (let i = 1; i <= leaflets; i++) {
+    const a = angle + bend * (i / leaflets) ** 1.35
+    x += Math.cos(a * RAD) * step
+    y += Math.sin(a * RAD) * step
+    spine.push({ x, y, a })
+  }
+
+  const edge = (side: number) =>
+    spine.map((p, i) => {
+      const half = side * (4.2 * (1 - i / leaflets) + 0.5)
+      return `${f(p.x - Math.sin(p.a * RAD) * half)} ${f(p.y + Math.cos(p.a * RAD) * half)}`
+    })
+  // Same winding direction as the leaflets, otherwise the overlaps turn into holes
+  let path = `M${edge(-1).join('L')}L${edge(1).reverse().join('L')}Z`
+
+  for (let i = 2; i <= leaflets; i++) {
+    const t = i / leaflets
+    const { x: px, y: py, a } = spine[i]
+    const ux = Math.cos(a * RAD)
+    const uy = Math.sin(a * RAD)
+    const level = Math.abs(ux)
+    const reach = 98 * Math.sin(Math.PI * Math.min(1, 0.14 + t * 0.8)) ** 0.8 + 10
+
     for (const side of [-1, 1]) {
-      const a = dir + side * 0.85
-      const tip: Point = [x + Math.cos(a) * size, y + Math.sin(a) * size + size * 0.28]
-      path += `M${f(x)} ${f(y)}Q${f(x + Math.cos(a) * size * 0.5 + 5)} ${f(y + Math.sin(a) * size * 0.4)} ${f(tip[0])} ${f(tip[1])}Q${f(x + Math.cos(a) * size * 0.4)} ${f(y + Math.sin(a) * size * 0.5 + 6)} ${f(nx)} ${f(ny)}Z`
+      const size = reach * (0.78 + random() * 0.34)
+      const spread = 0.86 - t * 0.42 + (random() - 0.5) * 0.16
+      const nx = -uy * side
+      const ny = ux * side
+      // Leaflets on the upper side of a level frond fold over and hang down
+      const fold = ny < 0 ? 1 - level * 0.78 : 1
+      let dx = ux * (0.62 + t * 0.5) + nx * spread * fold
+      let dy = uy * (0.62 + t * 0.5) + ny * spread * fold + level * 0.42
+      const norm = Math.hypot(dx, dy)
+      dx /= norm
+      dy /= norm
+      const sag = size * (0.2 + level * 0.2)
+      const mx = px + dx * size * 0.55
+      const my = py + dy * size * 0.55
+      const ex = px + dx * size * 0.94
+      const ey = py + dy * size * 0.94 + sag
+      const wx = -dy * blade
+      const wy = dx * blade
+      path += `M${f(px - wx)} ${f(py - wy)}Q${f(mx - wx)} ${f(my - wy)} ${f(ex)} ${f(ey)}Q${f(mx + wx)} ${f(my + wy)} ${f(px + wx)} ${f(py + wy)}Z`
     }
   }
   return path
 }
 
-export const FROND_PATHS = FRONDS.map((frond) => frondPath(...frond))
+/** A slim leaning trunk with slightly uneven edges from old leaf scars. */
+function trunkPath(widen: number): string {
+  const random = seeded(11)
+  const left: string[] = []
+  const right: string[] = []
+  const steps = 26
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps
+    const center = CROWN.x + 4 - 92 * t ** 1.5
+    const y = CROWN.y - 14 + t * 706
+    const half = (8 + 7.5 * t + (t > 0.9 ? (t - 0.9) * 50 : 0)) * widen
+    left.push(`${f(center - half - random() * 2)} ${f(y)}`)
+    right.push(`${f(center + half + random() * 2)} ${f(y)}`)
+  }
+  return `M${left.join('L')}L${right.reverse().join('L')}Z`
+}
 
-/** A slim trunk that leans slightly. */
-export const TRUNK_PATH = 'M340 704C356 545 334 362 291 214L309 212C354 350 381 545 376 704Z'
+function buildPalm(leaflets: number, blade: number, widen: number) {
+  return {
+    trunk: trunkPath(widen),
+    fronds: FRONDS.map((frond, i) => frondPath(frond, leaflets, blade, 101 + i * 37)),
+  }
+}
+
+type PalmShape = ReturnType<typeof buildPalm>
+const cache: { large?: PalmShape; small?: PalmShape } = {}
+
+/** Built on first use. The small one has fewer and thicker leaflets, for the logo and the browser tab. */
+export function getPalm(size: 'large' | 'small'): PalmShape {
+  return (cache[size] ??= size === 'large' ? buildPalm(40, 2.5, 1) : buildPalm(13, 6.5, 1.9))
+}

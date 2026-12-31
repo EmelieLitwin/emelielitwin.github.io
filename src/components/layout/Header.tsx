@@ -78,7 +78,7 @@ export default function Header() {
         
         {/* Desktop logo - hidden on mobile */}
         <a href="#hero" className="logo logo-desktop" aria-label={`Emelie Litwin, ${t.nav.home}`} onClick={closeMobileMenu}>
-          {theme === 'sunset' ? <Palm className="palm-logo" /> : (
+          {theme === 'sunset' ? <Palm className="palm-logo" small /> : (
           <svg 
             className="logo-svg" 
             width="60" 
@@ -135,7 +135,7 @@ export default function Header() {
           
           {/* Mobile unicorn - only visible on mobile */}
           <a href="#hero" className="mobile-unicorn" aria-label={t.a11y.backToTop} onClick={closeMobileMenu}>
-            {theme === 'sunset' ? <Palm className="palm-logo" /> : (
+            {theme === 'sunset' ? <Palm className="palm-logo" small /> : (
             <svg 
               className="mobile-unicorn-svg" 
               viewBox="0 0 1000 1000" 

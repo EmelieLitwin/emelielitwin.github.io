@@ -1,15 +1,25 @@
-import { FROND_PATHS, TRUNK_PATH } from './palmShape'
+import { CROWN, getPalm, VIEW_BOX } from './palmShape'
+
+interface PalmProps {
+  className: string
+  small?: boolean
+}
 
 /** The palm silhouette that replaces the unicorn in the hidden sunset theme. */
-export default function Palm({ className }: { className: string }) {
+export default function Palm({ className, small = false }: PalmProps) {
+  const { trunk, fronds } = getPalm(small ? 'small' : 'large')
+
   return (
-    <svg className={`palm ${className}`} viewBox="0 0 600 700" aria-hidden="true" focusable="false">
-      <path d={TRUNK_PATH} />
-      {FROND_PATHS.map((d, i) => (
-        <path key={i} className="palm-frond" style={{ animationDelay: `${i * -0.7}s` }} d={d} />
+    <svg className={`palm ${className}`} viewBox={VIEW_BOX} aria-hidden="true" focusable="false">
+      <path d={trunk} />
+      {fronds.map((d, i) => (
+        <path
+          key={i}
+          className="palm-frond"
+          style={{ transformOrigin: `${CROWN.x}px ${CROWN.y}px`, animationDelay: `${i * -0.9}s` }}
+          d={d}
+        />
       ))}
-      <circle cx="293" cy="224" r="10" />
-      <circle cx="309" cy="226" r="10" />
     </svg>
   )
 }
