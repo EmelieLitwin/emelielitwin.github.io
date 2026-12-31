@@ -326,15 +326,15 @@ html[data-theme="sunset"] .modal-close {
 
 /* Corner details --------------------------------------------------------- */
 
-/* Only where the margins are wide enough, so they never cover any content */
+/* Only on desktop, since they would cover the content on small screens */
 .sunset-hud {
   display: none;
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 969px) {
   .sunset-hud {
     position: fixed;
-    inset: auto 20px 20px;
+    inset: auto 10px 12px;
     z-index: 900;
     display: flex;
     align-items: flex-end;
@@ -344,8 +344,8 @@ html[data-theme="sunset"] .modal-close {
 }
 
 .sunset-map {
-  width: 88px;
-  height: 88px;
+  width: 52px;
+  height: 52px;
   background: rgba(255, 255, 255, 0.45);
   border: 2px solid #000;
   border-radius: 50%;
@@ -369,8 +369,8 @@ html[data-theme="sunset"] .modal-close {
 }
 
 .sunset-star {
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
   fill: transparent;
   stroke: #000;
   stroke-width: 1.5;
@@ -380,6 +380,30 @@ html[data-theme="sunset"] .modal-close {
 
 .sunset-star-on {
   fill: #000;
+}
+
+/* Narrow desktops: move the content in a little, so the map never covers it */
+@media (min-width: 969px) and (max-width: 1365px) {
+  html[data-theme="sunset"] :is(.projects, .skills, .education, .about, .contact) {
+    padding-inline: 72px;
+  }
+}
+
+/* Wide margins leave room for a larger map */
+@media (min-width: 1440px) {
+  .sunset-hud {
+    inset: auto 20px 20px;
+  }
+
+  .sunset-map {
+    width: 88px;
+    height: 88px;
+  }
+
+  .sunset-star {
+    width: 22px;
+    height: 22px;
+  }
 }
 
 /* Small screens ---------------------------------------------------------- */
