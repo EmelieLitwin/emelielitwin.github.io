@@ -11,7 +11,7 @@ import './index.css'
 import App from './App.tsx'
 
 // For the curious who open the developer tools
-console.info('%c🌴 Psst. Type "gta".', 'font-size: 16px')
+console.info('%c🌴 Psst. Type "gta" or "spores".', 'font-size: 16px')
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -13,10 +13,12 @@
     "@fontsource-variable/inter": "^6.0.2",
     "@fontsource-variable/jetbrains-mono": "^6.0.2",
     "@fontsource-variable/orbitron": "^6.0.0",
+    "@fontsource-variable/oswald": "^6.0.2",
     "@fontsource-variable/outfit": "^6.0.1",
     "@fontsource-variable/roboto-mono": "^6.0.1",
     "@fontsource-variable/space-grotesk": "^6.0.2",
     "@fontsource/chakra-petch": "^6.0.2",
+    "@fontsource/special-elite": "^6.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

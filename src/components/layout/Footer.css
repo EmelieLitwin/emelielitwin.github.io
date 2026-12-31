@@ -18,6 +18,13 @@
   opacity: 0.6;
 }
 
+/* Something happens when you press and hold it, so no text selection */
+.footer-sparkles {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
 @media (max-width: 768px) {
   .footer {
     padding: 1.5rem 1rem;

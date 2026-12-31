@@ -3,6 +3,9 @@ export const translations = {
     sunset: {
       unlocked: 'Hidden sunset theme on. Use the theme button to leave.'
     },
+    overgrown: {
+      unlocked: 'Hidden overgrown theme on. Use the theme button to leave.'
+    },
 
     a11y: {
       skip: 'Skip to main content',
@@ -328,6 +331,9 @@ animatedTitles: ['Developer', 'Designer', 'Design Technologist'],
   sv: {
     sunset: {
       unlocked: 'Dolt solnedgångstema på. Använd temaknappen för att lämna det.'
+    },
+    overgrown: {
+      unlocked: 'Dolt övervuxet tema på. Använd temaknappen för att lämna det.'
     },
 
     a11y: {

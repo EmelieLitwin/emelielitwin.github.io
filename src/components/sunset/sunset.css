@@ -13,6 +13,9 @@ html[data-theme="sunset"] {
   --sunset-glass: rgba(255, 255, 255, 0.4);
   --sunset-paper: linear-gradient(160deg, #fbb5dd, #f7c3cb 50%, #f3d2b6);
 
+  --corner-line: #000;
+  --corner-map: rgba(255, 255, 255, 0.45);
+
   --font-heading: 'Outfit Variable', sans-serif;
   --font-body: 'Outfit Variable', sans-serif;
 
@@ -322,64 +325,6 @@ html[data-theme="sunset"] .modal-close {
   color: #fff;
   background: #000;
   border-color: #000;
-}
-
-/* Corner details --------------------------------------------------------- */
-
-/* Only where the margins are wide enough, so they never cover any content */
-.sunset-hud {
-  display: none;
-}
-
-@media (min-width: 1440px) {
-  .sunset-hud {
-    position: fixed;
-    inset: auto 20px 20px;
-    z-index: 900;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    pointer-events: none;
-  }
-}
-
-.sunset-map {
-  width: 88px;
-  height: 88px;
-  background: rgba(255, 255, 255, 0.45);
-  border: 2px solid #000;
-  border-radius: 50%;
-}
-
-.sunset-road {
-  fill: none;
-  stroke: rgba(0, 0, 0, 0.35);
-  stroke-width: 5;
-}
-
-.sunset-dot {
-  fill: #000;
-  transition: transform 0.6s ease;
-}
-
-.sunset-stars {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 6px;
-}
-
-.sunset-star {
-  width: 22px;
-  height: 22px;
-  fill: transparent;
-  stroke: #000;
-  stroke-width: 1.5;
-  stroke-linejoin: round;
-  transition: fill 0.4s ease;
-}
-
-.sunset-star-on {
-  fill: #000;
 }
 
 /* Small screens ---------------------------------------------------------- */

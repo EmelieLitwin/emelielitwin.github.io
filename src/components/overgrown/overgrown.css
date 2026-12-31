@@ -1,0 +1,610 @@
+/* Hidden overgrown theme: ruins in the mist, ivy, and notes on torn paper.
+   This file is only loaded when somebody finds it.
+
+   The sections load their own CSS at any time, before or after this file. Selectors start
+   with "html" to be stronger than theirs, so the order does not matter. */
+
+html[data-theme="overgrown"] {
+  --moss-dark: #1b221a;
+  --moss: #2f3b28;
+  --cream: #f1ead6;
+  --straw: #e0c98f;
+  --paper: #ddd0ab;
+  --ink: #231f17;
+  --rust: #a84c28;
+  --rust-dark: #7a3216;
+
+  --corner-line: var(--straw);
+  --corner-map: rgba(20, 26, 19, 0.85);
+  --corner-stars: rgba(20, 26, 19, 0.85);
+
+  --font-heading: 'Oswald Variable', sans-serif;
+  --font-body: 'Inter Variable', sans-serif;
+  --font-note: 'Special Elite', monospace;
+
+  --color-primary: var(--straw);
+  --color-secondary: var(--straw);
+  --color-accent: var(--straw);
+  --color-primary-alpha-05: transparent;
+  --color-primary-alpha-10: transparent;
+  --color-primary-alpha-15: transparent;
+  --color-primary-alpha-20: transparent;
+  --color-primary-alpha-30: transparent;
+  --color-primary-alpha-40: transparent;
+  --color-primary-alpha-50: transparent;
+  --color-primary-alpha-60: transparent;
+  --color-primary-alpha-80: transparent;
+  --color-secondary-alpha-05: transparent;
+  --color-secondary-alpha-10: transparent;
+  --color-secondary-alpha-15: transparent;
+  --color-secondary-alpha-20: transparent;
+  --color-secondary-alpha-40: transparent;
+  --color-secondary-alpha-80: transparent;
+  --color-accent-alpha-05: transparent;
+  --color-accent-alpha-10: transparent;
+  --color-accent-alpha-15: transparent;
+  --color-accent-alpha-20: transparent;
+
+  --color-bg: var(--moss-dark);
+  --color-bg-elevated: var(--moss-dark);
+  --color-bg-secondary: transparent;
+  --color-surface: var(--paper);
+  --color-text: var(--cream);
+  --color-text-muted: var(--cream);
+  --color-text-secondary: var(--cream);
+  --color-text-tertiary: var(--cream);
+  --color-border: rgba(241, 234, 214, 0.35);
+  --gradient-primary: linear-gradient(var(--straw), var(--straw));
+}
+
+/* Flat, like cut paper. The glows of the dark theme do not belong here */
+html[data-theme="overgrown"] :is(body, body *),
+html[data-theme="overgrown"] body *::before,
+html[data-theme="overgrown"] body *::after {
+  text-shadow: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+html[data-theme="overgrown"] body {
+  background: linear-gradient(var(--moss-dark) 100lvh, #38462f 45%, #26301f 75%, var(--moss-dark));
+}
+
+html[data-theme="overgrown"] :is(.hero, .projects, .skills, .education, .about, .contact, .footer) {
+  background: transparent;
+}
+
+html[data-theme="overgrown"] .hud,
+html[data-theme="overgrown"] .unicorn-glow,
+html[data-theme="overgrown"] .about-image-glow,
+html[data-theme="overgrown"] .wave-icon,
+html[data-theme="overgrown"] .typing-cursor,
+html[data-theme="overgrown"] .card-shine,
+html[data-theme="overgrown"] .scroll-progress-bar::after,
+html[data-theme="overgrown"] :is(.hero, .education, .contact, .skill-category, .education-card, .courses-section)::before,
+html[data-theme="overgrown"] :is(.hero, .education)::after {
+  display: none;
+}
+
+/* Header and menu -------------------------------------------------------- */
+
+html[data-theme="overgrown"] .header {
+  background: var(--moss-dark);
+  backdrop-filter: none;
+  border-bottom: 0;
+}
+
+html[data-theme="overgrown"] :is(.nav-links a, .mobile-menu-links a) {
+  font-family: var(--font-heading);
+}
+
+html[data-theme="overgrown"] .mobile-menu {
+  background: var(--moss);
+}
+
+html[data-theme="overgrown"] .scroll-progress-bar {
+  background: var(--straw);
+}
+
+html[data-theme="overgrown"] :is(.language-toggle, .theme-toggle) {
+  color: var(--cream);
+  background: transparent;
+  border-color: var(--cream);
+}
+
+html[data-theme="overgrown"] :is(.language-toggle, .theme-toggle):hover {
+  color: var(--ink);
+  background: var(--cream);
+}
+
+/* Ivy -------------------------------------------------------------------- */
+
+.ivy-stem {
+  fill: none;
+  stroke: #262e1f;
+  stroke-width: 3.5;
+}
+
+.ivy-leaf {
+  fill: #3c4d33;
+  stroke: #1c2417;
+  stroke-width: 1.2;
+}
+
+.ivy-tone-1 { fill: #4c5f3c; }
+.ivy-tone-2 { fill: #5f7547; }
+.ivy-tone-3 { fill: #738a55; }
+
+.ivy-veins {
+  fill: none;
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.ivy-sway {
+  animation: ivy-sway 7s ease-in-out infinite alternate;
+}
+
+@keyframes ivy-sway {
+  from { transform: rotate(-1.6deg); }
+  to { transform: rotate(1.8deg); }
+}
+
+.overgrown-scene {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  height: 100svh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.corner-ivy {
+  position: absolute;
+  top: 66px;
+  width: 240px;
+}
+
+/* The text starts close to the edge on most screens */
+.corner-ivy-left {
+  left: 0;
+  width: 130px;
+}
+
+@media (min-width: 1440px) {
+  .corner-ivy-left {
+    width: 240px;
+  }
+}
+
+.corner-ivy-right { right: 0; }
+
+/* Fireflies -------------------------------------------------------------- */
+
+.fireflies {
+  position: absolute;
+  inset: 80px 0 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.firefly {
+  animation: firefly-drift 12s ease-in-out infinite alternate;
+}
+
+.firefly-glow {
+  position: absolute;
+  inset: -120%;
+  background: radial-gradient(circle, #fff6c4 0 9%, rgba(255, 214, 92, 0.75) 16%, rgba(255, 198, 90, 0.22) 38%, transparent 68%);
+  border-radius: 50%;
+  animation: firefly-glow 3.2s ease-in-out infinite;
+}
+
+/* Around the tail of the ones that are close */
+.firefly-near .firefly-glow {
+  inset: -45% -10% -35% -70%;
+}
+
+.firefly-body {
+  position: absolute;
+  inset: 0;
+  fill: #14180f;
+}
+
+.firefly-body svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.firefly-wing {
+  fill: rgba(241, 234, 214, 0.6);
+  stroke: #14180f;
+  stroke-width: 1.4;
+}
+
+.firefly-tail {
+  fill: #ffe07a;
+  stroke: #14180f;
+  stroke-width: 1.6;
+}
+
+.firefly-shield {
+  fill: #a84c28;
+  stroke: #14180f;
+  stroke-width: 1.4;
+}
+
+.firefly-lines {
+  fill: none;
+  stroke: #14180f;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+@keyframes firefly-drift {
+  0% { transform: translate(0, 0); }
+  30% { transform: translate(26px, -22px); }
+  65% { transform: translate(-14px, -38px); }
+  100% { transform: translate(18px, 12px); }
+}
+
+@keyframes firefly-glow {
+  0%, 100% { opacity: 0.25; }
+  45%, 60% { opacity: 1; }
+}
+
+/* Lantern ---------------------------------------------------------------- */
+
+.lantern {
+  overflow: visible;
+}
+
+.lantern-iron,
+.lantern-flower {
+  fill: #12160f;
+}
+
+.lantern-glass {
+  fill: #f3d58a;
+  opacity: 0.55;
+}
+
+.lantern-broken {
+  fill: #cfc49a;
+}
+
+.lantern-flame {
+  fill: #fff3c4;
+  transform-origin: 330px 440px;
+  animation: flame 2.6s ease-in-out infinite alternate;
+}
+
+.lantern-light {
+  animation: lantern-light 5s ease-in-out infinite;
+}
+
+.lantern-flower ellipse {
+  fill: #f1ead6;
+  stroke: #12160f;
+  stroke-width: 2.5;
+}
+
+.lantern-flower-eye {
+  fill: #a84c28;
+  stroke: #12160f;
+  stroke-width: 2.5;
+}
+
+@keyframes flame {
+  0% { transform: scale(1, 1); }
+  40% { transform: scale(0.94, 1.1) rotate(2deg); }
+  100% { transform: scale(1.04, 0.95) rotate(-2deg); }
+}
+
+@keyframes lantern-light {
+  0%, 46%, 54%, 100% { opacity: 0.9; }
+  50% { opacity: 0.55; }
+  52% { opacity: 0.8; }
+}
+
+.lantern-logo {
+  width: 40px;
+  height: 58px;
+}
+
+.lantern-logo .lantern-iron {
+  fill: var(--cream);
+}
+
+.lantern-hero {
+  position: absolute;
+  right: clamp(-2rem, 7vw, 12rem);
+  bottom: 7vh;
+  height: min(80vh, 58vw);
+}
+
+/* Hero ------------------------------------------------------------------- */
+
+/* The ground in the picture starts at 65 % of its height */
+html[data-theme="overgrown"] .hero {
+  background:
+    linear-gradient(90deg, rgba(27, 34, 26, 0.92) 22%, rgba(27, 34, 26, 0.72) 42%, transparent 62%),
+    url('../../assets/ruins.webp') 70% calc(100% + 13vh) / auto 84vh repeat-x,
+    radial-gradient(circle at 74% 52%, #fff2c9, transparent 46vh),
+    linear-gradient(#77857a, #b9b592 45%, #e3cf9f 75%);
+  animation: mist-in 1s ease-out both;
+}
+
+@keyframes mist-in {
+  from { opacity: 0; }
+}
+
+/* Lets the lantern be placed in relation to the whole hero */
+html[data-theme="overgrown"] :is(.hero-content, .hero-visual) {
+  position: static;
+}
+
+html[data-theme="overgrown"] .hero-text {
+  position: relative;
+  z-index: 4;
+}
+
+html[data-theme="overgrown"] .hero-visual {
+  touch-action: manipulation;
+}
+
+html[data-theme="overgrown"] .hero-greeting {
+  color: var(--straw);
+  font-family: var(--font-note);
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+html[data-theme="overgrown"] .hero-title {
+  font-size: clamp(2.5rem, 5.6vw, 5.25rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[data-theme="overgrown"] :is(.hero-title, .typing-text, .hero-description strong, .section-title, .about-heading) {
+  background: none;
+  color: var(--cream);
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+
+html[data-theme="overgrown"] .hero-subtitle {
+  font-size: 1.35rem;
+}
+
+html[data-theme="overgrown"] :is(.btn-primary, .btn-secondary) {
+  color: #fff;
+  background: transparent;
+  border: 2px solid var(--cream);
+  border-radius: 2px;
+  font-family: var(--font-heading);
+  font-weight: 500;
+}
+
+html[data-theme="overgrown"] .btn-primary {
+  background: var(--rust);
+  border-color: var(--rust);
+}
+
+html[data-theme="overgrown"] :is(.btn-primary, .btn-secondary):hover {
+  color: var(--ink);
+  background: var(--cream);
+  border-color: var(--cream);
+}
+
+/* Sections --------------------------------------------------------------- */
+
+html[data-theme="overgrown"] :is(.section-title, .about-heading) {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html[data-theme="overgrown"] .section-intro {
+  color: var(--straw);
+  font-family: var(--font-note);
+}
+
+/* Torn paper. The colors are set here, so everything on the paper gets dark ink */
+html[data-theme="overgrown"] :is(.timeline-content, .skill-category, .education-card, .courses-section, .contact-link, .modal-content) {
+  --color-primary: var(--rust-dark);
+  --color-secondary: var(--rust-dark);
+  --color-accent: var(--rust-dark);
+  --color-text: var(--ink);
+  --color-text-muted: var(--ink);
+  --color-text-secondary: var(--ink);
+  --color-text-tertiary: var(--ink);
+  --color-border: rgba(35, 31, 23, 0.4);
+  --color-surface: transparent;
+  color: var(--ink);
+  background: var(--paper);
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 0;
+}
+
+html[data-theme="overgrown"] :is(.timeline-content, .skill-category, .education-card, .courses-section, .contact-link) {
+  clip-path: polygon(0 5px, 9% 0, 22% 6px, 41% 1px, 63% 5px, 82% 0, 100% 6px, calc(100% - 4px) 34%, 100% 66%, calc(100% - 3px) calc(100% - 5px), 80% 100%, 58% calc(100% - 6px), 37% 100%, 18% calc(100% - 5px), 1% 100%, 0 60%, 4px 30%);
+}
+
+html[data-theme="overgrown"] .timeline-item:nth-child(odd) .timeline-content { rotate: -0.5deg; }
+html[data-theme="overgrown"] .timeline-item:nth-child(even) .timeline-content { rotate: 0.4deg; }
+
+html[data-theme="overgrown"] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
+  background: #e9dfc0;
+}
+
+/* Inside the paper, since the torn edge would cut it off */
+html[data-theme="overgrown"] :is(.timeline-content, .skill-category, .education-card, .contact-link):focus-visible {
+  outline: 3px solid var(--rust-dark);
+  outline-offset: -12px;
+}
+
+html[data-theme="overgrown"] :is(.timeline-marker, .edu-icon, .contact-icon, .category-title, .courses-title) {
+  animation: none;
+}
+
+html[data-theme="overgrown"] :is(.timeline-company, .edu-school, .modal-company, .link-label) {
+  color: var(--rust-dark) !important;
+  font-family: var(--font-note);
+  font-weight: 400;
+  opacity: 1;
+}
+
+html[data-theme="overgrown"] :is(.view-more, .category-title, .edu-icon, .contact-icon, .link-value) {
+  color: var(--ink) !important;
+  opacity: 1;
+}
+
+html[data-theme="overgrown"] .timeline-marker {
+  background: var(--moss-dark);
+  border-color: var(--straw);
+}
+
+html[data-theme="overgrown"] .timeline-icon {
+  color: var(--straw);
+}
+
+html[data-theme="overgrown"] .course-item {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+html[data-theme="overgrown"] :is(.skill-tag, .tool-tag) {
+  color: var(--ink);
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+}
+
+html[data-theme="overgrown"] .skill-tag:hover {
+  color: var(--cream);
+  background: var(--ink);
+}
+
+html[data-theme="overgrown"] .about-image {
+  background: none;
+  border-color: var(--cream);
+}
+
+html[data-theme="overgrown"] .modal-overlay {
+  background: rgba(20, 26, 19, 0.88);
+  backdrop-filter: none;
+}
+
+html[data-theme="overgrown"] .modal-header h2 {
+  background: none;
+  color: var(--ink);
+  -webkit-text-fill-color: currentColor;
+}
+
+html[data-theme="overgrown"] .modal-close {
+  color: var(--cream);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+html[data-theme="overgrown"] .footer-text {
+  opacity: 1;
+}
+
+/* Small screens ---------------------------------------------------------- */
+
+@media (max-width: 968px) {
+  /* The text takes the height it needs and the lantern gets the rest */
+  html[data-theme="overgrown"] .hero {
+    align-items: stretch;
+    height: 100svh;
+    min-height: 0;
+    padding-top: 84px;
+    padding-bottom: 40px;
+    background: var(--moss-dark);
+  }
+
+  html[data-theme="overgrown"] .hero-content {
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 1.25rem;
+    height: 100%;
+  }
+
+  html[data-theme="overgrown"] .hero-visual {
+    position: relative;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+  }
+
+  /* The ruins follow the lantern, and the text stands on the dark ground below */
+  html[data-theme="overgrown"] .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: -90px calc(50% - 50vw) -1.25rem;
+    background:
+      linear-gradient(transparent 88%, var(--moss-dark)),
+      url('../../assets/ruins.webp') 46% 100% / auto 74% repeat-x,
+      radial-gradient(circle at 50% 50%, #fff2c9, transparent 60%),
+      linear-gradient(#77857a, #b9b592 45%, #e3cf9f 75%);
+  }
+
+  .lantern-hero {
+    position: relative;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .corner-ivy {
+    top: 58px;
+    width: 130px;
+  }
+
+  .fireflies {
+    inset: 0 calc(50% - 50vw);
+  }
+
+  html[data-theme="overgrown"] .hero-greeting {
+    margin-bottom: 0.25rem !important;
+    font-size: 1.15rem;
+  }
+
+  html[data-theme="overgrown"] .hero-title {
+    margin-bottom: 0.25rem;
+  }
+
+  html[data-theme="overgrown"] .hero-subtitle {
+    margin-bottom: 1.5rem !important;
+    font-size: 1.1rem;
+  }
+}
+
+/* Phones held sideways have no room for the lantern */
+@media (max-width: 968px) and (max-height: 540px) {
+  html[data-theme="overgrown"] .hero {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  html[data-theme="overgrown"] .hero-content {
+    display: block;
+    align-self: center;
+    height: auto;
+  }
+
+  html[data-theme="overgrown"] .hero-visual {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .lantern-logo {
+    width: 32px;
+    height: 48px;
+  }
+}

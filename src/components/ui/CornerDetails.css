@@ -1,0 +1,85 @@
+/* A map and six stars in the corners of the hidden themes. The colors come from the theme.
+   Only on desktop, since they would cover the content on small screens. */
+
+.corner-details {
+  display: none;
+}
+
+@media (min-width: 969px) {
+  .corner-details {
+    position: fixed;
+    inset: auto 10px 12px;
+    z-index: 900;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+}
+
+.corner-map {
+  width: 52px;
+  height: 52px;
+  background: var(--corner-map);
+  border: 2px solid var(--corner-line);
+  border-radius: 50%;
+}
+
+.corner-road {
+  fill: none;
+  stroke: var(--corner-line);
+  stroke-width: 5;
+  opacity: 0.4;
+}
+
+.corner-dot {
+  fill: var(--corner-line);
+  transition: transform 0.6s ease;
+}
+
+.corner-stars {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+  padding: 6px 3px;
+  background: var(--corner-stars, transparent);
+  border-radius: 999px;
+}
+
+.corner-star {
+  width: 18px;
+  height: 18px;
+  fill: transparent;
+  stroke: var(--corner-line);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  transition: fill 0.4s ease;
+}
+
+.corner-star-on {
+  fill: var(--corner-line);
+}
+
+/* Narrow desktops: move the content in a little, so the map never covers it */
+@media (min-width: 969px) and (max-width: 1365px) {
+  html:is([data-theme="sunset"], [data-theme="overgrown"]) :is(.projects, .skills, .education, .about, .contact) {
+    padding-inline: 72px;
+  }
+}
+
+/* Wide margins leave room for a larger map */
+@media (min-width: 1440px) {
+  .corner-details {
+    inset: auto 20px 20px;
+  }
+
+  .corner-map {
+    width: 88px;
+    height: 88px;
+  }
+
+  .corner-star {
+    width: 22px;
+    height: 22px;
+  }
+}

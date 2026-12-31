@@ -3,12 +3,14 @@ import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
 import profileImage from '../../assets/profile-cyberpunk.webp'
 import profileImageLight from '../../assets/profile-cyberpunk-light.webp'
+import profileImageOvergrown from '../../assets/profile-overgrown.webp'
 import profileImageSunset from '../../assets/profile-sunset.webp'
 
 const PROFILE_IMAGES = {
   dark: profileImage,
   light: profileImageLight,
   sunset: profileImageSunset,
+  overgrown: profileImageOvergrown,
 }
 
 export default function About() {

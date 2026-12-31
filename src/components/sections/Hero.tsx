@@ -1,12 +1,10 @@
 import './Hero.css'
-import Palm from '../sunset/Palm'
-import { useTheme } from '../../hooks/useTheme'
+import SecretMark from '../ui/SecretMark'
 import { useTranslation } from '../../hooks/useTranslation'
 import TypingAnimation from '../ui/TypingAnimation'
 
 export default function Hero() {
   const { t } = useTranslation()
-  const { theme } = useTheme()
   
   return (
     <section className="hero" id="hero">
@@ -77,7 +75,7 @@ export default function Hero() {
         <div className="hero-visual" aria-hidden="true">
           <div className="unicorn-glow"></div>
           
-          {theme === 'sunset' ? <Palm className="palm-hero" /> : (
+          <SecretMark size="hero">
           <svg 
             className="origami-svg" 
             viewBox="0 0 1000 1000" 
@@ -107,7 +105,7 @@ export default function Hero() {
             <polygon points="757,183 869,81 776,196" fill="none" className="unicorn-part unicorn-part-1" strokeLinejoin="round" style={{ animationDelay: '1.3s' }} />
             <polygon points="743,273 755,194 848,270 853,338" fill="none" className="unicorn-part unicorn-part-3" strokeLinejoin="round" style={{ animationDelay: '1.4s' }} />
           </svg>
-          )}
+          </SecretMark>
         </div>
       </div>
     </section>

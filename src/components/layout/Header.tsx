@@ -2,8 +2,7 @@ import './Header.css'
 import ThemeToggle from '../ui/ThemeToggle'
 import LanguageToggle from '../ui/LanguageToggle'
 import { useEffect, useRef, useState } from 'react'
-import Palm from '../sunset/Palm'
-import { useTheme } from '../../hooks/useTheme'
+import SecretMark from '../ui/SecretMark'
 import { useTranslation } from '../../hooks/useTranslation'
 
 /**
@@ -27,7 +26,6 @@ import { useTranslation } from '../../hooks/useTranslation'
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { t } = useTranslation()
-  const { theme } = useTheme()
   const hamburgerRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLElement>(null)
 
@@ -78,7 +76,7 @@ export default function Header() {
         
         {/* Desktop logo - hidden on mobile */}
         <a href="#hero" className="logo logo-desktop" aria-label={`Emelie Litwin, ${t.nav.home}`} onClick={closeMobileMenu}>
-          {theme === 'sunset' ? <Palm className="palm-logo" small /> : (
+          <SecretMark size="logo">
           <svg 
             className="logo-svg" 
             width="60" 
@@ -120,7 +118,7 @@ export default function Header() {
             <polygon points="757,183 869,81 776,196" fill="url(#logo-grad-1)" />
             <polygon points="743,273 755,194 848,270 853,338" fill="url(#logo-grad-3)" />
           </svg>
-          )}
+          </SecretMark>
         </a>
         
         <div className="nav-right">
@@ -135,7 +133,7 @@ export default function Header() {
           
           {/* Mobile unicorn - only visible on mobile */}
           <a href="#hero" className="mobile-unicorn" aria-label={t.a11y.backToTop} onClick={closeMobileMenu}>
-            {theme === 'sunset' ? <Palm className="palm-logo" small /> : (
+            <SecretMark size="logo">
             <svg 
               className="mobile-unicorn-svg" 
               viewBox="0 0 1000 1000" 
@@ -173,7 +171,7 @@ export default function Header() {
               <polygon points="757,183 869,81 776,196" fill="url(#mobile-grad-1)" />
               <polygon points="743,273 755,194 848,270 853,338" fill="url(#mobile-grad-3)" />
             </svg>
-            )}
+            </SecretMark>
           </a>
           
           <LanguageToggle />
