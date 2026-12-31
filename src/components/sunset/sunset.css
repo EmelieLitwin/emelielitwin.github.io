@@ -334,16 +334,17 @@ html[data-theme="sunset"] .modal-close {
 @media (min-width: 969px) {
   .sunset-hud {
     position: fixed;
-    inset: auto 10px 12px;
+    /* Below the header, which is 70px high */
+    inset: 86px 10px 12px;
     z-index: 900;
     display: flex;
-    align-items: flex-end;
     justify-content: space-between;
     pointer-events: none;
   }
 }
 
 .sunset-map {
+  align-self: flex-end;
   width: 52px;
   height: 52px;
   background: rgba(255, 255, 255, 0.45);
@@ -364,7 +365,8 @@ html[data-theme="sunset"] .modal-close {
 
 .sunset-stars {
   display: flex;
-  flex-direction: column-reverse;
+  flex-direction: column;
+  align-self: flex-start;
   gap: 6px;
 }
 
@@ -392,7 +394,7 @@ html[data-theme="sunset"] .modal-close {
 /* Wide margins leave room for a larger map */
 @media (min-width: 1440px) {
   .sunset-hud {
-    inset: auto 20px 20px;
+    inset: 90px 20px 20px;
   }
 
   .sunset-map {
