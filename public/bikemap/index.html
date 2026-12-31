@@ -342,7 +342,7 @@ async function geocode(q, near){
   const c = q.match(/^\s*(5\d\.\d+)[,\s]+(1\d\.\d+)\s*$/); // inklistrade koordinater: lat, lon
   if (c) { const at = [+c[2], +c[1]]; return [{name:q.trim(), at, sub:'Koordinater', away:metres(near, at)}]; }
   const isAddress = /\d/.test(q), hits = [];
-  const add = list => { for (const h of list) if (!hits.some(o => o.name === h.name && metres(o.at, h.at) < 80)) hits.push(h); };
+  const add = list => { for (const h of list) if (!hits.some(o => o.name === h.name && metres(o.at, h.at) < (o.sub === h.sub ? 1500 : 80))) hits.push(h); };
   let failed = false;
   try { add(await photon(q, near)); } catch { failed = true; }
   const good = isAddress ? hits.some(h => /\d/.test(h.name + h.sub)) : hits.some(h => fits(h.name, q));
@@ -634,7 +634,7 @@ function suggest(which){ // förslag medan du skriver
   typing = setTimeout(async () => {
     try {
       let list = await photon(q, near); if (n !== searching) return;
-      list = withAway(list, near).filter((p, i, all) => all.findIndex(o => o.name === p.name && metres(o.at, p.at) < 80) === i && ![...f, ...r].some(o => same(o, p)));
+      list = withAway(list, near).filter((p, i, all) => all.findIndex(o => o.name === p.name && metres(o.at, p.at) < (o.sub === p.sub ? 1500 : 80)) === i && ![...f, ...r].some(o => same(o, p)));
       if (!/\d/.test(q)) list.sort((a, b) => fits(b.name, q) - fits(a.name, q) || a.away - b.away);
       showHits(which, [['Favoriter', f], ['Senaste', r], [f.length || r.length ? 'Förslag' : '', list.slice(0, 7)]]);
       if (q.length > 2 && ![...f, ...r, ...list].some(p => fits(p.name, q))) { $('hits').append(googleRow(q)); $('hits').hidden = false; }
