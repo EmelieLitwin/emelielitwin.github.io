@@ -439,7 +439,7 @@ async function findRoutes(){
     // 1. Hela vägen: spärra gatorna i det senaste förslaget och fråga igen
     let last = top(), blocked = [];
     for (let n = 0; n < 6 && top().pct < 97; n++) {
-      status(`Letar mer cykelväg… ${n + 1} av 12`);
+      status(`Letar mer cykelväg… ${n + 1} av 9`);
       const size = blocked.length; merge(blocked, points(last, 150, last.total - 150).slice(0, 16), 48);
       if (!blocked.length || (blocked.length === size && size < 48)) break;
       try { last = await analyse((await without({}, blocked)).trip); if (id !== job) return; if (last.total < limit) add(last); else { known.push(last); log('för lång'); } mix(); }
@@ -447,8 +447,8 @@ async function findRoutes(){
     }
     // 2. Laga de sämsta bitarna i den bästa rutten, en i taget
     const tried = new Set();
-    for (let n = 0; n < 6 && top().pct < 97; n++) {
-      status(`Letar mer cykelväg… ${n + 7} av 12`);
+    for (let n = 0; n < 3 && top().pct < 97; n++) {
+      status(`Letar mer cykelväg… ${n + 7} av 9`);
       const best = combine(known, {cykel:1, bilfri:1.2, lugn:4, falt:7, vag:10, farja:20}) || top();
       const groups = []; // gatubitar med mindre än 300 m emellan hör ihop
       for (const r of best.runs) if (isBad(r) && r.m > 25) { const g = groups.at(-1); if (g && r.from - g.to < 300) { g.to = r.from + r.m; g.bad += r.m; } else groups.push({from:r.from, to:r.from + r.m, bad:r.m}); }
