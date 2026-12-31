@@ -1,8 +1,8 @@
 import './About.css'
 import { useEffect, useState } from 'react'
 import { useTranslation } from '../../hooks/useTranslation'
-import profileImage from '../../assets/profile-cyberpunk.png'
-import profileImageLight from '../../assets/profile-cyberpunk-light.png'
+import profileImage from '../../assets/profile-cyberpunk.webp'
+import profileImageLight from '../../assets/profile-cyberpunk-light.webp'
 
 function useTheme() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {

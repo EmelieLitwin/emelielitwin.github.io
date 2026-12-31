@@ -503,7 +503,7 @@
 
 [data-theme="light"] .about-image {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
-  border: 2px solid var(--surface-line-light) !important;
+  border: 2px solid var(--text-primary) !important;
   object-position: center;
   background: var(--surface-white) padding-box !important;
   object-fit: cover;
