@@ -46,9 +46,13 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 #hits li>button:first-child{flex:1;min-width:0}
 #hits .head{padding:10px 14px 2px;font-size:14px;color:var(--muted)}
 #hits .icon{width:48px;text-align:center;padding:0}
-#favBtn{width:44px}
-#favBtn[aria-expanded=true]{color:var(--lugn)}
-#favBtn[aria-expanded=true] svg{fill:currentColor}
+#starTo{width:44px}
+#favRow{position:fixed;z-index:1;top:calc(env(safe-area-inset-top) + 130px);left:0;width:calc(100vw - 72px);max-width:400px;display:flex;gap:8px;padding:0 10px 8px;overflow-x:auto;scrollbar-width:none;pointer-events:none}
+#favRow::-webkit-scrollbar{display:none}
+#search[hidden]~#favRow{display:none}
+#favRow button{pointer-events:auto;flex:none;display:flex;align-items:center;gap:6px;max-width:170px;min-height:44px;padding:0 14px;background:var(--bg);border:1px solid var(--edge);border-radius:22px;box-shadow:0 3px 12px #0008;font-weight:600;font-size:15px}
+#favRow button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#favRow svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 #hits .empty{padding:14px;color:var(--muted)}
 .star[aria-pressed=true]{color:var(--lugn)}
 .star[aria-pressed=true] svg{fill:currentColor}
@@ -133,7 +137,7 @@ p{margin:0 0 10px}
 .start{width:18px;height:18px;border-radius:50%;background:var(--cykel);border:3px solid #fff;box-shadow:0 2px 6px #0007}
 .goal-pin{width:34px;height:44px;filter:drop-shadow(0 3px 4px #0008)}
 .goal-pin svg{display:block;width:100%;height:100%}
-.maplibregl-ctrl-top-left{top:calc(env(safe-area-inset-top) + 120px)!important}
+.maplibregl-ctrl-top-left{top:calc(env(safe-area-inset-top) + 184px)!important}
 .maplibregl-ctrl-attrib{max-width:calc(100vw - 96px);background:#0a0e1ae6!important;color:var(--text)!important}
 .maplibregl-ctrl-attrib-button{filter:invert(1)}
 .maplibregl-ctrl-attrib a{color:var(--muted)!important}
@@ -154,10 +158,11 @@ p{margin:0 0 10px}
   <div class="field"><label for="from">Från</label><input id="from" enterkeyhint="search" placeholder="Adress, plats eller företag" value="Min position">
     <button type="button" class="icon" id="swap" aria-label="Byt håll"><svg viewBox="0 0 24 24"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></button></div>
   <div class="field"><label for="to">Till</label><input id="to" enterkeyhint="search" placeholder="Adress, plats eller företag">
-    <button type="button" class="icon" id="favBtn" aria-label="Favoriter" aria-expanded="false" aria-controls="hits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.3L12 17.4l-5.500 3 1-6.300L3 9.700l6.200-.9z"/></svg></button>
+    <button type="button" class="icon star" id="starTo" aria-pressed="false" hidden></button>
     <button class="icon" aria-label="Sök"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 5 5"/></svg></button></div>
   <ul id="hits" hidden></ul>
 </form>
+<nav id="favRow" aria-label="Favoriter"></nav>
 
 <button id="locate" class="icon" aria-label="Följ min position" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
 
@@ -560,7 +565,7 @@ function frame(line, zoom){
   const b = line.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(line[0], line[0]));
   const wide = innerWidth >= 800;
   follow(false);
-  map.fitBounds(b, {padding:wide ? {left:520,top:70,right:60,bottom:50} : {top:175,left:36,right:76,bottom:Math.min($('sheet').offsetHeight, innerHeight*.58) + 24}, maxZoom:zoom || 16, duration:matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 600});
+  map.fitBounds(b, {padding:wide ? {left:520,top:70,right:60,bottom:50} : {top:215,left:36,right:76,bottom:Math.min($('sheet').offsetHeight, innerHeight*.58) + 24}, maxZoom:zoom || 16, duration:matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 600});
 }
 function legend(rows, total){
   return rows.map(([name, m, color]) => { const li = el('li'); if (color) { const s = el('span', 'sw'); s.style.background = color; li.append(s); }
@@ -601,6 +606,7 @@ async function draw(){
 }
 const pins = [];
 function ends(){
+  showStar();
   if (!mapOk) return;
   pins.splice(0).forEach(p => p.remove());
   if (from && !from.live) pins.push(new maplibregl.Marker({element:el('div', 'start')}).setLngLat(from.at).addTo(map));
@@ -629,24 +635,35 @@ function naming(p, done){ // litet fält för att döpa favoriten
   b.onclick = ok; i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); ok(); } }; box.append(i, b); setTimeout(() => { i.focus(); i.select(); }); return box;
 }
 function iconButton(d, label, onclick, cls = ''){ const b = el('button', 'icon ' + cls); b.type = 'button'; b.innerHTML = svg(d); b.setAttribute('aria-label', label); b.onclick = onclick; return b; }
-/* Stjärnknappen i sökrutan öppnar listan */
-const favOpen = on => $('favBtn').setAttribute('aria-expanded', on);
-function listFavs(){ if ($('favBtn').getAttribute('aria-expanded') === 'true') openFavs(); }
+/* Raden under sökrutan: "Favoriter" öppnar listan, resten är genvägar */
+let favListOpen = false;
+const favOpen = on => { favListOpen = on; $('favRow').firstChild?.setAttribute('aria-expanded', on); };
+function listFavs(){
+  const all = el('button', '', ''); all.type = 'button'; all.append(el('span', '', 'Favoriter')); all.insertAdjacentHTML('beforeend', svg('M5 9l7 6 7-6'));
+  all.setAttribute('aria-expanded', favListOpen); all.setAttribute('aria-controls', 'hits'); all.onclick = () => favListOpen ? closeHits() : openFavs();
+  $('favRow').replaceChildren(all, ...favs().slice(0, 8).map(f => { const b = el('button'); b.type = 'button'; b.append(el('span', '', f.name)); b.onclick = () => setPlace('to', f); return b; }));
+  showStar(); if (favListOpen) openFavs();
+}
+/* Stjärnan i fältet sparar eller tar bort målet du har valt */
+function showStar(){
+  const b = $('starTo'); b.hidden = !to?.sub; if (b.hidden) return;
+  const on = isFav(to); b.innerHTML = svg(ICON.star); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Ta bort målet från favoriter' : 'Spara målet som favorit');
+}
+$('starTo').onclick = () => {
+  if (isFav(to)) return dropFav(to);
+  const li = el('li'); li.append(naming(to, closeHits)); favOpen(false); $('hits').replaceChildren(el('li', 'head', 'Spara som favorit'), li); $('hits').hidden = false;
+};
 function openFavs(){
   clearTimeout(typing); searching++; const near = from?.at || me?.at, rows = [];
-  if (to?.sub && !isFav(to)) { // spara målet du redan valt
-    const li = el('li'), b = el('button'); b.type = 'button'; b.append(el('b', '', `Spara ${to.name}`), el('small', '', 'Lägg till målet som favorit'));
-    b.onclick = () => li.replaceChildren(naming(to, () => {})); li.append(b); rows.push(li);
-  }
+  rows.push(el('li', 'head', 'Favoriter'));
   for (const f of favs()) {
     const li = el('li'), go = el('button'); go.type = 'button'; go.append(el('b', '', f.name), el('small', 'num', [near && dist(metres(near, f.at)), f.sub].filter(Boolean).join(', '))); go.onclick = () => setPlace('to', f);
     li.append(go, iconButton(ICON.edit, `Byt namn på ${f.name}`, () => li.replaceChildren(naming(f, () => {}))), iconButton(ICON.del, `Ta bort ${f.name}`, () => dropFav(f))); rows.push(li);
   }
-  if (!favs().length) rows.push(el('li', 'empty', rows.length ? 'Inga favoriter än.' : 'Inga favoriter än. Sök en plats och tryck på stjärnan bredvid.'));
+  if (!favs().length) rows.push(el('li', 'empty', 'Inga favoriter än. Sök en plats och tryck på stjärnan.'));
   $('hits').replaceChildren(...rows); $('hits').hidden = false; favOpen(true);
 }
 function closeHits(){ $('hits').hidden = true; favOpen(false); }
-$('favBtn').onclick = () => { if ($('favBtn').getAttribute('aria-expanded') === 'true') return closeHits(); document.activeElement?.blur(); openFavs(); };
 
 /* ---------- Sök ---------- */
 function hitRow(which, p){
@@ -731,9 +748,9 @@ $('search').onsubmit = e => {
 };
 for (const k of ['from', 'to']) {
   $(k).onfocus = () => { $(k).select(); if (k === 'from' || !$(k).value.trim()) { const near = nearOf(k), [f, r] = own('', near); showHits(k, [['Favoriter', f], ['Senaste', r]]); } };
-  $(k).oninput = () => { if (k === 'to') to = null; else from = null; suggest(k); };
+  $(k).oninput = () => { if (k === 'to') to = null; else from = null; showStar(); suggest(k); };
 }
-document.addEventListener('pointerdown', e => { if (!e.target.closest('#search')) closeHits(); });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#search, #favRow')) closeHits(); });
 $('from').onblur = () => { if (!$('from').value.trim()) { $('from').value = 'Min position'; from = null; } };
 $('swap').onclick = () => { [from, to] = [to, from]; const v = $('from').value; $('from').value = $('to').value || 'Min position'; $('to').value = v; if (from?.live) from.name = 'Min position'; plan(); };
 { const s = document.querySelector(`[name=sort][value="${store.get('sort', 'bike')}"]`); if (s) s.checked = true; }
@@ -828,7 +845,7 @@ $('save').onclick = () => {
   all.unshift({from:start, to, route:{...chosen, height:h}});
   $('save').textContent = store.set('routes', all.slice(0, 30)) ? 'Sparad' : 'Kunde inte spara'; listSaved();
 };
-listSaved();
+listSaved(); listFavs();
 </script>
 </body>
 </html>
