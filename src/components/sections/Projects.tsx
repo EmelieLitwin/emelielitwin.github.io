@@ -84,6 +84,20 @@ export default function Projects() {
 
   const timeline: Job[] = [
     {
+      role: t.work.jobs.svea.role,
+      company: t.work.jobs.svea.company,
+      period: t.work.jobs.svea.period,
+      description: t.work.jobs.svea.description,
+      icon: 'diamond',
+      color: 'var(--color-magenta)',
+      details: {
+        myRole: t.work.jobs.svea.myRole,
+        achievements: t.work.jobs.svea.achievements,
+        process: t.work.jobs.svea.process,
+        tools: t.work.jobs.svea.tools
+      }
+    },
+    {
       role: t.work.jobs.scania.role,
       company: t.work.jobs.scania.company,
       period: t.work.jobs.scania.period,
