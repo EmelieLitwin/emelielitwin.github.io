@@ -1,4 +1,4 @@
-/* Hidden sunset theme: a black palm against a pink and orange sky.
+/* Hidden sunset theme: one long sunset down the whole page, a black palm and black text.
    This file is only loaded when somebody finds it. */
 
 [data-theme="sunset"] {
@@ -7,24 +7,24 @@
   --sunset-pink: #f648ac;
   --sunset-coral: #eb6a7c;
   --sunset-orange: #e28f48;
-  --sunset-black: #000;
-  --sunset-card: #141216;
+  --sunset-glass: rgba(255, 255, 255, 0.4);
+  --sunset-paper: linear-gradient(160deg, #fbb5dd, #f7c3cb 50%, #f3d2b6);
 
   --font-heading: 'Outfit Variable', sans-serif;
   --font-body: 'Outfit Variable', sans-serif;
 
-  --color-primary: var(--sunset-pink);
-  --color-secondary: var(--sunset-orange);
-  --color-accent: var(--sunset-pink);
+  --color-primary: #000;
+  --color-secondary: #000;
+  --color-accent: #000;
 
-  --color-primary-alpha-05: rgba(246, 72, 172, 0.05);
-  --color-primary-alpha-10: rgba(246, 72, 172, 0.1);
-  --color-primary-alpha-15: rgba(246, 72, 172, 0.15);
-  --color-primary-alpha-20: rgba(246, 72, 172, 0.2);
+  --color-primary-alpha-05: transparent;
+  --color-primary-alpha-10: rgba(0, 0, 0, 0.1);
+  --color-primary-alpha-15: transparent;
+  --color-primary-alpha-20: transparent;
   --color-primary-alpha-30: transparent;
-  --color-primary-alpha-40: rgba(246, 72, 172, 0.4);
+  --color-primary-alpha-40: transparent;
   --color-primary-alpha-50: transparent;
-  --color-primary-alpha-60: rgba(246, 72, 172, 0.6);
+  --color-primary-alpha-60: transparent;
   --color-primary-alpha-80: transparent;
   --color-secondary-alpha-05: transparent;
   --color-secondary-alpha-10: transparent;
@@ -37,32 +37,79 @@
   --color-accent-alpha-15: transparent;
   --color-accent-alpha-20: transparent;
 
-  --color-bg: var(--sunset-black);
-  --color-bg-elevated: rgba(0, 0, 0, 0.92);
-  --color-bg-secondary: var(--sunset-black);
-  --color-surface: var(--sunset-card);
-  --color-text: #fff;
-  --color-text-muted: #c9c4cf;
-  --color-text-secondary: #c9c4cf;
-  --color-border: rgba(255, 255, 255, 0.12);
-  --gradient-primary: linear-gradient(100deg, var(--sunset-pink), var(--sunset-coral) 55%, var(--sunset-orange));
+  --color-bg: #fbb5dd;
+  --color-bg-elevated: #a5b6ec;
+  --color-bg-secondary: transparent;
+  --color-surface: var(--sunset-glass);
+  --color-text: #000;
+  --color-text-muted: #000;
+  --color-text-secondary: #000;
+  --color-border: rgba(0, 0, 0, 0.2);
+  --gradient-primary: linear-gradient(#000, #000);
+}
+
+/* Blue only sits at the very top, since black text is hard to read on it */
+[data-theme="sunset"] body {
+  background: linear-gradient(
+    var(--sunset-blue) 0,
+    var(--sunset-purple) 15lvh,
+    var(--sunset-pink) 52lvh,
+    var(--sunset-coral) 90lvh,
+    var(--sunset-orange) 150lvh,
+    var(--sunset-coral) 50%,
+    var(--sunset-pink) 72%,
+    var(--sunset-purple) 106%
+  );
+}
+
+[data-theme="sunset"] :is(.hero, .projects, .skills, .education, .about, .contact, .footer) {
+  background: transparent;
 }
 
 [data-theme="sunset"] .hud,
 [data-theme="sunset"] .unicorn-glow,
+[data-theme="sunset"] .about-image-glow,
 [data-theme="sunset"] .wave-icon,
 [data-theme="sunset"] .typing-cursor,
 [data-theme="sunset"] .card-shine,
-[data-theme="sunset"] :is(.hero, .education, .contact)::before,
+[data-theme="sunset"] :is(.hero, .education, .contact, .skill-category, .education-card, .courses-section)::before,
 [data-theme="sunset"] :is(.hero, .education)::after {
   display: none;
+}
+
+/* Header and menu -------------------------------------------------------- */
+
+[data-theme="sunset"] .header {
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+[data-theme="sunset"] .scroll-progress-bar {
+  background: #000;
+  box-shadow: none;
+}
+
+[data-theme="sunset"] .mobile-menu {
+  background: var(--sunset-paper);
+}
+
+[data-theme="sunset"] :is(.language-toggle, .theme-toggle) {
+  color: #000;
+  background: transparent;
+  border-color: #000;
+  box-shadow: none;
+}
+
+[data-theme="sunset"] :is(.language-toggle, .theme-toggle):hover {
+  color: #fff;
+  background: #000;
 }
 
 /* Palm ------------------------------------------------------------------- */
 
 .palm {
   overflow: visible;
-  fill: var(--sunset-black);
+  fill: #000;
 }
 
 .palm-frond {
@@ -72,7 +119,6 @@
 .palm-logo {
   width: 44px;
   height: 60px;
-  fill: var(--sunset-pink);
 }
 
 .palm-logo .palm-frond {
@@ -82,8 +128,8 @@
 .palm-hero {
   position: absolute;
   right: clamp(-4rem, 5vw, 10rem);
-  bottom: -7vh;
-  height: 98vh;
+  bottom: 3vh;
+  height: 88vh;
 }
 
 @keyframes palm-sway {
@@ -94,9 +140,6 @@
 /* Hero ------------------------------------------------------------------- */
 
 [data-theme="sunset"] .hero {
-  background:
-    linear-gradient(transparent 84%, var(--sunset-black) 99%),
-    linear-gradient(112deg, var(--sunset-blue) 0%, var(--sunset-purple) 52%, var(--sunset-pink) 70%, var(--sunset-coral) 84%, var(--sunset-orange) 100%);
   animation: sky-in 1s ease-out both;
 }
 
@@ -104,7 +147,7 @@
   from { opacity: 0; }
 }
 
-/* Lets the palm stand on the ground of the whole hero */
+/* Lets the palm be placed in relation to the whole hero */
 [data-theme="sunset"] :is(.hero-content, .hero-visual) {
   position: static;
 }
@@ -119,7 +162,6 @@
 }
 
 [data-theme="sunset"] .hero-greeting {
-  color: var(--color-text);
   font-size: 1.25rem;
   font-weight: 500;
   letter-spacing: 0;
@@ -132,16 +174,14 @@
   line-height: 0.98;
   letter-spacing: -0.035em;
   text-transform: none;
-  background: none;
-  -webkit-text-fill-color: currentColor;
-  filter: none;
-  animation: none;
 }
 
-[data-theme="sunset"] .typing-text {
-  color: var(--color-text);
+[data-theme="sunset"] :is(.hero-title, .typing-text, .hero-description strong, .section-title, .about-heading, .modal-header h2) {
   background: none;
+  color: var(--color-text);
   -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+  filter: none;
   animation: none;
 }
 
@@ -150,38 +190,24 @@
   font-weight: 500;
 }
 
-[data-theme="sunset"] .hero-description {
-  color: var(--color-text);
-}
-
-[data-theme="sunset"] .hero-description strong {
-  color: inherit;
-  background: none;
-  -webkit-text-fill-color: currentColor;
-  animation: none;
-}
-
 [data-theme="sunset"] :is(.btn-primary, .btn-secondary) {
+  border: 2px solid #000;
   border-radius: 999px;
   font-weight: 600;
   text-shadow: none;
   box-shadow: none;
 }
 
-[data-theme="sunset"] .btn-primary {
-  color: var(--sunset-black);
-  background: var(--color-text);
-}
-
-[data-theme="sunset"] .btn-secondary {
-  color: var(--color-text);
-  background: transparent;
-  border: 2px solid var(--color-text);
-}
-
+[data-theme="sunset"] .btn-primary,
 [data-theme="sunset"] .btn-secondary:hover {
-  color: var(--sunset-black);
-  background: var(--color-text);
+  color: #fff;
+  background: #000;
+}
+
+[data-theme="sunset"] .btn-secondary,
+[data-theme="sunset"] .btn-primary:hover {
+  color: #000;
+  background: transparent;
 }
 
 /* Sections --------------------------------------------------------------- */
@@ -189,105 +215,143 @@
 [data-theme="sunset"] :is(.section-title, .about-heading) {
   font-weight: 800;
   letter-spacing: -0.03em;
-  background: var(--gradient-primary);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: none;
-  animation: none;
 }
 
-[data-theme="sunset"] :is(.timeline-content, .skill-category, .education-card, .courses-section, .contact-link, .modal-content) {
-  background: var(--sunset-card);
-  border: 1px solid var(--color-border);
+[data-theme="sunset"] :is(.timeline-content, .skill-category, .education-card, .courses-section, .contact-link) {
+  background: var(--sunset-glass);
+  backdrop-filter: none;
+  border: 1px solid transparent;
   box-shadow: none;
 }
 
 [data-theme="sunset"] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
-  border-color: var(--color-primary);
+  background: rgba(255, 255, 255, 0.55);
+  border-color: #000;
   box-shadow: none;
 }
 
-[data-theme="sunset"] :is(.timeline-marker, .edu-icon, .contact-icon, .category-title) {
+[data-theme="sunset"] :is(.timeline-marker, .edu-icon, .contact-icon, .category-title, .courses-title) {
   text-shadow: none;
   filter: none;
   box-shadow: none;
   animation: none;
 }
 
-[data-theme="sunset"] .category-title {
-  color: var(--color-text);
+[data-theme="sunset"] .timeline-marker {
+  color: #fff;
+  background: #000;
+  border-color: #000;
 }
 
-[data-theme="sunset"] .skill-tag {
-  color: var(--color-text);
+[data-theme="sunset"] .timeline-icon {
+  color: #fff;
+}
+
+[data-theme="sunset"] :is(.footer-text, .view-more, .link-label) {
+  color: #000;
+  opacity: 1;
+}
+
+[data-theme="sunset"] :is(.timeline-company, .edu-school, .view-more, .category-title, .edu-icon, .contact-icon, .link-value) {
+  color: #000 !important;
+}
+
+[data-theme="sunset"] .course-item {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+[data-theme="sunset"] :is(.skill-tag, .tool-tag) {
+  color: #000;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1.5px solid #000;
   text-shadow: none;
   box-shadow: none;
 }
 
 [data-theme="sunset"] .skill-tag:hover {
-  color: var(--sunset-black);
-  background: var(--color-primary);
+  color: #fff;
+  background: #000;
 }
 
-[data-theme="sunset"] :is(.edu-icon, .contact-icon, .link-value) {
-  color: var(--color-primary) !important;
+[data-theme="sunset"] .about-image {
+  background: none;
+  border-color: #000;
+  box-shadow: none;
+}
+
+[data-theme="sunset"] .modal-overlay {
+  background: rgba(155, 85, 198, 0.75);
+  backdrop-filter: none;
+}
+
+[data-theme="sunset"] .modal-content {
+  background: var(--sunset-paper);
+  border: 0;
+  box-shadow: none;
+}
+
+[data-theme="sunset"] .modal-close {
+  color: #fff;
+  background: #000;
+  border-color: #000;
 }
 
 /* Corner details --------------------------------------------------------- */
 
+/* Only where the margins are wide enough, so they never cover any content */
 .sunset-hud {
-  position: fixed;
-  inset: auto 24px 24px;
-  z-index: 900;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  pointer-events: none;
+  display: none;
+}
+
+@media (min-width: 1440px) {
+  .sunset-hud {
+    position: fixed;
+    inset: auto 20px 20px;
+    z-index: 900;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    pointer-events: none;
+  }
 }
 
 .sunset-map {
-  width: 104px;
-  height: 104px;
-  background: var(--sunset-black);
-  border: 2px solid var(--color-text);
+  width: 88px;
+  height: 88px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 2px solid #000;
   border-radius: 50%;
 }
 
 .sunset-road {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.32);
+  stroke: rgba(0, 0, 0, 0.35);
   stroke-width: 5;
 }
 
 .sunset-dot {
-  fill: var(--color-primary);
+  fill: #000;
   transition: transform 0.6s ease;
 }
 
 .sunset-stars {
   display: flex;
-  gap: 4px;
-  padding: 8px 12px;
-  background: var(--sunset-black);
-  border-radius: 999px;
+  flex-direction: column-reverse;
+  gap: 6px;
 }
 
 .sunset-star {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   fill: transparent;
-  stroke: rgba(255, 255, 255, 0.5);
+  stroke: #000;
   stroke-width: 1.5;
   stroke-linejoin: round;
-  transition: fill 0.4s ease, stroke 0.4s ease;
+  transition: fill 0.4s ease;
 }
 
 .sunset-star-on {
-  fill: var(--sunset-orange);
-  stroke: var(--sunset-orange);
+  fill: #000;
 }
 
 /* Small screens ---------------------------------------------------------- */
@@ -295,22 +359,13 @@
 @media (max-width: 968px) {
   [data-theme="sunset"] .hero {
     align-items: flex-end;
-    padding-bottom: 96px;
-    background: linear-gradient(
-      var(--sunset-blue) 0,
-      var(--sunset-purple) calc((100% - 370px) * 0.32),
-      var(--sunset-pink) calc((100% - 370px) * 0.58),
-      var(--sunset-coral) calc((100% - 370px) * 0.74),
-      var(--sunset-orange) calc((100% - 370px) * 0.86),
-      var(--sunset-black) calc(100% - 370px)
-    );
+    padding-bottom: 40px;
   }
 
   .palm-hero {
     right: 50%;
-    /* Black on black, so the trunk can continue behind the text */
-    bottom: 250px;
-    height: calc(100% - 250px - 68px);
+    bottom: 344px;
+    height: calc(100% - 344px - 68px);
     transform: translateX(50%);
   }
 
@@ -336,28 +391,5 @@
   .palm-logo {
     width: 34px;
     height: 48px;
-  }
-
-  [data-theme="sunset"] .footer {
-    padding-bottom: 92px;
-  }
-
-  .sunset-hud {
-    inset: auto 12px calc(12px + env(safe-area-inset-bottom));
-  }
-
-  .sunset-map {
-    width: 64px;
-    height: 64px;
-  }
-
-  .sunset-stars {
-    gap: 2px;
-    padding: 6px 10px;
-  }
-
-  .sunset-star {
-    width: 15px;
-    height: 15px;
   }
 }

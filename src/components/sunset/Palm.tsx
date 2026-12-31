@@ -1,5 +1,8 @@
 import { CROWN, getPalm, VIEW_BOX } from './palmShape'
 
+/** A low island for the large palm to stand on. */
+const MOUND = 'M40 1032C150 1010 200 984 290 984C400 984 470 1012 620 1032C430 1060 200 1060 40 1032Z'
+
 interface PalmProps {
   className: string
   small?: boolean
@@ -12,6 +15,7 @@ export default function Palm({ className, small = false }: PalmProps) {
   return (
     <svg className={`palm ${className}`} viewBox={VIEW_BOX} aria-hidden="true" focusable="false">
       <path d={trunk} />
+      {!small && <path d={MOUND} />}
       {fronds.map((d, i) => (
         <path
           key={i}
