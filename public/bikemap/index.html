@@ -108,10 +108,13 @@ p{margin:0 0 10px}
 #sort span{display:grid;place-items:center;min-height:44px;padding:0 8px;border-radius:11px;font-size:15px;font-weight:600}
 #sort :checked+span{background:var(--text);color:var(--bg)}
 #sort :focus-visible+span{outline:3px solid var(--cykel);outline-offset:2px}
+#routes .split{grid-column:1/-1;display:block;margin-top:10px;font-size:15px}
+.split>span{display:flex;align-items:center;gap:10px;padding:3px 0}
+.split .v{margin-left:auto;color:var(--muted)}
+.split b{min-width:48px;text-align:right;font-weight:600}
+#cta{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));z-index:1;background:var(--bg);padding:8px 0 calc(16px + env(safe-area-inset-bottom));margin:4px 0 -16px}
 #more{width:100%;margin-top:4px;font-weight:600;color:var(--muted)}
 #debug{font-size:12px;margin:0;white-space:pre-wrap}
-#share .big{font-weight:800;font-size:22px;margin:0}
-#share .bar{margin-top:8px;height:12px;border-radius:6px}
 #pinask{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 24px);display:flex;gap:8px;background:var(--bg);padding:8px;border-radius:18px;box-shadow:0 4px 18px #000a}
 #pinask button{white-space:nowrap}
 
@@ -153,9 +156,7 @@ p{margin:0 0 10px}
     <div id="routes"></div><button id="more" type="button" aria-controls="routes" aria-expanded="false" hidden>Visa fler</button><pre id="debug"></pre>
     <div id="cta" class="cta" hidden><button class="primary" id="start">Börja cykla</button><button class="second" id="save">Spara</button></div>
     <div class="deep" id="detail" hidden>
-      <h2>Cykelväg på vald rutt</h2><div id="share"></div>
       <h2 id="carsH">Här cyklar du bland bilar</h2><div id="cars"></div>
-      <h2>Vägtyper</h2><ul class="legend" id="types"></ul>
       <h2>Höjd</h2><div id="elev"></div>
       <h2>Underlag</h2><ul class="legend" id="surf"></ul>
     </div>
@@ -263,8 +264,8 @@ const mapReady = (async () => {
       if (/^highway_name/.test(l.id)) l.layout['text-size'] = 12;
     }
   }
-  const firstLabel = style.layers.findIndex(l => l.type === 'symbol');
-  const at = firstLabel < 0 ? style.layers.length : firstLabel;
+  const labels = style.layers.filter(l => l.type === 'symbol'), at = style.layers.length - labels.length;
+  style.layers = [...style.layers.filter(l => l.type !== 'symbol'), ...labels];
   style.sources.sat = {type:'raster', tiles:[CONFIG.satellite], tileSize:256, maxzoom:18, attribution:'Satellit: Esri, Maxar, Earthstar'};
   // Satellitbilden täcker baskartan men ligger under cykelvägar, namn och rutt
   style.layers.splice(at, 0, {id:'sat', type:'raster', source:'sat', layout:{visibility:satellite ? 'visible' : 'none'}});
@@ -507,6 +508,13 @@ const best3 = () => { const top = routes.slice(0, 3); return picked && chosen &&
 const visible = () => { const top = best3(); return expanded ? top : top.filter(r => r === (top.includes(chosen) ? chosen : top[0])); };
 function expand(on){ expanded = on; cards(); draw(); if (!busy) summary(); }
 $('more').onclick = () => expand(!expanded);
+function split(r){ // hur mycket av varje vägtyp
+  const box = el('span', 'split');
+  for (const k in KINDS) { const m = r.kinds[k] || 0; if (m < 1 && k !== 'cykel' && k !== 'vag') continue;
+    const row = el('span'), sw = el('i', 'sw'), pct = m/r.total*100; sw.style.background = KINDS[k].color;
+    row.append(sw, el('span', '', KINDS[k].name), el('span', 'v', m < 1 ? 'Ingen' : dist(m)), el('b', '', m < 1 ? '' : pct < 1 ? '<1 %' : sv(pct) + ' %')); box.append(row); }
+  return box;
+}
 function cards(){
   const n = best3().length - 1;
   $('more').hidden = n < 1; $('more').textContent = expanded ? 'Visa färre' : 'Visa fler'; $('more').setAttribute('aria-expanded', expanded);
@@ -514,8 +522,8 @@ function cards(){
     const b = el('button', 'route num'); b.type = 'button'; b.setAttribute('aria-pressed', r === chosen);
     const p = el('span', 'pct', r.pct); p.append(el('small', '', ' %'), el('span', 'sr', ' cykelväg'));
     const f = el('span', 'facts', `${dist(r.total)}, ${mins(r.time)}`);
-    f.append(el('span', 'cars', (r.cars < 30 ? 'Ingen bilväg' : `${dist(r.cars)} bilväg`) + (r.kinds.lugn >= 30 ? `, ${dist(r.kinds.lugn)} lugn gata` : '')));
-    b.append(p, f, bar(r)); b.onclick = () => { picked = true; select(r); };
+    if (r !== chosen) f.append(el('span', 'cars', (r.cars < 30 ? 'Ingen bilväg' : `${dist(r.cars)} bilväg`) + (r.kinds.lugn >= 30 ? `, ${dist(r.kinds.lugn)} lugn gata` : '')));
+    b.append(p, f, bar(r)); if (r === chosen) b.append(split(r)); b.onclick = () => { picked = true; select(r); };
     return b;
   }));
 }
@@ -536,8 +544,6 @@ function legend(rows, total){
     li.append(el('span', '', name), el('span', 'v num', `${dist(m)}, ${m/total < .01 ? 'under 1' : sv(m/total*100)} %`)); return li; });
 }
 function detail(r){
-  $('share').replaceChildren(el('p', 'big num', `${dist(r.kinds.cykel || 0)} av ${dist(r.total)} (${r.pct} %)`),
-    el('p', 'muted num', `${Math.round((r.total - r.cars)/r.total*100)} % om du räknar med lugna gator och annan bilfri väg. ${dist(r.cars)} är bilväg.`), bar(r));
   const cars = r.runs.filter(x => (x.kind === 'vag' || x.kind === 'falt') && x.m >= 30);
   $('carsH').textContent = cars.length ? 'Här cyklar du bland bilar' : 'Ingen sträcka på bilväg';
   $('cars').replaceChildren(...cars.map(x => {
@@ -545,7 +551,6 @@ function detail(r){
     b.append(s, el('span', '', `${x.names[0] || 'Namnlös väg'}${x.kind === 'falt' ? ' (cykelfält)' : ''}`), el('span', 'v num', `${dist(x.m)}, efter ${dist(x.from)}`));
     b.onclick = () => frame(r.line.slice(x.a, x.b + 1), 17); return b;
   }));
-  $('types').replaceChildren(...legend(Object.keys(KINDS).filter(k => r.kinds[k]).map(k => [KINDS[k].name, r.kinds[k], KINDS[k].color]), r.total));
   $('surf').replaceChildren(...legend(Object.entries(r.surf).sort((a, b) => b[1] - a[1]).map(([k, m]) => [SURF[k] || k, m]), r.total));
   elevation(r);
 }
