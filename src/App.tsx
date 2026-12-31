@@ -22,7 +22,7 @@ function App() {
       <HudBackground />
       {isSunset && (
         <Suspense fallback={null}>
-          <SunsetTheme showIntro={justUnlocked} />
+          <SunsetTheme announce={justUnlocked} />
         </Suspense>
       )}
       <ScrollProgress />

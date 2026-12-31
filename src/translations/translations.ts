@@ -1,11 +1,7 @@
 export const translations = {
   en: {
     sunset: {
-      unlocked: 'Hidden sunset theme on. Use the theme button to leave.',
-      introScript: 'Welcome to',
-      introName: 'Sunset mode',
-      sectionFound: 'Section found',
-      tokens: 'tokens'
+      unlocked: 'Hidden sunset theme on. Use the theme button to leave.'
     },
 
     a11y: {
@@ -331,11 +327,7 @@ animatedTitles: ['Developer', 'Designer', 'Design Technologist'],
   
   sv: {
     sunset: {
-      unlocked: 'Dolt solnedgångstema på. Använd temaknappen för att lämna det.',
-      introScript: 'Välkommen till',
-      introName: 'Solnedgången',
-      sectionFound: 'Sektion hittad',
-      tokens: 'tokens'
+      unlocked: 'Dolt solnedgångstema på. Använd temaknappen för att lämna det.'
     },
 
     a11y: {

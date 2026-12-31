@@ -1,135 +1,64 @@
-import { useEffect, useRef, useState } from 'react'
-import { useTranslation } from '../../hooks/useTranslation'
+import { useEffect, useState } from 'react'
 
-const SECTIONS = ['hero', 'work', 'skills', 'education', 'about-me', 'contact'] as const
-type SectionId = (typeof SECTIONS)[number]
+const SECTIONS = ['hero', 'work', 'skills', 'education', 'about-me', 'contact']
 
-const MAX_STARS = 6
-const TOKENS_PER_SECTION = 100
-const TOKENS_PER_CLICK = 10
+/** Where each section sits along the road on the map. */
+const STOPS = [
+  [60, 16],
+  [71, 34],
+  [56, 52],
+  [46, 69],
+  [58, 86],
+  [66, 104],
+]
 
-interface Pop {
-  id: number
-  x: number
-  y: number
-}
+const STAR = 'M12 2.5l2.9 6.2 6.800.8-5 4.600 1.300 6.700L12 17.500l-6 3.300 1.300-6.700-5-4.600 6.800-.800z'
 
-/** Game-style overlay: map, stars that rise when you click a lot, and design tokens as money. */
+/** Two quiet corner details: a map that follows the page, and one star for each section found. */
 export default function SunsetHud() {
-  const { t } = useTranslation()
-  const [stars, setStars] = useState(0)
-  const [tokens, setTokens] = useState(0)
-  const [pops, setPops] = useState<Pop[]>([])
-  const [done, setDone] = useState<SectionId | null>(null)
-  const [current, setCurrent] = useState<SectionId>('hero')
-  const visited = useRef(new Set<SectionId>(['hero']))
-  const clicks = useRef(0)
+  const [current, setCurrent] = useState(0)
+  const [found, setFound] = useState<ReadonlySet<number>>(() => new Set([0]))
 
-  const names: Record<SectionId, string> = {
-    hero: t.nav.home,
-    work: t.nav.work,
-    skills: t.nav.skills,
-    education: t.nav.education,
-    'about-me': t.nav.about,
-    contact: t.nav.contact,
-  }
-
-  // Clicks give tokens. Every third click raises the star level.
   useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      clicks.current += 1
-      const id = clicks.current
-      setTokens((value) => value + TOKENS_PER_CLICK)
-      if (id % 3 === 0) setStars((value) => Math.min(MAX_STARS, value + 1))
-      if (e.clientX || e.clientY) {
-        setPops((list) => [...list.slice(-7), { id, x: e.clientX, y: e.clientY }])
-        window.setTimeout(() => setPops((list) => list.filter((pop) => pop.id !== id)), 900)
-      }
-    }
-    window.addEventListener('click', onClick)
-    return () => window.removeEventListener('click', onClick)
-  }, [])
-
-  // Lie low and the stars go away again
-  useEffect(() => {
-    if (stars === 0) return
-    const timer = window.setTimeout(() => setStars((value) => (value === MAX_STARS ? 0 : value - 1)), 7000)
-    return () => window.clearTimeout(timer)
-  }, [stars])
-
-  // Reaching a section for the first time completes it
-  useEffect(() => {
-    const check = () => {
+    let frame = 0
+    const update = () => {
+      frame = 0
       const middle = window.innerHeight / 2
-      const id = SECTIONS.find((section) => {
-        const rect = document.getElementById(section)?.getBoundingClientRect()
+      const index = SECTIONS.findIndex((id) => {
+        const rect = document.getElementById(id)?.getBoundingClientRect()
         return rect && rect.top <= middle && rect.bottom >= middle
       })
-      if (!id) return
-      setCurrent(id)
-      if (!visited.current.has(id)) {
-        visited.current.add(id)
-        setTokens((value) => value + TOKENS_PER_SECTION)
-        setDone(id)
-      }
+      if (index < 0) return
+      setCurrent(index)
+      setFound((previous) => (previous.has(index) ? previous : new Set(previous).add(index)))
     }
-    const timer = window.setInterval(check, 250)
-    return () => window.clearInterval(timer)
+    const request = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    request()
+    window.addEventListener('scroll', request, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', request)
+    }
   }, [])
 
-  useEffect(() => {
-    if (!done) return
-    const timer = window.setTimeout(() => setDone(null), 2600)
-    return () => window.clearTimeout(timer)
-  }, [done])
+  const [x, y] = STOPS[current]
 
   return (
     <div className="sunset-hud" aria-hidden="true">
-      {stars === MAX_STARS && <div className="hud-sirens" />}
-
-      <div className="hud-map">
-        <svg viewBox="0 0 120 120">
-          <path className="map-road" d="M60 8C28 26 92 40 60 60S34 88 60 112" />
-          <path className="map-road" d="M4 74C34 62 82 86 116 66M14 34L106 30" />
-          {SECTIONS.map((id, i) => (
-            <circle
-              key={id}
-              className={id === current ? 'map-dot map-dot-current' : 'map-dot'}
-              cx={[60, 62, 74, 50, 46, 60][i]}
-              cy={[12, 32, 48, 66, 86, 106][i]}
-              r={id === current ? 7 : 4}
-            />
-          ))}
-        </svg>
+      <svg className="sunset-map" viewBox="0 0 120 120">
+        <path className="sunset-road" d="M60 0C60 16 78 26 70 38S42 58 46 70S62 82 64 96S66 112 66 120" />
+        <path className="sunset-road" d="M0 44L120 30M0 84C36 74 84 94 120 78" />
+        <circle className="sunset-dot" r="7" style={{ transform: `translate(${x}px, ${y}px)` }} />
+      </svg>
+      <div className="sunset-stars">
+        {SECTIONS.map((id, i) => (
+          <svg key={id} viewBox="0 0 24 24" className={i < found.size ? 'sunset-star sunset-star-on' : 'sunset-star'}>
+            <path d={STAR} />
+          </svg>
+        ))}
       </div>
-
-      <div className="hud-score">
-        <div className="hud-stars">
-          {Array.from({ length: MAX_STARS }, (_, i) => (
-            <svg key={i} viewBox="0 0 24 24" className={i < stars ? 'hud-star hud-star-on' : 'hud-star'}>
-              <path d="M12 2l3 6.6 7.2.8-5.4 4.8 1.6 7L12 17.6 5.600 21.200l1.600-7L1.800 9.400 9 8.600z" />
-            </svg>
-          ))}
-        </div>
-        <div className="hud-tokens" key={tokens}>
-          {tokens} {t.sunset.tokens}
-        </div>
-      </div>
-
-      {done && (
-        <div className="hud-done" key={done}>
-          <span className="hud-done-title">{t.sunset.sectionFound}</span>
-          <span className="hud-done-name">
-            {names[done]} +{TOKENS_PER_SECTION}
-          </span>
-        </div>
-      )}
-
-      {pops.map((pop) => (
-        <span key={pop.id} className="hud-pop" style={{ left: pop.x, top: pop.y }}>
-          +{TOKENS_PER_CLICK}
-        </span>
-      ))}
     </div>
   )
 }
