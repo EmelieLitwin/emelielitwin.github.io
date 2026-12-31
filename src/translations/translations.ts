@@ -1,5 +1,9 @@
 export const translations = {
   en: {
+    sunset: {
+      unlocked: 'Hidden sunset theme on. Use the theme button to leave.'
+    },
+
     a11y: {
       skip: 'Skip to main content',
       mainNav: 'Main navigation',
@@ -322,6 +326,10 @@ animatedTitles: ['Developer', 'Designer', 'Design Technologist'],
   },
   
   sv: {
+    sunset: {
+      unlocked: 'Dolt solnedgångstema på. Använd temaknappen för att lämna det.'
+    },
+
     a11y: {
       skip: 'Hoppa till innehållet',
       mainNav: 'Huvudmeny',
