@@ -108,6 +108,7 @@ p{margin:0 0 10px}
 #sort span{display:grid;place-items:center;min-height:44px;padding:0 8px;border-radius:11px;font-size:15px;font-weight:600}
 #sort :checked+span{background:var(--text);color:var(--bg)}
 #sort :focus-visible+span{outline:3px solid var(--cykel);outline-offset:2px}
+#more{width:100%;margin-top:4px;font-weight:600;color:var(--muted)}
 #debug{font-size:12px;margin:0;white-space:pre-wrap}
 #share .big{font-weight:800;font-size:22px;margin:0}
 #share .bar{margin-top:8px;height:12px;border-radius:6px}
@@ -149,7 +150,7 @@ p{margin:0 0 10px}
       <label><input type="radio" name="sort" value="short"><span>Kortast</span></label>
     </fieldset>
     <p id="status" role="status">Sök en adress eller håll fingret på kartan.</p>
-    <div id="routes"></div><pre id="debug"></pre>
+    <div id="routes"></div><button id="more" type="button" aria-controls="routes" aria-expanded="false" hidden>Visa fler</button><pre id="debug"></pre>
     <div id="cta" class="cta" hidden><button class="primary" id="start">Börja cykla</button><button class="second" id="save">Spara</button></div>
     <div class="deep" id="detail" hidden>
       <h2>Cykelväg på vald rutt</h2><div id="share"></div>
@@ -416,7 +417,7 @@ async function plan(){
   if (job === mine) { busy = false; if (chosen && !chosen.height) height(chosen); }
 }
 async function findRoutes(){
-  const id = ++job; routes = []; chosen = null; picked = false; draw(); ends();
+  const id = ++job; routes = []; chosen = null; picked = expanded = false; cards(); draw(); ends();
   $('detail').hidden = $('cta').hidden = true; $('sheet').classList.remove('low'); status('Söker rutter…');
   const ask = extra => valhalla('/route', {locations:[loc(from), loc(to)], costing:'bicycle', costing_options:{bicycle:bike}, directions_type:'none', ...extra});
   const known = [];
@@ -487,7 +488,8 @@ async function findRoutes(){
 const sortBy = () => document.querySelector('[name=sort]:checked').value;
 function summary(){
   if (!routes.length) return;
-  status(`${routes.length} ${routes.length === 1 ? 'rutt' : 'rutter'}. ${{bike:'Mest cykelväg', calm:'Minst bilväg', short:'Kortast'}[sortBy()]} först.`);
+  if (!expanded && chosen !== routes[0]) return status('Din valda rutt');
+  status({bike:'Rutten med mest cykelväg', calm:'Rutten med minst bilväg', short:'Den kortaste rutten'}[sortBy()] + (expanded && best3().length > 1 ? ' först' : ''));
 }
 function rank(){
   const by = sortBy(), step = r => Math.round(r.cars/50), calm = r => r.kinds.lugn || 0;
@@ -499,8 +501,16 @@ function bar(r){
   for (const k in KINDS) if (r.kinds[k]) { const i = el('i'); i.style.cssText = `width:${r.kinds[k]/r.total*100}%;background:${KINDS[k].color}`; b.append(i); }
   return b;
 }
+// Högst tre förslag per flik. Ihopfälld visas bara den valda rutten.
+let expanded = false;
+const best3 = () => { const top = routes.slice(0, 3); return picked && chosen && !top.includes(chosen) ? [...top.slice(0, 2), chosen] : top; };
+const visible = () => { const top = best3(); return expanded ? top : top.filter(r => r === (top.includes(chosen) ? chosen : top[0])); };
+function expand(on){ expanded = on; cards(); draw(); if (!busy) summary(); }
+$('more').onclick = () => expand(!expanded);
 function cards(){
-  $('routes').replaceChildren(...routes.map(r => {
+  const n = best3().length - 1;
+  $('more').hidden = n < 1; $('more').textContent = expanded ? 'Visa färre' : 'Visa fler'; $('more').setAttribute('aria-expanded', expanded);
+  $('routes').replaceChildren(...visible().map(r => {
     const b = el('button', 'route num'); b.type = 'button'; b.setAttribute('aria-pressed', r === chosen);
     const p = el('span', 'pct', r.pct); p.append(el('small', '', ' %'), el('span', 'sr', ' cykelväg'));
     const f = el('span', 'facts', `${dist(r.total)}, ${mins(r.time)}`);
@@ -558,7 +568,7 @@ function elevation(r){
 const feature = (coords, kind) => ({type:'Feature', properties:{kind}, geometry:{type:'LineString', coordinates:coords}});
 async function draw(){
   await mapReady; if (!map.getSource('route')) return;
-  map.getSource('others').setData({type:'FeatureCollection', features:riding ? [] : routes.filter(r => r !== chosen).map(r => feature(r.line))});
+  map.getSource('others').setData({type:'FeatureCollection', features:riding ? [] : visible().filter(r => r !== chosen).map(r => feature(r.line))});
   map.getSource('route').setData({type:'FeatureCollection', features:chosen ? chosen.runs.filter(x => x.b > x.a).map(x => feature(chosen.line.slice(x.a, x.b + 1), x.kind)) : []});
 }
 const pins = [];
@@ -684,7 +694,7 @@ document.addEventListener('pointerdown', e => { if (!e.target.closest('#search')
 $('from').onblur = () => { if (!$('from').value.trim()) { $('from').value = 'Min position'; from = null; } };
 $('swap').onclick = () => { [from, to] = [to, from]; const v = $('from').value; $('from').value = $('to').value || 'Min position'; $('to').value = v; if (from?.live) from.name = 'Min position'; plan(); };
 { const s = document.querySelector(`[name=sort][value="${store.get('sort', 'bike')}"]`); if (s) s.checked = true; }
-$('sort').onchange = () => { store.set('sort', sortBy()); picked = false; if (routes.length) { rank(); summary(); } };
+$('sort').onchange = () => { store.set('sort', sortBy()); picked = expanded = false; if (routes.length) { rank(); if (!busy) summary(); } };
 $('grip').onclick = () => { const low = $('sheet').classList.toggle('low'); $('grip').setAttribute('aria-expanded', !low); $('grip').setAttribute('aria-label', low ? 'Visa mer' : 'Visa mindre'); };
 
 /* Håll fingret på kartan */
@@ -756,7 +766,7 @@ function listSaved(){
   const all = store.get('routes', []); $('savedBox').hidden = !all.length;
   $('saved').replaceChildren(...all.map((s, i) => {
     const d = el('div', 'saved'), b = el('button', '', `${s.from.name} till ${s.to.name}`); b.append(el('small', 'num', `${s.route.pct} % cykelväg, ${dist(s.route.total)}`));
-    b.onclick = () => { job++; busy = false; from = s.from; to = s.to; $('from').value = from.name; $('to').value = to.name; routes = [s.route]; picked = true; ends(); select(s.route, true); status('Sparad rutt.'); $('body').scrollTop = 0; };
+    b.onclick = () => { job++; busy = false; from = s.from; to = s.to; $('from').value = from.name; $('to').value = to.name; routes = [s.route]; picked = true; expanded = false; ends(); select(s.route, true); status('Sparad rutt.'); $('body').scrollTop = 0; };
     const x = el('button', 'icon'); x.setAttribute('aria-label', `Ta bort ${s.from.name} till ${s.to.name}`); x.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>';
     x.onclick = () => { all.splice(i, 1); store.set('routes', all); listSaved(); };
     d.append(b, x); return d;
