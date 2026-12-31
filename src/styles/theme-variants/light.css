@@ -1164,3 +1164,17 @@
     font-size: 1.1rem;
   }
 }
+
+/* Keeps the longest typed title on one line, so the page does not move while it is typed */
+@media (max-width: 400px) {
+  [data-theme="light"] .hero-title {
+    letter-spacing: 0.03em;
+  }
+}
+
+@media (max-width: 350px) {
+  [data-theme="light"] .hero-title {
+    letter-spacing: 0;
+    font-size: 1.5rem;
+  }
+}

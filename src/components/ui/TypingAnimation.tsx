@@ -66,7 +66,8 @@ export default function TypingAnimation({
       <span aria-hidden="true">
         {prefix && <span className="typing-prefix">{prefix} </span>}
         <span className="typing-text">
-          {reducedMotion ? words.join(' / ') : currentText}
+          {/* The zero-width space keeps the line height when the word is erased */}
+          {reducedMotion ? words.join(' / ') : currentText || '\u200B'}
           {!reducedMotion && (
             <span className="typing-cursor">|</span>
           )}
