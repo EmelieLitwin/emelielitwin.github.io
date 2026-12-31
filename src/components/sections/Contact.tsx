@@ -1,6 +1,6 @@
 import './Contact.css'
 import { useTranslation } from '../../hooks/useTranslation'
-import resumePdf from '../../assets/Emelie Litwin Resume 2026 FE.pdf'
+import resumePdf from '../../assets/emelie-litwin-resume.pdf'
 
 export default function Contact() {
   const { t } = useTranslation()
