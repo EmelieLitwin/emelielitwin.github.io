@@ -331,7 +331,7 @@ async function geocode(q, near){
     if (hits.length < 5) add(await nominatim(q, CONFIG.area, isAddress ? 8 : 40));
   } catch (e) { if (!hits.length) add(await photon(q, near)); }
   for (const h of hits) h.away = metres(near, h.at);
-  if (!isAddress) { const word = q.toLowerCase(), fits = h => h.name.toLowerCase().includes(word); hits.sort((a, b) => fits(b) - fits(a) || a.away - b.away); }
+  if (!isAddress) { const word = q.toLowerCase(), fits = h => (' ' + h.name.toLowerCase()).includes(' ' + word); hits.sort((a, b) => fits(b) - fits(a) || a.away - b.away); }
   return hits.slice(0, 8);
 }
 
@@ -428,28 +428,38 @@ async function findRoutes(){
     // Spärra gatorna i den bästa rutten, fråga om en ny, kombinera allt vi vet. Upprepa.
     const mix = () => { for (const w of [{cykel:1, bilfri:1.2, lugn:4, falt:7, vag:10, farja:20}, {cykel:1, bilfri:1.1, lugn:2, falt:3, vag:4, farja:20}]) { const r = combine(known, w); if (r) { r.mix = true; add(r); } } };
     const top = () => [...routes].sort((a, b) => b.pct - a.pct || a.cars - b.cars)[0];
-    const limit = Math.min(...known.map(r => r.total))*1.7, blocked = []; let misses = 0;
+    const limit = Math.min(...known.map(r => r.total))*1.7, isBad = r => ['vag', 'falt', 'lugn'].includes(r.kind);
+    // Punkter mitt på gatorna i en rutt, som ruttmotorn sedan får förbjudet att använda
+    const points = (r, lo, hi) => r.runs.filter(x => isBad(x) && x.m > 40).sort((a, b) => b.m - a.m).flatMap(x => {
+      const k = Math.min(4, Math.ceil(x.m/200)); return Array.from({length:k}, (_, i) => x.from + x.m*(i + 1)/(k + 1)); })
+      .filter(m => m > lo && m < hi).map(m => pointAt(r, m));
+    const without = (extra, block) => ask({...extra, exclude_locations:block.map(at => ({lat:at[1], lon:at[0]}))});
+    const merge = (list, fresh, max) => { for (const p of fresh) if (!list.some(q => metres(p, q) < 15)) list.unshift(p); list.length = Math.min(list.length, max); return list; };
     mix();
-    for (let n = 0; n < 8 && top().pct < 97 && misses < 3; n++) {
-      status(`Letar mer cykelväg… (${n + 1})`);
-      const best = top(), before = best.pct, fresh = [];
-      for (const r of best.runs.filter(r => ['vag', 'falt', 'lugn'].includes(r.kind) && r.m > 40).sort((a, b) => b.m - a.m)) {
-        const k = Math.min(3, Math.ceil(r.m/250));
-        for (let i = 1; i <= k; i++) { const m = r.from + r.m*i/(k + 1), p = pointAt(best, m);
-          if (m > 150 && m < best.total - 150 && !blocked.some(q => metres(p, q) < 15)) fresh.push(p); }
-      }
-      blocked.unshift(...fresh.slice(0, 20)); blocked.length = Math.min(blocked.length, 48);
-      if (!blocked.length) break;
+    // 1. Hela vägen: spärra gatorna i det senaste förslaget och fråga igen
+    let last = top(), blocked = [];
+    for (let n = 0; n < 6 && top().pct < 97; n++) {
+      status(`Letar mer cykelväg… ${n + 1} av 12`);
+      const size = blocked.length; merge(blocked, points(last, 150, last.total - 150).slice(0, 16), 48);
+      if (!blocked.length || (blocked.length === size && size < 48)) break;
+      try { last = await analyse((await without({}, blocked)).trip); if (id !== job) return; if (last.total < limit) add(last); else { known.push(last); log('för lång'); } mix(); }
+      catch (e) { if (id !== job) return; log(`stopp med ${blocked.length}: ${e.message}`); if (e.code === 429) break; blocked = blocked.filter((_, i) => i % 2); }
+    }
+    // 2. Laga de sämsta bitarna i den bästa rutten, en i taget
+    const tried = new Set();
+    for (let n = 0; n < 6 && top().pct < 97; n++) {
+      status(`Letar mer cykelväg… ${n + 7} av 12`);
+      const best = combine(known, {cykel:1, bilfri:1.2, lugn:4, falt:7, vag:10, farja:20}) || top();
+      const groups = []; // gatubitar med mindre än 300 m emellan hör ihop
+      for (const r of best.runs) if (isBad(r) && r.m > 25) { const g = groups.at(-1); if (g && r.from - g.to < 300) { g.to = r.from + r.m; g.bad += r.m; } else groups.push({from:r.from, to:r.from + r.m, bad:r.m}); }
+      const next = groups.sort((a, b) => b.bad - a.bad).flatMap(g => [500, 1500].map(pad => ({...g, pad, key:pad + pointAt(best, (g.from + g.to)/2).map(x => x.toFixed(3)).join()}))).find(g => !tried.has(g.key));
+      if (!next) break; tried.add(next.key);
+      const a = Math.max(0, next.from - next.pad), b = Math.min(best.total, next.to + next.pad), vertex = m => best.line[Math.max(0, best.cum.findIndex(c => c >= m))];
+      const ends = [a ? vertex(a) : from.at, b < best.total ? vertex(b) : to.at];
       try {
-        const r = await analyse((await ask({exclude_locations:blocked.map(at => ({lat:at[1], lon:at[0]}))})).trip); if (id !== job) return;
-        if (r.total < limit) add(r); else { known.push(r); log(`för lång: ${r.pct} % ${Math.round(r.total)} m`); }
-        mix();
-      } catch (e) { if (id !== job) return; log(`stopp med ${blocked.length} spärrar: ${e.message}`);
-        if (e.code === 429) break;
-        const near = blocked.filter(p => metres(p, best.line[0]) > 700 && metres(p, best.line.at(-1)) > 700);
-        blocked.splice(0, blocked.length, ...(near.length < blocked.length ? near : blocked.filter((_, i) => i % 2)));
-      }
-      misses = top().pct > before ? 0 : misses + 1;
+        const r = await analyse((await without({locations:ends.map(at => ({lat:at[1], lon:at[0]}))}, points(best, a + 60, b - 60).slice(0, 45))).trip); if (id !== job) return;
+        known.push(r); log(`bit ${Math.round(a)}-${Math.round(b)}: ${r.pct} % ${Math.round(r.total)} m`); mix();
+      } catch (e) { if (id !== job) return; log(`bit ${Math.round(a)}-${Math.round(b)}: ${e.message}`); if (e.code === 429) break; }
     }
     summary();
   } catch (e) {
