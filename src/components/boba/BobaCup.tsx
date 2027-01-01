@@ -1,102 +1,109 @@
-import { useId } from 'react'
+import { useEffect, useId, useRef, useState, type MouseEvent } from 'react'
+import { prefersReducedMotion } from '../../hooks/useReducedMotion'
 import { UNICORN_PARTS } from '../ui/unicornShape'
 
-const PEARL = 21
+const CUP = 'M42 214H258L240 440Q238 464 212 464H88Q62 464 60 440Z'
 
-/** Rows of pearls at the bottom of the cup, fewer and lower the further up they are. */
-const ROWS = [
-  { y: 832, from: 212, count: 5 },
-  { y: 795, from: 205, count: 5 },
-  { y: 759, from: 224, count: 4 },
-  { y: 724, from: 268, count: 2 },
-]
-const PEARLS = ROWS.flatMap(({ y, from, count }) =>
-  Array.from({ length: count }, (_, i) => ({ x: from + i * 44, y: y + (i % 2 ? 5 : 0) })),
+/** Rows of pearls, every other one shifted half a step. */
+const PEARLS = [388, 420, 452].flatMap((y, row) =>
+  Array.from({ length: 7 }, (_, i) => ({ x: 24 + i * 42 + (row % 2) * 21, y })),
 )
 
-const CUP = 'M130 262H470L417 842Q414 868 388 868H212Q186 868 183 842Z'
-const STRAW = 'M312 640L384 24L428 30L352 640Z'
+/** Give the cup a shake when somebody pokes it. */
+function shake({ currentTarget }: MouseEvent<SVGSVGElement>) {
+  if (prefersReducedMotion()) return
+  const rotate = ['0deg', '-9deg', '8deg', '-6deg', '4deg', '0deg']
+  currentTarget.animate({ rotate }, { duration: 700, easing: 'ease-in-out' })
+}
 
-/** A cup of bubble tea with the unicorn as its logo. Pearls travel up the straw. */
-export default function BobaCup({ className }: { className: string }) {
-  const unique = useId()
-  const id = (name: string) => unique + name
-  const fill = (name: string) => `url(#${id(name)})`
+interface BobaCupProps {
+  className: string
+  flavour?: 'matcha' | 'taro'
+  /** Put the unicorn on top of the lid. */
+  unicorn?: boolean
+}
 
-  const pearl = (
-    <>
-      <circle r={PEARL} fill={fill('pearl')} />
-      <circle cx="-7" cy="-8" r="4.5" fill="#fff" opacity="0.65" />
-    </>
-  )
+/** A happy cup of bubble tea. It fills up the first time you scroll to it. */
+export default function BobaCup({ className, flavour = 'matcha', unicorn = false }: BobaCupProps) {
+  const ref = useRef<SVGSVGElement>(null)
+  const clip = useId()
+  const [full, setFull] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        setFull(true)
+        observer.disconnect()
+      },
+      { threshold: 0.6 },
+    )
+    if (ref.current) observer.observe(ref.current)
+    return () => observer.disconnect()
+  }, [])
 
   return (
-    <svg className={className} viewBox="90 0 420 890" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id={id('tea')} x2="0" y2="1">
-          <stop offset="0" style={{ stopColor: 'var(--foam)' }} />
-          <stop offset="0.22" style={{ stopColor: 'var(--drink-1)' }} />
-          <stop offset="0.6" style={{ stopColor: 'var(--drink-3)' }} />
-          <stop offset="1" style={{ stopColor: 'var(--drink-4)' }} />
-        </linearGradient>
-        <radialGradient id={id('pearl')} cx="0.35" cy="0.3" r="0.85">
-          <stop offset="0" stopColor="#75657d" />
-          <stop offset="0.5" stopColor="#2f2536" />
-          <stop offset="1" stopColor="#140e18" />
-        </radialGradient>
-        <linearGradient id={id('straw')}>
-          <stop offset="0" style={{ stopColor: 'var(--straw-dark)' }} />
-          <stop offset="0.35" style={{ stopColor: 'var(--straw-light)' }} />
-          <stop offset="1" style={{ stopColor: 'var(--straw)' }} />
-        </linearGradient>
-        <clipPath id={id('inside')}>
-          <path d={CUP} />
-        </clipPath>
-        <clipPath id={id('in-straw')}>
-          <path d={STRAW} />
-        </clipPath>
-      </defs>
+    <svg
+      ref={ref}
+      className={`cup cup-${flavour} ${full ? 'is-full' : ''} ${className}`}
+      viewBox="24 0 252 468"
+      aria-hidden="true"
+      focusable="false"
+      onClick={shake}
+    >
+      <clipPath id={clip}>
+        <path d={CUP} />
+      </clipPath>
 
-      <path d={STRAW} fill={fill('straw')} />
-      <g clipPath={fill('in-straw')}>
-        {[0, 1, 2].map((i) => (
-          <g key={i} className="straw-pearl" style={{ animationDelay: `${i * -1.6}s` }}>
-            <g transform="scale(0.8)">{pearl}</g>
-          </g>
-        ))}
+      <path d="M178 120L200 24" className="cup-straw" />
+      <ellipse
+        cx="200.500"
+        cy="21"
+        rx="11"
+        ry="6"
+        transform="rotate(13 200.500 21)"
+        className="cup-straw-hole"
+      />
+
+      <path d={CUP} className="cup-empty" />
+      <g clipPath={`url(#${clip})`}>
+        <g className="cup-drink">
+          <rect y="206" width="300" height="270" className="cup-tea" />
+          <path
+            d="M-100 350Q-75 374-50 350T0 350T50 350T100 350T150 350T200 350T250 350T300 350T350 350V480H-100Z"
+            className="cup-base"
+          />
+          {PEARLS.map(({ x, y }) => (
+            <circle key={`${x} ${y}`} cx={x} cy={y} r="11" className="cup-pearl" />
+          ))}
+        </g>
       </g>
 
-      <path d="M148 232C150 120 450 120 452 232Z" fill="#fff" opacity="0.38" />
-      <path d="M176 214C186 168 232 150 262 147" className="cup-shine" />
+      <path d="M46 196C46 104 92 72 150 72S254 104 254 196Z" className="cup-lid" />
+      <rect x="32" y="180" width="236" height="40" rx="20" className="cup-lid" />
+      <path
+        d="M32 200A20 20 0 0 0 52 220H248A20 20 0 0 0 268 200Q268 208 248 208H52Q32 208 32 200Z"
+        className="cup-lid-edge"
+      />
+      <path d="M74 158C80 124 98 106 120 98M62 240L70 340" className="cup-shine" />
 
-      <path d={CUP} style={{ fill: 'var(--foam)' }} opacity="0.75" />
-      <g clipPath={fill('inside')}>
-        <path d="M100 330C160 306 214 346 276 328S410 306 500 332V880H100Z" fill={fill('tea')} />
-        {/* Syrup running down the walls */}
-        <path
-          d="M128 300C176 372 138 430 184 512C206 560 168 600 190 690L150 700L120 300ZM474 300C420 360 462 440 420 500C396 548 436 610 410 672L450 690L484 300ZM232 330C262 396 226 440 250 506C228 470 214 396 218 330Z"
-          style={{ fill: 'var(--syrup-2)' }}
-          opacity="0.5"
-        />
-        {PEARLS.map(({ x, y }, i) => (
-          <g key={i} transform={`translate(${x} ${y})`}>
-            <g className="cup-pearl" style={{ animationDelay: `${(i * -0.7) % 5}s` }}>
-              {pearl}
-            </g>
-          </g>
-        ))}
+      <g className="cup-eyes">
+        <circle cx="108" cy="276" r="14" />
+        <circle cx="192" cy="276" r="14" />
+        <circle cx="103" cy="271" r="4.500" fill="#fff" />
+        <circle cx="187" cy="271" r="4.500" fill="#fff" />
       </g>
+      <path d="M130 296Q150 320 170 296" className="cup-smile" />
+      <circle cx="82" cy="304" r="12" className="cup-cheek" />
+      <circle cx="218" cy="304" r="12" className="cup-cheek" />
 
-      <circle cx="300" cy="520" r="104" style={{ fill: 'var(--foam)' }} />
-      <g transform="translate(206 432) scale(0.19)">
-        {UNICORN_PARTS.map(({ points, color }) => (
-          <polygon key={points} points={points} className={`logo-part-${color}`} />
-        ))}
-      </g>
-
-      <path d="M158 318L196 760" className="cup-shine" />
-      <rect x="112" y="226" width="376" height="42" rx="21" style={{ fill: 'var(--foam)' }} />
-      <rect x="112" y="250" width="376" height="18" rx="9" style={{ fill: 'var(--drink-2)' }} />
+      {unicorn && (
+        <g transform="translate(70 2) scale(0.1)">
+          {UNICORN_PARTS.map(({ points, color }) => (
+            <polygon key={points} points={points} className={`logo-part-${color}`} />
+          ))}
+        </g>
+      )}
     </svg>
   )
 }

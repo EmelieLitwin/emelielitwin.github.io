@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import './ScrollProgress.css'
 
 /** A line at the top that shows how far down the page you are. Decoration only. */
@@ -28,7 +28,10 @@ const ScrollProgress = () => {
 
   return (
     <div className="scroll-progress-container" aria-hidden="true">
-      <div className="scroll-progress-bar" style={{ width: `${scrollProgress}%` }} />
+      <div
+        className="scroll-progress-bar"
+        style={{ width: `${scrollProgress}%`, '--progress': scrollProgress } as CSSProperties}
+      />
     </div>
   )
 }

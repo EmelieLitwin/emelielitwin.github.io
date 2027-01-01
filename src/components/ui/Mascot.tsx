@@ -16,6 +16,6 @@ export default function Mascot({ size, unicornClass }: MascotProps) {
 
   if (theme === 'sunset') return <Palm className={`palm-${size}`} small={size === 'logo'} />
   if (theme === 'valentine' && size === 'hero') return <LoveUnicorn className="love-unicorn" />
-  if (theme === 'boba' && size === 'hero') return <BobaCup className="boba-cup" />
+  if (theme === 'boba' && size === 'hero') return <BobaCup className="cup-large" unicorn />
   return <Unicorn className={unicornClass} outlined={size === 'hero'} />
 }

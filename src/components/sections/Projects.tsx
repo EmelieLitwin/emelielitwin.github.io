@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
+import BobaCup from '../boba/BobaCup'
 import ThemeShape from '../ui/ThemeShape'
 import JobDialog from './JobDialog'
 import { JOBS, type Job, type JobIcon, type JobId } from './jobs'
@@ -35,11 +36,15 @@ export default function Projects() {
             return (
               <li key={id} className="timeline-item">
                 <div className="timeline-marker" aria-hidden="true">
-                  <svg className="timeline-icon" viewBox="0 0 20 20">
-                    <ThemeShape index={index} size={20}>
-                      <path d={ICONS[icon]} className={`timeline-shape-${icon}`} />
-                    </ThemeShape>
-                  </svg>
+                  {theme === 'boba' ? (
+                    <BobaCup className="cup-small" flavour={index % 2 ? 'taro' : 'matcha'} />
+                  ) : (
+                    <svg className="timeline-icon" viewBox="0 0 20 20">
+                      <ThemeShape index={index} size={20}>
+                        <path d={ICONS[icon]} className={`timeline-shape-${icon}`} />
+                      </ThemeShape>
+                    </svg>
+                  )}
                 </div>
                 {/* The button covers the whole card, but only holds the title. That way the heading
                     works as a heading in screen readers, and the button gets a short name. */}

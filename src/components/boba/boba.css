@@ -1,47 +1,44 @@
-/* Bubble tea theme: the page is a taro milk tea, lilac all the way down with mint straws and dark pearls.
+/* Bubble tea theme: matcha green, taro lilac and a cream lid, flat and round like a printed mug.
    Loaded when the theme is on. See sunset.css for why selectors start with "html". */
 
 html[data-theme='boba'] {
-  --foam: #fffdfa;
-  --drink-1: #f1e8fb;
-  --drink-2: #e5d8f7;
-  --drink-3: #d8c6f1;
-  --drink-4: #cab3ea;
-  --syrup: #53348a;
-  --syrup-2: #8a66c4;
-  --syrup-3: #c0a3ea;
-  --pearl: #21182b;
-  --straw: #7ed3b6;
-  --straw-dark: #4fb795;
-  --straw-light: #c3f0de;
+  --cream: #fffaea;
+  --lid: #f7e8c0;
+  --lid-edge: #ead69f;
+  --matcha: #b9d66a;
+  --matcha-light: #d9eaa4;
+  --taro: #cbb0ef;
+  --taro-light: #e0d0f7;
+  --taro-deep: #b692e2;
+  --plum: #6a3d91;
+  --ink: #2a1838;
+  --cheek: #f490b6;
+
+  /* The bottom of the cup: a wavy edge and pearls */
+  --base-taro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 46'%3E%3Cpath d='M0 12Q15 24 30 12T60 12T90 12T120 12V46H0Z' fill='%23cbb0ef'/%3E%3Cg fill='%236a3d91'%3E%3Ccircle cx='10' cy='36' r='6.5'/%3E%3Ccircle cx='50' cy='36' r='6.5'/%3E%3Ccircle cx='90' cy='36' r='6.5'/%3E%3C/g%3E%3C/svg%3E");
+  --base-matcha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 46'%3E%3Cpath d='M0 12Q15 24 30 12T60 12T90 12T120 12V46H0Z' fill='%23b9d66a'/%3E%3Cg fill='%236a3d91'%3E%3Ccircle cx='10' cy='36' r='6.5'/%3E%3Ccircle cx='50' cy='36' r='6.5'/%3E%3Ccircle cx='90' cy='36' r='6.5'/%3E%3C/g%3E%3C/svg%3E");
 
   --font-heading: 'Fredoka Variable', sans-serif;
   --font-body: 'Outfit Variable', sans-serif;
 
-  --color-primary: var(--pearl);
-  --color-secondary: var(--syrup);
-  --color-accent: var(--syrup);
+  --color-primary: var(--ink);
+  --color-secondary: var(--plum);
+  --color-accent: var(--plum);
   --color-primary-alpha-10: transparent;
 
-  --color-bg: var(--foam);
-  --color-bg-elevated: var(--foam);
-  --color-surface: var(--foam);
-  --color-text: var(--pearl);
-  --color-text-secondary: var(--pearl);
-  --color-border: color-mix(in srgb, var(--syrup) 22%, transparent);
-  --gradient-primary: linear-gradient(var(--syrup), var(--syrup));
+  --color-bg: var(--cream);
+  --color-bg-elevated: var(--cream);
+  --color-surface: var(--cream);
+  --color-text: var(--ink);
+  --color-text-secondary: var(--ink);
+  --color-border: color-mix(in srgb, var(--plum) 25%, transparent);
+  --gradient-primary: linear-gradient(var(--plum), var(--plum));
 }
 
 html[data-theme='boba'] body {
   /* Keeps the bubbles in front of this background */
   isolation: isolate;
-  background: linear-gradient(
-    var(--foam) 70px,
-    var(--drink-1) 100lvh,
-    var(--drink-2) 35%,
-    var(--drink-3) 65%,
-    var(--drink-4)
-  );
+  background: var(--cream);
 }
 
 /* Bubbles ---------------------------------------------------------------- */
@@ -57,15 +54,14 @@ html[data-theme='boba'] body {
 .tea-bubble {
   position: absolute;
   top: 100%;
-  background: radial-gradient(
-    circle at 34% 30%,
-    #fff 0 12%,
-    rgba(255, 255, 255, 0.25) 14% 60%,
-    rgba(255, 255, 255, 0.6) 96%
-  );
+  background: var(--taro-light);
   border-radius: 50%;
-  opacity: 0.7;
+  opacity: 0.6;
   animation: bubble-rise linear infinite;
+}
+
+.tea-bubble:nth-child(even) {
+  background: var(--matcha-light);
 }
 
 @keyframes bubble-rise {
@@ -80,65 +76,144 @@ html[data-theme='boba'] body {
   }
 }
 
+/* Pearls that jump out where you click */
+.splash-pearl {
+  position: fixed;
+  z-index: 10000;
+  width: 14px;
+  height: 14px;
+  margin: -7px;
+  background: var(--plum);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
 /* Cup -------------------------------------------------------------------- */
 
 html[data-theme='boba'] .logo-part-1 {
-  fill: var(--syrup);
+  fill: var(--plum);
 }
 
 html[data-theme='boba'] .logo-part-2 {
-  fill: var(--syrup-2);
+  fill: var(--taro-deep);
 }
 
 html[data-theme='boba'] .logo-part-3 {
-  fill: var(--syrup-3);
+  fill: var(--taro);
 }
 
-.boba-cup {
-  position: absolute;
-  top: 50%;
-  right: max(8vw, 50vw - 500px);
-  height: min(78vh, 72vw, 760px);
+.cup {
+  --tea: var(--matcha);
+  --base: var(--taro-light);
+  --straw: var(--taro-deep);
   overflow: visible;
-  rotate: 4deg;
-  translate: 0 -46%;
+  transform-origin: 50% 95%;
+}
+
+.cup-taro {
+  --tea: var(--taro);
+  --base: var(--matcha-light);
+  --straw: #9cbd4a;
+}
+
+.cup-straw {
+  stroke: var(--straw);
+  stroke-width: 32;
+  stroke-linecap: round;
+}
+
+.cup-straw-hole {
+  fill: var(--ink);
+  opacity: 0.22;
+}
+
+.cup-empty {
+  fill: #fff;
+}
+
+.cup-tea {
+  fill: var(--tea);
+}
+
+.cup-base {
+  fill: var(--base);
+  animation: tea-wave 7s linear infinite;
+}
+
+@keyframes tea-wave {
+  to {
+    transform: translateX(100px);
+  }
+}
+
+.cup-pearl {
+  fill: var(--plum);
+}
+
+.cup-drink {
+  transform: translateY(260px);
+  transition: transform 1.3s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+
+.is-full .cup-drink {
+  transform: none;
+}
+
+.cup-lid {
+  fill: var(--lid);
+}
+
+.cup-lid-edge {
+  fill: var(--lid-edge);
 }
 
 .cup-shine {
   fill: none;
   stroke: #fff;
-  stroke-width: 14;
+  stroke-width: 11;
   stroke-linecap: round;
-  opacity: 0.55;
+  opacity: 0.6;
 }
 
-.cup-pearl {
-  animation: pearl-bob 5s ease-in-out infinite;
+.cup-eyes {
+  fill: var(--ink);
+  transform-origin: 150px 276px;
+  animation: blink 4.5s infinite;
 }
 
-@keyframes pearl-bob {
+.timeline-item:nth-child(even) .cup-eyes {
+  animation-delay: -1.7s;
+}
+
+@keyframes blink {
   0%,
-  70%,
+  94%,
   100% {
     transform: none;
   }
-  84% {
-    transform: translateY(-9px);
+  97% {
+    transform: scaleY(0.1);
   }
 }
 
-/* Sucked up through the straw */
-.straw-pearl {
-  animation: pearl-up 4.8s linear infinite;
+.cup-smile {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 6.5;
+  stroke-linecap: round;
 }
 
-@keyframes pearl-up {
-  from {
-    transform: translate(359px, 400px);
-  }
-  to {
-    transform: translate(408px, -10px);
-  }
+.cup-cheek {
+  fill: var(--cheek);
+}
+
+.cup-large {
+  position: absolute;
+  top: 50%;
+  right: max(8vw, 50vw - 500px);
+  height: min(74vh, 72vw, 700px);
+  cursor: pointer;
+  translate: 0 -46%;
 }
 
 /* Header and menu -------------------------------------------------------- */
@@ -148,22 +223,37 @@ html[data-theme='boba'] .header {
 }
 
 html[data-theme='boba'] .mobile-menu {
-  background: var(--drink-1);
+  background: var(--taro-light);
 }
 
+/* A straw across the top, with a pearl that rolls along as you scroll */
 html[data-theme='boba'] .scroll-progress-bar {
-  background: var(--syrup);
+  height: 6px;
+  background: var(--taro-deep);
+}
+
+html[data-theme='boba'] .scroll-progress-container .scroll-progress-bar::after {
+  display: block;
+  top: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-28 -28 56 56'%3E%3Ccircle r='28' fill='%236a3d91'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='-9' cy='-3' r='4'/%3E%3Ccircle cx='9' cy='-3' r='4'/%3E%3C/g%3E%3Cpath d='M-7 6Q0 14 7 6' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / contain;
+  border-radius: 50%;
+  rotate: calc(var(--progress) * 36deg);
+  animation: none;
 }
 
 html[data-theme='boba'] :is(.language-toggle, .theme-toggle) {
-  color: var(--pearl);
+  color: var(--ink);
   background: transparent;
-  border-color: var(--syrup);
+  border-color: var(--plum);
 }
 
 html[data-theme='boba'] :is(.language-toggle, .theme-toggle):hover {
-  color: var(--foam);
-  background: var(--syrup);
+  color: var(--cream);
+  background: var(--plum);
 }
 
 /* Hero ------------------------------------------------------------------- */
@@ -183,7 +273,7 @@ html[data-theme='boba'] .hero-title {
 }
 
 html[data-theme='boba'] :is(.hero-title, .typing-text, .section-title, .about-heading, .modal-header h2) {
-  color: var(--syrup);
+  color: var(--plum);
 }
 
 html[data-theme='boba'] .hero-subtitle {
@@ -192,21 +282,21 @@ html[data-theme='boba'] .hero-subtitle {
 }
 
 html[data-theme='boba'] :is(.btn-primary, .btn-secondary) {
-  border: 2px solid var(--syrup);
+  border: 2px solid var(--plum);
   border-radius: 999px;
   font-weight: 600;
 }
 
 html[data-theme='boba'] .btn-primary,
 html[data-theme='boba'] .btn-secondary:hover {
-  color: var(--foam);
-  background: var(--syrup);
+  color: var(--cream);
+  background: var(--plum);
 }
 
 html[data-theme='boba'] .btn-secondary,
 html[data-theme='boba'] .btn-primary:hover {
-  color: var(--pearl);
-  background: var(--foam);
+  color: var(--ink);
+  background: var(--matcha-light);
 }
 
 /* Sections --------------------------------------------------------------- */
@@ -217,59 +307,82 @@ html[data-theme='boba'] :is(.section-title, .about-heading, h3) {
   letter-spacing: 0;
 }
 
+/* Every other card is matcha, every other taro. The ones in the lists have the bottom of the cup too */
 html[data-theme='boba']
   :is(.timeline-content, .skill-category, .education-card, .courses-section, .contact-link) {
-  background: color-mix(in srgb, var(--foam) 88%, transparent);
+  --card: var(--matcha-light);
+  --base: var(--base-taro);
+  background: var(--card);
   backdrop-filter: none;
-  border: 2px solid transparent;
-  border-radius: 26px;
+  border: 0;
+  border-radius: 28px;
+}
+
+html[data-theme='boba']
+  :is(
+    .timeline-item:nth-child(even) .timeline-content,
+    .skill-category:nth-child(even),
+    .education-card:nth-child(even),
+    .contact-link:nth-child(even),
+    .courses-section
+  ) {
+  --card: var(--taro-light);
+  --base: var(--base-matcha);
+}
+
+html[data-theme='boba'] :is(.timeline-content, .education-card) {
+  padding-bottom: 5rem;
+  background: var(--base) bottom left / 150px auto repeat-x var(--card);
 }
 
 html[data-theme='boba'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
-  background: var(--foam);
-  border-color: var(--syrup);
+  background-color: var(--card);
+  outline: 3px solid var(--plum);
 }
 
-/* The timeline is a straw, with small pearls on their way up between the jobs */
-html[data-theme='boba'] .timeline {
-  --straw-x: 20px;
-}
-
+/* A happy cup beside each job */
 html[data-theme='boba'] .timeline::before {
-  top: -14px;
-  bottom: -14px;
-  left: calc(var(--straw-x) - 10px);
-  width: 20px;
-  background:
-    radial-gradient(circle at 10px 10px, var(--pearl) 0 6.5px, transparent 7px) 0 0 / 20px 64px,
-    linear-gradient(90deg, var(--straw-dark), var(--straw-light) 35%, var(--straw));
-  border-radius: 10px;
-  opacity: 1;
-  animation: straw-flow 3s linear infinite;
+  display: none;
 }
 
-@keyframes straw-flow {
-  to {
-    background-position:
-      0 -64px,
-      0 0;
-  }
+html[data-theme='boba'] .timeline {
+  --cup: 84px;
+  padding-left: calc(var(--cup) + 24px);
 }
 
 html[data-theme='boba'] .timeline-marker {
+  left: calc(-24px - var(--cup));
+  width: var(--cup);
+  height: auto;
   background: none;
   border: 0;
+  border-radius: 0;
+  transform: none;
+  animation: none;
 }
 
-html[data-theme='boba'] .timeline-icon {
-  width: 52px;
-  height: 52px;
-  overflow: visible;
-  color: var(--pearl);
+.cup-small {
+  width: 100%;
+}
+
+.timeline-item:hover .cup-small {
+  animation: cup-wiggle 0.6s ease-in-out;
+}
+
+@keyframes cup-wiggle {
+  25% {
+    rotate: -9deg;
+  }
+  50% {
+    rotate: 8deg;
+  }
+  75% {
+    rotate: -5deg;
+  }
 }
 
 html[data-theme='boba'] :is(.footer-text, .view-more, .link-label) {
-  color: var(--pearl);
+  color: var(--ink);
   opacity: 1;
 }
 
@@ -283,84 +396,68 @@ html[data-theme='boba']
     .link-value,
     .courses-title
   ) {
-  color: var(--syrup) !important;
+  color: #56307a !important;
 }
 
-html[data-theme='boba'] .edu-icon {
-  color: var(--pearl) !important;
-}
-
-/* Each education is a cup: a lid, milk tea and pearls in the bottom */
-html[data-theme='boba'] .education-card {
-  padding: 2.75rem 1.75rem 4.75rem;
-  background:
-    linear-gradient(var(--syrup-3), var(--syrup-3)) top / 100% 14px no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -10 480 150'%3E%3Cdefs%3E%3CradialGradient id='p' cx='.35' cy='.3' r='.85'%3E%3Cstop stop-color='%2375657d'/%3E%3Cstop offset='.5' stop-color='%232f2536'/%3E%3Cstop offset='1' stop-color='%23140e18'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='189' cy='21' r='28' fill='url(%23p)'/%3E%3Ccircle cx='180' cy='11' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='86' cy='22' r='26' fill='url(%23p)'/%3E%3Ccircle cx='77' cy='12' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='400' cy='22' r='27' fill='url(%23p)'/%3E%3Ccircle cx='391' cy='12' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='353' cy='23' r='27' fill='url(%23p)'/%3E%3Ccircle cx='344' cy='13' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='34' cy='25' r='29' fill='url(%23p)'/%3E%3Ccircle cx='25' cy='15' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='247' cy='27' r='29' fill='url(%23p)'/%3E%3Ccircle cx='238' cy='17' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='325' cy='48' r='28' fill='url(%23p)'/%3E%3Ccircle cx='316' cy='38' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='109' cy='49' r='28' fill='url(%23p)'/%3E%3Ccircle cx='100' cy='39' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='167' cy='49' r='28' fill='url(%23p)'/%3E%3Ccircle cx='158' cy='39' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='217' cy='49' r='26' fill='url(%23p)'/%3E%3Ccircle cx='208' cy='39' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='56' cy='55' r='27' fill='url(%23p)'/%3E%3Ccircle cx='47' cy='45' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='272' cy='55' r='25' fill='url(%23p)'/%3E%3Ccircle cx='263' cy='45' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='376' cy='55' r='29' fill='url(%23p)'/%3E%3Ccircle cx='367' cy='45' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='7' cy='55' r='27' fill='url(%23p)'/%3E%3Ccircle cx='-2' cy='45' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='487' cy='55' r='28' fill='url(%23p)'/%3E%3Ccircle cx='478' cy='45' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='431' cy='56' r='26' fill='url(%23p)'/%3E%3Ccircle cx='422' cy='46' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='185' cy='82' r='29' fill='url(%23p)'/%3E%3Ccircle cx='176' cy='72' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='294' cy='83' r='26' fill='url(%23p)'/%3E%3Ccircle cx='285' cy='73' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='348' cy='85' r='29' fill='url(%23p)'/%3E%3Ccircle cx='339' cy='75' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='240' cy='85' r='26' fill='url(%23p)'/%3E%3Ccircle cx='231' cy='75' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='457' cy='85' r='26' fill='url(%23p)'/%3E%3Ccircle cx='448' cy='75' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='-23' cy='85' r='28' fill='url(%23p)'/%3E%3Ccircle cx='-32' cy='75' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='80' cy='86' r='27' fill='url(%23p)'/%3E%3Ccircle cx='71' cy='76' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='28' cy='87' r='28' fill='url(%23p)'/%3E%3Ccircle cx='19' cy='77' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='508' cy='87' r='29' fill='url(%23p)'/%3E%3Ccircle cx='499' cy='77' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='136' cy='87' r='25' fill='url(%23p)'/%3E%3Ccircle cx='127' cy='77' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='401' cy='87' r='28' fill='url(%23p)'/%3E%3Ccircle cx='392' cy='77' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='54' cy='115' r='25' fill='url(%23p)'/%3E%3Ccircle cx='45' cy='105' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='109' cy='116' r='26' fill='url(%23p)'/%3E%3Ccircle cx='100' cy='106' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='163' cy='118' r='28' fill='url(%23p)'/%3E%3Ccircle cx='154' cy='108' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='-2' cy='118' r='26' fill='url(%23p)'/%3E%3Ccircle cx='-11' cy='108' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='478' cy='118' r='27' fill='url(%23p)'/%3E%3Ccircle cx='469' cy='108' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='375' cy='119' r='26' fill='url(%23p)'/%3E%3Ccircle cx='366' cy='109' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='213' cy='119' r='26' fill='url(%23p)'/%3E%3Ccircle cx='204' cy='109' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='321' cy='119' r='25' fill='url(%23p)'/%3E%3Ccircle cx='312' cy='109' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='424' cy='121' r='27' fill='url(%23p)'/%3E%3Ccircle cx='415' cy='111' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='267' cy='121' r='27' fill='url(%23p)'/%3E%3Ccircle cx='258' cy='111' r='5' fill='%23fff' opacity='.6'/%3E%3C/svg%3E")
-      bottom -62px center / 300px auto repeat-x,
-    linear-gradient(var(--foam) 30%, var(--drink-1));
-  border: 0;
-  border-radius: 18px 18px 44px 44px;
-}
-
-html[data-theme='boba'] .education-card .edu-icon {
-  display: none;
-}
-
-html[data-theme='boba'] .courses-mark {
+html[data-theme='boba'] :is(.edu-icon, .courses-mark) {
   display: none;
 }
 
 html[data-theme='boba'] .course-item {
-  background: var(--drink-1);
-  border-left-color: var(--syrup);
+  background: var(--cream);
+  border-left-color: var(--plum);
 }
 
 html[data-theme='boba'] :is(.skill-tag, .tool-tag) {
-  color: var(--pearl);
-  background: var(--drink-1);
+  color: var(--ink);
+  background: var(--cream);
   border: 0;
   font-weight: 600;
 }
 
+html[data-theme='boba'] .tool-tag {
+  background: var(--matcha-light);
+}
+
 html[data-theme='boba'] .skill-tag:hover {
-  color: var(--foam);
-  background: var(--syrup);
+  color: var(--cream);
+  background: var(--plum);
 }
 
 html[data-theme='boba'] .about-image {
   background: none;
-  border-color: var(--foam);
+  border-color: var(--taro);
 }
 
 html[data-theme='boba'] .modal-overlay {
-  background: color-mix(in srgb, var(--pearl) 72%, transparent);
+  background: color-mix(in srgb, var(--ink) 72%, transparent);
   backdrop-filter: none;
 }
 
 html[data-theme='boba'] .modal-content {
-  background: var(--foam);
+  background: var(--cream);
   border: 0;
-  border-radius: 26px;
+  border-radius: 28px;
 }
 
 html[data-theme='boba'] .modal-close {
-  color: var(--foam);
-  background: var(--syrup);
-  border-color: var(--syrup);
+  color: var(--cream);
+  background: var(--plum);
+  border-color: var(--plum);
 }
 
 /* The bottom of the cup */
 html[data-theme='boba'] .footer {
-  padding-bottom: 170px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -10 480 150'%3E%3Cdefs%3E%3CradialGradient id='p' cx='.35' cy='.3' r='.85'%3E%3Cstop stop-color='%2375657d'/%3E%3Cstop offset='.5' stop-color='%232f2536'/%3E%3Cstop offset='1' stop-color='%23140e18'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='189' cy='21' r='28' fill='url(%23p)'/%3E%3Ccircle cx='180' cy='11' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='86' cy='22' r='26' fill='url(%23p)'/%3E%3Ccircle cx='77' cy='12' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='400' cy='22' r='27' fill='url(%23p)'/%3E%3Ccircle cx='391' cy='12' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='353' cy='23' r='27' fill='url(%23p)'/%3E%3Ccircle cx='344' cy='13' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='34' cy='25' r='29' fill='url(%23p)'/%3E%3Ccircle cx='25' cy='15' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='247' cy='27' r='29' fill='url(%23p)'/%3E%3Ccircle cx='238' cy='17' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='325' cy='48' r='28' fill='url(%23p)'/%3E%3Ccircle cx='316' cy='38' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='109' cy='49' r='28' fill='url(%23p)'/%3E%3Ccircle cx='100' cy='39' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='167' cy='49' r='28' fill='url(%23p)'/%3E%3Ccircle cx='158' cy='39' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='217' cy='49' r='26' fill='url(%23p)'/%3E%3Ccircle cx='208' cy='39' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='56' cy='55' r='27' fill='url(%23p)'/%3E%3Ccircle cx='47' cy='45' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='272' cy='55' r='25' fill='url(%23p)'/%3E%3Ccircle cx='263' cy='45' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='376' cy='55' r='29' fill='url(%23p)'/%3E%3Ccircle cx='367' cy='45' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='7' cy='55' r='27' fill='url(%23p)'/%3E%3Ccircle cx='-2' cy='45' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='487' cy='55' r='28' fill='url(%23p)'/%3E%3Ccircle cx='478' cy='45' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='431' cy='56' r='26' fill='url(%23p)'/%3E%3Ccircle cx='422' cy='46' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='185' cy='82' r='29' fill='url(%23p)'/%3E%3Ccircle cx='176' cy='72' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='294' cy='83' r='26' fill='url(%23p)'/%3E%3Ccircle cx='285' cy='73' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='348' cy='85' r='29' fill='url(%23p)'/%3E%3Ccircle cx='339' cy='75' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='240' cy='85' r='26' fill='url(%23p)'/%3E%3Ccircle cx='231' cy='75' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='457' cy='85' r='26' fill='url(%23p)'/%3E%3Ccircle cx='448' cy='75' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='-23' cy='85' r='28' fill='url(%23p)'/%3E%3Ccircle cx='-32' cy='75' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='80' cy='86' r='27' fill='url(%23p)'/%3E%3Ccircle cx='71' cy='76' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='28' cy='87' r='28' fill='url(%23p)'/%3E%3Ccircle cx='19' cy='77' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='508' cy='87' r='29' fill='url(%23p)'/%3E%3Ccircle cx='499' cy='77' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='136' cy='87' r='25' fill='url(%23p)'/%3E%3Ccircle cx='127' cy='77' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='401' cy='87' r='28' fill='url(%23p)'/%3E%3Ccircle cx='392' cy='77' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='54' cy='115' r='25' fill='url(%23p)'/%3E%3Ccircle cx='45' cy='105' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='109' cy='116' r='26' fill='url(%23p)'/%3E%3Ccircle cx='100' cy='106' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='163' cy='118' r='28' fill='url(%23p)'/%3E%3Ccircle cx='154' cy='108' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='-2' cy='118' r='26' fill='url(%23p)'/%3E%3Ccircle cx='-11' cy='108' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='478' cy='118' r='27' fill='url(%23p)'/%3E%3Ccircle cx='469' cy='108' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='375' cy='119' r='26' fill='url(%23p)'/%3E%3Ccircle cx='366' cy='109' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='213' cy='119' r='26' fill='url(%23p)'/%3E%3Ccircle cx='204' cy='109' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='321' cy='119' r='25' fill='url(%23p)'/%3E%3Ccircle cx='312' cy='109' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='424' cy='121' r='27' fill='url(%23p)'/%3E%3Ccircle cx='415' cy='111' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='267' cy='121' r='27' fill='url(%23p)'/%3E%3Ccircle cx='258' cy='111' r='5' fill='%23fff' opacity='.6'/%3E%3C/svg%3E")
-    bottom -6px center / 480px auto repeat-x;
+  padding-bottom: 210px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Cpath d='M0 12Q15 24 30 12T60 12T90 12T120 12V90H0Z' fill='%23cbb0ef'/%3E%3Cg fill='%236a3d91'%3E%3Ccircle cx='10' cy='36' r='6.5'/%3E%3Ccircle cx='50' cy='36' r='6.5'/%3E%3Ccircle cx='90' cy='36' r='6.5'/%3E%3Ccircle cx='30' cy='56' r='6.5'/%3E%3Ccircle cx='70' cy='56' r='6.5'/%3E%3Ccircle cx='110' cy='56' r='6.5'/%3E%3Ccircle cx='10' cy='76' r='6.5'/%3E%3Ccircle cx='50' cy='76' r='6.5'/%3E%3Ccircle cx='90' cy='76' r='6.5'/%3E%3C/g%3E%3C/svg%3E")
+    bottom center / 240px auto repeat-x;
   border-top: 0;
 }
 
 /* Small screens ---------------------------------------------------------- */
 
 @media (max-width: 968px) {
-  .boba-cup {
+  .cup-large {
     position: static;
     width: 100%;
     height: 100%;
@@ -370,36 +467,29 @@ html[data-theme='boba'] .footer {
 
 @media (max-width: 768px) {
   html[data-theme='boba'] .timeline {
-    --straw-x: 11px;
+    --cup: 50px;
+    padding-left: calc(var(--cup) + 12px);
   }
 
-  html[data-theme='boba'] .timeline::before {
-    left: calc(var(--straw-x) - 8px);
-    width: 16px;
-    background-position:
-      -2px 0,
-      0 0;
+  html[data-theme='boba'] .timeline-marker {
+    left: calc(-12px - var(--cup));
   }
 
-  html[data-theme='boba'] .timeline-icon {
-    width: 44px;
-    height: 44px;
+  html[data-theme='boba'] :is(.timeline-content, .education-card) {
+    padding-bottom: 4.25rem;
+    background-size: 120px auto;
   }
 
   html[data-theme='boba'] .footer {
-    padding-bottom: 130px;
-    background-size: 360px auto;
+    padding-bottom: 170px;
+    background-size: 190px auto;
   }
 }
 
 /* With less motion everything stands still where it is, instead of disappearing */
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme='boba'] :is(.tea-bubble, .straw-pearl, .cup-pearl) {
+  html[data-theme='boba'] :is(.tea-bubble, .cup-eyes, .cup-base) {
     animation-duration: 20s !important;
     animation-play-state: paused;
-  }
-
-  html[data-theme='boba'] .straw-pearl {
-    animation-duration: 4.8s !important;
   }
 }
