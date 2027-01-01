@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import '@fontsource-variable/dynapuff'
+import '@fontsource/yeseva-one'
 import '@fontsource-variable/outfit'
 import { useFavicon } from '../../hooks/useFavicon'
 import { prefersReducedMotion } from '../../hooks/useReducedMotion'

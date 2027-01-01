@@ -34,7 +34,9 @@ export default function Education() {
 
         <div className="courses-section">
           <h3 className="courses-title">
-            <span aria-hidden="true">◆ </span>
+            <span className="courses-mark" aria-hidden="true">
+              ◆{' '}
+            </span>
             {t.education.additionalCourses}
           </h3>
           <ul className="courses-list" role="list">

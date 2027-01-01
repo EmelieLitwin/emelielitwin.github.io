@@ -1,4 +1,4 @@
-/* Valentine theme: pink paper, a folded heart, and candy colors.
+/* Valentine theme: pink, a glossy heart, love letters and candy colors.
    This file is only loaded when the theme is on. See sunset.css for why selectors start with "html". */
 
 html[data-theme='valentine'] {
@@ -9,7 +9,7 @@ html[data-theme='valentine'] {
   --love-wine: #4a0826;
   --love-paper: rgba(255, 255, 255, 0.78);
 
-  --font-heading: 'DynaPuff Variable', sans-serif;
+  --font-heading: 'Yeseva One', serif;
   --font-body: 'Outfit Variable', sans-serif;
 
   --color-primary: var(--love-wine);
@@ -104,13 +104,21 @@ html[data-theme='valentine'] body {
   }
 }
 
-.paper-heart-hero {
+.heart-hero {
   position: absolute;
   top: 50%;
   right: max(4vw, 50vw - 600px);
   width: min(36vw, 70vh);
   translate: 0 -46%;
   animation: heart-beat 2.4s ease-in-out infinite;
+}
+
+.heart-gloss {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 15;
+  stroke-linecap: round;
+  opacity: 0.9;
 }
 
 /* Two beats and a rest, like a real one */
@@ -131,7 +139,7 @@ html[data-theme='valentine'] body {
   }
 }
 
-.paper-heart-logo {
+.heart-logo {
   width: 50px;
   height: 46px;
 }
@@ -170,8 +178,8 @@ html[data-theme='valentine'] .hero-greeting {
 }
 
 html[data-theme='valentine'] .hero-title {
-  font-size: clamp(2.3rem, 4.9vw, 4.4rem);
-  font-weight: 700;
+  font-size: clamp(2.4rem, 5.2vw, 4.75rem);
+  font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.01em;
   text-transform: none;
@@ -208,7 +216,7 @@ html[data-theme='valentine'] .btn-primary:hover {
 /* Sections --------------------------------------------------------------- */
 
 html[data-theme='valentine'] :is(.section-title, .about-heading) {
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: 0;
 }
 
@@ -225,8 +233,11 @@ html[data-theme='valentine'] :is(.timeline-content, .skill-category, .education-
   border-color: var(--love-red);
 }
 
-html[data-theme='valentine'] .timeline-content h3 {
+/* The font only comes in one weight */
+html[data-theme='valentine'] :is(h3, .modal-header h2) {
   font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 /* A seam of red thread, with a heart at each job */
@@ -272,13 +283,39 @@ html[data-theme='valentine']
   color: #9d0a3e !important;
 }
 
+/* Each education is a love letter: an envelope with a heart as the seal */
+html[data-theme='valentine'] .education-card {
+  padding: 0 1.75rem 1.75rem;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100L54 92Q50 100 46 92Z' fill='%23ff9dbf'/%3E%3C/svg%3E")
+      top / 100% 76px no-repeat,
+    #fff;
+  border: 0;
+  border-radius: 14px;
+}
+
+html[data-theme='valentine'] .education-card:hover {
+  background-color: #fff3f7;
+}
+
 html[data-theme='valentine'] .edu-icon {
+  height: 52px;
+  margin: 46px auto 1rem;
   color: var(--love-red) !important;
+}
+
+html[data-theme='valentine'] .edu-icon svg {
+  width: 52px;
+  height: 52px;
 }
 
 html[data-theme='valentine'] .course-item {
   background: var(--love-blush);
   border-left-color: var(--love-red);
+}
+
+html[data-theme='valentine'] .courses-mark {
+  display: none;
 }
 
 /* Candy hearts come in four colors, so the tags do too */
@@ -331,7 +368,7 @@ html[data-theme='valentine'] .modal-close {
 /* Small screens ---------------------------------------------------------- */
 
 @media (max-width: 968px) {
-  .paper-heart-hero {
+  .heart-hero {
     position: static;
     width: 100%;
     height: 84%;
@@ -341,7 +378,7 @@ html[data-theme='valentine'] .modal-close {
 }
 
 @media (max-width: 768px) {
-  .paper-heart-logo {
+  .heart-logo {
     width: 40px;
     height: 37px;
   }
