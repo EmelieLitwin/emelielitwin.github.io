@@ -8,7 +8,7 @@ const PETALS = Array.from({ length: 6 }, (_, i) => {
 }).join('')
 
 const HEADS = [
-  { x: 3, y: -50, isMain: true },
+  { x: 0, y: -50, isMain: true },
   { x: -19, y: -33, isMain: false },
   { x: 20, y: -29, isMain: true },
 ]
@@ -26,7 +26,7 @@ interface FlowersProps {
 export default function Flowers({ x, y, isTurned, color = 'yellow' }: FlowersProps) {
   return (
     <g className="flowers" transform={`translate(${x} ${y})${isTurned ? ' scale(-1 1)' : ''}`}>
-      <path d="M1-8Q-2-28 3-50M-5-6Q-17-12-19-33M6-6Q18-10 20-29" className="flower-stems" />
+      <path d="M0-10V-50M-4-6L-19-33M4-6L20-29" className="flower-stems" />
       <g className="brick-leaf">
         <path d="M-10-9V0A10 5.800 0 0 0 10 0V-9Z" className="brick-right" />
         <path d={ellipse(0, -9, 10, 5.8)} className="brick-top" />
