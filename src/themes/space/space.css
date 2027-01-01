@@ -317,21 +317,19 @@ html[data-theme='space'] :is(.timeline-content, .skill-category, .education-card
 
 /* A planet rises in the corner of each card */
 html[data-theme='space'] :is(.timeline-content, .skill-category, .education-card) {
-  --size: 84px;
+  --size: 64px;
+  --planet-at: calc(100% - 46px) calc(100% + 26px);
   background: radial-gradient(
-      circle at calc(100% - 46px) calc(100% + 26px),
+      circle at var(--planet-at),
       var(--planet) 0 var(--size),
       transparent calc(var(--size) + 1px)
     )
     border-box no-repeat var(--card);
 }
 
-html[data-theme='space'] .timeline-content {
-  --size: 64px;
-}
-
 html[data-theme='space'] :is(.skill-category, .education-card) {
-  padding-bottom: 5.5rem;
+  --planet-at: calc(100% - 6px) calc(100% + 6px);
+  padding-block: 3rem;
 }
 
 html[data-theme='space'] .timeline {
@@ -582,6 +580,11 @@ html[data-theme='space'] .footer {
     background:
       radial-gradient(circle at calc(100% - 30px) calc(100% + 30px), var(--planet) 0 84px, transparent 85px),
       var(--card);
+  }
+
+  html[data-theme='space'] :is(.skill-category, .education-card) {
+    --size: 44px;
+    padding-block: 2.25rem;
   }
 
   html[data-theme='space'] .timeline {
