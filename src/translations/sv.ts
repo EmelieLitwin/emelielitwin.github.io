@@ -12,6 +12,10 @@ export const sv: Translation = {
     unlocked: 'Dolt bubble tea-tema på. Använd temaknappen för att lämna det.',
   },
 
+  trek: {
+    unlocked: 'Dolt Star Trek-tema på. Använd temaknappen för att lämna det.',
+  },
+
   a11y: {
     skip: 'Hoppa till innehållet',
     mainNav: 'Huvudmeny',
@@ -345,6 +349,7 @@ export const sv: Translation = {
     madeWith: 'Gjord med',
     coffee: 'kaffe',
     boba: 'bubble tea',
+    trek: 'ett långt liv',
     sparkles: 'glitter',
     and: 'och en nypa',
     by: 'av',

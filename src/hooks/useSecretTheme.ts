@@ -22,6 +22,12 @@ export const SECRET_THEMES = {
     emoji: '.footer-boba',
     load: () => import('../components/boba/BobaTheme'),
   },
+  trek: {
+    words: ['trek', 'engage'],
+    link: '#trek',
+    emoji: '.footer-trek',
+    load: () => import('../components/trek/TrekTheme'),
+  },
 }
 
 type SecretTheme = keyof typeof SECRET_THEMES

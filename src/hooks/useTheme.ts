@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { writeStorage } from '../utils/storage'
 
-const THEMES = ['dark', 'light', 'sunset', 'valentine', 'boba'] as const
+const THEMES = ['dark', 'light', 'sunset', 'valentine', 'boba', 'trek'] as const
 
 export type Theme = (typeof THEMES)[number]
 

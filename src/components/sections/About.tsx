@@ -3,6 +3,7 @@ import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
 import PeekingFlamingo from '../sunset/PeekingFlamingo'
 import profileImageBoba from '../../assets/profile-boba.webp'
+import profileImageTrek from '../../assets/profile-trek.webp'
 import profileImage from '../../assets/profile-cyberpunk.webp'
 import profileImageLight from '../../assets/profile-cyberpunk-light.webp'
 import profileImageValentine from '../../assets/profile-valentine.webp'
@@ -14,6 +15,7 @@ const PROFILE_IMAGES = {
   sunset: profileImageSunset,
   valentine: profileImageValentine,
   boba: profileImageBoba,
+  trek: profileImageTrek,
 }
 
 export default function About() {

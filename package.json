@@ -12,12 +12,14 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@fontsource-variable/antonio": "^6.0.1",
     "@fontsource-variable/fredoka": "^6.0.1",
     "@fontsource-variable/inter": "^6.0.2",
     "@fontsource-variable/jetbrains-mono": "^6.0.2",
     "@fontsource-variable/orbitron": "^6.0.0",
     "@fontsource-variable/outfit": "^6.0.1",
     "@fontsource-variable/roboto-mono": "^6.0.1",
+    "@fontsource-variable/sofia-sans-semi-condensed": "^6.0.1",
     "@fontsource-variable/space-grotesk": "^6.0.2",
     "@fontsource/chakra-petch": "^6.0.2",
     "@fontsource/yeseva-one": "^6.0.2",

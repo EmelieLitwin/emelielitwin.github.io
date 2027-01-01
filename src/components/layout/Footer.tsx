@@ -20,6 +20,10 @@ export default function Footer() {
           {', '}
           <span className="footer-boba" role="img" aria-label={t.footer.boba}>
             🧋
+          </span>
+          {', '}
+          <span className="footer-trek" role="img" aria-label={t.footer.trek}>
+            🖖
           </span>{' '}
           {t.footer.and}{' '}
           <span className="footer-sparkles" role="img" aria-label={t.footer.sparkles}>

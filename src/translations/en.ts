@@ -10,6 +10,10 @@ export const en = {
     unlocked: 'Hidden bubble tea theme on. Use the theme button to leave.',
   },
 
+  trek: {
+    unlocked: 'Hidden Star Trek theme on. Use the theme button to leave.',
+  },
+
   a11y: {
     skip: 'Skip to main content',
     mainNav: 'Main navigation',
@@ -334,6 +338,7 @@ export const en = {
     madeWith: 'Made with',
     coffee: 'coffee',
     boba: 'bubble tea',
+    trek: 'long life',
     sparkles: 'sparkles',
     and: 'and a dash of',
     by: 'by',

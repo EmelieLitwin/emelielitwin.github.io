@@ -15,6 +15,7 @@ const Contact = lazy(() => import('./components/sections/Contact'))
 const SunsetTheme = lazy(SECRET_THEMES.sunset.load)
 const ValentineTheme = lazy(SECRET_THEMES.valentine.load)
 const BobaTheme = lazy(SECRET_THEMES.boba.load)
+const TrekTheme = lazy(SECRET_THEMES.trek.load)
 
 function App() {
   const { theme, justUnlocked } = useSecretTheme()
@@ -26,6 +27,7 @@ function App() {
         {theme === 'sunset' && <SunsetTheme announce={justUnlocked} />}
         {theme === 'valentine' && <ValentineTheme announce={justUnlocked} />}
         {theme === 'boba' && <BobaTheme announce={justUnlocked} />}
+        {theme === 'trek' && <TrekTheme announce={justUnlocked} />}
       </Suspense>
       <ScrollProgress />
       <Header />

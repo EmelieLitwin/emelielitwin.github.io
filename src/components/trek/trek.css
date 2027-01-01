@@ -1,0 +1,945 @@
+/* Star Trek theme: a starship computer with colored blocks on black. Every block is a flat color with
+   a black gap around it. Loaded when the theme is on. See sunset.css for why selectors start with "html". */
+
+html[data-theme='trek'] {
+  --orange: #ff9c00;
+  --peach: #ffcc99;
+  --salmon: #ff9966;
+  --red: #cc6666;
+  --lilac: #cc99cc;
+  --blue: #9999ff;
+  --cream: #ffffdd;
+
+  --rail: 176px;
+  --bar: 18px;
+  --gap: 6px;
+
+  --font-heading: 'Antonio Variable', sans-serif;
+  --font-body: 'Sofia Sans Semi Condensed Variable', sans-serif;
+
+  --color-primary: var(--orange);
+  --color-secondary: var(--lilac);
+  --color-accent: var(--blue);
+  --color-primary-alpha-10: transparent;
+
+  --color-bg: #000;
+  --color-bg-elevated: #000;
+  --color-surface: #000;
+  --color-text: #ffe8cc;
+  --color-text-secondary: #ffe8cc;
+  --color-border: var(--lilac);
+  --gradient-primary: linear-gradient(var(--orange), var(--orange));
+
+  color-scheme: dark;
+}
+
+html[data-theme='trek'] body {
+  background: #000;
+  font-size: 1.1rem;
+}
+
+/* Red alert, when somebody pokes the scanner */
+html[data-theme='trek'][data-alert='red'] {
+  --orange: #ff5544;
+  --peach: #ffb3a8;
+  --salmon: #ee4433;
+  --red: #cc3333;
+  --lilac: #ff8877;
+  --blue: #ff6655;
+}
+
+html[data-theme='trek'][data-alert='red'] :is(.trek-panel, .header) {
+  animation: red-alert 1.8s ease-in-out infinite;
+}
+
+@keyframes red-alert {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* Header ----------------------------------------------------------------- */
+
+html[data-theme='trek'] .header {
+  backdrop-filter: none;
+}
+
+html[data-theme='trek'] .header::after {
+  height: 8px;
+  background: linear-gradient(
+    90deg,
+    var(--blue) 0 42%,
+    #000 0 calc(42% + 5px),
+    var(--orange) 0 52%,
+    #000 0 calc(52% + 5px),
+    var(--lilac) 0
+  );
+}
+
+@media (max-width: 768px) {
+  html[data-theme='trek'] .header-away::after {
+    display: none;
+  }
+}
+
+html[data-theme='trek'] .logo:hover .logo-svg,
+html[data-theme='trek'] .mobile-unicorn:hover .mobile-unicorn-svg {
+  transform: scaleX(-1);
+}
+
+html[data-theme='trek'] .hamburger-line {
+  background: var(--orange);
+}
+
+html[data-theme='trek'] .nav-links a {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+}
+
+html[data-theme='trek'] .nav-links a::after {
+  display: none;
+}
+
+html[data-theme='trek'] :is(.language-toggle, .theme-toggle) {
+  font-family: var(--font-heading);
+  color: #000;
+  background: var(--blue);
+  border: 0;
+  border-radius: 999px;
+}
+
+html[data-theme='trek'] .theme-toggle {
+  background: var(--salmon);
+}
+
+html[data-theme='trek'] :is(.language-toggle, .theme-toggle):hover {
+  color: #000;
+  background: var(--cream);
+  transform: none;
+}
+
+html[data-theme='trek'] .mobile-menu {
+  background: #000;
+  border: 0;
+}
+
+html[data-theme='trek'] .mobile-menu-links {
+  gap: var(--gap);
+  padding: 1.25rem;
+}
+
+html[data-theme='trek'] .mobile-menu-links a {
+  padding: 1.1rem 1.25rem 0.4rem;
+  font-family: var(--font-heading);
+  color: #000;
+  text-align: right;
+  text-transform: uppercase;
+  background: var(--block);
+  border-radius: 0;
+  transform: none;
+}
+
+html[data-theme='trek'] .mobile-menu-links li:first-child a {
+  border-radius: 48px 0 0;
+}
+
+html[data-theme='trek'] .mobile-menu-links li:last-child a {
+  border-radius: 0 0 0 48px;
+}
+
+html[data-theme='trek'] .mobile-menu-links a:is(:hover, :focus) {
+  background: var(--cream);
+}
+
+html[data-theme='trek'] .mobile-menu-footer {
+  border: 0;
+}
+
+/* The blocks take turns with the colors */
+html[data-theme='trek'] :is(.nav-links, .mobile-menu-links, .timeline, .skills-grid, .education-grid) > * {
+  --block: var(--orange);
+}
+
+html[data-theme='trek']
+  :is(.nav-links, .mobile-menu-links, .timeline, .skills-grid, .education-grid)
+  > :nth-child(4n + 2) {
+  --block: var(--blue);
+}
+
+html[data-theme='trek']
+  :is(.nav-links, .mobile-menu-links, .timeline, .skills-grid, .education-grid)
+  > :nth-child(4n + 3) {
+  --block: var(--lilac);
+}
+
+html[data-theme='trek']
+  :is(.nav-links, .mobile-menu-links, .timeline, .skills-grid, .education-grid)
+  > :nth-child(4n) {
+  --block: var(--salmon);
+}
+
+html[data-theme='trek'] .scroll-progress-bar {
+  background: var(--cream);
+}
+
+/* On large screens the header is the panel on the left, with a bar along the top */
+@media (min-width: 1100px) {
+  html[data-theme='trek'] body {
+    padding-left: var(--rail);
+  }
+
+  html[data-theme='trek'] .header {
+    align-items: stretch;
+    width: var(--rail);
+    height: 100vh;
+    height: 100dvh;
+    background: #000;
+  }
+
+  /* The bar along the top */
+  html[data-theme='trek'] .header::after {
+    top: 0;
+    right: auto;
+    left: 100%;
+    width: calc(100vw - var(--rail));
+    height: calc(var(--bar) + var(--gap));
+    background:
+      linear-gradient(#000, #000) bottom / 100% var(--gap) no-repeat,
+      linear-gradient(
+        90deg,
+        var(--blue) 0 38%,
+        #000 0 calc(38% + var(--gap)),
+        var(--orange) 0 42%,
+        #000 0 calc(42% + var(--gap)),
+        var(--lilac) 0 58%,
+        #000 0 calc(58% + var(--gap)),
+        var(--lilac) 0 94%,
+        #000 0 calc(94% + var(--gap)),
+        var(--red) 0
+      );
+    transform-origin: left;
+    animation: trek-slide 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* The inside of the bend */
+  html[data-theme='trek'] .header::before {
+    content: '';
+    position: absolute;
+    top: var(--bar);
+    left: 100%;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    background: radial-gradient(circle at 100% 100%, transparent 43.5px, var(--blue) 44px);
+  }
+
+  html[data-theme='trek'] .nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--gap);
+    padding: 0;
+  }
+
+  html[data-theme='trek'] .logo {
+    flex: 0 0 132px;
+    align-items: flex-end;
+    justify-content: flex-end;
+    margin: 0;
+    padding: 0 12px 8px;
+    background: var(--blue);
+    border-radius: 84px 0 0;
+  }
+
+  html[data-theme='trek'] .logo [class^='logo-part'] {
+    fill: #000;
+    stroke: var(--blue);
+    stroke-width: 9;
+  }
+
+  html[data-theme='trek'] :is(.nav-right, .nav-links) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--gap);
+  }
+
+  html[data-theme='trek'] .nav-right {
+    flex: 1;
+    min-height: 0;
+  }
+
+  html[data-theme='trek'] .nav-links {
+    flex: 5 1 0;
+    min-height: 0;
+    counter-reset: block;
+  }
+
+  html[data-theme='trek'] .nav-links li {
+    flex: 1 1 0;
+    min-height: 34px;
+    counter-increment: block;
+  }
+
+  html[data-theme='trek'] .nav-links li:nth-child(3) {
+    flex-grow: 1.8;
+  }
+
+  html[data-theme='trek'] .nav-links a {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 0.3em;
+    height: 100%;
+    padding: 0 14px 5px;
+    font-size: 1.15rem;
+    color: #000;
+    background: var(--block);
+  }
+
+  html[data-theme='trek'] .nav-links a::before {
+    content: counter(block, decimal-leading-zero) '-';
+    content: counter(block, decimal-leading-zero) '-' / '';
+    margin-right: -0.3em;
+  }
+
+  html[data-theme='trek'] .nav-links a:is(:hover, :focus) {
+    color: #000;
+    background: var(--cream);
+  }
+
+  html[data-theme='trek'] .nav-links a:focus-visible {
+    outline: 3px solid var(--cream);
+    outline-offset: -6px;
+    outline-color: #000;
+    border-radius: 0;
+  }
+
+  html[data-theme='trek'] .nav-right > :is(.language-toggle, .theme-toggle) {
+    flex: 0 0 44px;
+    justify-content: flex-end;
+    width: 100%;
+    min-height: 0;
+    padding: 0 14px;
+    font-size: 1.15rem;
+    border-radius: 0;
+  }
+
+  /* The last block only fills up the rest */
+  html[data-theme='trek'] .nav-right::after {
+    content: '';
+    flex: 1.6 1 0;
+    background: var(--red);
+  }
+
+  html[data-theme='trek'] .scroll-progress-container {
+    display: none;
+  }
+
+  html[data-theme='trek'] main section {
+    scroll-margin-top: 0;
+  }
+}
+
+@keyframes trek-slide {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Hero ------------------------------------------------------------------- */
+
+html[data-theme='trek'] .hero-greeting {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--blue);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+html[data-theme='trek'] .hero-title {
+  font-size: clamp(2.8rem, 6.4vw, 6.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+html[data-theme='trek'] :is(.hero-title, .typing-text, .section-title, .about-heading, .modal-header h2) {
+  color: var(--orange);
+}
+
+html[data-theme='trek'] .hero-subtitle {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--lilac);
+  text-transform: uppercase;
+}
+
+html[data-theme='trek'] .hero-description {
+  font-size: 1.2rem;
+}
+
+html[data-theme='trek'] :is(.btn-primary, .btn-secondary) {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  border: 2px solid var(--orange);
+  border-radius: 999px;
+}
+
+html[data-theme='trek'] .btn-primary {
+  color: #000;
+  background: var(--orange);
+}
+
+html[data-theme='trek'] .btn-secondary {
+  color: var(--orange);
+  background: transparent;
+}
+
+@media (hover: hover) {
+  html[data-theme='trek'] .btn-primary:hover {
+    background: var(--cream);
+    border-color: var(--cream);
+  }
+
+  html[data-theme='trek'] .btn-secondary:hover {
+    color: var(--cream);
+    border-color: var(--cream);
+  }
+}
+
+/* Scanner ---------------------------------------------------------------- */
+
+.trek-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  cursor: pointer;
+}
+
+.trek-numbers {
+  display: grid;
+  grid-template-columns: repeat(9, auto);
+  gap: 0 1rem;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--orange);
+  text-align: right;
+}
+
+/* One line at a time lights up */
+.trek-numbers span {
+  animation: trek-read 7.2s steps(1) infinite;
+}
+
+@keyframes trek-read {
+  0% {
+    color: var(--cream);
+  }
+  16.6% {
+    color: inherit;
+  }
+}
+
+.trek-bars {
+  display: flex;
+  gap: var(--gap);
+  height: 14px;
+}
+
+.trek-bars i {
+  flex: 1;
+  background: var(--lilac);
+}
+
+.trek-bars i:nth-child(1) {
+  flex-grow: 2.5;
+  background: var(--red);
+  border-radius: 14px 0 0 14px;
+}
+
+.trek-bars i:nth-child(2) {
+  flex-grow: 0.3;
+  background: var(--peach);
+}
+
+.trek-bars i:nth-child(4) {
+  flex-grow: 0.4;
+  background: var(--orange);
+  border-radius: 0 14px 14px 0;
+}
+
+.trek-scanner {
+  width: 100%;
+  min-height: 0;
+  overflow: visible;
+}
+
+.trek-scanner text {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.trek-bracket {
+  fill: var(--salmon);
+}
+
+.trek-red {
+  fill: var(--red);
+  stroke: #000;
+  stroke-width: 3;
+}
+
+.trek-peach {
+  fill: var(--peach);
+}
+
+.trek-orange {
+  fill: var(--orange);
+}
+
+.trek-blue {
+  fill: var(--blue);
+}
+
+.trek-marker {
+  fill: var(--cream);
+  animation: trek-measure 9s ease-in-out infinite;
+}
+
+.trek-marker.is-slow {
+  animation-duration: 13s;
+  animation-delay: -4s;
+}
+
+@keyframes trek-measure {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  20%,
+  30% {
+    transform: translateY(-90px);
+  }
+  55%,
+  65% {
+    transform: translateY(70px);
+  }
+  80% {
+    transform: translateY(20px);
+  }
+}
+
+/* The pieces light up as the beam passes them */
+.trek-facet {
+  --color: var(--orange);
+  fill: var(--color);
+  fill-opacity: 0.12;
+  stroke: var(--color);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  animation: trek-facet 8s linear infinite;
+}
+
+.trek-facet-2 {
+  --color: var(--blue);
+}
+
+.trek-facet-3 {
+  --color: var(--lilac);
+}
+
+@keyframes trek-facet {
+  0% {
+    fill-opacity: 0.12;
+  }
+  2% {
+    fill-opacity: 1;
+  }
+  40%,
+  100% {
+    fill-opacity: 0.12;
+  }
+}
+
+.trek-beam {
+  fill: var(--cream);
+  animation: trek-beam 8s linear infinite;
+}
+
+@keyframes trek-beam {
+  0% {
+    transform: none;
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(364px);
+  }
+  52%,
+  98% {
+    opacity: 0;
+    transform: translateX(364px);
+  }
+  99% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@media (min-width: 969px) {
+  html[data-theme='trek'] .hero {
+    min-height: 620px;
+    padding: 0 3rem;
+  }
+
+  html[data-theme='trek'] .hero-content {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 3rem;
+    max-width: 1500px;
+  }
+
+  .trek-scanner {
+    max-height: 56vh;
+  }
+}
+
+/* Sections --------------------------------------------------------------- */
+
+/* The heading sits at the end of a bar */
+html[data-theme='trek'] :is(.section-title, .contact .section-title, .about-heading) {
+  display: flex;
+  align-items: center;
+  gap: 0.28em;
+  font-size: clamp(1.5rem, 5vw + 0.7rem, 4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+html[data-theme='trek'] :is(.section-title, .about-heading)::before {
+  content: '';
+  flex: 1;
+  height: 0.7em;
+  background: linear-gradient(
+    90deg,
+    var(--blue) 0 30%,
+    #000 0 calc(30% + var(--gap)),
+    var(--red) 0 38%,
+    #000 0 calc(38% + var(--gap)),
+    var(--lilac) 0
+  );
+  border-radius: 1em 0 0 1em;
+}
+
+html[data-theme='trek'] :is(.section-title, .about-heading)::after {
+  content: '';
+  position: static;
+  flex: 0 0 0.5em;
+  width: auto;
+  height: 0.7em;
+  background: var(--orange);
+  border-radius: 0 1em 1em 0;
+}
+
+html[data-theme='trek'] h3 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+/* A bracket of one color holds each card */
+html[data-theme='trek'] :is(.timeline-content, .skill-category, .education-card, .courses-section) {
+  background: #000;
+  backdrop-filter: none;
+  border: solid var(--block, var(--lilac));
+  border-width: 8px 0 8px 30px;
+  border-radius: 48px 0 0 48px / 36px 0 0 36px;
+}
+
+html[data-theme='trek'] :is(.timeline-content, .skill-category, .education-card) {
+  transform: none;
+}
+
+html[data-theme='trek'] :is(.timeline-content, .skill-category, .education-card):hover {
+  background: #17120c;
+  border-color: var(--cream);
+  transform: none;
+}
+
+html[data-theme='trek'] :is(.skill-category, .education-card) {
+  align-items: flex-start;
+  padding: 1.75rem 1.5rem;
+  text-align: left;
+}
+
+html[data-theme='trek'] :is(.category-title, .courses-title) {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+html[data-theme='trek'] .courses-title::after {
+  display: none;
+}
+
+html[data-theme='trek'] .skills-tags {
+  flex-flow: row wrap;
+  justify-content: flex-start;
+}
+
+html[data-theme='trek'] .section-intro {
+  text-align: right;
+}
+
+html[data-theme='trek'] .education-card > * {
+  margin-right: 0;
+  margin-left: 0;
+}
+
+html[data-theme='trek'] .timeline::before {
+  display: none;
+}
+
+/* A block with a number beside each job */
+html[data-theme='trek'] .timeline {
+  --marker: 112px;
+  max-width: 1040px;
+  padding-left: calc(var(--marker) + var(--gap));
+}
+
+html[data-theme='trek'] .timeline-item {
+  margin-bottom: 1.5rem;
+}
+
+html[data-theme='trek'] .timeline-marker {
+  top: 0;
+  bottom: 0;
+  left: calc(-1 * var(--marker) - var(--gap));
+  align-items: flex-end;
+  justify-content: flex-end;
+  width: var(--marker);
+  height: auto;
+  padding: 0 12px 6px;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #000;
+  background: var(--block);
+  border: 0;
+  border-radius: 0;
+  transform: none;
+}
+
+html[data-theme='trek'] .timeline-content {
+  border-left-width: 14px;
+  border-radius: 0 0 0 26px;
+}
+
+html[data-theme='trek'] :is(.timeline-open, .education-card h3, .category-title) {
+  color: var(--orange) !important;
+}
+
+html[data-theme='trek'] :is(.timeline-company, .edu-school, .courses-title) {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  color: var(--blue) !important;
+  text-transform: uppercase;
+}
+
+html[data-theme='trek'] :is(.timeline-period, .edu-period, .view-more) {
+  font-family: var(--font-heading);
+  color: var(--lilac) !important;
+  text-transform: uppercase;
+}
+
+html[data-theme='trek'] .timeline-period {
+  background: none;
+  border: 0;
+}
+
+html[data-theme='trek'] :is(.edu-icon, .courses-mark) {
+  display: none;
+}
+
+html[data-theme='trek'] .course-item {
+  color: #000;
+  background: var(--peach);
+  border: 0;
+  border-radius: 999px;
+}
+
+html[data-theme='trek'] .course-item:nth-child(even) {
+  background: var(--lilac);
+}
+
+html[data-theme='trek'] .course-bullet {
+  display: none;
+}
+
+html[data-theme='trek'] :is(.skill-tag, .tool-tag) {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  color: #000;
+  background: var(--block, var(--blue));
+  border: 0;
+  border-radius: 999px;
+}
+
+html[data-theme='trek'] .skill-tag:hover {
+  color: #000;
+  background: var(--cream);
+}
+
+html[data-theme='trek'] .about-intro::before {
+  width: 10px;
+  background: var(--lilac);
+  border-radius: 10px;
+}
+
+html[data-theme='trek'] .about-intro {
+  color: var(--peach);
+}
+
+html[data-theme='trek'] .about-image {
+  background: #000;
+  border: solid var(--salmon);
+  border-width: 0 14px;
+  border-radius: 40px;
+}
+
+html[data-theme='trek'] .contact-methods {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 12px;
+  max-width: none;
+}
+
+html[data-theme='trek'] .contact-link {
+  padding: 1rem 2rem;
+  color: #000;
+  background: var(--blue);
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 999px;
+}
+
+html[data-theme='trek'] .contact-link:nth-child(2) {
+  background: var(--orange);
+}
+
+html[data-theme='trek'] .contact-link:nth-child(3) {
+  background: var(--salmon);
+}
+
+html[data-theme='trek'] .contact-link:is(:hover, :focus) {
+  background: var(--cream);
+  transform: none;
+}
+
+html[data-theme='trek'] .contact-link :is(.contact-icon, .link-label, .link-value) {
+  color: #000 !important;
+  opacity: 1;
+}
+
+html[data-theme='trek'] .contact-link .link-label {
+  font-family: var(--font-heading);
+}
+
+html[data-theme='trek'] .contact-link .link-glow {
+  display: none;
+}
+
+html[data-theme='trek'] .modal-overlay {
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: none;
+}
+
+html[data-theme='trek'] .modal-content {
+  background: #000;
+  border: solid var(--lilac);
+  border-width: 14px 0 14px 34px;
+  border-radius: 46px 0 0 46px;
+}
+
+html[data-theme='trek'] .modal-close {
+  color: #000;
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+html[data-theme='trek'] .footer {
+  padding-bottom: 4rem;
+  background: linear-gradient(
+      90deg,
+      var(--red) 0 30%,
+      #000 0 calc(30% + var(--gap)),
+      var(--peach) 0 36%,
+      #000 0 calc(36% + var(--gap)),
+      var(--lilac) 0 88%,
+      #000 0 calc(88% + var(--gap)),
+      var(--orange) 0
+    )
+    bottom / 100% 18px no-repeat;
+  border-top: 0;
+}
+
+html[data-theme='trek'] .footer-text {
+  opacity: 1;
+}
+
+/* Small screens ---------------------------------------------------------- */
+
+@media (max-width: 968px) {
+  html[data-theme='trek'] :is(.trek-numbers, .trek-bars) {
+    display: none;
+  }
+
+  .trek-panel {
+    height: 100%;
+  }
+
+  .trek-scanner {
+    height: 100%;
+  }
+
+  html[data-theme='trek'] .hero {
+    padding-top: 84px;
+  }
+}
+
+@media (max-width: 768px) {
+  html[data-theme='trek'] .timeline {
+    padding-left: 0;
+  }
+
+  html[data-theme='trek'] .timeline-marker {
+    display: none;
+  }
+
+  html[data-theme='trek'] .timeline-content {
+    border-left-width: 26px;
+    border-radius: 30px 0 0 30px;
+  }
+}
+
+/* With less motion the scanner has finished its work */
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='trek'] .trek-beam {
+    display: none;
+  }
+
+  html[data-theme='trek'] .trek-facet {
+    fill-opacity: 0.5;
+    animation: none;
+  }
+}
