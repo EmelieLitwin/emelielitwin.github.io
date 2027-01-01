@@ -571,7 +571,7 @@ html[data-theme='halloween'] .education-card:nth-child(3n + 2)::before {
 }
 
 html[data-theme='halloween'] .education-card:nth-child(3n)::before {
-  background-image: url('./pictures/portrait-doctor.svg');
+  background-image: url('./pictures/portrait-mummy.svg');
   rotate: -3deg;
 }
 

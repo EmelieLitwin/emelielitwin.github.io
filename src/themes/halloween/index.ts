@@ -10,7 +10,7 @@ import PumpkinMark from './PumpkinMark'
 import icon from './icon'
 import portrait from './portrait.webp'
 
-/** Halloween in moonlight and fog. A bat lights the lanterns beside the jobs, and the dead rise below. */
+/** Halloween in moonlight and fog. A bat lights the lanterns beside the jobs, and a haunted house waits at the bottom. */
 export default {
   Hero: GateScene,
   Logo: LogoPumpkin,

@@ -1,7 +1,7 @@
 import Bats from './Bats'
 import graveyard from './pictures/graveyard.webp'
 
-/** The bottom of the page: a skeleton climbs out of its grave below a house where someone is home. */
+/** The bottom of the page: an old graveyard, and a house where someone is home. */
 export default function Graveyard() {
   return (
     <div className="graveyard" aria-hidden="true">
