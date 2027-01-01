@@ -420,33 +420,45 @@ html[data-theme='ski'] .timeline-marker {
   transform: none;
 }
 
-.piste {
-  display: grid;
-  place-items: center;
-  width: 62px;
-  height: 62px;
-  font-family: var(--font-heading);
-  font-size: 1.6rem;
-  color: #fff;
-  background: var(--piste);
-  border: 5px solid #fff;
-  border-radius: 50%;
+.slalom-flag {
+  position: absolute;
+  top: 0;
+  left: 56px;
+  width: 48px;
+  height: 92px;
+  overflow: visible;
+  rotate: 4deg;
 }
 
-.piste-black {
-  --piste: #17152f;
+.flag-pole {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
 }
 
-.piste-red {
-  --piste: #d5344c;
+.flag-cloth {
+  fill: var(--flag);
+  transform-origin: 8px 0;
+  animation: flag-wave 2.4s ease-in-out infinite alternate;
 }
 
-.piste-blue {
-  --piste: #2c6fdb;
+@keyframes flag-wave {
+  to {
+    transform: scaleX(0.88) skewY(5deg);
+  }
 }
 
-.piste-green {
-  --piste: #1f8757;
+.slalom-flag-1 {
+  --flag: var(--pink);
+}
+
+.slalom-flag-2 {
+  --flag: var(--teal);
+}
+
+.slalom-flag-3 {
+  --flag: #8f84ee;
 }
 
 html[data-theme='ski'] :is(.footer-text, .view-more, .link-label) {
@@ -616,11 +628,10 @@ html[data-theme='ski'] .footer {
     height: 44px;
   }
 
-  .piste {
-    width: 44px;
-    height: 44px;
-    font-size: 1.15rem;
-    border-width: 4px;
+  .slalom-flag {
+    left: 29px;
+    width: 27px;
+    height: 52px;
   }
 
   html[data-theme='ski'] .modal-close {
@@ -642,7 +653,7 @@ html[data-theme='ski'] .footer {
     animation-play-state: paused;
   }
 
-  html[data-theme='ski'] .cabin {
+  html[data-theme='ski'] :is(.cabin, .flag-cloth) {
     animation: none;
   }
 

@@ -4,8 +4,8 @@ import './ski.css'
 import type { HiddenTheme } from '../types'
 import Gondola from './Gondola'
 import LogoGondola from './LogoGondola'
-import PisteSign from './PisteSign'
 import SkiEffects from './SkiEffects'
+import SlalomFlag from './SlalomFlag'
 import Valley from './Valley'
 import icon from './icon'
 import portrait from './portrait.webp'
@@ -15,7 +15,7 @@ export default {
   Hero: Gondola,
   Logo: LogoGondola,
   Effects: SkiEffects,
-  JobMark: PisteSign,
+  JobMark: SlalomFlag,
   FooterExtra: Valley,
   portrait,
   icon,
