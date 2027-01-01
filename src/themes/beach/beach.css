@@ -1,0 +1,713 @@
+/* Beach theme: a turquoise sea that washes up on pale sand, with towels and parasols in coral, aqua and sun.
+   Loaded when the theme is on. See sunset.css for why selectors start with "html". */
+
+html[data-theme='beach'] {
+  --sea: #8fe0e4;
+  --sea-deep: #5fcad8;
+  --sand: #fbe6cb;
+  --sand-wet: #ecd0aa;
+  --ink: #0c3d63;
+  --coral: #ff8a7a;
+  --coral-light: #ffd3cb;
+  --aqua: #3dbccb;
+  --aqua-light: #bdeeee;
+  --sun: #ffd166;
+  --sun-light: #ffebb0;
+  --flamingo: #ff8fb0;
+  --flamingo-dark: #f26d96;
+  --flamingo-light: #ffb7cc;
+
+  --font-heading: 'Lexend Variable', sans-serif;
+  --font-body: 'Outfit Variable', sans-serif;
+
+  --color-primary: var(--ink);
+  --color-secondary: var(--coral);
+  --color-accent: var(--ink);
+  --color-primary-alpha-10: transparent;
+
+  --color-bg: var(--sand);
+  --color-bg-elevated: #fffaf1;
+  --color-surface: #fffaf1;
+  --color-text: var(--ink);
+  --color-text-secondary: var(--ink);
+  --color-border: color-mix(in srgb, var(--ink) 25%, transparent);
+  --gradient-primary: linear-gradient(var(--ink), var(--ink));
+
+  --header-bg: var(--sea);
+}
+
+html[data-theme='beach'] body {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E%3Ccircle cx='130' cy='183' r='1.8' fill='%23eccfa6'/%3E%3Ccircle cx='238' cy='127' r='1.8' fill='%23eccfa6'/%3E%3Ccircle cx='80' cy='57' r='1.3' fill='%23e6c397'/%3E%3Ccircle cx='126' cy='194' r='1.8' fill='%23eccfa6'/%3E%3Ccircle cx='127' cy='6' r='1.8' fill='%23f2d9b6'/%3E%3Ccircle cx='208' cy='143' r='1' fill='%23e6c397'/%3E%3Ccircle cx='81' cy='36' r='1' fill='%23e6c397'/%3E%3Ccircle cx='64' cy='67' r='1' fill='%23eccfa6'/%3E%3Ccircle cx='107' cy='110' r='1' fill='%23f2d9b6'/%3E%3Ccircle cx='148' cy='160' r='1' fill='%23f2d9b6'/%3E%3Ccircle cx='93' cy='100' r='1.3' fill='%23fff6e8'/%3E%3Ccircle cx='11' cy='184' r='1.3' fill='%23f2d9b6'/%3E%3Ccircle cx='74' cy='135' r='1' fill='%23fff6e8'/%3E%3Ccircle cx='154' cy='1' r='1.8' fill='%23fff6e8'/%3E%3Ccircle cx='33' cy='158' r='1.3' fill='%23fff6e8'/%3E%3Ccircle cx='246' cy='161' r='1' fill='%23e6c397'/%3E%3Ccircle cx='241' cy='90' r='1' fill='%23fff6e8'/%3E%3Ccircle cx='11' cy='183' r='1.3' fill='%23eccfa6'/%3E%3Ccircle cx='214' cy='187' r='1.3' fill='%23eccfa6'/%3E%3Ccircle cx='231' cy='23' r='1.8' fill='%23f2d9b6'/%3E%3Ccircle cx='100' cy='60' r='1' fill='%23e6c397'/%3E%3Ccircle cx='176' cy='181' r='1.8' fill='%23fff6e8'/%3E%3Ccircle cx='236' cy='55' r='1.8' fill='%23fff6e8'/%3E%3Ccircle cx='151' cy='18' r='1.3' fill='%23eccfa6'/%3E%3Ccircle cx='106' cy='174' r='1.8' fill='%23fff6e8'/%3E%3Ccircle cx='75' cy='174' r='1.3' fill='%23eccfa6'/%3E%3Ccircle cx='159' cy='162' r='1.3' fill='%23f2d9b6'/%3E%3Ccircle cx='40' cy='76' r='1.8' fill='%23fff6e8'/%3E%3Ccircle cx='247' cy='82' r='1.8' fill='%23eccfa6'/%3E%3Ccircle cx='41' cy='207' r='1' fill='%23f2d9b6'/%3E%3Ccircle cx='176' cy='128' r='1.3' fill='%23e6c397'/%3E%3Ccircle cx='74' cy='28' r='1.8' fill='%23eccfa6'/%3E%3Ccircle cx='252' cy='171' r='1' fill='%23f2d9b6'/%3E%3Ccircle cx='67' cy='211' r='1' fill='%23f2d9b6'/%3E%3Ccircle cx='222' cy='190' r='1' fill='%23eccfa6'/%3E%3Ccircle cx='215' cy='150' r='1' fill='%23e6c397'/%3E%3Ccircle cx='86' cy='232' r='1.3' fill='%23fff6e8'/%3E%3Ccircle cx='245' cy='140' r='1.3' fill='%23e6c397'/%3E%3Ccircle cx='206' cy='75' r='1' fill='%23e6c397'/%3E%3Ccircle cx='91' cy='255' r='1.3' fill='%23f2d9b6'/%3E%3Ccircle cx='45' cy='251' r='1.3' fill='%23fff6e8'/%3E%3Ccircle cx='32' cy='182' r='1.8' fill='%23eccfa6'/%3E%3Ccircle cx='156' cy='186' r='1.8' fill='%23fff6e8'/%3E%3Ccircle cx='248' cy='135' r='1.8' fill='%23fff6e8'/%3E%3Ccircle cx='174' cy='91' r='1.8' fill='%23eccfa6'/%3E%3Ccircle cx='242' cy='128' r='1.3' fill='%23fff6e8'/%3E%3Ccircle cx='237' cy='147' r='1.8' fill='%23fff6e8'/%3E%3Ccircle cx='178' cy='140' r='1.8' fill='%23fff6e8'/%3E%3Ccircle cx='209' cy='179' r='1' fill='%23e6c397'/%3E%3Ccircle cx='186' cy='171' r='1.8' fill='%23f2d9b6'/%3E%3Ccircle cx='85' cy='101' r='1.3' fill='%23e6c397'/%3E%3Ccircle cx='144' cy='40' r='1.8' fill='%23e6c397'/%3E%3Ccircle cx='87' cy='215' r='1.3' fill='%23fff6e8'/%3E%3Ccircle cx='14' cy='100' r='1' fill='%23e6c397'/%3E%3Ccircle cx='92' cy='112' r='1.8' fill='%23f2d9b6'/%3E%3Ccircle cx='21' cy='241' r='1' fill='%23f2d9b6'/%3E%3Ccircle cx='27' cy='68' r='1' fill='%23fff6e8'/%3E%3Ccircle cx='92' cy='247' r='1' fill='%23eccfa6'/%3E%3Ccircle cx='212' cy='238' r='1.3' fill='%23e6c397'/%3E%3Ccircle cx='36' cy='104' r='1' fill='%23fff6e8'/%3E%3Ccircle cx='0' cy='179' r='1.3' fill='%23fff6e8'/%3E%3Ccircle cx='209' cy='58' r='1.8' fill='%23fff6e8'/%3E%3Ccircle cx='18' cy='154' r='1' fill='%23fff6e8'/%3E%3Ccircle cx='173' cy='150' r='1.3' fill='%23f2d9b6'/%3E%3Ccircle cx='214' cy='209' r='1.8' fill='%23fff6e8'/%3E%3Ccircle cx='239' cy='72' r='1' fill='%23e6c397'/%3E%3Ccircle cx='244' cy='101' r='1' fill='%23eccfa6'/%3E%3Ccircle cx='179' cy='0' r='1.3' fill='%23eccfa6'/%3E%3Ccircle cx='166' cy='72' r='1.3' fill='%23e6c397'/%3E%3Ccircle cx='219' cy='221' r='1' fill='%23e6c397'/%3E%3C/svg%3E")
+    top center / 260px auto var(--sand);
+}
+
+.float-pink {
+  fill: var(--flamingo);
+}
+
+.float-light {
+  fill: var(--flamingo-light);
+}
+
+.float-ink {
+  fill: var(--ink);
+}
+
+.ball-yellow {
+  fill: var(--sun);
+}
+
+.ball-blue {
+  fill: #4fb6d8;
+}
+
+/* Water where you click */
+.splash-water {
+  position: fixed;
+  z-index: 10000;
+  width: 14px;
+  height: 18px;
+  margin: -9px -7px;
+  background: linear-gradient(#fff, var(--aqua));
+  border-radius: 50% 50% 50% 50% / 64% 64% 40% 40%;
+  pointer-events: none;
+}
+
+/* Hero ------------------------------------------------------------------- */
+
+html[data-theme='beach'] .hero {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 220' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' opacity='.26'%3E%3Cpath d='M20 40q18-14 36 0t36 0M180 20q14-11 28 0t28 0M110 108q18-14 36 0t36 0t36 0M14 168q14-11 28 0t28 0M232 176q18-14 36 0t36 0'/%3E%3C/svg%3E")
+      0 60px / 420px auto,
+    linear-gradient(var(--sea) 70px, var(--sea-deep));
+}
+
+/* The waves come in over the sand, and go out again */
+html[data-theme='beach'] .hero::before,
+html[data-theme='beach'] .hero::after {
+  content: '';
+  position: absolute;
+  inset: auto -20px -2px;
+  z-index: 1;
+  display: block;
+  width: auto;
+  height: 120px;
+  opacity: 1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 64.4L10 65.5L20 65.9L30 65.7L40 65.0L50 64.1L60 62.9L70 61.7L80 60.6L90 59.7L100 59.2L110 59.0L120 59.1L130 59.5L140 60.0L150 60.5L160 60.9L170 61.1L180 60.8L190 60.1L200 58.9L210 57.3L220 55.2L230 52.7L240 50.2L250 47.6L260 45.3L270 43.4L280 42.0L290 41.3L300 41.4L310 42.3L320 43.9L330 46.1L340 48.8L350 51.8L360 54.9L370 57.9L380 60.6L390 62.8L400 64.4V120H0Z' fill='%23fbe6cb'/%3E%3C/svg%3E")
+    bottom / 900px 100% repeat-x;
+  transform: none;
+  animation: shore 7s ease-in-out infinite alternate;
+}
+
+html[data-theme='beach'] .hero::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 31.1L10 33.4L20 35.1L30 36.2L40 36.5L50 36.3L60 35.6L70 34.5L80 33.2L90 31.9L100 30.8L110 29.9L120 29.4L130 29.2L140 29.3L150 29.7L160 30.3L170 30.9L180 31.3L190 31.4L200 31.1L210 30.3L220 29.0L230 27.2L240 24.9L250 22.3L260 19.5L270 16.8L280 14.4L290 12.4L300 11.0L310 10.3L320 10.5L330 11.5L340 13.3L350 15.7L360 18.6L370 21.8L380 25.1L390 28.3L400 31.1V120H0Z' fill='%23ffffff'/%3E%3Cpath d='M0 50.9L10 52.5L20 53.5L30 53.9L40 53.7L50 53.0L60 52.0L70 50.8L80 49.6L90 48.5L100 47.7L110 47.2L120 47.0L130 47.1L140 47.5L150 48.0L160 48.5L170 48.9L180 49.1L190 48.8L200 48.1L210 46.9L220 45.2L230 43.0L240 40.6L250 38.0L260 35.5L270 33.2L280 31.3L290 29.9L300 29.3L310 29.4L320 30.3L330 32.0L340 34.2L350 37.0L360 40.0L370 43.1L380 46.0L390 48.7L400 50.9V120H0Z' fill='%23ecd0aa'/%3E%3C/svg%3E");
+  animation-duration: 7s;
+  animation-delay: -1.2s;
+}
+
+@keyframes shore {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(34px);
+  }
+}
+
+.float-scene {
+  position: absolute;
+  top: 50%;
+  right: max(4vw, 50vw - 620px);
+  width: min(45vw, 78vh, 660px);
+  overflow: visible;
+  cursor: pointer;
+  translate: 0 -54%;
+}
+
+.float {
+  transform-origin: 306px 460px;
+  animation: float-bob 5s ease-in-out infinite alternate;
+}
+
+@keyframes float-bob {
+  from {
+    translate: 0 6px;
+    rotate: -2deg;
+  }
+  to {
+    translate: 0 -10px;
+    rotate: 2.5deg;
+  }
+}
+
+.ball {
+  animation: ball-bob 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes ball-bob {
+  to {
+    translate: 8px -12px;
+  }
+}
+
+.float-neck {
+  fill: none;
+  stroke: var(--flamingo);
+  stroke-width: 66;
+  stroke-linecap: round;
+}
+
+.float-shade {
+  fill: var(--flamingo-dark);
+  opacity: 0.55;
+}
+
+.float-shine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 11;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+.float-beak {
+  fill: #fff6e6;
+}
+
+.float-glasses-frame {
+  stroke: var(--ink);
+  stroke-width: 7;
+}
+
+.float-shine-small {
+  stroke: #fff;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.ripples {
+  fill: #fff;
+  opacity: 0.28;
+}
+
+.ball-water {
+  fill: #fff;
+  opacity: 0.35;
+}
+
+html[data-theme='beach'] .hero-greeting {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+html[data-theme='beach'] .hero-title {
+  font-size: clamp(2.2rem, 4.8vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  text-transform: none;
+}
+
+html[data-theme='beach'] .hero-title-mobile * {
+  font-weight: inherit;
+}
+
+html[data-theme='beach'] .hero-subtitle {
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+html[data-theme='beach'] :is(.btn-primary, .btn-secondary) {
+  font-weight: 600;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+
+html[data-theme='beach'] .btn-primary {
+  color: #fff;
+  background: var(--ink);
+}
+
+html[data-theme='beach'] .btn-secondary {
+  color: var(--ink);
+  background: transparent;
+}
+
+@media (hover: hover) {
+  html[data-theme='beach'] .btn-primary:hover {
+    color: var(--ink);
+    background: var(--sun);
+  }
+
+  html[data-theme='beach'] .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.45);
+  }
+}
+
+/* Header and menu -------------------------------------------------------- */
+
+html[data-theme='beach'] .header {
+  backdrop-filter: none;
+}
+
+.logo-ball {
+  width: 46px;
+  height: 46px;
+  transition: rotate 0.7s ease;
+}
+
+@media (hover: hover) {
+  :is(.logo, .mobile-unicorn):hover .logo-ball {
+    rotate: 200deg;
+  }
+}
+
+html[data-theme='beach'] .mobile-menu {
+  background: var(--sea);
+}
+
+/* A beach ball that rolls along the top as you scroll */
+html[data-theme='beach'] .scroll-progress-bar {
+  height: 6px;
+  background: var(--ink);
+}
+
+html[data-theme='beach'] .scroll-progress-container .scroll-progress-bar::after {
+  display: block;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-24 -24 48 48'%3E%3Ccircle r='24' fill='%230c3d63'/%3E%3Ccircle r='21' fill='%23fff'/%3E%3Cpath d='M0-21A21 21 0 0 1 18-10.500L0-2Z' fill='%23ff8a7a'/%3E%3Cpath d='M18 10.500A21 21 0 0 1 0 21V-2Z' fill='%23ffd166'/%3E%3Cpath d='M-18 10.500A21 21 0 0 1-18-10.500L0-2Z' fill='%234fb6d8'/%3E%3C/svg%3E")
+    center / contain;
+  rotate: calc(var(--progress) * 36deg);
+  animation: none;
+}
+
+html[data-theme='beach'] .menu-button {
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+}
+
+html[data-theme='beach'] .menu-button:hover {
+  color: #fff;
+  background: var(--ink);
+}
+
+/* Sections --------------------------------------------------------------- */
+
+html[data-theme='beach'] :is(.section-title, .about-heading, h3, .modal-header h2) {
+  font-family: var(--font-heading);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+html[data-theme='beach'] :is(.section-title, .contact .section-title, .about-heading) {
+  font-size: clamp(1.9rem, 3.2vw + 0.8rem, 3.1rem);
+}
+
+/* The colors take turns: coral, aqua, sun */
+html[data-theme='beach'] :is(.timeline, .skills-grid, .education-grid, .contact-methods) > * {
+  --stripe: var(--coral);
+  --towel: var(--coral-light);
+}
+
+html[data-theme='beach']
+  :is(.timeline, .skills-grid, .education-grid, .contact-methods)
+  > :nth-child(3n + 2) {
+  --stripe: var(--aqua);
+  --towel: var(--aqua-light);
+}
+
+html[data-theme='beach'] :is(.timeline, .skills-grid, .education-grid, .contact-methods) > :nth-child(3n) {
+  --stripe: var(--sun);
+  --towel: var(--sun-light);
+}
+
+/* Towels: stripes near the ends, and fringes outside them */
+html[data-theme='beach'] :is(.timeline-content, .skill-category, .education-card, .contact-link) {
+  --fringe: color-mix(in srgb, var(--stripe) 45%, var(--towel));
+  --stripes:
+    transparent 0 14px, var(--stripe) 0 30px, #fff 0 38px, var(--stripe) 0 46px,
+    transparent 0 calc(100% - 46px), var(--stripe) 0 calc(100% - 38px), #fff 0 calc(100% - 30px),
+    var(--stripe) 0 calc(100% - 14px), transparent 0;
+  overflow: visible;
+  background: linear-gradient(90deg, var(--stripes)) var(--towel);
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 5px;
+}
+
+html[data-theme='beach'] :is(.timeline-content, .skill-category, .education-card, .contact-link)::after {
+  content: '';
+  position: absolute;
+  inset: 3px -11px;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(var(--fringe) 0 3px, transparent 3px 7px) left / 14px 100% no-repeat,
+    repeating-linear-gradient(var(--fringe) 0 3px, transparent 3px 7px) right / 14px 100% no-repeat;
+}
+
+html[data-theme='beach'] .timeline-content {
+  padding-inline: 4.25rem;
+}
+
+/* Standing ones have them at the top and the bottom instead */
+html[data-theme='beach'] :is(.skill-category, .education-card) {
+  padding-block: 4.5rem;
+  background: linear-gradient(var(--stripes)) var(--towel);
+}
+
+html[data-theme='beach'] :is(.skill-category, .education-card)::after {
+  inset: -11px 3px;
+  background:
+    repeating-linear-gradient(90deg, var(--fringe) 0 3px, transparent 3px 7px) top / 100% 14px no-repeat,
+    repeating-linear-gradient(90deg, var(--fringe) 0 3px, transparent 3px 7px) bottom / 100% 14px no-repeat;
+}
+
+html[data-theme='beach'] :is(.contact-link) {
+  padding: 1.5rem 1.5rem;
+  background: linear-gradient(90deg, var(--stripe) 0 8px, #fff 0 12px, transparent 0) var(--towel);
+}
+
+html[data-theme='beach'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
+  background-color: var(--towel);
+  outline: 3px solid var(--ink);
+}
+
+/* Keeps the fringes in front of the sand */
+html[data-theme='beach'] :is(.timeline-item, .skills-grid, .education-grid, .contact-methods) {
+  isolation: isolate;
+}
+
+html[data-theme='beach'] .courses-section {
+  background: #fffaf1;
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 24px;
+}
+
+html[data-theme='beach'] .timeline::before {
+  display: none;
+}
+
+html[data-theme='beach'] .timeline {
+  --marker: 124px;
+  padding-left: calc(var(--marker) + 30px);
+}
+
+html[data-theme='beach'] .timeline-marker {
+  left: calc(-30px - var(--marker));
+  width: var(--marker);
+  height: auto;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+}
+
+.parasol {
+  width: 100%;
+  overflow: visible;
+}
+
+.parasol-shadow {
+  fill: var(--ink);
+  opacity: 0.14;
+}
+
+.parasol-color {
+  fill: var(--stripe);
+}
+
+.parasol-white {
+  fill: #fff;
+}
+
+.parasol-knob {
+  fill: var(--ink);
+}
+
+.parasol-top {
+  transition: rotate 0.9s ease;
+}
+
+.timeline-item:hover .parasol-top {
+  rotate: 45deg;
+}
+
+html[data-theme='beach'] :is(.footer-text, .view-more, .link-label) {
+  color: var(--ink);
+  opacity: 1;
+}
+
+html[data-theme='beach']
+  :is(
+    .timeline-company,
+    .edu-school,
+    .view-more,
+    .category-title,
+    .contact-icon,
+    .link-value,
+    .courses-title
+  ) {
+  color: var(--ink) !important;
+}
+
+html[data-theme='beach'] :is(.edu-icon, .courses-mark) {
+  display: none;
+}
+
+html[data-theme='beach'] .course-item {
+  background: var(--aqua-light);
+  border-left-color: var(--aqua);
+}
+
+/* Pebbles */
+html[data-theme='beach'] :is(.skill-tag, .tool-tag) {
+  color: var(--ink);
+  background: #fffaf1;
+  border: 0;
+  border-radius: 22px 18px 24px 16px / 20px 24px 18px 22px;
+  font-weight: 600;
+}
+
+html[data-theme='beach'] .tool-tag {
+  background: var(--aqua-light);
+}
+
+html[data-theme='beach'] .skill-tag:hover {
+  color: #fff;
+  background: var(--ink);
+}
+
+html[data-theme='beach'] .about-image {
+  background: none;
+  border-color: var(--coral);
+}
+
+html[data-theme='beach'] .modal-overlay {
+  background: color-mix(in srgb, var(--ink) 78%, transparent);
+  backdrop-filter: none;
+}
+
+html[data-theme='beach'] .modal-content {
+  background: #fffaf1;
+  border: 0;
+  border-radius: 24px;
+}
+
+html[data-theme='beach'] .modal-close {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Crab ------------------------------------------------------------------- */
+
+html[data-theme='beach'] .about {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 10rem;
+}
+
+.crab-path {
+  position: absolute;
+  inset: auto 0 20px;
+  height: 84px;
+  pointer-events: none;
+}
+
+.crab {
+  position: absolute;
+  bottom: 0;
+  left: -130px;
+  width: 112px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: left 1s ease-in;
+}
+
+.crab.is-out {
+  left: 62%;
+  transition: left 4.5s cubic-bezier(0.3, 0.2, 0.3, 1);
+}
+
+.crab-body {
+  fill: var(--coral);
+}
+
+.crab-arm,
+.crab-legs,
+.crab-smile {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.crab-legs {
+  stroke-width: 5;
+  animation: crab-walk 0.22s linear infinite alternate;
+}
+
+@keyframes crab-walk {
+  to {
+    transform: translateY(-4px);
+  }
+}
+
+.crab-smile {
+  stroke: var(--ink);
+  stroke-width: 3.5;
+}
+
+/* Footer ----------------------------------------------------------------- */
+
+html[data-theme='beach'] .footer {
+  position: relative;
+  padding-bottom: 260px;
+  overflow: hidden;
+  border-top: 0;
+}
+
+.footer-sea {
+  position: absolute;
+  inset: auto 0 0;
+  height: 210px;
+}
+
+.sea-wave {
+  position: absolute;
+  inset: 20px -900px -20px 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 31.6L10 31.9L20 31.6L30 30.8L40 29.8L50 28.6L60 27.4L70 26.3L80 25.6L90 25.1L100 25.0L110 25.2L120 25.6L130 26.1L140 26.6L150 27.0L160 27.0L170 26.7L180 25.9L190 24.5L200 22.7L210 20.5L220 18.0L230 15.4L240 12.9L250 10.7L260 8.9L270 7.7L280 7.3L290 7.6L300 8.7L310 10.4L320 12.8L330 15.6L340 18.7L350 21.8L360 24.7L370 27.2L380 29.3L390 30.8L400 31.6V200H0Z' fill='%238fe0e4'/%3E%3C/svg%3E")
+    bottom left / 900px 100% repeat-x;
+  animation:
+    sea-drift 46s linear infinite,
+    sea-rise 6s ease-in-out infinite alternate;
+}
+
+.sea-wave-foam {
+  inset: 6px -900px -20px 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 31.6L10 31.9L20 31.6L30 30.8L40 29.8L50 28.6L60 27.4L70 26.3L80 25.6L90 25.1L100 25.0L110 25.2L120 25.6L130 26.1L140 26.6L150 27.0L160 27.0L170 26.7L180 25.9L190 24.5L200 22.7L210 20.5L220 18.0L230 15.4L240 12.9L250 10.7L260 8.9L270 7.7L280 7.3L290 7.6L300 8.7L310 10.4L320 12.8L330 15.6L340 18.7L350 21.8L360 24.7L370 27.2L380 29.3L390 30.8L400 31.6V200H0Z' fill='%23ffffff'/%3E%3C/svg%3E");
+  animation-delay:
+    0s,
+    -0.8s;
+}
+
+.sea-wave-front {
+  inset: 84px -900px -20px 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 25.0L10 25.0L20 25.4L30 25.9L40 26.4L50 26.9L60 27.1L70 26.9L80 26.3L90 25.2L100 23.6L110 21.6L120 19.2L130 16.6L140 14.0L150 11.7L160 9.7L170 8.2L180 7.4L190 7.3L200 8.1L210 9.6L220 11.7L230 14.3L240 17.3L250 20.4L260 23.4L270 26.1L280 28.4L290 30.2L300 31.3L310 31.8L320 31.8L330 31.2L340 30.3L350 29.1L360 27.9L370 26.8L380 25.9L390 25.3L400 25.0V200H0Z' fill='%235fcad8'/%3E%3C/svg%3E");
+  animation-duration: 34s, 5s;
+  animation-direction: reverse, alternate;
+}
+
+@keyframes sea-drift {
+  to {
+    transform: translateX(-900px);
+  }
+}
+
+@keyframes sea-rise {
+  from {
+    translate: 0 8px;
+  }
+  to {
+    translate: 0 -8px;
+  }
+}
+
+.boat {
+  position: absolute;
+  top: 0;
+  left: 62%;
+  width: 116px;
+  overflow: visible;
+  cursor: pointer;
+  transform-origin: 50% 90%;
+  animation: float-bob 5s ease-in-out infinite alternate;
+}
+
+.boat-mast {
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.boat-sail {
+  fill: var(--coral);
+}
+
+/* Small screens ---------------------------------------------------------- */
+
+@media (max-width: 968px) {
+  .float-scene {
+    position: static;
+    width: 100%;
+    height: 100%;
+    translate: none;
+  }
+
+  html[data-theme='beach'] .hero {
+    padding-bottom: 84px;
+  }
+
+  html[data-theme='beach'] .hero::before,
+  html[data-theme='beach'] .hero::after {
+    height: 76px;
+    background-size: 520px 100%;
+  }
+
+  html[data-theme='beach'] :is(.skills-grid, .education-grid) {
+    row-gap: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  html[data-theme='beach'] .timeline {
+    --marker: 64px;
+    padding-left: calc(var(--marker) + 12px);
+  }
+
+  html[data-theme='beach'] .timeline-marker {
+    left: calc(-18px - var(--marker));
+  }
+
+  /* No room for stripes at the sides */
+  html[data-theme='beach'] .timeline-content {
+    padding: 3.9rem 1.25rem;
+    background: linear-gradient(var(--stripes)) var(--towel);
+  }
+
+  html[data-theme='beach'] .timeline-content::after {
+    inset: -11px 3px;
+    background:
+      repeating-linear-gradient(90deg, var(--fringe) 0 3px, transparent 3px 7px) top / 100% 14px no-repeat,
+      repeating-linear-gradient(90deg, var(--fringe) 0 3px, transparent 3px 7px) bottom / 100% 14px no-repeat;
+  }
+
+  html[data-theme='beach'] :is(.skill-category, .education-card) {
+    padding-block: 4rem;
+  }
+
+  .crab {
+    width: 84px;
+  }
+
+  .boat {
+    width: 92px;
+  }
+}
+
+/* With less motion everything stands still where it is */
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='beach'] :is(.float, .ball, .crab-legs, .sea-wave, .boat),
+  html[data-theme='beach'] .hero::before,
+  html[data-theme='beach'] .hero::after {
+    animation: none;
+  }
+}

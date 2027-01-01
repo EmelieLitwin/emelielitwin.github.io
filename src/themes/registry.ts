@@ -16,6 +16,7 @@ const THEMES = {
     words: ['icecream', 'ice cream', 'glass', 'strössel', 'sprinkle'],
     load: () => import('./icecream'),
   },
+  beach: { words: ['beach', 'strand', 'flamingo'], load: () => import('./beach') },
   sunset: { words: ['gta', 'palm', 'sunset', 'miami'], load: () => import('./sunset') },
   boba: { words: ['boba', 'bubble', 'bubbel'], load: () => import('./boba') },
   trek: { words: ['trek', 'engage'], load: () => import('./trek') },
