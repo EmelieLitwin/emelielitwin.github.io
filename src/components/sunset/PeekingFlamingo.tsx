@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { FLAMINGO } from './flamingoShape'
 
 /** Leans in from the edge of the window when you scroll past, and hides again when you have gone. */
 export default function PeekingFlamingo() {
@@ -17,22 +18,26 @@ export default function PeekingFlamingo() {
 
   return (
     <div ref={ref} className="peeking-flamingo" aria-hidden="true">
-      <svg className={peeking ? 'flamingo flamingo-peeking' : 'flamingo'} viewBox="0 0 200 200">
-        {/* The body stays outside the window, apart from the chest */}
-        <path d="M240 112C196 104 158 124 156 152C154 182 192 198 240 192Z" />
-        <path
-          className="flamingo-feathers"
-          d="M182 138C196 134 208 138 216 148M178 158C192 154 204 158 212 168"
-        />
+      <svg className={peeking ? 'flamingo flamingo-peeking' : 'flamingo'} viewBox="0 0 240 220">
+        <defs>
+          <linearGradient id="flamingo-pink" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0.1" stopColor="#ffe3f0" />
+            <stop offset="0.55" stopColor="#ffb9d9" />
+            <stop offset="1" stopColor="#ff8fc4" />
+          </linearGradient>
+        </defs>
         <g className="flamingo-neck">
-          <path className="flamingo-throat-edge" d="M172 152C130 166 112 134 134 106C158 76 138 40 106 50" />
-          <path className="flamingo-throat" d="M172 152C130 166 112 134 134 106C158 76 138 40 106 50" />
-          <path d="M116 40C104 30 84 34 76 48C64 50 54 58 50 68L66 76C72 72 82 72 92 70C108 68 122 54 116 40Z" />
-          <path
-            className="flamingo-beak"
-            d="M63 53C50 58 42 72 46 92C48 98 54 97 56 91C59 82 64 76 72 73C66 68 63 61 63 53Z"
-          />
-          <circle className="flamingo-eye" cx="88" cy="50" r="3.6" />
+          <path d={FLAMINGO.body} fill="url(#flamingo-pink)" />
+          <path d={FLAMINGO.shade} fill="#e0559f" opacity="0.45" />
+          <path d={FLAMINGO.light} fill="#fff" opacity="0.6" />
+          <path d={FLAMINGO.bill} fill="#fff1e6" />
+          <path d={FLAMINGO.tip} />
+          <path d={FLAMINGO.gleam} fill="#fff" opacity="0.3" />
+          <path d={FLAMINGO.mouth} fill="none" stroke="#6b2a4d" strokeWidth="1.2" />
+          <g className="flamingo-eye" style={{ transformOrigin: `${FLAMINGO.eye.x}px ${FLAMINGO.eye.y}px` }}>
+            <circle cx={FLAMINGO.eye.x} cy={FLAMINGO.eye.y} r="3.8" fill="#ffd166" />
+            <circle cx={FLAMINGO.eye.x} cy={FLAMINGO.eye.y} r="2.3" />
+          </g>
         </g>
       </svg>
     </div>
