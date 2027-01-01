@@ -6,7 +6,7 @@ import '../../styles/theme-variants/flat.css'
 import './boba.css'
 
 const ICON =
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M26 2L31 3L28 16H23Z" fill="#a88bd0"/><path d="M11 15H37L33 44Q32.500 46 30 46H18Q15.500 46 15 44Z" fill="#d9a56f"/><g fill="#2b150c"><circle cx="19" cy="41" r="3"/><circle cx="25" cy="42" r="3"/><circle cx="30" cy="39" r="3"/><circle cx="21" cy="35" r="3"/><circle cx="27" cy="35" r="3"/></g><rect x="8" y="12" width="32" height="5" rx="2.500" fill="#fff8ec"/></svg>'
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M26 2L31 3L28 16H23Z" fill="#7ed3b6"/><path d="M11 15H37L33 44Q32.500 46 30 46H18Q15.500 46 15 44Z" fill="#b796e3"/><g fill="#21182b"><circle cx="19" cy="41" r="3"/><circle cx="25" cy="42" r="3"/><circle cx="30" cy="39" r="3"/><circle cx="21" cy="35" r="3"/><circle cx="27" cy="35" r="3"/></g><rect x="8" y="12" width="32" height="5" rx="2.500" fill="#53348a"/></svg>'
 
 /** Bubbles that rise through the drink behind the page: where, how large, how long it takes, when it started. */
 const BUBBLES = [
@@ -21,7 +21,7 @@ const BUBBLES = [
   { left: 95, size: 38, seconds: 27, start: 17 },
 ]
 
-/** The whole page is a bubble tea: foam at the top, milk tea on the way down, and pearls at the bottom. */
+/** The whole page is a bubble tea: foam at the top, taro milk tea on the way down, and pearls at the bottom. */
 export default function BobaTheme({ announce }: { announce: boolean }) {
   const { t } = useTranslation()
   useFavicon(ICON)
