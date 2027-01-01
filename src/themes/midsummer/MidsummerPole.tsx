@@ -4,7 +4,6 @@ import Birch from './Birch'
 import Bloom from './Bloom'
 import { BLOOM_NAMES, type BloomName } from './blooms'
 import { circleAt, growLeaves, LEAF_COLORS, vary, type Point } from './garland'
-import Strawberry from './Strawberry'
 
 const TOP: Point = [280, 62]
 const WREATHS = [132, 428]
@@ -118,10 +117,6 @@ export default function MidsummerPole() {
       {MEADOW.map(({ x, y, name }, i) => (
         <Bloom key={i} name={name} x={x} y={y} size={0.34} turn={i * 50} />
       ))}
-
-      <Strawberry x={196} y={606} size={0.5} turn={-14} />
-      <Strawberry x={216} y={613} size={0.44} turn={20} />
-      <Strawberry x={366} y={610} size={0.5} turn={12} />
 
       <path d="M280 62V20" className="flag-pole" />
       <path d="M282 20H330L322 32L330 44H282Z" fill="#2c5fc9" />
