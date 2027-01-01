@@ -13,6 +13,10 @@ export const en = {
       unlocked: 'Hidden Star Trek theme on. Use the theme button to leave.',
       emoji: 'long life',
     },
+    space: {
+      unlocked: 'Hidden space theme on. Use the theme button to leave.',
+      emoji: 'rocket fuel',
+    },
     sunset: {
       unlocked: 'Hidden sunset theme on. Use the theme button to leave.',
       emoji: 'sparkles',

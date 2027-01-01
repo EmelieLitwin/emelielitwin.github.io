@@ -1,0 +1,596 @@
+/* Space theme: deep blue night, with planets in coral, sun yellow and teal. Everything is flat and
+   round, and shadows are only darker shapes. See sunset.css for why selectors start with "html". */
+
+html[data-theme='space'] {
+  --night: #0e0c2f;
+  --dusk: #1c1856;
+  --card: #322c8c;
+  --card-hover: #3a339c;
+  --tag: #463fab;
+  --coral: #ff8f6b;
+  --coral-light: #ffb592;
+  --coral-dark: #e36a55;
+  --sun: #ffd56b;
+  --teal: #6fdccb;
+  --teal-dark: #45b3a8;
+  --pink: #ff9fc0;
+  --cream: #fff6e4;
+
+  --font-heading: 'Unbounded Variable', sans-serif;
+  --font-body: 'Outfit Variable', sans-serif;
+
+  --color-primary: var(--sun);
+  --color-secondary: var(--coral);
+  --color-accent: var(--teal);
+  --color-primary-alpha-10: transparent;
+
+  --color-bg: var(--night);
+  --color-bg-elevated: var(--dusk);
+  --color-surface: var(--dusk);
+  --color-text: var(--cream);
+  --color-text-secondary: var(--cream);
+  --color-border: color-mix(in srgb, var(--cream) 22%, transparent);
+  --gradient-primary: linear-gradient(var(--sun), var(--sun));
+
+  color-scheme: dark;
+}
+
+html[data-theme='space'] body {
+  /* Keeps the stars in front of this background */
+  isolation: isolate;
+  background: linear-gradient(var(--night) 70px, #17134a 60lvh, #2a1a66 45%, #1b1552 75%, var(--night));
+}
+
+.star-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.space-coral {
+  fill: var(--coral);
+}
+
+.space-teal {
+  fill: var(--teal);
+}
+
+.space-cream {
+  fill: var(--cream);
+}
+
+.space-navy {
+  fill: var(--dusk);
+}
+
+/* Planet in the hero ----------------------------------------------------- */
+
+html[data-theme='space'] .logo-part-1 {
+  fill: var(--sun);
+}
+
+html[data-theme='space'] .logo-part-2 {
+  fill: var(--coral);
+}
+
+html[data-theme='space'] .logo-part-3 {
+  fill: var(--teal);
+}
+
+.planet-scene {
+  position: absolute;
+  top: 50%;
+  right: max(3vw, 50vw - 640px);
+  width: min(45vw, 82vh, 700px);
+  overflow: visible;
+  translate: 0 -48%;
+}
+
+.orbit {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1 13;
+  opacity: 0.55;
+}
+
+.band-light {
+  fill: var(--coral-light);
+}
+
+.band-dark {
+  fill: var(--coral-dark);
+}
+
+/* The pattern repeats every 210, so it looks like the planet turns */
+.planet-bands > * {
+  animation: planet-turn 22s linear infinite;
+}
+
+@keyframes planet-turn {
+  to {
+    transform: translateX(210px);
+  }
+}
+
+.planet-shade {
+  fill: #6b1f5c;
+  opacity: 0.22;
+}
+
+.ring-outer,
+.ring-inner {
+  fill: none;
+  stroke: var(--sun);
+  stroke-width: 24;
+}
+
+.ring-inner {
+  stroke: var(--pink);
+  stroke-width: 10;
+}
+
+.orbiting {
+  animation: orbit-around 26s linear infinite;
+}
+
+@keyframes orbit-around {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.rocket-flame {
+  fill: var(--sun);
+  transform-origin: 0 20px;
+  animation: flame 0.35s ease-in-out infinite alternate;
+}
+
+@keyframes flame {
+  from {
+    transform: scaleY(0.65);
+  }
+}
+
+.crater {
+  fill: var(--teal-dark);
+}
+
+.moon-face {
+  fill: none;
+  stroke: var(--night);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+/* Header and menu -------------------------------------------------------- */
+
+html[data-theme='space'] .header {
+  backdrop-filter: none;
+}
+
+html[data-theme='space'] .mobile-menu {
+  background: var(--dusk);
+}
+
+html[data-theme='space'] .nav-links a:is(:hover, :focus) {
+  color: var(--sun);
+}
+
+/* A comet across the top */
+html[data-theme='space'] .scroll-progress-bar {
+  background: linear-gradient(90deg, transparent, var(--coral) 60%, var(--sun));
+  border-radius: 0 4px 4px 0;
+}
+
+html[data-theme='space'] .scroll-progress-container .scroll-progress-bar::after {
+  display: block;
+  top: -3px;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  background: var(--cream);
+  border-radius: 50%;
+  animation: none;
+}
+
+html[data-theme='space'] :is(.language-toggle, .theme-toggle) {
+  color: var(--cream);
+  background: transparent;
+  border: 2px solid var(--sun);
+  border-radius: 999px;
+}
+
+html[data-theme='space'] :is(.language-toggle, .theme-toggle):hover {
+  color: var(--night);
+  background: var(--sun);
+}
+
+/* Hero ------------------------------------------------------------------- */
+
+html[data-theme='space'] .hero-greeting {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+html[data-theme='space'] .hero-title {
+  font-size: clamp(1.9rem, 4vw, 3.9rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-transform: none;
+}
+
+html[data-theme='space'] :is(.hero-title, .typing-text, .section-title, .about-heading, .modal-header h2) {
+  color: var(--sun);
+}
+
+html[data-theme='space'] .hero-subtitle {
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+html[data-theme='space'] :is(.btn-primary, .btn-secondary) {
+  font-weight: 600;
+  border: 2px solid var(--sun);
+  border-radius: 999px;
+}
+
+html[data-theme='space'] .btn-primary {
+  color: var(--night);
+  background: var(--sun);
+}
+
+html[data-theme='space'] .btn-secondary {
+  color: var(--sun);
+  background: transparent;
+}
+
+@media (hover: hover) {
+  html[data-theme='space'] .btn-primary:hover {
+    background: var(--cream);
+    border-color: var(--cream);
+  }
+
+  html[data-theme='space'] .btn-secondary:hover {
+    color: var(--cream);
+    border-color: var(--cream);
+  }
+}
+
+/* Sections --------------------------------------------------------------- */
+
+html[data-theme='space'] :is(.section-title, .about-heading, h3) {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+html[data-theme='space'] :is(.section-title, .contact .section-title, .about-heading) {
+  font-size: clamp(1.6rem, 3.4vw + 0.6rem, 3rem);
+}
+
+html[data-theme='space'] :is(h3, .timeline-open) {
+  font-size: 1.15rem;
+}
+
+/* Every list goes through the same planets */
+html[data-theme='space'] :is(.timeline, .skills-grid, .education-grid, .contact-methods) > * {
+  --planet: #5b8def;
+  --planet-light: #a5c3ff;
+  --planet-dark: #3b62c4;
+}
+
+html[data-theme='space']
+  :is(.timeline, .skills-grid, .education-grid, .contact-methods)
+  > :nth-child(3n + 2) {
+  --planet: var(--coral);
+  --planet-light: var(--coral-light);
+  --planet-dark: var(--coral-dark);
+}
+
+html[data-theme='space'] :is(.timeline, .skills-grid, .education-grid, .contact-methods) > :nth-child(3n) {
+  --planet: var(--pink);
+  --planet-light: #ffd0e0;
+  --planet-dark: #dc6c98;
+}
+
+html[data-theme='space']
+  :is(.timeline-content, .skill-category, .education-card, .courses-section, .contact-link) {
+  background: var(--card);
+  backdrop-filter: none;
+  border: 2px solid transparent;
+  border-radius: 28px;
+}
+
+html[data-theme='space'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
+  background-color: var(--card-hover);
+  border-color: var(--planet);
+}
+
+/* A planet rises in the corner of each card */
+html[data-theme='space'] :is(.timeline-content, .skill-category, .education-card) {
+  --size: 84px;
+  background: radial-gradient(
+      circle at calc(100% - 46px) calc(100% + 26px),
+      var(--planet) 0 var(--size),
+      transparent calc(var(--size) + 1px)
+    )
+    border-box no-repeat var(--card);
+}
+
+html[data-theme='space'] .timeline-content {
+  --size: 64px;
+}
+
+html[data-theme='space'] :is(.skill-category, .education-card) {
+  padding-bottom: 5.5rem;
+}
+
+html[data-theme='space'] .timeline {
+  --marker: 76px;
+  --route-x: calc(var(--marker) / 2);
+  padding-left: calc(var(--marker) + 28px);
+}
+
+/* The course, and a rocket on it, see useTimelineRoute */
+html[data-theme='space'] .timeline::before {
+  left: calc(var(--route-x) - 2px);
+  width: 4px;
+  background: radial-gradient(circle, var(--cream) 0 1.8px, transparent 2.2px) center top / 4px 16px repeat-y;
+  opacity: 0.6;
+}
+
+html[data-theme='space'] .timeline::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--route, 0px) - 34px);
+  left: calc(var(--route-x) - 20px);
+  z-index: 3;
+  width: 40px;
+  height: 68px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-22 -48 44 84'%3E%3Cg transform='scale(1 -1)'%3E%3Cpath d='M-7 20Q0 52 7 20Z' fill='%23ffd56b'/%3E%3Cpath d='M-9 4L-20 22L-8 19ZM9 4L20 22L8 19Z' fill='%23e36a55'/%3E%3Cpath d='M0-32C14-20 15 4 9 21H-9C-15 4-14-20 0-32Z' fill='%23fff6e4'/%3E%3Cpath d='M0-32C6-27 9.500-20 11-13H-11C-9.500-20-6-27 0-32Z' fill='%23ff8f6b'/%3E%3Ccircle cy='-2' r='6' fill='%231c1856'/%3E%3Ccircle cy='-2' r='4' fill='%236fdccb'/%3E%3C/g%3E%3C/svg%3E")
+    center / contain no-repeat;
+  pointer-events: none;
+}
+
+html[data-theme='space'] .timeline-marker {
+  left: calc(-28px - var(--marker));
+  width: var(--marker);
+  height: auto;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+}
+
+.planet-mark {
+  width: 100%;
+  overflow: visible;
+  transition: scale 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+/* The planets wake up when the rocket comes */
+.timeline-marker[data-checkpoint='ahead'] .planet-mark {
+  scale: 0.72;
+}
+
+.timeline-marker[data-checkpoint='current'] .planet-mark {
+  scale: 1.12;
+}
+
+.mark-body {
+  fill: var(--planet);
+}
+
+.mark-light {
+  fill: var(--planet-light);
+}
+
+.mark-dark {
+  fill: var(--planet-dark);
+}
+
+.mark-ring,
+.mark-swirl {
+  fill: none;
+  stroke: var(--sun);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.mark-swirl {
+  stroke: var(--planet-light);
+}
+
+html[data-theme='space'] :is(.footer-text, .view-more, .link-label) {
+  color: var(--cream);
+  opacity: 1;
+}
+
+html[data-theme='space']
+  :is(
+    .timeline-company,
+    .edu-school,
+    .view-more,
+    .category-title,
+    .contact-icon,
+    .link-value,
+    .courses-title
+  ) {
+  color: var(--teal) !important;
+}
+
+html[data-theme='space'] :is(.edu-icon, .courses-mark) {
+  display: none;
+}
+
+html[data-theme='space'] .course-item {
+  background: var(--tag);
+  border-left-color: var(--teal);
+}
+
+html[data-theme='space'] .course-bullet {
+  color: var(--teal);
+}
+
+html[data-theme='space'] :is(.skill-tag, .tool-tag) {
+  color: var(--cream);
+  background: var(--tag);
+  border: 0;
+  font-weight: 600;
+}
+
+html[data-theme='space'] .skill-tag:hover {
+  color: var(--night);
+  background: var(--sun);
+}
+
+html[data-theme='space'] .about-image {
+  background: none;
+  border-color: var(--sun);
+}
+
+html[data-theme='space'] .modal-overlay {
+  background: color-mix(in srgb, var(--night) 82%, transparent);
+  backdrop-filter: none;
+}
+
+html[data-theme='space'] .modal-content {
+  background: var(--dusk);
+  border: 0;
+  border-radius: 28px;
+}
+
+html[data-theme='space'] .modal-close {
+  color: var(--night);
+  background: var(--sun);
+  border-color: var(--sun);
+}
+
+/* Footer ----------------------------------------------------------------- */
+
+html[data-theme='space'] .footer {
+  position: relative;
+  padding-bottom: 260px;
+  overflow: hidden;
+  border-top: 0;
+}
+
+.moon-landing {
+  position: absolute;
+  inset: auto 0 0;
+  height: 230px;
+}
+
+.moon-landing svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.moon-ground {
+  fill: #cfc8ec;
+}
+
+.moon-crater {
+  fill: #a9a0d3;
+}
+
+.flag-pole {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.flag {
+  fill: var(--coral);
+}
+
+.astronaut {
+  cursor: pointer;
+}
+
+.suit {
+  fill: var(--cream);
+}
+
+.suit-pack {
+  fill: #a9a0d3;
+}
+
+.suit-arm {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.visor {
+  fill: var(--dusk);
+}
+
+.visor-shine {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.astronaut-wave {
+  transform-origin: 19px -10px;
+  animation: astronaut-wave 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes astronaut-wave {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+/* Small screens ---------------------------------------------------------- */
+
+@media (max-width: 968px) {
+  .planet-scene {
+    position: static;
+    width: 100%;
+    height: 100%;
+    translate: none;
+  }
+}
+
+@media (max-width: 768px) {
+  html[data-theme='space'] .timeline {
+    --marker: 46px;
+    padding-left: calc(var(--marker) + 12px);
+  }
+
+  html[data-theme='space'] .timeline::after {
+    left: calc(var(--route-x) - 14px);
+    width: 28px;
+  }
+
+  html[data-theme='space'] .timeline-marker {
+    left: calc(-12px - var(--marker));
+  }
+}
+
+/* With less motion everything stands still where it is, instead of disappearing */
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='space'] :is(.planet-bands > *, .orbiting, .rocket-flame, .astronaut-wave) {
+    animation: none;
+  }
+
+  html[data-theme='space'] .timeline::after {
+    display: none;
+  }
+}

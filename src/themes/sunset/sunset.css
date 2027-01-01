@@ -273,7 +273,7 @@ html[data-theme='sunset'] .timeline-marker {
   border-color: #000;
 }
 
-/* The timeline as a route on a map, see SunsetRoute */
+/* The timeline as a route on a map, see useTimelineRoute */
 html[data-theme='sunset'] .timeline {
   --route-x: 20px;
 }

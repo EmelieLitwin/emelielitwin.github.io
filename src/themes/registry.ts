@@ -19,6 +19,7 @@ const THEMES = {
   },
   boba: { words: ['boba', 'bubble', 'bubbel'], emoji: '🧋', load: () => import('./boba') },
   trek: { words: ['trek', 'engage'], emoji: '🖖', load: () => import('./trek') },
+  space: { words: ['space', 'rymd', 'rocket', 'raket'], emoji: '🚀', load: () => import('./space') },
   sunset: { words: ['gta', 'palm', 'sunset', 'miami'], emoji: '✨', load: () => import('./sunset') },
 } satisfies Record<string, Entry>
 

@@ -1,13 +1,14 @@
 import { useEffect } from 'react'
 
-/** How far down the window the arrow drives. */
-const DRIVE_LINE = 0.6
+/** How far down the window the traveller keeps itself. */
+const TRAVEL_LINE = 0.6
 
 /**
- * Turns the timeline into a route on a map: an arrow drives along it as the visitor scrolls,
- * and each job is a checkpoint. Only sets values that sunset.css draws with.
+ * Turns the list of jobs into a route that something travels along as the visitor scrolls. Only sets
+ * values for CSS to draw with: --route on the list, how far it has come, and data-checkpoint on each
+ * mark, which is passed, current or ahead.
  */
-export default function SunsetRoute() {
+export function useTimelineRoute() {
   useEffect(() => {
     let frame = 0
 
@@ -23,10 +24,10 @@ export default function SunsetRoute() {
         const box = marker.getBoundingClientRect()
         return box.top + box.height / 2 - top
       })
-      const driven = Math.max(0, Math.min(window.innerHeight * DRIVE_LINE - top, timeline.offsetHeight))
-      const current = stops.filter((stop) => driven >= stop).length - 1
+      const travelled = Math.max(0, Math.min(window.innerHeight * TRAVEL_LINE - top, timeline.offsetHeight))
+      const current = stops.filter((stop) => travelled >= stop).length - 1
 
-      timeline.style.setProperty('--route', `${driven}px`)
+      timeline.style.setProperty('--route', `${travelled}px`)
       markers.forEach((marker, i) => {
         marker.dataset.checkpoint = i === current ? 'current' : i < current ? 'passed' : 'ahead'
       })
@@ -50,6 +51,4 @@ export default function SunsetRoute() {
       })
     }
   }, [])
-
-  return null
 }

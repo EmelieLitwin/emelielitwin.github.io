@@ -15,6 +15,10 @@ export const sv: Translation = {
       unlocked: 'Dolt Star Trek-tema på. Använd temaknappen för att lämna det.',
       emoji: 'ett långt liv',
     },
+    space: {
+      unlocked: 'Dolt rymdtema på. Använd temaknappen för att lämna det.',
+      emoji: 'raketbränsle',
+    },
     sunset: {
       unlocked: 'Dolt solnedgångstema på. Använd temaknappen för att lämna det.',
       emoji: 'glitter',
