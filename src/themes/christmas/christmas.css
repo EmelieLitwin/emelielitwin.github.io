@@ -364,106 +364,82 @@ html[data-theme='christmas'] .timeline-marker[data-checkpoint='current'] .bauble
   }
 }
 
-/* Skills: three presents with a lid, and a ribbon that runs down the side */
-html[data-theme='christmas'] .skills-grid {
-  --ribbon-x: 46px;
-  --ribbon-width: 34px;
-  gap: 2.75rem;
-  padding-top: 4rem;
-}
-
+/* Skills: three presents in plain paper, tied with twine */
 html[data-theme='christmas'] .skill-category {
-  --paper-color: #b92732;
-  --pattern: url('./pictures/paper-stars.svg') 0 0 / 72px 72px;
-  --ribbon: linear-gradient(90deg, #b37a1c, #f3c556 18%, #ffeaa6 42%, #efb944 62%, #c48c28);
-  --bow: url('./pictures/bow-gold.svg');
-  padding: 1.1rem 1.1rem 2.5rem calc(var(--ribbon-x) + var(--ribbon-width) + 1.4rem);
-  overflow: visible;
-  text-align: left;
-  background:
-    var(--ribbon) var(--ribbon-x) 0 / var(--ribbon-width) 100% no-repeat,
-    linear-gradient(100deg, transparent 72%, rgba(0, 0, 0, 0.16)),
-    var(--pattern),
-    var(--paper-color);
-  border-radius: 4px 4px 8px 8px;
+  --paper-color: #fbf4e6;
+  --paper-ink: var(--ink);
+  --twine: url('./pictures/twine-red.svg');
+  --twig: url('./pictures/twig-red.svg');
+  /* How far down the twine goes around */
+  --knot: 118px;
+  padding: calc(var(--knot) + 4rem) 1.5rem 2.25rem;
+  overflow: hidden;
+  color: var(--paper-ink);
+  background: linear-gradient(100deg, transparent 78%, rgba(0, 0, 0, 0.07)), var(--paper-color);
+  border-radius: 6px;
   transform: none;
 }
 
-/* The lid, which is a little wider and throws a shadow on the box */
 html[data-theme='christmas'] .skill-category::before {
   content: '';
   position: absolute;
-  inset: -6px -10px auto;
+  inset: calc(var(--knot) - 4px) 0 auto;
   display: block;
   width: auto;
-  height: 84px;
-  background:
-    linear-gradient(transparent 74px, rgba(0, 0, 0, 0.36) 74px, transparent),
-    var(--ribbon) calc(var(--ribbon-x) + 10px) 0 / var(--ribbon-width) 100% no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.16), transparent 30px),
-    var(--pattern),
-    var(--paper-color);
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% 74px,
-    calc(100% - 10px) 74px,
-    calc(100% - 10px) 100%,
-    10px 100%,
-    10px 74px,
-    0 74px
-  );
-  border-radius: 6px 6px 0 0;
+  height: 8px;
+  background: var(--twine) center / 18px 8px repeat-x;
   opacity: 1;
   transform: none;
 }
 
+/* The bow is tied around the twine, so its knot has to be in the same place */
 html[data-theme='christmas'] .skill-category::after {
   content: '';
   position: absolute;
-  top: -84px;
-  left: calc(var(--ribbon-x) + var(--ribbon-width) / 2 - 86px);
+  top: calc(var(--knot) - 106px);
+  left: calc(50% - 100px);
   display: block;
-  width: 172px;
-  height: 146px;
-  background: var(--bow) center / contain no-repeat;
+  width: 200px;
+  height: 156px;
+  background: var(--twig) center / contain no-repeat;
   opacity: 1;
   transform: none;
   pointer-events: none;
 }
 
-html[data-theme='christmas'] .skill-category > * {
-  position: relative;
-  z-index: 1;
-}
-
 html[data-theme='christmas'] .skill-category:nth-child(3n + 2) {
-  --paper-color: #1f5f4e;
-  --pattern: url('./pictures/paper-spruces.svg') 0 0 / 72px 76px;
-  --ribbon: linear-gradient(90deg, #c3b294, #f4ead8 18%, #fff 42%, #f1e6d2 62%, #cfbfa2);
-  --bow: url('./pictures/bow-cream.svg');
+  --paper-color: #b92732;
+  --paper-ink: #fffaf0;
+  --twine: url('./pictures/twine-gold.svg');
+  --twig: url('./pictures/twig-gold.svg');
 }
 
 html[data-theme='christmas'] .skill-category:nth-child(3n) {
-  --paper-color: #f6ecd9;
-  --pattern: url('./pictures/paper-flakes.svg') 0 0 / 80px 80px;
-  --ribbon: linear-gradient(90deg, #8a1524, #cf2c38 18%, #f26d6c 42%, #cf2c38 62%, #a01c2b);
-  --bow: url('./pictures/bow-red.svg');
-  --tag: #ffd9d4;
-}
-
-html[data-theme='christmas'] .category-title {
-  margin-bottom: 2.75rem;
+  --paper-color: #d3e2f7;
 }
 
 html[data-theme='christmas'] .skills-tags {
-  align-items: flex-start;
-  justify-content: flex-start;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+  align-items: center;
 }
 
-html[data-theme='christmas'] :is(.skill-tag, .tool-tag) {
+/* Written straight on the paper */
+html[data-theme='christmas'] .skill-tag {
+  padding: 0.35rem 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: inherit;
+  text-align: center;
+  white-space: normal;
+  background: none;
+  border: 0;
+}
+
+html[data-theme='christmas'] .tool-tag {
   color: var(--ink);
-  background: var(--tag, #fffaf0);
+  background: #fffaf0;
   border: 0;
   border-radius: 999px;
   font-weight: 600;
@@ -578,11 +554,7 @@ html[data-theme='christmas'] :is(.footer-text, .view-more, .link-label) {
 }
 
 html[data-theme='christmas'] .category-title {
-  color: var(--snow) !important;
-}
-
-html[data-theme='christmas'] .skill-category:nth-child(3n) .category-title {
-  color: var(--ink) !important;
+  color: inherit !important;
 }
 
 html[data-theme='christmas']
@@ -649,35 +621,6 @@ html[data-theme='christmas'] .footer {
   html[data-theme='christmas'] :is(.skills-grid, .education-grid) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-
-  html[data-theme='christmas'] .skill-tag {
-    padding-inline: 1.1rem;
-    white-space: normal;
-  }
-}
-
-@media (min-width: 769px) and (max-width: 1100px) {
-  html[data-theme='christmas'] .skills-grid {
-    --ribbon-x: 18px;
-    --ribbon-width: 24px;
-    gap: 2rem;
-  }
-
-  html[data-theme='christmas'] .skill-category {
-    padding-right: 0.9rem;
-    padding-left: calc(var(--ribbon-x) + var(--ribbon-width) + 0.9rem);
-  }
-
-  html[data-theme='christmas'] .skill-category::after {
-    top: -66px;
-    left: calc(var(--ribbon-x) + var(--ribbon-width) / 2 - 62px);
-    width: 124px;
-    height: 105px;
-  }
-
-  html[data-theme='christmas'] .skill-tag {
-    padding-inline: 0.7rem;
-  }
 }
 
 @media (max-width: 968px) {
@@ -705,21 +648,7 @@ html[data-theme='christmas'] .footer {
   }
 
   html[data-theme='christmas'] .skills-grid {
-    --ribbon-x: 30px;
-    --ribbon-width: 30px;
-    gap: 6.5rem;
-    padding: 4.5rem 10px 0;
-  }
-
-  html[data-theme='christmas'] .skill-category {
-    padding: 1.1rem 1.1rem 2rem calc(var(--ribbon-x) + var(--ribbon-width) + 1.1rem);
-  }
-
-  html[data-theme='christmas'] .skill-category::after {
-    left: calc(var(--ribbon-x) + var(--ribbon-width) / 2 - 74px);
-    top: -72px;
-    width: 148px;
-    height: 126px;
+    gap: 2rem;
   }
 
   html[data-theme='christmas'] .education-grid {
