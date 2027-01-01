@@ -1,0 +1,722 @@
+/* Christmas theme: the blue hour in the snow, with warm light from windows, candles and the spruce.
+   Loaded when the theme is on. See sunset.css for why selectors start with "html". */
+
+html[data-theme='christmas'] {
+  --night: #11224a;
+  --dusk: #1d3a75;
+  --card: #15295a;
+  --gold: #ffd36a;
+  --red: #d8343c;
+  --snow: #f4f8ff;
+  --paper: #fff8ea;
+  --ink: #14264f;
+
+  --font-heading: 'Berkshire Swash', serif;
+  --font-body: 'Outfit Variable', sans-serif;
+
+  --color-primary: var(--gold);
+  --color-secondary: var(--gold);
+  --color-accent: var(--gold);
+  --color-primary-alpha-10: transparent;
+
+  --color-bg: var(--night);
+  --color-bg-elevated: var(--card);
+  --color-surface: var(--card);
+  --color-text: var(--snow);
+  --color-text-secondary: var(--snow);
+  --color-border: color-mix(in srgb, var(--snow) 26%, transparent);
+  --gradient-primary: linear-gradient(var(--gold), var(--gold));
+
+  /* The sky continues behind the menu, see useSkyBehindHeader */
+  --header-bg: transparent;
+
+  color-scheme: dark;
+}
+
+html[data-theme='christmas'][data-below-sky] {
+  --header-bg: #152a5a;
+}
+
+html[data-theme='christmas'] body {
+  /* Keeps the snow in front of this background, and behind everything else */
+  isolation: isolate;
+  background: linear-gradient(var(--night) 100vh, #1a3468 calc(100vh + 500px), #24478a 60%, #2a4f94);
+}
+
+/* Snow ------------------------------------------------------------------- */
+
+.snowfall {
+  position: absolute;
+  inset: -420px -60px 0;
+  background: url('./pictures/snow-far.svg') 0 0 / 320px 320px;
+  pointer-events: none;
+  will-change: transform;
+  animation: snowfall 15s linear infinite;
+}
+
+/* One tile down, so that it can start over without a jump */
+@keyframes snowfall {
+  50% {
+    transform: translate(34px, 160px);
+  }
+  100% {
+    transform: translate(0, 320px);
+  }
+}
+
+.snowfall.is-close {
+  background-image: url('./pictures/snow-near.svg');
+  background-size: 420px 420px;
+  animation: snowfall-close 11s linear infinite;
+}
+
+@keyframes snowfall-close {
+  50% {
+    transform: translate(-46px, 210px);
+  }
+  100% {
+    transform: translate(0, 420px);
+  }
+}
+
+.snowfall.is-background {
+  position: fixed;
+  z-index: -1;
+  opacity: 0.55;
+}
+
+.splash-flake {
+  position: fixed;
+  z-index: 10000;
+  width: 24px;
+  height: 24px;
+  margin: -12px;
+  background: url('./pictures/flake.svg') center / contain no-repeat;
+  rotate: calc(var(--i) * 25deg);
+  pointer-events: none;
+}
+
+.splash-flake:nth-of-type(2n) {
+  scale: 0.6;
+}
+
+/* Hero ------------------------------------------------------------------- */
+
+/* Behind the text, as it covers the whole hero */
+html[data-theme='christmas'] .hero-visual {
+  z-index: 1;
+}
+
+.snowy-evening {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* The picture ends softly */
+.snowy-evening::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 110px;
+  background: linear-gradient(transparent, var(--night));
+  pointer-events: none;
+}
+
+.evening-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bulbs {
+  will-change: opacity;
+  animation: twinkle 4.5s ease-in-out infinite;
+}
+
+.bulbs circle {
+  transition: fill 0.4s ease;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+html[data-theme='christmas'] .hero-greeting {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html[data-theme='christmas'] .hero-title {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.6rem, 5.8vw, 5.4rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* The font only comes in one weight */
+html[data-theme='christmas'] .hero-title-mobile * {
+  font-weight: inherit;
+}
+
+html[data-theme='christmas'] .hero-subtitle {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+html[data-theme='christmas'] .hero-description {
+  max-width: 30rem;
+}
+
+html[data-theme='christmas'] :is(.btn-primary, .btn-secondary) {
+  font-weight: 700;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+}
+
+html[data-theme='christmas'] .btn-primary {
+  color: var(--ink);
+  background: var(--gold);
+}
+
+html[data-theme='christmas'] .btn-secondary {
+  color: var(--gold);
+  background: transparent;
+}
+
+@media (hover: hover) {
+  html[data-theme='christmas'] :is(.btn-primary, .btn-secondary):hover {
+    color: var(--ink);
+    background: var(--snow);
+    border-color: var(--snow);
+  }
+}
+
+/* Header and menu -------------------------------------------------------- */
+
+html[data-theme='christmas'] .header {
+  backdrop-filter: none;
+}
+
+.logo-star {
+  width: 54px;
+  height: 54px;
+  overflow: visible;
+  transition: rotate 0.6s ease;
+}
+
+@media (hover: hover) {
+  :is(.logo, .mobile-unicorn):hover .logo-star {
+    rotate: 51.4deg;
+  }
+}
+
+html[data-theme='christmas'] .mobile-menu {
+  background: var(--night);
+}
+
+html[data-theme='christmas'] .nav-links a:is(:hover, :focus) {
+  color: var(--gold);
+}
+
+/* A candy cane across the top */
+html[data-theme='christmas'] .scroll-progress-bar {
+  height: 8px;
+  background: repeating-linear-gradient(115deg, var(--red) 0 14px, var(--snow) 0 28px);
+  border-radius: 0 8px 8px 0;
+}
+
+html[data-theme='christmas'] .menu-button {
+  color: var(--snow);
+  background: transparent;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+}
+
+html[data-theme='christmas'] .menu-button:hover {
+  color: var(--ink);
+  background: var(--gold);
+}
+
+/* Sections --------------------------------------------------------------- */
+
+html[data-theme='christmas'] :is(.section-title, .about-heading, h3, .modal-header h2) {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+html[data-theme='christmas'] :is(.section-title, .contact .section-title, .about-heading) {
+  font-size: clamp(2.4rem, 3.6vw + 0.9rem, 3.9rem);
+}
+
+html[data-theme='christmas'] :is(h3, .timeline-open) {
+  font-size: 1.45rem;
+}
+
+html[data-theme='christmas']
+  :is(.timeline-content, .skill-category, .education-card, .contact-link, .courses-section, .job-dialog) {
+  position: relative;
+  background: var(--card);
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 20px;
+}
+
+html[data-theme='christmas'] :is(.timeline-content, .contact-link):hover {
+  background: var(--card);
+  outline: 3px solid var(--gold);
+}
+
+/* Snow lies on top of the cards */
+html[data-theme='christmas'] .timeline-content {
+  padding-top: 2.75rem;
+  overflow: visible;
+}
+
+html[data-theme='christmas'] .timeline-content::before {
+  content: '';
+  position: absolute;
+  inset: -14px -7px auto;
+  display: block;
+  width: auto;
+  height: 42px;
+  background: url('./pictures/snow-cap.svg') left top / 168px 42px round;
+  border-radius: 22px 22px 14px 14px;
+  opacity: 1;
+  transform: none;
+  pointer-events: none;
+}
+
+/* Work: a bullfinch follows the string of lights, and lights up the balls, see useTimelineRoute */
+html[data-theme='christmas'] .timeline {
+  --marker: 84px;
+  padding-left: calc(var(--marker) + 28px);
+}
+
+html[data-theme='christmas'] .timeline::before {
+  top: -30px;
+  left: calc(var(--marker) / 2 - 42px);
+  width: 84px;
+  background: url('./pictures/light-string.svg') top / 84px 160px repeat-y;
+  opacity: 1;
+}
+
+html[data-theme='christmas'] .timeline::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--route, 0px) - 52px);
+  left: calc(var(--marker) / 2 - 30px);
+  z-index: 3;
+  width: 62px;
+  height: 56px;
+  background: url('./pictures/bullfinch.svg') center / contain no-repeat;
+  /* Hops along */
+  translate: 0 calc(abs(sin(var(--route-number, 0) * 5deg)) * -12px);
+  pointer-events: none;
+}
+
+html[data-theme='christmas'] .timeline-marker {
+  top: 2px;
+  left: calc(-28px - var(--marker));
+  width: var(--marker);
+  height: auto;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+}
+
+.bauble-mark {
+  width: 100%;
+  overflow: visible;
+  transform-origin: 50% 0;
+}
+
+html[data-theme='christmas'] .timeline-marker[data-checkpoint='current'] .bauble-mark {
+  animation: bauble-swing 1.6s ease-in-out;
+}
+
+@keyframes bauble-swing {
+  20% {
+    rotate: 14deg;
+  }
+  45% {
+    rotate: -10deg;
+  }
+  70% {
+    rotate: 5deg;
+  }
+}
+
+/* Skills: three presents, with a label for the contents */
+html[data-theme='christmas'] .skills-grid {
+  gap: 2.5rem;
+  padding-top: 3.5rem;
+}
+
+html[data-theme='christmas'] .skill-category {
+  --ribbon: #f6c453;
+  --tag: #ffe3df;
+  padding: 4.5rem 2.75rem 3.75rem;
+  overflow: visible;
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, transparent calc(50% - 17px), var(--ribbon) 0 calc(50% + 17px), transparent 0),
+    url('./pictures/paper-stars.svg') 0 0 / 60px 60px;
+  border-radius: 8px;
+  transform: none;
+}
+
+/* The label */
+html[data-theme='christmas'] .skill-category::before {
+  content: '';
+  position: absolute;
+  inset: 2.75rem 1.5rem 2rem;
+  display: block;
+  width: auto;
+  height: auto;
+  background: var(--paper);
+  border-radius: 12px;
+  opacity: 1;
+  transform: none;
+}
+
+html[data-theme='christmas'] .skill-category > * {
+  position: relative;
+}
+
+html[data-theme='christmas'] .skill-category::after {
+  content: '';
+  position: absolute;
+  inset: -76px 0 auto;
+  display: block;
+  width: auto;
+  height: 104px;
+  background: url('./pictures/bow-gold.svg') center / contain no-repeat;
+  opacity: 1;
+  transform: none;
+  pointer-events: none;
+}
+
+html[data-theme='christmas'] .skill-category:nth-child(3n + 2) {
+  --ribbon: #dc3d45;
+  --tag: #d9ecdf;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 17px), var(--ribbon) 0 calc(50% + 17px), transparent 0),
+    url('./pictures/paper-spruces.svg') 0 0 / 64px 72px;
+}
+
+html[data-theme='christmas'] .skill-category:nth-child(3n + 2)::after {
+  background-image: url('./pictures/bow-red.svg');
+}
+
+html[data-theme='christmas'] .skill-category:nth-child(3n) {
+  --ribbon: #dc3d45;
+  --tag: #dbe8fb;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 17px), var(--ribbon) 0 calc(50% + 17px), transparent 0),
+    url('./pictures/paper-stripes.svg') 0 0 / 48px 48px;
+}
+
+html[data-theme='christmas'] .skill-category:nth-child(3n)::after {
+  background-image: url('./pictures/bow-red.svg');
+}
+
+html[data-theme='christmas'] :is(.skill-tag, .tool-tag) {
+  color: var(--ink);
+  background: var(--tag, var(--snow));
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* Education: windows in the wall of a red cottage */
+html[data-theme='christmas'] .education-grid {
+  gap: 2.5rem;
+  padding: 3.75rem 2.5rem 2.5rem;
+  background:
+    url('./pictures/snow-cap.svg') top / 260px 50px repeat-x,
+    repeating-linear-gradient(90deg, #6f151e 0 3px, #93202b 0 46px, #871c27 0 92px);
+  border-radius: 16px;
+}
+
+html[data-theme='christmas'] .education-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 262px 0 0;
+  overflow: visible;
+  background: none;
+  border-radius: 0;
+  transform: none;
+}
+
+html[data-theme='christmas'] .education-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  display: block;
+  width: auto;
+  height: 246px;
+  background: url('./pictures/window-star.svg') center / contain no-repeat;
+  opacity: 1;
+  transform: none;
+}
+
+html[data-theme='christmas'] .education-card:nth-child(3n + 2)::before {
+  background-image: url('./pictures/window-candles.svg');
+}
+
+html[data-theme='christmas'] .education-card:nth-child(3n)::before {
+  background-image: url('./pictures/window-porridge.svg');
+}
+
+html[data-theme='christmas'] .education-card::after {
+  display: none;
+}
+
+html[data-theme='christmas'] .edu-description {
+  border-color: color-mix(in srgb, var(--snow) 40%, transparent);
+}
+
+html[data-theme='christmas'] .courses-section {
+  overflow: visible;
+}
+
+/* A garland of spruce along the top */
+html[data-theme='christmas'] .courses-section::after {
+  content: '';
+  position: absolute;
+  inset: -16px 0 auto;
+  display: block;
+  width: auto;
+  height: 40px;
+  background: url('./pictures/spruce-garland.svg') top / 240px 40px round;
+  opacity: 1;
+  transform: none;
+  pointer-events: none;
+}
+
+html[data-theme='christmas'] .course-item {
+  background: var(--dusk);
+  border-left-color: var(--gold);
+}
+
+html[data-theme='christmas'] .course-bullet {
+  color: var(--gold);
+}
+
+html[data-theme='christmas'] .about-image {
+  background: none;
+  border-color: var(--gold);
+}
+
+/* Contact: a letter box, two mugs of mulled wine and a CV on a string of lights */
+html[data-theme='christmas'] .contact-link,
+html[data-theme='christmas'] .contact-link:hover {
+  padding: 192px 1.25rem 1.25rem;
+  overflow: hidden;
+  background:
+    var(--picture) top / 100% 170px no-repeat,
+    var(--card);
+}
+
+html[data-theme='christmas'] .email-link {
+  --picture: url('./pictures/contact-email.svg');
+}
+
+html[data-theme='christmas'] .linkedin-link {
+  --picture: url('./pictures/contact-linkedin.svg');
+}
+
+html[data-theme='christmas'] .cv-link {
+  --picture: url('./pictures/contact-cv.svg');
+}
+
+html[data-theme='christmas'] :is(.footer-text, .view-more, .link-label) {
+  color: var(--snow);
+  opacity: 1;
+}
+
+html[data-theme='christmas'] .category-title {
+  color: var(--ink) !important;
+}
+
+html[data-theme='christmas']
+  :is(.timeline-company, .edu-school, .view-more, .contact-icon, .link-value, .courses-title) {
+  color: var(--gold) !important;
+}
+
+html[data-theme='christmas'] :is(.edu-icon, .courses-mark) {
+  display: none;
+}
+
+html[data-theme='christmas'] .modal-overlay {
+  background: color-mix(in srgb, #0b1633 82%, transparent);
+  backdrop-filter: none;
+}
+
+html[data-theme='christmas'] .theme-picker {
+  background: var(--card);
+  border: 0;
+  border-radius: 20px;
+}
+
+html[data-theme='christmas'] .modal-close {
+  color: var(--ink);
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+/* Footer ----------------------------------------------------------------- */
+
+html[data-theme='christmas'] .footer {
+  position: relative;
+  /* The picture grows with the window */
+  padding-bottom: max(400px, 29vw);
+  overflow: hidden;
+  border-top: 0;
+}
+
+.christmas-field {
+  position: absolute;
+  inset: auto 0 0;
+  /* Only the goat can be clicked, as the picture reaches up behind the text */
+  pointer-events: none;
+}
+
+.christmas-field > svg {
+  display: block;
+  width: 100%;
+  height: max(420px, 30vw);
+}
+
+.straw-goat {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.goat-flames {
+  transform-origin: 0 0;
+}
+
+/* Small screens ---------------------------------------------------------- */
+
+@media (min-width: 769px) {
+  html[data-theme='christmas'] :is(.skills-grid, .education-grid) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  html[data-theme='christmas'] .skill-tag {
+    white-space: normal;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  html[data-theme='christmas'] .skill-category {
+    padding-inline: 1.25rem;
+  }
+
+  html[data-theme='christmas'] .skill-tag {
+    padding-inline: 0.7rem;
+  }
+
+  html[data-theme='christmas'] .skill-category::before {
+    inset-inline: 0.9rem;
+  }
+}
+
+@media (max-width: 968px) {
+  .evening-layer {
+    left: 50%;
+    width: auto;
+    min-width: 176vw;
+    /* What is left above the text */
+    height: calc(100% - 325px);
+    overflow: visible;
+    aspect-ratio: 16 / 9;
+    /* The cottage and the spruce, which are to the right in the picture */
+    transform: translateX(-71%);
+  }
+}
+
+@media (max-width: 768px) {
+  html[data-theme='christmas'] .timeline {
+    --marker: 56px;
+    padding-left: calc(var(--marker) + 12px);
+  }
+
+  html[data-theme='christmas'] .timeline::after {
+    left: calc(var(--marker) / 2 - 23px);
+    width: 46px;
+    height: 42px;
+  }
+
+  html[data-theme='christmas'] .timeline-marker {
+    left: calc(-12px - var(--marker));
+  }
+
+  html[data-theme='christmas'] .skills-grid {
+    gap: 6rem;
+    padding-top: 4rem;
+  }
+
+  html[data-theme='christmas'] .skill-category {
+    padding: 4rem 2rem 3.25rem;
+  }
+
+  html[data-theme='christmas'] .skill-category::before {
+    inset: 2.5rem 1rem 1.75rem;
+  }
+
+  html[data-theme='christmas'] .education-grid {
+    gap: 3rem;
+    padding: 3.75rem 1rem 2.5rem;
+  }
+
+  html[data-theme='christmas'] .education-card {
+    padding-top: 240px;
+  }
+
+  html[data-theme='christmas'] .education-card::before {
+    height: 226px;
+  }
+}
+
+/* Keeps the longest Swedish heading on one line */
+@media (max-width: 400px) {
+  html[data-theme='christmas'] :is(.section-title, .contact .section-title, .about-heading) {
+    font-size: 9.6vw;
+  }
+
+  html[data-theme='christmas'] :is(h3, .timeline-open) {
+    font-size: 1.3rem;
+  }
+}
+
+/* With less motion the snow stays in the air */
+@media (prefers-reduced-motion: reduce) {
+  .snowfall,
+  .bulbs,
+  html[data-theme='christmas'] .timeline-marker .bauble-mark {
+    animation: none;
+  }
+
+  html[data-theme='christmas'] .timeline::after {
+    display: none;
+  }
+}

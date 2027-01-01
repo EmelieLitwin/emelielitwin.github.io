@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, type CSSProperties } from 'react'
 import { prefersReducedMotion } from '../../hooks/useReducedMotion'
+import { useSkyBehindHeader } from '../useSkyBehindHeader'
 import Bat from './Bat'
 import Bats from './Bats'
 import gate from './pictures/gate.webp'
@@ -13,6 +14,7 @@ const SWARM = 8
  */
 export default function GateScene() {
   const scene = useRef<HTMLDivElement>(null)
+  useSkyBehindHeader(scene)
 
   const releaseBats = useCallback(() => {
     if (prefersReducedMotion()) return
@@ -41,20 +43,6 @@ export default function GateScene() {
     const timer = setTimeout(releaseBats, 700)
     return () => clearTimeout(timer)
   }, [releaseBats])
-
-  // The header has no color of its own at the top of the page, so that the sky continues behind it
-  useEffect(() => {
-    const root = document.documentElement
-    const observer = new IntersectionObserver(
-      ([entry]) => root.toggleAttribute('data-below-sky', entry.intersectionRatio < 0.95),
-      { threshold: 0.95 },
-    )
-    if (scene.current) observer.observe(scene.current)
-    return () => {
-      observer.disconnect()
-      root.removeAttribute('data-below-sky')
-    }
-  }, [])
 
   function strike() {
     if (prefersReducedMotion()) return
