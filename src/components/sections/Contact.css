@@ -162,8 +162,9 @@
   color: var(--color-secondary);
 }
 
+/* A lighter blue than the accent, which is too dark for text */
 .cv-link .link-value {
-  color: var(--color-accent);
+  color: #60a5fa;
 }
 
 .contact-link:hover .link-glow,

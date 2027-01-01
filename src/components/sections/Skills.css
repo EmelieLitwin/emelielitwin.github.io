@@ -283,5 +283,6 @@
   .skill-tag {
     padding: 0.4rem 0.9rem;
     font-size: 0.8rem;
+    white-space: normal;
   }
 }

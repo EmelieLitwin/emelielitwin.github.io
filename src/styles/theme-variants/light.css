@@ -725,11 +725,11 @@
   color: var(--text-secondary);
 }
 
-[data-theme="light"] .modal-section li {
+[data-theme="light"] .modal-section li:where(:not(.tool-tag)) {
   color: var(--text-secondary);
 }
 
-[data-theme="light"] .modal-section li::before {
+[data-theme="light"] .modal-section li:where(:not(.tool-tag))::before {
   color: var(--text-black);
 }
 
@@ -1161,4 +1161,20 @@
     letter-spacing: 0;
     font-size: 1.5rem;
   }
+}
+
+/* Focus has to be dark on a light page */
+html[data-theme="light"] :focus-visible {
+  outline-color: #000;
+}
+
+html[data-theme="light"] .timeline-content:has(:focus-visible) {
+  outline-color: #000;
+  border-color: #000;
+}
+
+html[data-theme="light"] :is(.modal-close, .project-link):focus-visible {
+  color: #fff;
+  background: #000;
+  border-color: #000;
 }

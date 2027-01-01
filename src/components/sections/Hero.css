@@ -317,7 +317,8 @@
 
 .btn-primary {
   background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-  color: white;
+  /* White is too faint on cyan */
+  color: var(--color-bg);
   box-shadow: 0 2px 8px var(--color-primary-alpha-30);
   border: none;
 }
@@ -461,4 +462,8 @@
   .hero-title {
     margin-bottom: 0.75rem;
   }
+}
+
+.hero-description strong {
+  text-transform: uppercase;
 }

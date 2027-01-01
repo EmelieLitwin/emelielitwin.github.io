@@ -2,6 +2,7 @@ import './Hero.css'
 import Palm from '../sunset/Palm'
 import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
+import MotionToggle from '../ui/MotionToggle'
 import TypingAnimation from '../ui/TypingAnimation'
 
 export default function Hero() {
@@ -9,7 +10,7 @@ export default function Hero() {
   const { theme } = useTheme()
   
   return (
-    <section className="hero" id="hero">
+    <section className="hero" id="hero" aria-labelledby="hero-title">
       <div className="hero-content">
         <div className="hero-text">
           {/* 1) Greeting line */}
@@ -23,7 +24,6 @@ export default function Hero() {
               aria-hidden="true"
               focusable="false"
             >
-              <title>Waving hand</title>
               <defs>
                 <linearGradient id="wave-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" style={{ stopColor: 'var(--color-primary)', stopOpacity: 1 }} />
@@ -42,7 +42,7 @@ export default function Hero() {
           </p>
           
           {/* 2) Main title - Desktop: static, Mobile: animated */}
-          <h1 className="hero-title">
+          <h1 className="hero-title" id="hero-title">
             <span className="hero-title-desktop">{t.hero.title}</span>
             <span className="hero-title-mobile">
               <TypingAnimation 
@@ -61,7 +61,9 @@ export default function Hero() {
           </p>
           
           {/* Desktop only: Description */}
-          <p className="hero-description" dangerouslySetInnerHTML={{ __html: t.hero.description }} />
+          <p className="hero-description">
+            {t.hero.description.before} <strong>{t.hero.description.role}</strong> {t.hero.description.after}
+          </p>
           
           {/* 4) CTA Buttons */}
           <div className="hero-cta">
@@ -110,6 +112,7 @@ export default function Hero() {
           )}
         </div>
       </div>
+      <MotionToggle />
     </section>
   )
 }

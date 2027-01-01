@@ -1,0 +1,61 @@
+.motion-toggle {
+  position: absolute;
+  right: 20px;
+  bottom: 24px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.motion-toggle:hover {
+  color: var(--color-bg);
+  background: var(--color-text);
+}
+
+.motion-toggle:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+[data-theme='light'] .motion-toggle,
+[data-theme='sunset'] .motion-toggle {
+  color: #000;
+  background: #fff;
+}
+
+[data-theme='light'] .motion-toggle:hover,
+[data-theme='sunset'] .motion-toggle:hover {
+  color: #fff;
+  background: #000;
+}
+
+/* The light theme has a panel in the corner on wide screens */
+@media (min-width: 1501px) {
+  [data-theme='light'] .motion-toggle {
+    right: 190px;
+    bottom: 40px;
+  }
+}
+
+/* Under the header, where there is nothing else */
+@media (max-width: 968px) {
+  .motion-toggle {
+    top: 82px;
+    right: 16px;
+    bottom: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .motion-toggle {
+    top: 68px;
+    right: 12px;
+  }
+}

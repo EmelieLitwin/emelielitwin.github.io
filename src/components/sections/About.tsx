@@ -16,9 +16,9 @@ export default function About() {
   const { theme } = useTheme()
 
   return (
-    <section className="about" id="about-me">
+    <section className="about" id="about-me" aria-labelledby="about-title">
       <div className="about-container">
-        <h2 className="about-heading">{t.about.title}</h2>
+        <h2 className="about-heading" id="about-title">{t.about.title}</h2>
         
         <div className="about-content">
           <div className="about-image-wrapper">

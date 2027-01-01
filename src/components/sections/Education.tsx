@@ -6,14 +6,14 @@ export default function Education() {
   const { t } = useTranslation()
 
   return (
-    <section className="education" id="education">
+    <section className="education" id="education" aria-labelledby="education-title">
       <div className="container">
-        <h2 className="section-title">{t.education.title}</h2>
+        <h2 className="section-title" id="education-title">{t.education.title}</h2>
         
-        <div className="education-grid">
+        <ul className="education-grid" role="list">
           {t.education.degrees.map((edu, index) => (
-            <div key={edu.degree} className="education-card">
-              <div className="edu-icon">
+            <li key={edu.degree} className="education-card">
+              <div className="edu-icon" aria-hidden="true">
                 <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
                   <ThemeShape index={index} size={48}>
                     {index === 0 && <rect x="12" y="12" width="24" height="24" fill="currentColor" />}
@@ -26,20 +26,23 @@ export default function Education() {
               <p className="edu-school">{edu.school}</p>
               <p className="edu-period">{edu.period}</p>
               <p className="edu-description">{edu.description}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
 
         <div className="courses-section">
-          <h3 className="courses-title">{t.education.additionalCourses}</h3>
-          <div className="courses-list">
+          <h3 className="courses-title">
+            <span aria-hidden="true">◆ </span>
+            {t.education.additionalCourses}
+          </h3>
+          <ul className="courses-list" role="list">
             {t.education.courses.map((course) => (
-              <div key={course} className="course-item">
-                <span className="course-bullet">▸</span>
+              <li key={course} className="course-item">
+                <span className="course-bullet" aria-hidden="true">▸</span>
                 {course}
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </section>

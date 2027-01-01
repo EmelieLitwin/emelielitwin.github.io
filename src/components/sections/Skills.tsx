@@ -44,9 +44,9 @@ export default function Skills() {
   ]
 
   return (
-    <section className="skills" id="skills">
+    <section className="skills" id="skills" aria-labelledby="skills-title">
       <div className="container">
-        <h2 className="section-title">{t.skills.title}</h2>
+        <h2 className="section-title" id="skills-title">{t.skills.title}</h2>
         <div className="skills-grid">
           {skillCategories.map((category, index) => (
             <div 
@@ -56,11 +56,11 @@ export default function Skills() {
             >
               <div className="card-shine"></div>
               <h3 className={`category-title ${category.color}`}>{category.title}</h3>
-              <div className="skills-tags">
+              <ul className="skills-tags" role="list">
                 {category.skills.map((skill) => (
-                  <span key={skill} className={`skill-tag ${category.color}`}>{skill}</span>
+                  <li key={skill} className={`skill-tag ${category.color}`}>{skill}</li>
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>

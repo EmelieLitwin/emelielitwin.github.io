@@ -185,14 +185,14 @@ export default function Projects() {
   ]
 
   return (
-    <section className="projects" id="work">
+    <section className="projects" id="work" aria-labelledby="work-title">
       <div className="container">
-        <h2 className="section-title">{t.work.title}</h2>
+        <h2 className="section-title" id="work-title">{t.work.title}</h2>
         <p className="section-intro">{t.work.intro}</p>
         
-        <div className="timeline">
+        <ol className="timeline" role="list">
           {timeline.map((job, index) => (
-            <article 
+            <li
               key={job.company + job.period} 
               className="timeline-item" 
               style={{ '--accent-color': job.color } as React.CSSProperties}
@@ -213,25 +213,33 @@ export default function Projects() {
                   </ThemeShape>
                 </svg>
               </div>
-              <button
-                type="button"
-                aria-haspopup="dialog"
-                className="timeline-content"
-                onClick={() => setSelectedJob(job)}
-              >
+              {/* The button covers the whole card, but only holds the title. That way the heading
+                  works as a heading in screen readers, and the button gets a short name. */}
+              <div className="timeline-content">
                 <div className="timeline-header">
                   <div>
-                    <h3>{job.role}</h3>
-                    <p className="timeline-company">{job.company}</p>
+                    <h3>
+                      <button
+                        type="button"
+                        id={`job-${index}`}
+                        className="timeline-open"
+                        aria-haspopup="dialog"
+                        aria-labelledby={`job-${index} job-${index}-company`}
+                        onClick={() => setSelectedJob(job)}
+                      >
+                        {job.role}
+                      </button>
+                    </h3>
+                    <p className="timeline-company" id={`job-${index}-company`}>{job.company}</p>
                   </div>
                   <span className="timeline-period">{job.period}</span>
                 </div>
                 <p className="timeline-description">{job.description}</p>
-                <span className="view-more">{t.work.readMore} →</span>
-              </button>
-            </article>
+                <span className="view-more" aria-hidden="true">{t.work.readMore} →</span>
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
 
       {selectedJob && (
@@ -307,11 +315,11 @@ export default function Projects() {
 
               <section className="modal-section">
                 <h3>{t.work.tools}</h3>
-                <div className="modal-tools">
+                <ul className="modal-tools" role="list">
                   {selectedJob.details?.tools.map((tool, i) => (
-                    <span key={i} className="tool-tag">{tool}</span>
+                    <li key={i} className="tool-tag">{tool}</li>
                   ))}
-                </div>
+                </ul>
               </section>
 
               {selectedJob.details?.links && selectedJob.details.links.length > 0 && (
@@ -327,6 +335,7 @@ export default function Projects() {
                         className="project-link"
                       >
                         {link.label}
+                        <span className="visually-hidden">{t.a11y.newTab}</span>
                         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                           <path d="M12 8.66667V12.6667C12 13.0203 11.8595 13.3594 11.6095 13.6095C11.3594 13.8595 11.0203 14 10.6667 14H3.33333C2.97971 14 2.64057 13.8595 2.39052 13.6095C2.14048 13.3594 2 13.0203 2 12.6667V5.33333C2 4.97971 2.14048 4.64057 2.39052 4.39052C2.64057 4.14048 2.97971 4 3.33333 4H7.33333M10 2H14M14 2V6M14 2L6.66667 9.33333" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                         </svg>

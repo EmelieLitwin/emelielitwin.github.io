@@ -410,3 +410,10 @@
     left: -100%;
   }
 }
+
+.logo:focus-visible,
+.mobile-unicorn:focus-visible,
+.hamburger:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}

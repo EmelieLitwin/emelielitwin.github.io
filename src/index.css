@@ -136,6 +136,44 @@ code, pre {
   }
 }
 
+/* Lists that are styled as something else keep their meaning in Safari with role="list" */
+[role='list'] {
+  list-style: none;
+}
+
+/* Long Swedish words must fit when somebody enlarges the text */
+h1, h2, h3, p, li, a, button {
+  overflow-wrap: break-word;
+}
+
+/* Receives focus from the skip link */
+main:focus {
+  outline: none;
+}
+
+/* The pause button, see useMotion */
+html[data-motion='paused'] {
+  scroll-behavior: auto;
+}
+
+[data-motion='paused'] *,
+[data-motion='paused'] *::before,
+[data-motion='paused'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* High contrast mode removes backgrounds, so the buttons need an edge */
+@media (forced-colors: active) {
+  .btn-primary,
+  .timeline-content,
+  .modal-content {
+    border: 2px solid !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

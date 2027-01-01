@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { isMotionAllowed } from './useMotion'
 import { setTheme, useTheme } from './useTheme'
 
 const WORDS = ['gta', 'palm', 'sunset', 'miami']
@@ -97,8 +98,10 @@ export function useSecretTheme() {
       }
     }
 
-    // A shake is several hard changes of direction in a short time
+    // A shake is several hard changes of direction in a short time.
+    // iPhones only send these events after asking for permission, which is not worth it here
     const onMotion = ({ acceleration }: DeviceMotionEvent) => {
+      if (!isMotionAllowed()) return
       const { x, y } = acceleration ?? {}
       if (x == null || y == null) return
       const force = Math.abs(x) > Math.abs(y) ? x : y
@@ -122,14 +125,11 @@ export function useSecretTheme() {
       void enter()
     }
 
-    // iPhones send no motion events without asking for permission, which is not worth it here
-    const canShake = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
     onHash()
     window.addEventListener('keydown', onKey)
     window.addEventListener('click', onClick)
     window.addEventListener('hashchange', onHash)
-    if (canShake) window.addEventListener('devicemotion', onMotion)
+    window.addEventListener('devicemotion', onMotion)
     return () => {
       window.removeEventListener('keydown', onKey)
       window.removeEventListener('click', onClick)

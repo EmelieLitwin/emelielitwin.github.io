@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useMotion } from '../../hooks/useMotion'
 import './TypingAnimation.css'
 
 interface TypingAnimationProps {
@@ -19,10 +20,10 @@ export default function TypingAnimation({
   const [currentWordIndex, setCurrentWordIndex] = useState(0)
   const [currentText, setCurrentText] = useState('')
   const [isDeleting, setIsDeleting] = useState(false)
-  const [reducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const { motionAllowed } = useMotion()
 
   useEffect(() => {
-    if (reducedMotion) return
+    if (!motionAllowed) return
 
     const currentWord = words[currentWordIndex]
     
@@ -53,7 +54,7 @@ export default function TypingAnimation({
     )
 
     return () => clearTimeout(timeout)
-  }, [reducedMotion, currentText, currentWordIndex, isDeleting, words, typingSpeed, deletingSpeed, delayBetweenWords])
+  }, [motionAllowed, currentText, currentWordIndex, isDeleting, words, typingSpeed, deletingSpeed, delayBetweenWords])
 
   const fullText = prefix ? `${prefix} ${words.join(', ')}` : words.join(', ')
 
@@ -67,8 +68,8 @@ export default function TypingAnimation({
         {prefix && <span className="typing-prefix">{prefix} </span>}
         <span className="typing-text">
           {/* The zero-width space keeps the line height when the word is erased */}
-          {reducedMotion ? words.join(' / ') : currentText || '\u200B'}
-          {!reducedMotion && (
+          {motionAllowed ? currentText || '\u200B' : words.join(' / ')}
+          {motionAllowed && (
             <span className="typing-cursor">|</span>
           )}
         </span>

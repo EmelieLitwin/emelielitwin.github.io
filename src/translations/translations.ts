@@ -12,7 +12,11 @@ export const translations = {
       closeMenu: 'Close menu',
       backToTop: 'Back to top',
       lightMode: 'Switch to light mode',
-      darkMode: 'Switch to dark mode'
+      darkMode: 'Switch to dark mode',
+      pauseMotion: 'Pause animations',
+      playMotion: 'Play animations',
+      newTab: '(opens in a new tab)',
+      pageTitle: 'Emelie Litwin - Design Technologist | Design Systems & Accessibility'
     },
 
     nav: {
@@ -28,7 +32,11 @@ export const translations = {
       greeting: 'Hi, I\'m Emelie',
       title: 'Design Technologist',
      subtitle: 'From concept to working interface.',
-description: 'I am a <strong>DESIGN TECHNOLOGIST</strong> working across UX and frontend implementation, translating design thinking into accessible, production-ready code.',
+description: {
+        before: 'I am a',
+        role: 'design technologist',
+        after: 'working across UX and frontend implementation, translating design thinking into accessible, production-ready code.'
+      },
 animatedTitles: ['Developer', 'Designer', 'Design Technologist'],
       cta: {
         work: 'View My Work',
@@ -268,7 +276,7 @@ animatedTitles: ['Developer', 'Designer', 'Design Technologist'],
     
     education: {
       title: 'Education',
-      additionalCourses: '◆ Additional Courses',
+      additionalCourses: 'Additional Courses',
       degrees: [
         {
           degree: 'Frontend Development',
@@ -338,7 +346,11 @@ animatedTitles: ['Developer', 'Designer', 'Design Technologist'],
       closeMenu: 'Stäng menyn',
       backToTop: 'Till toppen',
       lightMode: 'Byt till ljust läge',
-      darkMode: 'Byt till mörkt läge'
+      darkMode: 'Byt till mörkt läge',
+      pauseMotion: 'Pausa animationer',
+      playMotion: 'Starta animationer',
+      newTab: '(öppnas i ny flik)',
+      pageTitle: 'Emelie Litwin - Designteknolog | Designsystem & tillgänglighet'
     },
 
     nav: {
@@ -354,7 +366,11 @@ animatedTitles: ['Developer', 'Designer', 'Design Technologist'],
       greeting: 'Hej, jag är Emelie',
       title: 'Designteknolog',
      subtitle: 'Från koncept till fungerande gränssnitt.',
-description: 'Jag är en <strong>DESIGNTEKNOLOG</strong> som arbetar i mötet mellan UX och frontendutveckling, med fokus på tillgänglighet, struktur och lösningar som håller över tid.',
+description: {
+        before: 'Jag är en',
+        role: 'designteknolog',
+        after: 'som arbetar i mötet mellan UX och frontendutveckling, med fokus på tillgänglighet, struktur och lösningar som håller över tid.'
+      },
 animatedTitles: ['Utvecklare', 'Designer', 'Designteknolog'],
       cta: {
         work: 'Se Projekt',
@@ -594,7 +610,7 @@ animatedTitles: ['Utvecklare', 'Designer', 'Designteknolog'],
     
     education: {
       title: 'Utbildning',
-      additionalCourses: '◆ Ytterligare Kurser',
+      additionalCourses: 'Ytterligare Kurser',
       degrees: [
         {
           degree: 'Frontendutveckling',

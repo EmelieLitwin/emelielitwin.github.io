@@ -13,6 +13,7 @@ export function TranslationProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = language
+    document.title = translations[language].a11y.pageTitle
   }, [language])
 
   const toggleLanguage = () => {
