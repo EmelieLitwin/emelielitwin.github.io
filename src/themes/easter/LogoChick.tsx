@@ -15,7 +15,7 @@ export default function LogoChick() {
         className="chick-blush"
       />
       <path
-        d="M13.500 13C14.500 6 19 1.500 24 1.500S33.500 6 34.500 13L31 10.500L27.500 13L24 10.500L20.500 13L17 10.500Z"
+        d="M13.500 13C14.500 7 18.500 3 24 3S33.500 7 34.500 13L31 10.500L27.500 13L24 10.500L20.500 13L17 10.500Z"
         fill="#ff9cc4"
       />
       <path
@@ -23,7 +23,7 @@ export default function LogoChick() {
         fill="#ff9cc4"
       />
       <path
-        d="M10 37.500H38"
+        d="M13.500 37.500H34.600"
         stroke="#fff"
         strokeWidth="3.400"
         strokeDasharray="0.100 6.900"
