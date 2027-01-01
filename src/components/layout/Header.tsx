@@ -3,6 +3,7 @@ import ThemeToggle from '../ui/ThemeToggle'
 import LanguageToggle from '../ui/LanguageToggle'
 import { useEffect, useRef, useState } from 'react'
 import Palm from '../sunset/Palm'
+import { useScrolledDown } from '../../hooks/useScrolledDown'
 import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
 
@@ -28,6 +29,7 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { t } = useTranslation()
   const { theme } = useTheme()
+  const scrolledDown = useScrolledDown(60)
   const hamburgerRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLElement>(null)
 
@@ -58,7 +60,7 @@ export default function Header() {
   }
 
   return (
-    <header className="header" onKeyDown={handleKeyDown}>
+    <header className={`header ${scrolledDown && !mobileMenuOpen ? 'header-away' : ''}`} onKeyDown={handleKeyDown}>
       <a href="#main" className="skip-link">{t.a11y.skip}</a>
       <nav className="nav" aria-label={t.a11y.mainNav}>
         {/* Mobile hamburger button - replaces logo on mobile */}
