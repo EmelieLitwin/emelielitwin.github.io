@@ -283,6 +283,90 @@ html[data-theme='sunset'] .timeline-marker {
   border-color: #000;
 }
 
+/* The timeline as a route on a map, see SunsetRoute */
+html[data-theme='sunset'] .timeline {
+  --route-x: 20px;
+}
+
+html[data-theme='sunset'] .timeline::before {
+  left: calc(var(--route-x) - 3px);
+  width: 6px;
+  background: #000;
+  border-radius: 3px;
+  opacity: 0.25;
+}
+
+/* The part that is driven, with the arrow at the end */
+html[data-theme='sunset'] .timeline::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(var(--route-x) - 13px);
+  z-index: 1;
+  width: 26px;
+  height: calc(var(--route, 0px) + 13px);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M13 24L3 4L13 9L23 4Z' fill='%23fff' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E")
+      bottom / 26px 26px no-repeat,
+    linear-gradient(var(--sunset-blue), var(--sunset-blue)) top / 6px calc(100% - 13px) no-repeat;
+  pointer-events: none;
+}
+
+html[data-theme='sunset'] .timeline-marker {
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+html[data-theme='sunset'] .timeline-marker:is([data-checkpoint='passed'], [data-checkpoint='current']) {
+  background: var(--sunset-blue);
+}
+
+html[data-theme='sunset'] .timeline-marker[data-checkpoint='current'] {
+  animation: checkpoint-reached 0.5s ease-out;
+}
+
+/* Rings that spread from the checkpoint you are at */
+html[data-theme='sunset'] .timeline-marker[data-checkpoint='current']::before,
+html[data-theme='sunset'] .timeline-marker[data-checkpoint='current']::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 4px solid var(--sunset-blue);
+  border-radius: 50%;
+  animation: checkpoint-ring 2s ease-out infinite;
+}
+
+html[data-theme='sunset'] .timeline-marker[data-checkpoint='current']::after {
+  border-color: #fff;
+  animation-delay: -1s;
+}
+
+@keyframes checkpoint-reached {
+  40% {
+    transform: translateX(-50%) scale(1.35);
+  }
+}
+
+@keyframes checkpoint-ring {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+/* Without motion the rings would only cover the marker */
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='sunset'] .timeline-marker::before,
+  html[data-theme='sunset'] .timeline-marker::after {
+    content: none !important;
+  }
+}
+
 html[data-theme='sunset'] .timeline-icon {
   width: 26px;
   height: 26px;
@@ -486,6 +570,10 @@ html[data-theme='sunset'] .modal-close {
 }
 
 @media (max-width: 768px) {
+  html[data-theme='sunset'] .timeline {
+    --route-x: 11px;
+  }
+
   .palm-logo {
     width: 34px;
     height: 48px;

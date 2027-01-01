@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import '@fontsource-variable/outfit'
 import { useTranslation } from '../../hooks/useTranslation'
 import SunsetHud from './SunsetHud'
+import SunsetRoute from './SunsetRoute'
 import { getPalm } from './palmShape'
 import './sunset.css'
 
@@ -24,6 +25,7 @@ export default function SunsetTheme({ announce }: { announce: boolean }) {
   return (
     <>
       <SunsetHud />
+      <SunsetRoute />
       {announce && (
         <p className="visually-hidden" role="status">
           {t.sunset.unlocked}
