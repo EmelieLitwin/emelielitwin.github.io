@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import {
   getHiddenTheme,
-  HIDDEN_THEME_NAMES,
+  getThemesInSeason,
   isHiddenTheme,
   loadHiddenTheme,
   type HiddenThemeName,
@@ -48,9 +48,9 @@ export async function switchTheme(next: Theme) {
   window.scrollTo({ top: 0, behavior: 'instant' })
 }
 
-/** One of the hidden themes, but not the one that is on already. */
+/** One of the hidden themes, but not the one that is on already, or one for another time of the year. */
 export function switchToRandomTheme() {
-  const others = HIDDEN_THEME_NAMES.filter((name) => name !== getTheme())
+  const others = getThemesInSeason().filter((name) => name !== getTheme())
   return switchTheme(others[Math.floor(Math.random() * others.length)])
 }
 

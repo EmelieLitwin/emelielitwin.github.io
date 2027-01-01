@@ -1,3 +1,4 @@
+import easter from './easter/icon'
 import type { Theme } from '../hooks/useTheme'
 import { UNICORN_PARTS } from '../components/ui/unicornShape'
 import beach from './beach/icon'
@@ -33,4 +34,5 @@ export const THEME_ICONS: Record<Theme, string> = {
   boba,
   trek,
   valentine,
+  easter,
 }

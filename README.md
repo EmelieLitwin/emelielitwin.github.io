@@ -48,6 +48,7 @@ public/bikemap/      A separate app at emelielitwin.com/bikemap
 - **Change a color or font:** the tokens in `src/styles`, or the CSS file of a hidden theme.
 - **Add a hidden theme:** a folder in `src/themes` whose `index.ts` exports a `HiddenTheme` (see `types.ts`),
   a line in `registry.ts` and `icons.ts`, and its texts under `themePicker` in both translation files. The rest follows from that.
+  A theme for a holiday also gets a `holiday` in `registry.ts` (see `season.ts`), so that the random button only picks it around that day.
 
 ## Deploy
 

@@ -1,3 +1,4 @@
+import { easterSunday, isInSeason, valentinesDay, type Holiday } from './season'
 import type { HiddenTheme } from './types'
 // Always loaded, so that it comes before the styles of each theme
 import './shared.css'
@@ -6,6 +7,8 @@ interface Entry {
   /** Words to type anywhere on the page. */
   words: string[]
   load: () => Promise<{ default: HiddenTheme }>
+  /** The random button only picks the theme around this day. It can always be found in other ways. */
+  holiday?: Holiday
 }
 
 /** The hidden themes. Their code is only loaded when needed. */
@@ -22,7 +25,12 @@ const THEMES = {
   sunset: { words: ['gta', 'palm', 'sunset', 'miami'], load: () => import('./sunset') },
   boba: { words: ['boba', 'bubble', 'bubbel'], load: () => import('./boba') },
   trek: { words: ['trek', 'engage'], load: () => import('./trek') },
-  valentine: { words: ['love', 'valentine', 'hjärta', 'kärlek'], load: () => import('./valentine') },
+  valentine: {
+    words: ['love', 'valentine', 'hjärta', 'kärlek'],
+    load: () => import('./valentine'),
+    holiday: valentinesDay,
+  },
+  easter: { words: ['easter', 'påsk', 'kyckling'], load: () => import('./easter'), holiday: easterSunday },
 } satisfies Record<string, Entry>
 
 export type HiddenThemeName = keyof typeof THEMES
@@ -32,6 +40,13 @@ export const HIDDEN_THEME_NAMES = Object.keys(THEMES) as HiddenThemeName[]
 
 export const isHiddenTheme = (name: string | null | undefined): name is HiddenThemeName =>
   HIDDEN_THEME_NAMES.some((hidden) => hidden === name)
+
+/** The themes that the random button can pick today. */
+export const getThemesInSeason = () =>
+  HIDDEN_THEME_NAMES.filter((name) => {
+    const { holiday } = HIDDEN_THEMES[name]
+    return !holiday || isInSeason(holiday)
+  })
 
 const loaded = new Map<string, HiddenTheme>()
 
