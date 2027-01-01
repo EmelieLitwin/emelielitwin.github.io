@@ -301,36 +301,38 @@ html[data-theme='christmas'] .timeline-content::before {
   pointer-events: none;
 }
 
-/* Work: a bullfinch follows the string of lights, and lights up the balls, see useTimelineRoute */
+/* Work: the balls hang on a string of lights, which turns on as you scroll, see useTimelineRoute */
 html[data-theme='christmas'] .timeline {
   --marker: 84px;
   padding-left: calc(var(--marker) + 28px);
 }
 
-html[data-theme='christmas'] .timeline::before {
-  top: -30px;
-  left: calc(var(--marker) / 2 - 42px);
-  width: 84px;
-  background: url('./pictures/light-string.svg') top / 84px 160px repeat-y;
-  opacity: 1;
-}
-
+html[data-theme='christmas'] .timeline::before,
 html[data-theme='christmas'] .timeline::after {
   content: '';
   position: absolute;
-  top: calc(var(--route, 0px) - 52px);
-  left: calc(var(--marker) / 2 - 30px);
-  z-index: 3;
-  width: 62px;
-  height: 56px;
-  background: url('./pictures/bullfinch.svg') center / contain no-repeat;
-  /* Hops along */
-  translate: 0 calc(abs(sin(var(--route-number, 0) * 5deg)) * -12px);
+  top: -30px;
+  left: calc(var(--marker) / 2 - 42px);
+  width: 84px;
+  background: url('./pictures/lights-off.svg') top / 84px 160px repeat-y;
+  opacity: 1;
   pointer-events: none;
 }
 
+/* The same string with the lights on, as far as the visitor has come */
+html[data-theme='christmas'] .timeline::after {
+  height: calc(var(--route, 0px) + 30px);
+  background-image: url('./pictures/lights-on.svg');
+  mask-image: linear-gradient(#000 calc(100% - 50px), transparent);
+}
+
+/* In front of the string */
+html[data-theme='christmas'] .timeline-item {
+  z-index: 1;
+}
+
 html[data-theme='christmas'] .timeline-marker {
-  top: 2px;
+  top: -4px;
   left: calc(-28px - var(--marker));
   width: var(--marker);
   height: auto;
@@ -482,7 +484,7 @@ html[data-theme='christmas'] .education-card:nth-child(3n + 2)::before {
 }
 
 html[data-theme='christmas'] .education-card:nth-child(3n)::before {
-  background-image: url('./pictures/window-porridge.svg');
+  background-image: url('./pictures/window-goat.svg');
 }
 
 html[data-theme='christmas'] .education-card::after {
@@ -660,12 +662,6 @@ html[data-theme='christmas'] .footer {
     padding-left: calc(var(--marker) + 12px);
   }
 
-  html[data-theme='christmas'] .timeline::after {
-    left: calc(var(--marker) / 2 - 23px);
-    width: 46px;
-    height: 42px;
-  }
-
   html[data-theme='christmas'] .timeline-marker {
     left: calc(-12px - var(--marker));
   }
@@ -714,9 +710,5 @@ html[data-theme='christmas'] .footer {
   .bulbs,
   html[data-theme='christmas'] .timeline-marker .bauble-mark {
     animation: none;
-  }
-
-  html[data-theme='christmas'] .timeline::after {
-    display: none;
   }
 }

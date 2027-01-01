@@ -10,7 +10,7 @@ import SnowyEvening from './SnowyEvening'
 import icon from './icon'
 import portrait from './portrait.webp'
 
-/** A Swedish Christmas in the snow. A bullfinch lights the string of lights beside the jobs. */
+/** A Swedish Christmas in the snow. The lights beside the jobs turn on as you scroll. */
 export default {
   Hero: SnowyEvening,
   Logo: LogoStar,
