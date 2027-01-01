@@ -72,10 +72,12 @@ export default function PaintedEgg({ half, pattern }: { half: keyof typeof SHAPE
       <path d={shape} fill={shell} />
       <g clipPath={`url(#${clip})`}>
         {paint}
-        <path d="M70-120Q120-20 96 70Q80 130 10 156H140V-120Z" fill="#4a1f5c" opacity="0.1" />
+        <path d="M70-120Q120-20 96 70Q80 130 10 156H140V-120Z" fill="#4a1f5c" opacity="0.07" />
       </g>
       {half === 'top' && <path d="M-74-40Q-64-82-36-102" className="egg-shine" />}
-      <path d={shape} fill="none" className="outline" />
+      {half === 'bottom' && (
+        <path d="M-80 22L-74 34L-80 46M27 22L21 38L30 50M24 44L16 54M80 22L86 32" className="crack" />
+      )}
     </>
   )
 }

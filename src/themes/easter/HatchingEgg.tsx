@@ -8,8 +8,7 @@ import PaintedEgg, { PATTERN_COUNT } from './PaintedEgg'
 const VISIBLE =
   'M-300-400H300V0H107C110 15 110 28 110 40C110 110 60 150 0 150S-110 110-110 40C-110 28-110 15-107 0H-300Z'
 
-/** Narrower, as the wings have to come along */
-const HIDDEN = 'translateY(215px) scaleX(0.55)'
+const HIDDEN = 'translateY(230px)'
 
 /** A chick in a painted egg. Click it, and it hides and comes back in another egg. */
 export default function HatchingEgg() {
@@ -31,7 +30,7 @@ export default function HatchingEgg() {
     isBusy.current = true
     try {
       const diving = chick.animate(
-        { transform: ['none', 'translateY(-16px) scaleX(0.62)', HIDDEN] },
+        { transform: ['none', 'translateY(-16px)', HIDDEN] },
         { duration: 380, easing: 'ease-in', fill: 'forwards' },
       )
       await diving.finished
@@ -41,7 +40,7 @@ export default function HatchingEgg() {
       await wobble.finished
       diving.cancel()
       chick.animate(
-        { transform: [HIDDEN, 'translateY(-26px) scaleX(0.9)', 'translateY(8px)', 'none'] },
+        { transform: [HIDDEN, 'translateY(-26px)', 'translateY(8px)', 'none'] },
         { duration: 560, easing: 'ease-out' },
       )
     } catch {
@@ -62,22 +61,22 @@ export default function HatchingEgg() {
       <clipPath id={clip}>
         <path d={VISIBLE} />
       </clipPath>
-      <ellipse cx="280" cy="540" rx="250" ry="46" className="meadow" />
-      <Daffodil x={80} y={536} size={1.5} />
-      <Tulip x={478} y={528} size={1.45} color="#b9a2ff" />
+      <ellipse cx="280" cy="546" rx="250" ry="46" className="meadow" />
+      <Daffodil x={70} y={536} size={1.5} />
+      <Tulip x={490} y={528} size={1.45} color="#b9a2ff" />
 
-      <g transform="translate(280 356) scale(1.3)">
+      <g transform="translate(280 322) scale(1.54)">
         <g className="egg">
           {/* The inside of the shell, behind the chick */}
-          <ellipse cy="8" rx="104" ry="22" className="egg-inside outline" />
+          <ellipse cy="8" rx="104" ry="22" className="egg-inside" />
           <g clipPath={`url(#${clip})`}>
             <g className="egg-chick">
               <g className="egg-peek">
-                <g transform="translate(0 16) scale(1.72)">
+                <g transform="translate(0 34) scale(1.62)">
                   <Chick
-                    isWaving
+                    isHatching
                     hat={
-                      <g transform="translate(8 -92) rotate(11) scale(0.36)">
+                      <g transform="translate(0 -97) rotate(2) scale(0.44 0.3)">
                         <PaintedEgg half="top" pattern={pattern} />
                       </g>
                     }
@@ -90,8 +89,8 @@ export default function HatchingEgg() {
         </g>
       </g>
 
-      <Tulip x={142} y={566} size={1.1} />
-      <Daffodil x={424} y={570} size={1.05} />
+      <Tulip x={132} y={572} size={1.1} />
+      <Daffodil x={434} y={574} size={1.05} />
       <path
         d="M196 572q-6-30-22-40q24 2 32 28q2-30-4-46q20 14 20 44q10-20 26-28q-8 20-8 42ZM318 574q-4-26-18-36q22 2 28 26q4-28 0-42q18 14 16 42q10-18 24-24q-8 18-8 36Z"
         className="leaf"

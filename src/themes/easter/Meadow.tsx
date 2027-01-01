@@ -40,7 +40,7 @@ export default function Meadow() {
               <Chick
                 hat={
                   hasHat && (
-                    <g transform="translate(-8 -88) rotate(-10) scale(0.4)">
+                    <g transform="translate(0 -97) rotate(-4) scale(0.44 0.3)">
                       <PaintedEgg half="top" pattern={0} />
                     </g>
                   )
