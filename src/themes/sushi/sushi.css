@@ -268,13 +268,13 @@ html[data-theme='sushi'] .scroll-progress-container .scroll-progress-bar::after 
 html[data-theme='sushi'] .menu-button {
   color: var(--ink);
   background: transparent;
-  border: 2px solid var(--red);
+  border: 2px solid var(--nori);
   border-radius: 14px;
 }
 
 html[data-theme='sushi'] .menu-button:hover {
   color: var(--rice);
-  background: var(--red);
+  background: var(--nori);
 }
 
 /* Hero ------------------------------------------------------------------- */
@@ -304,17 +304,17 @@ html[data-theme='sushi'] .hero-subtitle {
 
 html[data-theme='sushi'] :is(.btn-primary, .btn-secondary) {
   font-weight: 600;
-  border: 2px solid var(--red);
+  border: 2px solid var(--nori);
   border-radius: 999px;
 }
 
 html[data-theme='sushi'] .btn-primary {
   color: var(--rice);
-  background: var(--red);
+  background: var(--nori);
 }
 
 html[data-theme='sushi'] .btn-secondary {
-  color: var(--red);
+  color: var(--nori);
   background: transparent;
 }
 
@@ -466,7 +466,7 @@ html[data-theme='sushi'] .skill-tag:hover {
 
 html[data-theme='sushi'] .about-image {
   background: none;
-  border-color: var(--red);
+  border-color: var(--nori);
 }
 
 html[data-theme='sushi'] .modal-overlay {
@@ -482,8 +482,8 @@ html[data-theme='sushi'] .modal-content {
 
 html[data-theme='sushi'] .modal-close {
   color: var(--rice);
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--nori);
+  border-color: var(--nori);
 }
 
 /* Belt in the footer ----------------------------------------------------- */
