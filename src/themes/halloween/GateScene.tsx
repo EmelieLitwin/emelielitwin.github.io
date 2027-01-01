@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, type CSSProperties } from 'react'
 import { prefersReducedMotion } from '../../hooks/useReducedMotion'
 import Bat from './Bat'
 import Bats from './Bats'
-import HoodedFigure from './HoodedFigure'
 import gate from './pictures/gate.webp'
 import { vary } from './vary'
 
@@ -12,11 +11,11 @@ const LANTERNS = [
   { x: 1362, y: 440, r: 150 },
   { x: 1180, y: 764, r: 230 },
 ]
-const SWARM = 26
+const SWARM = 8
 
 /**
- * The gate to an old graveyard, in moonlight and rain. Click, and lightning strikes: the bats fly
- * straight at you, and the one behind the gate has come closer.
+ * The gate to an old graveyard, in moonlight and rain. Click, and lightning strikes and bats fly
+ * straight at you.
  */
 export default function GateScene() {
   const scene = useRef<HTMLDivElement>(null)
@@ -57,18 +56,6 @@ export default function GateScene() {
       duration: 900,
       easing: 'ease-out',
     })
-    const closer = { scale: 1.9, translate: '0 24px' }
-    const back = { scale: 1, translate: '0 0' }
-    scene.current?.querySelector('.hooded')?.animate(
-      [
-        { ...closer, opacity: 1 },
-        { ...closer, opacity: 1, offset: 0.7 },
-        { ...closer, opacity: 0, offset: 0.8 },
-        { ...back, opacity: 0, offset: 0.81 },
-        { ...back, opacity: 1 },
-      ],
-      { duration: 4200 },
-    )
   }
 
   return (
@@ -81,11 +68,6 @@ export default function GateScene() {
           </radialGradient>
         </defs>
         <image href={gate} width="1600" height="900" />
-        <g transform="translate(1122 716) scale(.62)">
-          <g className="hooded">
-            <HoodedFigure />
-          </g>
-        </g>
         {LANTERNS.map(({ x, y, r }, i) => (
           <circle
             key={x}
@@ -99,7 +81,7 @@ export default function GateScene() {
         ))}
       </svg>
       <div className="rain" />
-      <Bats count={11} seed={30} />
+      <Bats count={3} seed={30} />
       <div className="lightning" />
       {Array.from({ length: SWARM }, (_, i) => (
         <span

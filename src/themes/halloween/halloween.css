@@ -167,10 +167,6 @@ html[data-theme='halloween'] .hero-visual {
   pointer-events: none;
 }
 
-.hooded {
-  transform-origin: 0 0;
-}
-
 .swarm-bat {
   position: absolute;
   top: 48%;
@@ -563,7 +559,7 @@ html[data-theme='halloween'] .education-card:nth-child(3n + 2)::before {
 }
 
 html[data-theme='halloween'] .education-card:nth-child(3n)::before {
-  background-image: url('./pictures/portrait-cat.svg');
+  background-image: url('./pictures/portrait-apple.svg');
   rotate: -3deg;
 }
 

@@ -6,7 +6,7 @@ export default function Graveyard() {
   return (
     <div className="graveyard" aria-hidden="true">
       <img src={graveyard} alt="" width="2000" height="600" loading="lazy" />
-      <Bats count={8} seed={400} />
+      <Bats count={3} seed={400} />
     </div>
   )
 }

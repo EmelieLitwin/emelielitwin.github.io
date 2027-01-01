@@ -9,5 +9,5 @@ import Bats from './Bats'
 export default function HalloweenEffects() {
   useSplash('splash-bat')
   useTimelineRoute()
-  return <Bats count={13} seed={150} isBackground />
+  return <Bats count={5} seed={150} isBackground />
 }
