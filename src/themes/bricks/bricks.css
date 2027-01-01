@@ -1,4 +1,4 @@
-/* Brick theme: everything is built on a white baseplate, in the classic yellow, red and blue.
+/* Brick theme: everything is built on a white baseplate, in the classic yellow, red, blue, white and a little black.
    Loaded when the theme is on. See sunset.css for why selectors start with "html". */
 
 html[data-theme='bricks'] {
@@ -89,9 +89,9 @@ html[data-theme='bricks'] body {
   --shade: #147342;
 }
 
-.brick-ink {
-  --brick: #1d3a80;
-  --shade: var(--ink);
+.brick-black {
+  --brick: #33343a;
+  --shade: #141519;
 }
 
 .brick-blush {

@@ -1,15 +1,15 @@
 /** One toy for each job, in the same order as the jobs. Every letter is a stud in one color. */
 const TOYS = [
   // A bank
-  ['....B....', '..BBBBB..', 'BBBBBBBBB', '.L.L.L.L.', '.L.L.L.L.', 'BBBBBBBBB'],
+  ['....B....', '..BBBBB..', 'BBBBBBBBB', 'BWBWBWBWB', 'BWBWBWBWB', 'BBBBBBBBB'],
   // A truck
   ['BBBBBB.....', 'BBBBBB.YYY.', 'BBBBBB.YGG.', 'BBBBBBNYYYY', 'NNNNNNNYYYY', '.O..O...O..'],
   // A briefcase
-  ['...NNN...', '...N.N...', 'RRRRRRRRR', 'RRRRYRRRR', 'RRRRRRRRR', 'RRRRRRRRR'],
+  ['...NNN...', '...N.N...', 'NNNNNNNNN', 'NNNNYNNNN', 'NNNNNNNNN', 'NNNNNNNNN'],
   // A heart
   ['.RR...RR.', 'RPRR.RRRR', 'RRRRRRRRR', '.RRRRRRR.', '..RRRRR..', '....R....'],
-  // A screen
-  ['BBBBBBBBB', 'BGGGGGGGB', 'BGYYYGRGB', 'BGGGGGGGB', 'BBBBBBBBB', '...NNN...'],
+  // A book, with its pages at the bottom
+  ['BBBBB', 'BYYYB', 'BBBBB', 'BBBBB', 'BWWWW', 'BBBBB'],
   // A ball of yarn with knitting needles
   ['N.......N', '.N.RRR.N.', '..RRYRR..', '.RRYRRYR.', '.RYRRYRR.', '..RYRRR..'],
 ]
@@ -17,10 +17,10 @@ const TOYS = [
 const COLORS: Record<string, string> = {
   B: 'blue',
   G: 'glass',
-  L: 'sky',
-  N: 'ink',
+  N: 'black',
   P: 'blush',
   R: 'red',
+  W: 'white',
   Y: 'yellow',
 }
 
@@ -60,7 +60,7 @@ export default function JobToy({ index }: { index: number }) {
         </g>
       ))}
       {[...rows[rows.length - 1].matchAll(/O/g)].map(({ index: x }) => (
-        <g key={x} transform={`translate(${x * SIZE + 5} 53)`} className="brick-ink">
+        <g key={x} transform={`translate(${x * SIZE + 5} 53)`} className="brick-black">
           <circle r="7" className="brick-top" />
           <circle r="3" fill="#bdd2f2" />
         </g>
