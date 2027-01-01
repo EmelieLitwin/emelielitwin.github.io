@@ -164,16 +164,23 @@ html[data-theme='newyear'] .header {
   backdrop-filter: none;
 }
 
-.logo-firework {
-  width: 52px;
-  height: 52px;
+.logo-glasses {
+  width: 58px;
+  height: 58px;
   overflow: visible;
-  transition: rotate 0.6s ease;
+}
+
+.logo-glass {
+  transition: rotate 0.25s ease;
 }
 
 @media (hover: hover) {
-  :is(.logo, .mobile-unicorn):hover .logo-firework {
-    rotate: 51.4deg;
+  :is(.logo, .mobile-unicorn):hover .logo-glass {
+    rotate: 6deg;
+  }
+
+  :is(.logo, .mobile-unicorn):hover g + g > .logo-glass {
+    rotate: -6deg;
   }
 }
 
@@ -240,6 +247,11 @@ html[data-theme='newyear'] .timeline-content:hover {
   border-image-source: url('./pictures/frame-lit.svg');
 }
 
+/* Keeps the text away from the line inside */
+html[data-theme='newyear'] .timeline-content {
+  padding-left: 3.25rem;
+}
+
 /* Work: a sparkler that burns down as you scroll, see useTimelineRoute */
 html[data-theme='newyear'] .timeline {
   --marker: 84px;
@@ -265,15 +277,75 @@ html[data-theme='newyear'] .timeline::before {
   mask-image: linear-gradient(transparent var(--route, 0px), #000 0);
 }
 
-/* The wire that is left, and the spark at the end of it */
+/* The wire that is left */
 html[data-theme='newyear'] .timeline::after {
-  left: calc((var(--marker) - var(--spark)) / 2);
+  left: calc(var(--marker) / 2 - 1.5px);
+  width: 3px;
+  height: var(--route, 0px);
+  background: linear-gradient(transparent, #7c6a52 60px, #b98a4a calc(100% - 200px), var(--gold));
+}
+
+/* Inside the first mark, which is 12px down */
+.spark {
+  position: absolute;
+  top: calc(var(--route, 0px) - 12px);
+  left: 50%;
+  pointer-events: none;
+}
+
+.spark-rays {
+  position: absolute;
+  inset: calc(var(--spark) / -2);
   width: var(--spark);
-  height: calc(var(--route, 0px) + var(--spark) / 2);
-  background:
-    url('./pictures/spark.svg') bottom / var(--spark) var(--spark) no-repeat,
-    linear-gradient(transparent, #7c6a52 60px, #b98a4a calc(100% - 200px), var(--gold)) top / 3px
-      calc(100% - var(--spark) / 2) no-repeat;
+  height: var(--spark);
+  background: url('./pictures/spark.svg') center / contain no-repeat;
+  animation: spark-rays 0.4s ease-in-out infinite;
+}
+
+@keyframes spark-rays {
+  0%,
+  100% {
+    opacity: 1;
+    scale: 1.1;
+  }
+  50% {
+    opacity: 0.1;
+    scale: 0.6;
+  }
+}
+
+/* Small glowing bits that fly off in every direction */
+.spark-ember {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 9px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ffe9b0);
+  border-radius: 2px;
+  transform-origin: 0 50%;
+  animation: spark-ember 0.75s ease-out infinite;
+}
+
+.spark-ember:nth-child(3n) {
+  width: 4px;
+  height: 3px;
+  background: #fff;
+  animation-duration: 1s;
+}
+
+@keyframes spark-ember {
+  from {
+    opacity: 1;
+    transform: translateX(8px);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--spark) * 0.72));
+  }
 }
 
 /* In front of the sparkler */
@@ -355,80 +427,61 @@ html[data-theme='newyear'] .timeline-marker {
   }
 }
 
-/* Skills: three glasses of champagne */
+/* Skills: three crackers that stand up, with the text on a label around each */
 html[data-theme='newyear'] .skills-grid {
-  --stem: 120px;
-  gap: 2.5rem;
-  padding-bottom: var(--stem);
+  --end: 104px;
+  gap: 3rem;
+  padding-block: var(--end);
 }
 
 html[data-theme='newyear'] .skill-category {
-  --drink: linear-gradient(#ffe9b0, #f7ce77 55%, #eeb657);
-  padding: 5rem 1.5rem 6rem;
+  --top: url('./pictures/cracker-gold-top.svg');
+  --bottom: url('./pictures/cracker-gold-bottom.svg');
+  --foil: #cf9a45, #f2cf82 16%, #fff3cf 34%, #f2cf82 50% 84%, #cf9a45;
+  --line: #e0527f;
+  padding: 4rem 1.5rem;
   overflow: visible;
   color: var(--ink);
-  background: color-mix(in srgb, #fff 16%, transparent);
-  border: 3px solid #e9e2ff;
-  border-top: 0;
-  border-radius: 10px 10px 50% 50% / 10px 10px 150px 150px;
-  transform: none;
-}
-
-/* The drink, with foam on top and bubbles that rise */
-html[data-theme='newyear'] .skill-category::before {
-  content: '';
-  position: absolute;
-  inset: 34px 5px 5px;
-  display: block;
-  width: auto;
-  height: auto;
+  /* The label, the line around it, and the foil */
   background:
-    url('./pictures/foam.svg') top / 120px 24px round no-repeat,
-    url('./pictures/bubbles.svg') 0 0 / 120px 240px,
-    var(--drink);
-  background-repeat:
-    round no-repeat,
-    repeat,
-    no-repeat;
-  border-radius: 6px 6px 50% 50% / 6px 6px 145px 145px;
-  opacity: 1;
+    linear-gradient(90deg, #e3d3c4, #fffaf0 22% 74%, #e3d3c4) center / 100% calc(100% - 52px) no-repeat,
+    linear-gradient(var(--line), var(--line)) center / 100% calc(100% - 38px) no-repeat,
+    linear-gradient(90deg, var(--foil));
+  border-radius: 0;
   transform: none;
-  animation: bubbles 9s linear infinite;
 }
 
-html[data-theme='newyear'] .skill-category:hover::before {
-  animation: bubbles 9s linear infinite;
-}
-
-@keyframes bubbles {
-  to {
-    background-position:
-      top,
-      0 -240px,
-      0 0;
-  }
-}
-
+html[data-theme='newyear'] .skill-category::before,
 html[data-theme='newyear'] .skill-category::after {
   content: '';
   position: absolute;
-  top: calc(100% - 1px);
-  left: calc(50% - var(--stem) / 1.3);
+  inset: auto 0 calc(100% - 1px);
   display: block;
-  width: calc(var(--stem) * 2 / 1.3);
-  height: var(--stem);
-  background: url('./pictures/stem.svg') center / contain no-repeat;
+  width: auto;
+  height: var(--end);
+  background: var(--top) center / 100% 100% no-repeat;
   opacity: 1;
   transform: none;
   pointer-events: none;
 }
 
+html[data-theme='newyear'] .skill-category::after {
+  inset: calc(100% - 1px) 0 auto;
+  background-image: var(--bottom);
+}
+
 html[data-theme='newyear'] .skill-category:nth-child(3n + 2) {
-  --drink: linear-gradient(#ffdbe3, #ffb0c2 55%, #f893ac);
+  --top: url('./pictures/cracker-rose-top.svg');
+  --bottom: url('./pictures/cracker-rose-bottom.svg');
+  --foil: #d1557f, #ff8fb1 16%, #ffd3df 34%, #ff8fb1 50% 84%, #d1557f;
+  --line: #c8923f;
 }
 
 html[data-theme='newyear'] .skill-category:nth-child(3n) {
-  --drink: linear-gradient(#f4f2ff, #d5d0fb 55%, #b9b1f3);
+  --top: url('./pictures/cracker-violet-top.svg');
+  --bottom: url('./pictures/cracker-violet-bottom.svg');
+  --foil: #6f5bc0, #a894f0 16%, #ddd4ff 34%, #a894f0 50% 84%, #6f5bc0;
+  --line: #c8923f;
 }
 
 html[data-theme='newyear'] .skills-tags {
@@ -496,7 +549,7 @@ html[data-theme='newyear'] .education-card:nth-child(3n + 2)::before {
 }
 
 html[data-theme='newyear'] .education-card:nth-child(3n)::before {
-  background-image: url('./pictures/arch-oysters.svg');
+  background-image: url('./pictures/arch-lobster.svg');
 }
 
 html[data-theme='newyear'] .education-card::after {
@@ -705,9 +758,13 @@ html[data-theme='newyear'] .footer-text {
     left: calc(-12px - var(--marker));
   }
 
+  html[data-theme='newyear'] .timeline-content {
+    padding-left: 2.25rem;
+  }
+
   html[data-theme='newyear'] .skills-grid {
-    --stem: 90px;
-    gap: calc(var(--stem) + 2.5rem);
+    /* Room for the ends of two crackers */
+    gap: calc(var(--end) * 2 + 2rem);
   }
 
   html[data-theme='newyear'] .education-grid {
@@ -723,7 +780,7 @@ html[data-theme='newyear'] .footer-text {
   }
 }
 
-/* Keeps the longest Swedish heading on one line */
+/* Keeps the longest Swedish headings on one line */
 @media (max-width: 400px) {
   html[data-theme='newyear'] :is(.section-title, .contact .section-title, .about-heading) {
     font-size: 7vw;
@@ -732,11 +789,25 @@ html[data-theme='newyear'] .footer-text {
   html[data-theme='newyear'] :is(h3, .timeline-open) {
     font-size: 1.2rem;
   }
+
+  html[data-theme='newyear'] .timeline-content {
+    padding-left: 1.75rem;
+  }
+}
+
+@media (max-width: 340px) {
+  html[data-theme='newyear'] .timeline-open {
+    font-size: 1.05rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme='newyear'] .skill-category::before,
-  .timeline-marker .clock-firework {
+  .timeline-marker .clock-firework,
+  .spark-rays {
     animation: none !important;
+  }
+
+  .spark-ember {
+    display: none;
   }
 }
