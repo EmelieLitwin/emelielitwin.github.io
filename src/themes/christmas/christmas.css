@@ -484,7 +484,7 @@ html[data-theme='christmas'] .education-card:nth-child(3n + 2)::before {
 }
 
 html[data-theme='christmas'] .education-card:nth-child(3n)::before {
-  background-image: url('./pictures/window-goat.svg');
+  background-image: url('./pictures/window-tomte.svg');
 }
 
 html[data-theme='christmas'] .education-card::after {

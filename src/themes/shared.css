@@ -50,6 +50,12 @@ html:not([data-theme='dark'], [data-theme='light']) :is(.hero, .education)::afte
   display: none;
 }
 
+/* The shine that sweeps over a card, as the themes draw other things there. Without this they fly away */
+html:not([data-theme='dark'], [data-theme='light'])
+  :is(.education-card, .skill-category, .courses-section, .course-item):hover::before {
+  animation: none;
+}
+
 /* Lets the picture be placed in relation to the whole hero */
 html:not([data-theme='dark'], [data-theme='light']) :is(.hero-content, .hero-visual) {
   position: static;
