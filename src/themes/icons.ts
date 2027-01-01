@@ -3,6 +3,7 @@ import { UNICORN_PARTS } from '../components/ui/unicornShape'
 import beach from './beach/icon'
 import boba from './boba/icon'
 import icecream from './icecream/icon'
+import ski from './ski/icon'
 import space from './space/icon'
 import sunset from './sunset/icon'
 import sushi from './sushi/icon'
@@ -25,6 +26,7 @@ export const THEME_ICONS: Record<Theme, string> = {
   sushi,
   icecream,
   beach,
+  ski,
   sunset,
   boba,
   trek,

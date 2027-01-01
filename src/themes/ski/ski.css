@@ -1,0 +1,619 @@
+/* Ski theme: white peaks in pink evening light, with a retro ski suit in pink, teal and sun.
+   Loaded when the theme is on. See sunset.css for why selectors start with "html". */
+
+html[data-theme='ski'] {
+  --sky: #b9ccff;
+  --snow: #e7e6ff;
+  --ink: #26225c;
+  --pink: #ff5fa2;
+  --pink-dark: #d63d84;
+  --pink-light: #ffbfda;
+  --teal: #38c6cf;
+  --teal-light: #aeeaee;
+  --sun: #ffd35c;
+  --orange: #ff9654;
+  --lilac-light: #cdc6ff;
+  --snow-cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 44' preserveAspectRatio='none'%3E%3Cpath d='M0 13.5L6 14.6L12 15.4L18 15.8L24 16.0L30 15.8L36 15.4L42 14.8L48 14.2L54 13.5L60 13.0L66 12.5L72 12.3L78 12.2L84 12.3L90 12.6L96 12.9L102 13.2L108 13.5L114 13.6L120 13.5L126 13.2L132 12.6L138 11.8L144 10.7L150 9.4L156 8.1L162 6.8L168 5.6L174 4.7L180 4.0L186 3.7L192 3.7L198 4.2L204 5.0L210 6.2L216 7.6L222 9.1L228 10.7L234 12.2L240 13.5L240 36.6L234 35.7L228 34.0L222 31.5L216 28.7L210 26.1L204 24.1L198 23.2L192 23.5L186 25.0L180 27.4L174 30.4L168 33.5L162 36.0L156 37.7L150 38.3L144 37.6L138 36.0L132 33.8L126 31.4L120 29.3L114 27.7L108 27.0L102 27.1L96 27.8L90 28.9L84 30.0L78 30.9L72 31.3L66 31.2L60 30.7L54 30.1L48 29.5L42 29.4L36 29.8L30 30.8L24 32.2L18 33.9L12 35.4L6 36.4L0 36.6Z' fill='%23fff'/%3E%3C/svg%3E");
+
+  --font-heading: 'Righteous', sans-serif;
+  --font-body: 'Outfit Variable', sans-serif;
+
+  --color-primary: var(--ink);
+  --color-secondary: var(--pink);
+  --color-accent: var(--ink);
+  --color-primary-alpha-10: transparent;
+
+  --color-bg: var(--snow);
+  --color-bg-elevated: #fff;
+  --color-surface: #fff;
+  --color-text: var(--ink);
+  --color-text-secondary: var(--ink);
+  --color-border: color-mix(in srgb, var(--ink) 25%, transparent);
+  --gradient-primary: linear-gradient(var(--ink), var(--ink));
+
+  --header-bg: var(--sky);
+}
+
+html[data-theme='ski'] body {
+  /* Keeps the snow in front of this background */
+  isolation: isolate;
+  background: linear-gradient(var(--snow) 100vh, #e9dcfb 40%, #ffd9e8 75%, #ffe6dc);
+}
+
+.stripe-sun {
+  fill: var(--sun);
+}
+
+.stripe-orange {
+  fill: var(--orange);
+}
+
+.stripe-pink {
+  fill: var(--pink);
+}
+
+/* Snow ------------------------------------------------------------------- */
+
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flake {
+  position: absolute;
+  top: -16px;
+  background: #fff;
+  border-radius: 50%;
+  animation: snow linear infinite;
+}
+
+@keyframes snow {
+  50% {
+    translate: var(--drift) 52vh;
+  }
+  to {
+    translate: 0 105vh;
+  }
+}
+
+.splash-snow {
+  position: fixed;
+  z-index: 10000;
+  width: calc(10px + var(--i) * 2px);
+  height: calc(10px + var(--i) * 2px);
+  margin: -8px;
+  background: #fff;
+  border: 1.5px solid var(--lilac-light);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Hero ------------------------------------------------------------------- */
+
+html[data-theme='ski'] .hero {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 460' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 300L150 190L260 260L430 110L560 220L700 140L860 270L1010 150L1170 250L1330 90L1480 220L1600 160V460H0Z' fill='%23c9c3f5'/%3E%3Cpath d='M430 110L496 166L462 160L440 186L412 158L380 154ZM1330 90L1402 152L1362 146L1338 176L1306 140L1276 139ZM700 140L752 183L716 176L696 196L672 172L654 167ZM1010 150L1056 180L1024 178L1006 196L984 180L976 178Z' fill='%23fff'/%3E%3Cpath d='M0 380L220 250L380 350L600 230L820 372L1040 262L1240 366L1420 250L1600 350V460H0Z' fill='%239d97e6'/%3E%3Cpath d='M600 230L668 274L626 268L602 296L572 262L546 259ZM1420 250L1482 284L1444 282L1420 306L1392 278L1366 284ZM220 250L268 280L238 276L218 298L194 274L170 279Z' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(90 360) scale(0.5)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(90 360) scale(0.5)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(130 372) scale(0.36)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(130 372) scale(0.36)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(420 386) scale(0.42)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(420 386) scale(0.42)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(1180 352) scale(0.5)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(1180 352) scale(0.5)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(1222 362) scale(0.38)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(1222 362) scale(0.38)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(1480 372) scale(0.55)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(1480 372) scale(0.55)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(1530 384) scale(0.4)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(1530 384) scale(0.4)' fill='%23fff'/%3E%3Cpath d='M0 372Q260 330 520 382T1060 372T1600 384V460H0Z' fill='%23f4f2ff'/%3E%3Cpath d='M0 410Q300 372 700 412T1600 402V460H0Z' fill='%23e7e6ff'/%3E%3C/svg%3E")
+      bottom center / max(100%, 1100px) auto no-repeat,
+    linear-gradient(var(--sky) 70px, #dcd4ff 60%, #ffd6ea 78%);
+}
+
+.gondola-scene {
+  position: absolute;
+  top: 50%;
+  right: max(5vw, 50vw - 580px);
+  width: min(40vw, 70vh, 580px);
+  overflow: visible;
+  cursor: pointer;
+  translate: 0 -58%;
+}
+
+.cable {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 6;
+}
+
+.cabin {
+  transform-origin: 280px 66px;
+  animation: cabin-sway 5s ease-in-out infinite alternate;
+}
+
+@keyframes cabin-sway {
+  from {
+    transform: rotate(-2.5deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+
+.cabin-wheels,
+.cabin-arm {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+
+.cabin-wheels {
+  stroke-width: 24;
+}
+
+.cabin-body {
+  fill: var(--pink);
+}
+
+.cabin-dark {
+  fill: var(--pink-dark);
+}
+
+.cabin-window {
+  fill: #dff2ff;
+}
+
+.window-mountain {
+  fill: #a9a3ec;
+}
+
+.cabin-frame {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 9;
+}
+
+.cabin-skis path {
+  fill: none;
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+
+.cabin-skis .ski-teal {
+  stroke: var(--teal);
+}
+
+.cabin-skis .ski-sun {
+  stroke: var(--sun);
+}
+
+.cabin-skis .cabin-holder {
+  stroke: var(--ink);
+}
+
+html[data-theme='ski'] .hero-greeting {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+html[data-theme='ski'] .hero-title {
+  font-size: clamp(2.5rem, 5.3vw, 5rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+/* The font only comes in one weight */
+html[data-theme='ski'] .hero-title-mobile * {
+  font-weight: inherit;
+}
+
+html[data-theme='ski'] .hero-subtitle {
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+html[data-theme='ski'] :is(.btn-primary, .btn-secondary) {
+  font-weight: 600;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+
+html[data-theme='ski'] .btn-primary {
+  color: #fff;
+  background: var(--ink);
+}
+
+html[data-theme='ski'] .btn-secondary {
+  color: var(--ink);
+  background: transparent;
+}
+
+@media (hover: hover) {
+  html[data-theme='ski'] .btn-primary:hover {
+    color: var(--ink);
+    background: var(--sun);
+  }
+
+  html[data-theme='ski'] .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.5);
+  }
+}
+
+/* Header and menu -------------------------------------------------------- */
+
+html[data-theme='ski'] .header {
+  backdrop-filter: none;
+}
+
+.logo-gondola {
+  width: 50px;
+  height: 50px;
+  overflow: visible;
+  transform-origin: 50% 0;
+  transition: rotate 0.5s ease;
+}
+
+.logo-cable {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+@media (hover: hover) {
+  :is(.logo, .mobile-unicorn):hover .logo-gondola {
+    rotate: 12deg;
+  }
+}
+
+html[data-theme='ski'] .mobile-menu {
+  background: var(--sky);
+}
+
+/* Three stripes, as on an old ski suit */
+html[data-theme='ski'] .scroll-progress-bar {
+  height: 9px;
+  background: linear-gradient(var(--pink) 0 3px, var(--orange) 0 6px, var(--sun) 0);
+  border-radius: 0 9px 9px 0;
+}
+
+html[data-theme='ski'] .menu-button {
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+}
+
+html[data-theme='ski'] .menu-button:hover {
+  color: #fff;
+  background: var(--ink);
+}
+
+/* Sections --------------------------------------------------------------- */
+
+html[data-theme='ski'] :is(.section-title, .about-heading, h3, .modal-header h2) {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+html[data-theme='ski'] :is(.section-title, .contact .section-title, .about-heading) {
+  font-size: clamp(2.1rem, 3.4vw + 0.8rem, 3.4rem);
+}
+
+/* The colors take turns: pink, teal, lilac */
+html[data-theme='ski']
+  :is(.timeline-content, .skill-category, .education-card, .contact-link, .courses-section, .job-dialog) {
+  --card: var(--pink-light);
+  background: var(--card);
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 26px;
+}
+
+html[data-theme='ski']
+  :is(
+    .timeline-item:nth-child(3n + 2) .timeline-content,
+    .skill-category:nth-child(3n + 2),
+    .education-card:nth-child(3n + 2),
+    .contact-link:nth-child(3n + 2),
+    .job-dialog-2
+  ) {
+  --card: var(--teal-light);
+}
+
+html[data-theme='ski']
+  :is(
+    .timeline-item:nth-child(3n) .timeline-content,
+    .skill-category:nth-child(3n),
+    .education-card:nth-child(3n),
+    .contact-link:nth-child(3n),
+    .courses-section,
+    .job-dialog-3
+  ) {
+  --card: var(--lilac-light);
+}
+
+/* It has snowed on everything */
+html[data-theme='ski']
+  :is(.timeline-content, .skill-category, .education-card, .contact-link, .courses-section, .job-dialog) {
+  position: relative;
+  overflow: visible;
+}
+
+html[data-theme='ski']
+  :is(
+    .timeline-content,
+    .skill-category,
+    .education-card,
+    .contact-link,
+    .courses-section,
+    .job-dialog
+  )::after {
+  content: '';
+  position: absolute;
+  inset: -17px -7px auto;
+  display: block;
+  width: auto;
+  height: 42px;
+  background: var(--snow-cap) top left / 240px 100% repeat-x;
+  border-radius: 24px 24px 20px 20px;
+  opacity: 1;
+  transform: none;
+  pointer-events: none;
+}
+
+html[data-theme='ski'] :is(.timeline-content, .skill-category, .education-card) {
+  padding-top: 3.25rem;
+}
+
+html[data-theme='ski'] .contact-link {
+  padding-top: 2.5rem;
+}
+
+html[data-theme='ski'] .job-dialog .modal-header {
+  padding-top: 2.5rem;
+}
+
+html[data-theme='ski'] .contact-methods {
+  row-gap: 2.5rem;
+}
+
+html[data-theme='ski'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
+  background: var(--card);
+  outline: 3px solid var(--ink);
+}
+
+/* Tracks in the snow, and a skier who follows them, see useTimelineRoute. They turn every 120 px */
+html[data-theme='ski'] .timeline {
+  --marker: 76px;
+  --route-x: calc(var(--marker) / 2);
+  padding-left: calc(var(--marker) + 30px);
+}
+
+html[data-theme='ski'] .timeline::before {
+  top: 0;
+  left: calc(var(--route-x) - 20px);
+  width: 40px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 120'%3E%3Cg fill='none' stroke='%23fff' stroke-width='4'%3E%3Cpath d='M13.1 -4L15.0 0L16.9 4L18.7 8L20.3 12L21.7 16L22.8 20L23.6 24L24.0 28L24.0 32L23.6 36L22.8 40L21.7 44L20.3 48L18.7 52L16.9 56L15.0 60L13.1 64L11.3 68L9.7 72L8.3 76L7.2 80L6.4 84L6.0 88L6.0 92L6.4 96L7.2 100L8.3 104L9.7 108L11.3 112L13.1 116L15.0 120L16.9 124'/%3E%3Cpath d='M23.1 -4L25.0 0L26.9 4L28.7 8L30.3 12L31.7 16L32.8 20L33.6 24L34.0 28L34.0 32L33.6 36L32.8 40L31.7 44L30.3 48L28.7 52L26.9 56L25.0 60L23.1 64L21.3 68L19.7 72L18.3 76L17.2 80L16.4 84L16.0 88L16.0 92L16.4 96L17.2 100L18.3 104L19.7 108L21.3 112L23.1 116L25.0 120L26.9 124'/%3E%3C/g%3E%3C/svg%3E")
+    top / 40px 120px repeat-y;
+  opacity: 1;
+}
+
+html[data-theme='ski'] .timeline::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--route, 0px) - 64px);
+  left: calc(var(--route-x) - 28px + sin(var(--route-number, 0) * 3deg) * 9px);
+  z-index: 3;
+  width: 56px;
+  height: 70px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 80'%3E%3Cg stroke='%2326225c' stroke-width='2.600' stroke-linecap='round'%3E%3Cpath d='M9 34L4 62M55 34L60 62'/%3E%3C/g%3E%3Cpath d='M23 46V76M39 46V76' stroke='%2326225c' stroke-width='5.500' stroke-linecap='round'/%3E%3Cpath d='M23 72V77M39 72V77' stroke='%23ffd35c' stroke-width='5.500' stroke-linecap='round'/%3E%3Cpath d='M22 40H31V60H20ZM33 40H42L44 60H33Z' fill='%2326225c'/%3E%3Cpath d='M19 24Q20 19 32 19T45 24L55 35L50 39L42 33V46H22V33L14 39L9 35Z' fill='%23ff5fa2'/%3E%3Cpath d='M22 35H42V40H22Z' fill='%23ffd35c'/%3E%3Ccircle cx='32' cy='12' r='9' fill='%23ffcba4'/%3E%3Cpath d='M22 11Q22 1 32 1T42 11Z' fill='%2338c6cf'/%3E%3Crect x='23.500' y='10' width='17' height='6.500' rx='3.200' fill='%2326225c'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  rotate: calc(cos(var(--route-number, 0) * 3deg) * -14deg);
+  pointer-events: none;
+}
+
+html[data-theme='ski'] .timeline-marker {
+  top: 18px;
+  left: calc(-30px - var(--marker));
+  width: var(--marker);
+  height: 62px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+}
+
+.piste {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  color: #fff;
+  background: var(--piste);
+  border: 5px solid #fff;
+  border-radius: 50%;
+}
+
+.piste-black {
+  --piste: #17152f;
+}
+
+.piste-red {
+  --piste: #d5344c;
+}
+
+.piste-blue {
+  --piste: #2c6fdb;
+}
+
+.piste-green {
+  --piste: #1f8757;
+}
+
+html[data-theme='ski'] :is(.footer-text, .view-more, .link-label) {
+  color: var(--ink);
+  opacity: 1;
+}
+
+html[data-theme='ski']
+  :is(
+    .timeline-company,
+    .edu-school,
+    .view-more,
+    .category-title,
+    .contact-icon,
+    .link-value,
+    .courses-title
+  ) {
+  color: var(--ink) !important;
+}
+
+html[data-theme='ski'] :is(.edu-icon, .courses-mark) {
+  display: none;
+}
+
+html[data-theme='ski'] .course-item {
+  background: #fff;
+  border-left-color: var(--pink);
+}
+
+html[data-theme='ski'] :is(.skill-tag, .tool-tag) {
+  color: var(--ink);
+  background: #fff;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+html[data-theme='ski'] .skill-tag:hover {
+  color: #fff;
+  background: var(--ink);
+}
+
+html[data-theme='ski'] .about-image {
+  background: none;
+  border-color: var(--pink);
+}
+
+html[data-theme='ski'] .modal-overlay {
+  background: color-mix(in srgb, var(--ink) 78%, transparent);
+  backdrop-filter: none;
+}
+
+html[data-theme='ski'] .theme-picker {
+  background: var(--snow);
+  border: 0;
+  border-radius: 26px;
+}
+
+html[data-theme='ski'] .modal-close {
+  top: 2.1rem;
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Footer ----------------------------------------------------------------- */
+
+html[data-theme='ski'] .footer {
+  position: relative;
+  padding-bottom: 250px;
+  overflow: hidden;
+  border-top: 0;
+}
+
+.valley {
+  position: absolute;
+  inset: auto 0 0;
+  height: 230px;
+}
+
+.valley svg {
+  width: 100%;
+  height: 100%;
+}
+
+.valley-back {
+  fill: #cdc6ff;
+}
+
+.pine {
+  fill: #6d68c4;
+}
+
+.snowman {
+  cursor: pointer;
+}
+
+.snowball {
+  fill: #fff;
+  stroke: #cdc6ff;
+  stroke-width: 4;
+}
+
+.snowman-eye {
+  fill: var(--ink);
+}
+
+.snowman-arm {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+/* Small screens ---------------------------------------------------------- */
+
+@media (max-width: 968px) {
+  .gondola-scene {
+    position: static;
+    width: 100%;
+    height: 100%;
+    translate: none;
+  }
+
+  html[data-theme='ski'] :is(.skills-grid, .education-grid) {
+    row-gap: 2.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  html[data-theme='ski'] .timeline {
+    --marker: 46px;
+    padding-left: calc(var(--marker) + 14px);
+  }
+
+  html[data-theme='ski'] .timeline::after {
+    left: calc(var(--route-x) - 22px + sin(var(--route-number, 0) * 3deg) * 9px);
+    width: 44px;
+  }
+
+  html[data-theme='ski'] .timeline-marker {
+    left: calc(-14px - var(--marker));
+    height: 44px;
+  }
+
+  .piste {
+    width: 44px;
+    height: 44px;
+    font-size: 1.15rem;
+    border-width: 4px;
+  }
+
+  html[data-theme='ski'] .modal-close {
+    top: 1.6rem;
+  }
+}
+
+/* With less motion everything stands still where it is */
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='ski'] .flake {
+    animation-duration: 20s !important;
+    animation-play-state: paused;
+  }
+
+  html[data-theme='ski'] .cabin {
+    animation: none;
+  }
+
+  html[data-theme='ski'] .timeline::after {
+    display: none;
+  }
+}

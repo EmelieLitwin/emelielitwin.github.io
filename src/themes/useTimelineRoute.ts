@@ -28,6 +28,7 @@ export function useTimelineRoute() {
       const current = stops.filter((stop) => travelled >= stop).length - 1
 
       timeline.style.setProperty('--route', `${travelled}px`)
+      timeline.style.setProperty('--route-number', String(travelled))
       markers.forEach((marker, i) => {
         marker.dataset.checkpoint = i === current ? 'current' : i < current ? 'passed' : 'ahead'
       })
