@@ -1,12 +1,13 @@
-/* Sushi theme: a sea of soft waves, rice white and nori green, with salmon, egg and tuna on top.
+/* Sushi theme: a sea of soft waves, rice white and chopstick red, with salmon, egg and tuna on top.
    Loaded when the theme is on. See sunset.css for why selectors start with "html". */
 
 html[data-theme='sushi'] {
   --sea: #b9dedc;
   --rice: #fffdf7;
   --rice-shade: #e9e4d6;
-  --nori: #1f4239;
-  --nori-dark: #17352f;
+  --nori: #26304a;
+  --ink: #1b2440;
+  --red: #ad2b3b;
   --salmon: #ff8a5c;
   --salmon-light: #ffe0d1;
   --tamago: #ffd257;
@@ -23,18 +24,18 @@ html[data-theme='sushi'] {
   --font-heading: 'Zen Maru Gothic', sans-serif;
   --font-body: 'Outfit Variable', sans-serif;
 
-  --color-primary: var(--nori);
+  --color-primary: var(--red);
   --color-secondary: var(--salmon);
-  --color-accent: var(--nori);
+  --color-accent: var(--red);
   --color-primary-alpha-10: transparent;
 
   --color-bg: var(--sea);
   --color-bg-elevated: var(--rice);
   --color-surface: var(--rice);
-  --color-text: var(--nori-dark);
-  --color-text-secondary: var(--nori-dark);
-  --color-border: color-mix(in srgb, var(--nori) 25%, transparent);
-  --gradient-primary: linear-gradient(var(--nori), var(--nori));
+  --color-text: var(--ink);
+  --color-text-secondary: var(--ink);
+  --color-border: color-mix(in srgb, var(--red) 25%, transparent);
+  --gradient-primary: linear-gradient(var(--red), var(--red));
 }
 
 html[data-theme='sushi'] body {
@@ -200,7 +201,7 @@ html[data-theme='sushi'] body {
 }
 
 .nigiri-eyes {
-  fill: var(--nori-dark);
+  fill: var(--ink);
   transform-origin: 320px 312px;
   animation: nigiri-blink 4.8s infinite;
 }
@@ -218,7 +219,7 @@ html[data-theme='sushi'] body {
 
 .nigiri-smile {
   fill: none;
-  stroke: var(--nori-dark);
+  stroke: var(--ink);
   stroke-width: 7;
   stroke-linecap: round;
 }
@@ -245,10 +246,10 @@ html[data-theme='sushi'] .mobile-menu {
   background: var(--rice);
 }
 
-/* A strip of nori across the top, with a maki that rolls along as you scroll */
+/* A line across the top, with a maki that rolls along as you scroll */
 html[data-theme='sushi'] .scroll-progress-bar {
   height: 6px;
-  background: var(--nori);
+  background: var(--red);
 }
 
 html[data-theme='sushi'] .scroll-progress-container .scroll-progress-bar::after {
@@ -257,7 +258,7 @@ html[data-theme='sushi'] .scroll-progress-container .scroll-progress-bar::after 
   right: 0;
   width: 24px;
   height: 24px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Ccircle r='20' fill='%231f4239'/%3E%3Ccircle r='15.500' fill='%23fffdf7'/%3E%3Crect x='-9' y='-9' width='9' height='10' rx='3' fill='%23ff8a5c'/%3E%3Crect x='2' y='-8' width='7' height='9' rx='3' fill='%239cc46a'/%3E%3Crect x='-7' y='3.5' width='14' height='5.500' rx='2.500' fill='%23ffd257'/%3E%3C/svg%3E")
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Ccircle r='20' fill='%2326304a'/%3E%3Ccircle r='15.500' fill='%23fffdf7'/%3E%3Crect x='-9' y='-9' width='9' height='10' rx='3' fill='%23ff8a5c'/%3E%3Crect x='2' y='-8' width='7' height='9' rx='3' fill='%239cc46a'/%3E%3Crect x='-7' y='3.5' width='14' height='5.500' rx='2.500' fill='%23ffd257'/%3E%3C/svg%3E")
     center / contain;
   border-radius: 50%;
   rotate: calc(var(--progress) * 36deg);
@@ -265,15 +266,15 @@ html[data-theme='sushi'] .scroll-progress-container .scroll-progress-bar::after 
 }
 
 html[data-theme='sushi'] .menu-button {
-  color: var(--nori-dark);
+  color: var(--ink);
   background: transparent;
-  border: 2px solid var(--nori);
+  border: 2px solid var(--red);
   border-radius: 14px;
 }
 
 html[data-theme='sushi'] .menu-button:hover {
   color: var(--rice);
-  background: var(--nori);
+  background: var(--red);
 }
 
 /* Hero ------------------------------------------------------------------- */
@@ -303,23 +304,23 @@ html[data-theme='sushi'] .hero-subtitle {
 
 html[data-theme='sushi'] :is(.btn-primary, .btn-secondary) {
   font-weight: 600;
-  border: 2px solid var(--nori);
+  border: 2px solid var(--red);
   border-radius: 999px;
 }
 
 html[data-theme='sushi'] .btn-primary {
   color: var(--rice);
-  background: var(--nori);
+  background: var(--red);
 }
 
 html[data-theme='sushi'] .btn-secondary {
-  color: var(--nori);
+  color: var(--red);
   background: transparent;
 }
 
 @media (hover: hover) {
   html[data-theme='sushi'] .btn-primary:hover {
-    color: var(--nori-dark);
+    color: var(--ink);
     background: var(--salmon);
   }
 
@@ -381,7 +382,7 @@ html[data-theme='sushi'] :is(.timeline-content, .education-card, .skill-category
 
 html[data-theme='sushi'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
   background-color: var(--card);
-  outline: 3px solid var(--nori);
+  outline: 3px solid var(--red);
 }
 
 html[data-theme='sushi'] .timeline::before {
@@ -422,7 +423,7 @@ html[data-theme='sushi'] .timeline-marker {
 }
 
 html[data-theme='sushi'] :is(.footer-text, .view-more, .link-label) {
-  color: var(--nori-dark);
+  color: var(--ink);
   opacity: 1;
 }
 
@@ -436,7 +437,7 @@ html[data-theme='sushi']
     .link-value,
     .courses-title
   ) {
-  color: #1d5a4c !important;
+  color: var(--red) !important;
 }
 
 html[data-theme='sushi'] :is(.edu-icon, .courses-mark) {
@@ -445,12 +446,12 @@ html[data-theme='sushi'] :is(.edu-icon, .courses-mark) {
 
 html[data-theme='sushi'] .course-item {
   background: var(--rice);
-  border-left-color: var(--nori);
+  border-left-color: var(--red);
 }
 
 /* Rice in nori, like a maki from the side */
 html[data-theme='sushi'] :is(.skill-tag, .tool-tag) {
-  color: var(--nori-dark);
+  color: var(--ink);
   background: var(--rice);
   border: solid var(--nori);
   border-width: 0 7px;
@@ -460,16 +461,16 @@ html[data-theme='sushi'] :is(.skill-tag, .tool-tag) {
 
 html[data-theme='sushi'] .skill-tag:hover {
   color: var(--rice);
-  background: var(--nori);
+  background: var(--red);
 }
 
 html[data-theme='sushi'] .about-image {
   background: none;
-  border-color: var(--nori);
+  border-color: var(--red);
 }
 
 html[data-theme='sushi'] .modal-overlay {
-  background: color-mix(in srgb, var(--nori-dark) 78%, transparent);
+  background: color-mix(in srgb, var(--ink) 78%, transparent);
   backdrop-filter: none;
 }
 
@@ -481,8 +482,8 @@ html[data-theme='sushi'] .modal-content {
 
 html[data-theme='sushi'] .modal-close {
   color: var(--rice);
-  background: var(--nori);
-  border-color: var(--nori);
+  background: var(--red);
+  border-color: var(--red);
 }
 
 /* Belt in the footer ----------------------------------------------------- */
@@ -499,7 +500,7 @@ html[data-theme='sushi'] .footer {
   position: absolute;
   inset: auto 0 0;
   height: 170px;
-  background: linear-gradient(transparent 66px, #2c5a4e 0 142px, var(--nori-dark) 0);
+  background: linear-gradient(transparent 66px, #3a4666 0 142px, var(--ink) 0);
 }
 
 /* The joints of the belt move as fast as the plates */
