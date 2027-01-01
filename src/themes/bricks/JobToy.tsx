@@ -1,3 +1,5 @@
+import Book from './Book'
+
 /** One toy for each job, in the same order as the jobs. Every letter is a stud in one color. */
 const TOYS = [
   // A bank
@@ -8,8 +10,8 @@ const TOYS = [
   ['...NNN...', '...N.N...', 'NNNNNNNNN', 'NNNNYNNNN', 'NNNNNNNNN', 'NNNNNNNNN'],
   // A heart
   ['.RR...RR.', 'RPRR.RRRR', 'RRRRRRRRR', '.RRRRRRR.', '..RRRRR..', '....R....'],
-  // A book, with its pages at the bottom
-  ['BBBBB', 'BYYYB', 'BBBBB', 'BBBBB', 'BWWWW', 'BBBBB'],
+  // An open book, see Book
+  null,
   // A ball of yarn with knitting needles
   ['N.......N', '.N.RRR.N.', '..RRYRR..', '.RRYRRYR.', '.RYRRYRR.', '..RYRRR..'],
 ]
@@ -41,13 +43,11 @@ function toBricks(rows: string[]) {
   )
 }
 
-/** Something built of bricks that has to do with the job. It stands on top of the card. */
-export default function JobToy({ index }: { index: number }) {
-  const rows = TOYS[index % TOYS.length]
+function Mosaic({ rows }: { rows: string[] }) {
   const isOpen = (x: number, y: number) => (rows[y - 1]?.[x] ?? '.') === '.'
 
   return (
-    <svg className="job-toy" viewBox="0 -4 110 64" focusable="false">
+    <>
       {toBricks(rows).map(({ x, y, length, color }) => (
         <g key={`${x} ${y}`} className={`brick-${color}`} transform={`translate(${x * SIZE} ${y * SIZE})`}>
           {Array.from({ length }, (_, i) => i)
@@ -65,6 +65,16 @@ export default function JobToy({ index }: { index: number }) {
           <circle r="3" fill="#bdd2f2" />
         </g>
       ))}
+    </>
+  )
+}
+
+/** Something built of bricks that has to do with the job. It stands on top of the card. */
+export default function JobToy({ index }: { index: number }) {
+  const rows = TOYS[index % TOYS.length]
+  return (
+    <svg className="job-toy" viewBox="0 -4 110 64" focusable="false">
+      {rows ? <Mosaic rows={rows} /> : <Book />}
     </svg>
   )
 }

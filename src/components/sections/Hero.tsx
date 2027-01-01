@@ -21,6 +21,7 @@ export default function Hero() {
             <span className="hero-title-desktop">{t.hero.title}</span>
             <span className="hero-title-mobile">
               <TypingAnimation
+                prefix={t.hero.titlePrefix}
                 words={t.hero.animatedTitles}
                 typingSpeed={150}
                 deletingSpeed={75}

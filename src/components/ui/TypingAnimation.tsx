@@ -3,6 +3,8 @@ import { useReducedMotion } from '../../hooks/useReducedMotion'
 import './TypingAnimation.css'
 
 interface TypingAnimationProps {
+  /** Stays in place in front of the words, such as "A" */
+  prefix: string
   words: readonly string[]
   typingSpeed?: number
   deletingSpeed?: number
@@ -11,6 +13,7 @@ interface TypingAnimationProps {
 
 /** Types out one word after another, over and over. */
 export default function TypingAnimation({
+  prefix,
   words,
   typingSpeed = 100,
   deletingSpeed = 50,
@@ -67,12 +70,11 @@ export default function TypingAnimation({
   return (
     <span className="typing-animation">
       {/* Screen readers get all the words at once */}
-      <span className="visually-hidden">{words.join(', ')}</span>
+      <span className="visually-hidden">{`${prefix} ${words.join(', ')}`}</span>
 
       <span aria-hidden="true">
         <span className="typing-text">
-          {/* The zero-width space keeps the line height when the word is erased */}
-          {reducedMotion ? words.join(' / ') : currentText || '\u200B'}
+          {prefix} {reducedMotion ? words.join(' / ') : currentText}
           {!reducedMotion && <span className="typing-cursor">|</span>}
         </span>
       </span>

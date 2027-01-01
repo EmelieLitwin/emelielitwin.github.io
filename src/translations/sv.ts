@@ -67,7 +67,8 @@ export const sv: Translation = {
       after:
         'som arbetar i mötet mellan UX och frontendutveckling, med fokus på tillgänglighet, struktur och lösningar som håller över tid.',
     },
-    animatedTitles: ['Utvecklare', 'Designer', 'Designteknolog'],
+    titlePrefix: 'En',
+    animatedTitles: ['utvecklare', 'designer', 'designteknolog'],
     cta: {
       work: 'Se Projekt',
       contact: 'Kontakta Mig',

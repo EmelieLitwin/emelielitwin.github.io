@@ -65,7 +65,8 @@ export const en = {
       after:
         'working across UX and frontend implementation, translating design thinking into accessible, production-ready code.',
     },
-    animatedTitles: ['Developer', 'Designer', 'Design Technologist'],
+    titlePrefix: 'A',
+    animatedTitles: ['developer', 'designer', 'design technologist'],
     cta: {
       work: 'View My Work',
       contact: "Let's Talk",
