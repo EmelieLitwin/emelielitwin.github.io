@@ -1,13 +1,8 @@
 @import './styles/design-tokens.css';
-@import './styles/mixins.css';
-@import './styles/utilities.css';
-
 
 :root {
   font-family: var(--font-body);
   line-height: var(--line-height-base);
-  font-weight: var(--font-weight-regular);
-  letter-spacing: var(--letter-spacing-base);
   color: var(--color-text);
   background-color: var(--color-bg);
 
@@ -15,13 +10,7 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  
-  transition: 
-    background-color var(--transition-base), 
-    color var(--transition-base),
-    font-family var(--transition-base);
 }
-
 
 * {
   margin: 0;
@@ -42,15 +31,14 @@ body {
   color: var(--color-text);
   font-family: var(--font-body);
   line-height: var(--line-height-base);
-  letter-spacing: var(--letter-spacing-base);
-  transition: 
-    background-color var(--transition-base), 
-    color var(--transition-base),
-    font-family var(--transition-slow);
 }
 
-
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   line-height: var(--line-height-tight);
   font-weight: var(--font-weight-bold);
   font-family: var(--font-heading);
@@ -80,35 +68,34 @@ strong {
   animation: gradient-shift 3s ease infinite;
 }
 
-code, pre {
+code,
+pre {
   font-family: var(--font-mono);
   font-size: 0.9em;
 }
-
 
 ::selection {
   background: var(--color-primary);
   color: var(--color-bg);
 }
 
-
 @media (max-width: 768px) {
   :root {
     font-size: 16px;
   }
-  
+
   h1 {
     font-size: 2rem;
   }
-  
+
   h2 {
     font-size: 1.75rem;
   }
-  
+
   h3 {
     font-size: 1.5rem;
   }
-  
+
   p {
     font-size: 1rem;
   }
@@ -118,19 +105,19 @@ code, pre {
   :root {
     font-size: 15px;
   }
-  
+
   h1 {
     font-size: 1.75rem;
   }
-  
+
   h2 {
     font-size: 1.5rem;
   }
-  
+
   h3 {
     font-size: 1.25rem;
   }
-  
+
   p {
     font-size: 0.95rem;
   }
@@ -142,7 +129,13 @@ code, pre {
 }
 
 /* Long Swedish words must fit when somebody enlarges the text */
-h1, h2, h3, p, li, a, button {
+h1,
+h2,
+h3,
+p,
+li,
+a,
+button {
   overflow-wrap: break-word;
 }
 

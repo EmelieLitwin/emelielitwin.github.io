@@ -32,7 +32,12 @@ function seeded(seed: number) {
  * A frond is a bending spine with narrow leaflets. Gravity pulls the leaflets down,
  * so level fronds hang like a curtain while upright ones stay feathery.
  */
-function frondPath([angle, length, bend]: [number, number, number], leaflets: number, blade: number, seed: number): string {
+function frondPath(
+  [angle, length, bend]: [number, number, number],
+  leaflets: number,
+  blade: number,
+  seed: number,
+): string {
   const random = seeded(seed)
   const step = length / leaflets
   let { x, y } = CROWN

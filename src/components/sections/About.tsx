@@ -18,12 +18,14 @@ export default function About() {
   return (
     <section className="about" id="about-me" aria-labelledby="about-title">
       <div className="about-container">
-        <h2 className="about-heading" id="about-title">{t.about.title}</h2>
-        
+        <h2 className="about-heading" id="about-title">
+          {t.about.title}
+        </h2>
+
         <div className="about-content">
           <div className="about-image-wrapper">
             <div className="about-image-glow"></div>
-            <img 
+            <img
               src={PROFILE_IMAGES[theme]}
               alt={t.about.imageAlt}
               width={800}
@@ -32,31 +34,19 @@ export default function About() {
               className="about-image"
             />
           </div>
-          
+
           <div className="about-text">
-            <p className="about-intro about-intro-full">
-              {t.about.introFull}
-            </p>
-            
-            <p className="about-intro about-intro-mobile">
-              {t.about.introMobile}
-            </p>
-            
-            <p className="about-paragraph-full">
-              {t.about.paragraph1Full}
-            </p>
-            
-            <p className="about-paragraph-mobile">
-              {t.about.paragraph1Mobile}
-            </p>
-            
-            <p className="about-paragraph-full">
-              {t.about.paragraph2Full}
-            </p>
-            
-            <p className="about-paragraph-mobile">
-              {t.about.paragraph2Mobile}
-            </p>
+            <p className="about-intro about-intro-full">{t.about.introFull}</p>
+
+            <p className="about-intro about-intro-mobile">{t.about.introMobile}</p>
+
+            <p className="about-paragraph-full">{t.about.paragraph1Full}</p>
+
+            <p className="about-paragraph-mobile">{t.about.paragraph1Mobile}</p>
+
+            <p className="about-paragraph-full">{t.about.paragraph2Full}</p>
+
+            <p className="about-paragraph-mobile">{t.about.paragraph2Mobile}</p>
           </div>
         </div>
       </div>

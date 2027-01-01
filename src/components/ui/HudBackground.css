@@ -1,4 +1,3 @@
-
 .hud {
   position: fixed;
   inset: 0;
@@ -24,24 +23,36 @@
   z-index: 1;
 }
 
-
 .hud-reticle {
-  animation: 
+  animation:
     hud-drift 8s ease-in-out infinite,
     hud-rotate 90s linear infinite;
   transform-origin: center;
 }
 
 @keyframes hud-drift {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  25% { transform: translate(1px, -0.5px) rotate(0deg); }
-  50% { transform: translate(-0.5px, 1px) rotate(0deg); }
-  75% { transform: translate(0.5px, 0.5px) rotate(0deg); }
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(1px, -0.5px) rotate(0deg);
+  }
+  50% {
+    transform: translate(-0.5px, 1px) rotate(0deg);
+  }
+  75% {
+    transform: translate(0.5px, 0.5px) rotate(0deg);
+  }
 }
 
 @keyframes hud-rotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .circuit-trace {
@@ -50,63 +61,86 @@
   animation: circuit-signal 8s linear infinite;
 }
 
-.circuit-delay-1 { animation-delay: 1.6s; }
-.circuit-delay-2 { animation-delay: 3.2s; }
-.circuit-delay-3 { animation-delay: 4.8s; }
-.circuit-delay-4 { animation-delay: 6.4s; }
+.circuit-delay-1 {
+  animation-delay: 1.6s;
+}
+.circuit-delay-2 {
+  animation-delay: 3.2s;
+}
+.circuit-delay-3 {
+  animation-delay: 4.8s;
+}
+.circuit-delay-4 {
+  animation-delay: 6.4s;
+}
 
 @keyframes circuit-signal {
-  0% { stroke-dashoffset: 400; opacity: 0.5; }
-  50% { opacity: 0.6; }
-  100% { stroke-dashoffset: 0; opacity: 0.5; }
+  0% {
+    stroke-dashoffset: 400;
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.5;
+  }
 }
 
 .hud-scanline {
-  animation: hud-scan 6s linear infinite, scanline-glitch 3s ease-in-out infinite;
+  animation:
+    hud-scan 6s linear infinite,
+    scanline-glitch 3s ease-in-out infinite;
 }
 
 @keyframes hud-scan {
-  from { transform: translateY(-60px); }
-  to { transform: translateY(1140px); }
+  from {
+    transform: translateY(-60px);
+  }
+  to {
+    transform: translateY(1140px);
+  }
 }
 
 @keyframes scanline-glitch {
-  0%, 100% { 
+  0%,
+  100% {
     opacity: 0.04;
     transform: translateY(0) scaleX(1);
   }
-  10% { 
+  10% {
     opacity: 0.08;
     transform: translateY(0) scaleX(1.02);
   }
-  11% { 
+  11% {
     opacity: 0.04;
     transform: translateY(2px) scaleX(0.98);
   }
-  12% { 
+  12% {
     opacity: 0.06;
     transform: translateY(-2px) scaleX(1.01);
   }
-  13% { 
+  13% {
     opacity: 0.04;
     transform: translateY(0) scaleX(1);
   }
-  45% { 
+  45% {
     opacity: 0.04;
   }
-  46% { 
+  46% {
     opacity: 0.1;
     transform: translateY(0) scaleX(1.05);
   }
-  47% { 
+  47% {
     opacity: 0.02;
     transform: translateY(-3px) scaleX(0.95);
   }
-  48% { 
+  48% {
     opacity: 0.06;
     transform: translateY(1px) scaleX(1.02);
   }
-  49% { 
+  49% {
     opacity: 0.04;
     transform: translateY(0) scaleX(1);
   }
@@ -119,7 +153,6 @@
     animation: none !important;
   }
 }
-
 
 .hud-panel {
   position: fixed;
@@ -154,18 +187,6 @@
   color: var(--hud-ink-1, #2a2a2a);
 }
 
-.panel-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 4px;
-}
-
-.panel-row:last-child {
-  margin-bottom: 0;
-}
-
 .hud-panel-tl {
   top: 100px;
   left: 20px;
@@ -177,13 +198,6 @@
   top: 100px;
   right: 20px;
   min-width: 120px;
-}
-
-.hud-panel-mr {
-  top: 50%;
-  right: 20px;
-  transform: translateY(-50%);
-  min-width: 140px;
 }
 
 .hud-panel-bl {
@@ -199,21 +213,6 @@
   right: 20px;
   min-width: 140px;
   padding: 8px 12px;
-}
-
-.panel-bar {
-  height: 4px;
-  background: rgba(0, 0, 0, 0.1);
-  border-radius: 2px;
-  margin-top: 6px;
-  overflow: hidden;
-}
-
-.panel-bar-fill {
-  height: 100%;
-  background: currentColor;
-  width: calc(var(--hud-scroll, 0) * 1%);
-  transition: width 0.3s ease;
 }
 
 .panel-coords {
@@ -265,44 +264,21 @@
 }
 
 @keyframes target-pulse {
-  0%, 100% { 
+  0%,
+  100% {
     opacity: 0.85;
     transform: scale(1);
   }
-  50% { 
+  50% {
     opacity: 1;
     transform: scale(1.02);
   }
 }
 
-.hud-panel-tl:has(.panel-target::after:not([content*="SCANNING"])) {
+.hud-panel-tl:has(.panel-target::after:not([content*='SCANNING'])) {
   animation: target-pulse 1.5s ease-in-out infinite;
   border-color: currentColor;
 }
-
-.panel-focus {
-  position: relative;
-}
-
-.panel-focus::before {
-  content: '';
-  position: absolute;
-  left: -12px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: calc(var(--hud-signal, 100) / 100);
-  animation: signal-blink 2s ease-in-out infinite;
-}
-
-@keyframes signal-blink {
-  0%, 100% { opacity: calc(var(--hud-signal, 100) / 100); }
-  50% { opacity: calc(var(--hud-signal, 100) / 150); }
-}
-
 
 @media (max-width: 1500px) {
   .hud-panel {
@@ -311,7 +287,6 @@
 }
 
 @media (max-width: 968px) {
-  .hud-circuits,
   .hud-reticle {
     opacity: 0.5;
   }
@@ -323,7 +298,6 @@
   }
 }
 
-
-[data-theme="dark"] .hud {
+[data-theme='dark'] .hud {
   display: none;
 }

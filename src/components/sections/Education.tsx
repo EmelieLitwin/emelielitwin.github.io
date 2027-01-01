@@ -8,8 +8,10 @@ export default function Education() {
   return (
     <section className="education" id="education" aria-labelledby="education-title">
       <div className="container">
-        <h2 className="section-title" id="education-title">{t.education.title}</h2>
-        
+        <h2 className="section-title" id="education-title">
+          {t.education.title}
+        </h2>
+
         <ul className="education-grid" role="list">
           {t.education.degrees.map((edu, index) => (
             <li key={edu.degree} className="education-card">
@@ -38,7 +40,9 @@ export default function Education() {
           <ul className="courses-list" role="list">
             {t.education.courses.map((course) => (
               <li key={course} className="course-item">
-                <span className="course-bullet" aria-hidden="true">▸</span>
+                <span className="course-bullet" aria-hidden="true">
+                  ▸
+                </span>
                 {course}
               </li>
             ))}

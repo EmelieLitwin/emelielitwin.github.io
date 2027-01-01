@@ -4,18 +4,17 @@ import './TypingAnimation.css'
 
 interface TypingAnimationProps {
   words: readonly string[]
-  prefix?: string
   typingSpeed?: number
   deletingSpeed?: number
   delayBetweenWords?: number
 }
 
+/** Types out one word after another, over and over. */
 export default function TypingAnimation({
   words,
-  prefix = '',
   typingSpeed = 100,
   deletingSpeed = 50,
-  delayBetweenWords = 2000
+  delayBetweenWords = 2000,
 }: TypingAnimationProps) {
   const [currentWordIndex, setCurrentWordIndex] = useState(0)
   const [currentText, setCurrentText] = useState('')
@@ -26,7 +25,7 @@ export default function TypingAnimation({
     if (!motionAllowed) return
 
     const currentWord = words[currentWordIndex]
-    
+
     if (!isDeleting && currentText === currentWord) {
       const pause = setTimeout(() => setIsDeleting(true), delayBetweenWords)
       return () => clearTimeout(pause)
@@ -50,28 +49,31 @@ export default function TypingAnimation({
           }
         })
       },
-      isDeleting ? deletingSpeed : typingSpeed
+      isDeleting ? deletingSpeed : typingSpeed,
     )
 
     return () => clearTimeout(timeout)
-  }, [motionAllowed, currentText, currentWordIndex, isDeleting, words, typingSpeed, deletingSpeed, delayBetweenWords])
-
-  const fullText = prefix ? `${prefix} ${words.join(', ')}` : words.join(', ')
+  }, [
+    motionAllowed,
+    currentText,
+    currentWordIndex,
+    isDeleting,
+    words,
+    typingSpeed,
+    deletingSpeed,
+    delayBetweenWords,
+  ])
 
   return (
     <span className="typing-animation">
-      {/* Visually hidden text for screen readers with full context */}
-      <span className="visually-hidden">{fullText}</span>
-      
-      {/* Visual presentation with animation (hidden from screen readers) */}
+      {/* Screen readers get all the words at once */}
+      <span className="visually-hidden">{words.join(', ')}</span>
+
       <span aria-hidden="true">
-        {prefix && <span className="typing-prefix">{prefix} </span>}
         <span className="typing-text">
           {/* The zero-width space keeps the line height when the word is erased */}
           {motionAllowed ? currentText || '\u200B' : words.join(' / ')}
-          {motionAllowed && (
-            <span className="typing-cursor">|</span>
-          )}
+          {motionAllowed && <span className="typing-cursor">|</span>}
         </span>
       </span>
     </span>

@@ -16,11 +16,6 @@
   color: var(--color-primary);
 }
 
-.typing-prefix {
-  color: var(--color-text);
-  font-weight: 600;
-}
-
 .typing-text {
   position: relative;
   display: inline-block;
@@ -55,10 +50,12 @@
 }
 
 @keyframes blink {
-  0%, 50% {
+  0%,
+  50% {
     opacity: 1;
   }
-  51%, 100% {
+  51%,
+  100% {
     opacity: 0;
   }
 }
@@ -88,20 +85,22 @@
     background-clip: text;
     -webkit-background-clip: text;
   }
-  
+
   .typing-cursor {
     animation: none;
     opacity: 1;
   }
-  
+
   @keyframes gradient-shift {
-    0%, 100% {
+    0%,
+    100% {
       background-position: 0% 50%;
     }
   }
-  
+
   @keyframes blink {
-    0%, 100% {
+    0%,
+    100% {
       opacity: 1;
     }
   }
@@ -115,7 +114,7 @@
     -webkit-text-fill-color: currentColor;
     color: var(--color-text);
   }
-  
+
   .typing-cursor {
     background: currentColor;
   }

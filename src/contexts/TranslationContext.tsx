@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { translations, type Language } from '../translations/translations'
+import { translations, type Language } from '../translations'
 import { readStorage, writeStorage } from '../utils/storage'
 import { TranslationContext } from './translation'
 

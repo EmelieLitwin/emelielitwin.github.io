@@ -51,7 +51,11 @@ export default function SunsetHud() {
       </svg>
       <div className="sunset-stars">
         {SECTIONS.map((id, i) => (
-          <svg key={id} viewBox="0 0 24 24" className={i <= current ? 'sunset-star sunset-star-on' : 'sunset-star'}>
+          <svg
+            key={id}
+            viewBox="0 0 24 24"
+            className={i <= current ? 'sunset-star sunset-star-on' : 'sunset-star'}
+          >
             <path d={STAR} />
           </svg>
         ))}

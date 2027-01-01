@@ -4,9 +4,10 @@ Portfolio site built with React, TypeScript and Vite. Live at [emelielitwin.com]
 
 ## Features
 
-- Two themes: dark sci-fi and light monochrome
+- Dark and light theme, plus a hidden one
 - English by default, with Swedish as an option. The choice is remembered
-- Keyboard and screen reader support, and reduced motion
+- Works with keyboard and screen readers, in high contrast and with enlarged text
+- Animations can be paused, and stay off when the device asks for less motion
 - Self-hosted fonts, no requests to third parties
 
 ## Get started
@@ -14,28 +15,38 @@ Portfolio site built with React, TypeScript and Vite. Live at [emelielitwin.com]
 ```bash
 npm install
 npm run dev      # http://localhost:1337
-npm run lint
-npm run build
-npm run preview
 ```
+
+| Command           | What it does                |
+| ----------------- | --------------------------- |
+| `npm run lint`    | Checks the code with ESLint |
+| `npm run format`  | Formats it with Prettier    |
+| `npm run build`   | Checks the types and builds |
+| `npm run preview` | Serves the finished build   |
 
 ## Structure
 
 ```
 src/
+├── assets/          Images and the resume
 ├── components/
 │   ├── layout/      Header, Footer
 │   ├── sections/    Hero, Projects, Skills, Education, About, Contact
-│   └── ui/          Toggles, scroll progress, HUD, typing animation
+│   ├── sunset/      The hidden theme, loaded when somebody finds it
+│   └── ui/          Buttons, unicorn, scroll progress, typing animation
 ├── contexts/        Language provider
-├── hooks/           useTranslation, useTheme
+├── hooks/           Theme, language, motion, scrolling, ways in to the hidden theme
 ├── styles/          Design tokens and the light theme
-├── translations/    All text in Swedish and English
+├── translations/    All text, one file per language
 └── utils/           Safe localStorage access
+
+public/bikemap/      A separate app at emelielitwin.com/bikemap
 ```
 
-All text lives in `src/translations/translations.ts`. Colors, spacing and fonts are tokens in `src/styles`.
+- **Change a text:** `src/translations/en.ts` and `sv.ts`. The build fails if one of them misses a key.
+- **Add a job:** the text in both translation files, and a line in `src/components/sections/jobs.ts`.
+- **Change a color or font:** the tokens in `src/styles`.
 
 ## Deploy
 
-Pushing to `main` builds and deploys the site to GitHub Pages.
+Pushing to `main` checks, builds and deploys the site to GitHub Pages.

@@ -109,22 +109,24 @@
 
 .skill-category:hover {
   transform: translateY(-12px) scale(1.02);
-  box-shadow: 
+  box-shadow:
     0 20px 60px var(--color-primary-alpha),
     0 0 80px var(--color-primary-alpha) inset;
   border-color: var(--color-primary);
-  background: radial-gradient(circle at top right, var(--color-primary-alpha), transparent 70%),
-              linear-gradient(135deg, rgba(17, 24, 39, 0.9) 0%, rgba(30, 41, 59, 0.95) 100%);
+  background:
+    radial-gradient(circle at top right, var(--color-primary-alpha), transparent 70%),
+    linear-gradient(135deg, rgba(17, 24, 39, 0.9) 0%, rgba(30, 41, 59, 0.95) 100%);
 }
 
 .skill-category:focus-visible {
   transform: translateY(-12px) scale(1.02);
-  box-shadow: 
+  box-shadow:
     0 20px 60px var(--color-primary-alpha),
     0 0 80px var(--color-primary-alpha) inset;
   border-color: var(--color-primary);
-  background: radial-gradient(circle at top right, var(--color-primary-alpha), transparent 70%),
-              linear-gradient(135deg, rgba(17, 24, 39, 0.9) 0%, rgba(30, 41, 59, 0.95) 100%);
+  background:
+    radial-gradient(circle at top right, var(--color-primary-alpha), transparent 70%),
+    linear-gradient(135deg, rgba(17, 24, 39, 0.9) 0%, rgba(30, 41, 59, 0.95) 100%);
   outline: 3px solid var(--color-primary);
   outline-offset: 3px;
 }
@@ -150,8 +152,13 @@
 }
 
 @keyframes title-bounce {
-  0%, 100% { transform: scale(1.1); }
-  50% { transform: scale(1.15) translateY(-5px); }
+  0%,
+  100% {
+    transform: scale(1.1);
+  }
+  50% {
+    transform: scale(1.15) translateY(-5px);
+  }
 }
 
 .category-title.cyan {
@@ -195,11 +202,21 @@
   animation: tagFadeIn 0.4s ease-out backwards;
 }
 
-.skill-category.animate-in .skill-tag:nth-child(1) { animation-delay: 0.3s; }
-.skill-category.animate-in .skill-tag:nth-child(2) { animation-delay: 0.35s; }
-.skill-category.animate-in .skill-tag:nth-child(3) { animation-delay: 0.4s; }
-.skill-category.animate-in .skill-tag:nth-child(4) { animation-delay: 0.45s; }
-.skill-category.animate-in .skill-tag:nth-child(5) { animation-delay: 0.5s; }
+.skill-category.animate-in .skill-tag:nth-child(1) {
+  animation-delay: 0.3s;
+}
+.skill-category.animate-in .skill-tag:nth-child(2) {
+  animation-delay: 0.35s;
+}
+.skill-category.animate-in .skill-tag:nth-child(3) {
+  animation-delay: 0.4s;
+}
+.skill-category.animate-in .skill-tag:nth-child(4) {
+  animation-delay: 0.45s;
+}
+.skill-category.animate-in .skill-tag:nth-child(5) {
+  animation-delay: 0.5s;
+}
 
 @keyframes tagFadeIn {
   from {
@@ -251,35 +268,35 @@
   .skills {
     padding: 3rem 1rem;
   }
-  
+
   .section-title {
     font-size: 2rem;
     margin-bottom: 2rem;
   }
-  
+
   .skills-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
     margin-top: 1.5rem;
   }
-  
+
   .skill-category {
     padding: 1.5rem 1.25rem;
     border-radius: 16px;
   }
-  
+
   .category-title {
     font-size: 1.1rem;
     margin-bottom: 0.75rem;
   }
-  
+
   .skills-tags {
     gap: 0.5rem;
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
   }
-  
+
   .skill-tag {
     padding: 0.4rem 0.9rem;
     font-size: 0.8rem;

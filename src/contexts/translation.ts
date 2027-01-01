@@ -1,8 +1,8 @@
 import { createContext } from 'react'
-import { translations, type Language } from '../translations/translations'
+import type { Language, Translation } from '../translations'
 
-export interface TranslationContextType {
-  t: typeof translations.en | typeof translations.sv
+interface TranslationContextType {
+  t: Translation
   language: Language
   toggleLanguage: () => void
 }

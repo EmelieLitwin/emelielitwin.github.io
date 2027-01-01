@@ -1,16 +1,4 @@
-# robots.txt for emelielitwin.com / emelielitwin.se
 User-agent: *
 Allow: /
 
-# Sitemap location (accessible from both domains)
 Sitemap: https://emelielitwin.com/sitemap.xml
-Sitemap: https://emelielitwin.se/sitemap-se.xml
-
-# Crawl-delay
-Crawl-delay: 1
-
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
