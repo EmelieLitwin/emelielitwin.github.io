@@ -8,61 +8,71 @@ function rock({ currentTarget }: MouseEvent<SVGSVGElement>) {
   currentTarget.querySelector('.float')?.animate({ transform }, { duration: 1400, easing: 'ease-in-out' })
 }
 
-/** An inflatable flamingo with sunglasses, and a beach ball next to it. */
+/** An inflatable flamingo and a beach ball next to it. */
 export default function FlamingoFloat() {
   return (
     <svg className="float-scene" viewBox="0 0 640 600" aria-hidden="true" focusable="false" onClick={rock}>
       <g className="ripples">
-        <ellipse cx="312" cy="478" rx="306" ry="92" />
-        <ellipse cx="312" cy="474" rx="278" ry="78" />
+        <ellipse cx="352" cy="474" rx="292" ry="112" />
+        <ellipse cx="352" cy="468" rx="264" ry="98" />
       </g>
 
       <g className="float">
+        {/* Tail, behind the ring */}
+        <path d="M556 344C566 300 594 268 632 258C642 304 626 350 588 384Z" className="float-pink" />
+        <path d="M632 258C642 304 626 350 588 384L576 366C606 338 624 304 632 258Z" className="float-shade" />
+
         {/* The ring, with the hole in the middle */}
         <path
-          d="M54 420C54 340 166 306 306 306S558 340 558 420S446 530 306 530S54 500 54 420ZM178 396C178 420 234 438 306 438S434 420 434 396S378 356 306 356S178 372 178 396Z"
+          d="M110 402C110 318 218 258 354 258S598 318 598 402S490 548 354 548S110 486 110 402ZM246 372C246 402 300 420 366 420S486 402 486 372S432 322 366 322S246 342 246 372Z"
           fillRule="evenodd"
           className="float-pink"
         />
         <path
-          d="M178 396C178 372 234 356 306 356S434 372 434 396C420 376 370 368 306 368S192 376 178 396Z"
+          d="M246 372C246 342 300 322 366 322S486 342 486 372C470 354 424 344 366 344S262 354 246 372Z"
           className="float-shade"
         />
         <path
-          d="M54 420C54 500 166 530 306 530S558 500 558 420C552 470 446 500 306 500S60 470 54 420Z"
+          d="M110 402C110 486 218 548 354 548S598 486 598 402C588 462 484 512 354 512S120 462 110 402Z"
           className="float-shade"
         />
-        <path d="M84 402C96 366 140 342 190 332" className="float-shine" />
+        <path d="M402 284C440 288 474 296 500 308" className="float-shine" />
 
-        {/* Tail */}
+        {/* The neck grows out of the ring */}
         <path
-          d="M66 396C30 380 14 350 20 322C52 322 70 334 82 350C82 326 92 306 112 296C132 318 136 350 124 378Z"
-          className="float-light"
+          d="M110 408C106 330 146 290 192 246C224 214 230 184 212 156L256 92C302 158 292 236 252 290C232 318 232 344 254 384C228 424 160 440 110 408Z"
+          className="float-pink"
         />
-
-        {/* Neck and head */}
-        <path d="M486 430C580 372 560 284 494 246C440 214 424 168 452 130" className="float-neck" />
-        <path d="M520 372C546 334 536 292 498 262" className="float-shine" />
-        <circle cx="440" cy="112" r="52" className="float-pink" />
         <path
-          d="M402 84C360 92 334 118 334 150C334 166 352 168 360 156C370 140 388 138 404 142Z"
+          d="M256 92C302 158 292 236 252 290C232 318 232 344 254 384C212 352 204 312 230 272C264 222 276 164 256 92Z"
+          className="float-shade"
+        />
+        <path d="M136 392C130 350 144 326 166 302" className="float-shine" />
+
+        {/* Head */}
+        <path
+          d="M152 72C118 78 90 104 82 142C76 174 86 202 104 212C110 188 128 168 162 154C178 130 172 92 152 72Z"
           className="float-beak"
         />
         <path
-          d="M334 150C332 126 346 108 362 98C364 118 366 134 360 156C352 168 334 166 334 150Z"
+          d="M83 138C76 172 86 202 104 212C109 193 121 177 139 165C117 163 97 153 83 138Z"
           className="float-ink"
         />
+        <ellipse cx="198" cy="106" rx="66" ry="57" className="float-pink" />
+        <circle cx="186" cy="96" r="15" fill="#fff" />
+        <circle cx="183" cy="97" r="8.500" className="float-ink" />
+        <circle cx="180" cy="94" r="3" fill="#fff" />
+        <ellipse cx="204" cy="128" rx="13" ry="8" className="float-shade" />
 
-        {/* Sunglasses */}
-        <path d="M398 84H480" className="float-glasses-frame" />
+        {/* Wing */}
         <path
-          d="M396 82H436C438 108 428 120 414 120S394 106 396 82ZM442 82H484C486 108 476 122 462 122S440 108 442 82Z"
-          className="float-ink"
+          d="M276 462C304 428 376 430 404 464C418 480 440 482 462 470C450 514 404 536 352 530C302 524 268 498 276 462Z"
+          className="float-light"
         />
-        <path d="M404 90L414 90M450 90L462 90" className="float-shine-small" />
+        <path d="M304 462C324 448 350 446 370 456" className="float-shine" />
       </g>
 
-      <g className="ball" transform="translate(96 548)">
+      <g className="ball" transform="translate(592 548)">
         <ellipse cx="0" cy="38" rx="60" ry="12" className="ball-water" />
         <circle r="44" fill="#fff" />
         <path d="M0-44A44 44 0 0 1 38-22L0-4Z" className="float-pink" />

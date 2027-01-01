@@ -395,6 +395,17 @@ html[data-theme='valentine'] .modal-content {
   border-radius: 28px;
 }
 
+/* A love letter */
+html[data-theme='valentine'] .job-dialog {
+  padding-top: 5.5rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Cpath d='M24 41C16 34 4 26 4 16C4 9 9 5 14.5 5C18.5 5 22 7.5 24 11C26 7.5 29.5 5 33.5 5C39 5 44 9 44 16C44 26 32 34 24 41Z' transform='translate(6 10) scale(.8)' fill='%23c2185b'/%3E%3Cpath d='M24 41C16 34 4 26 4 16C4 9 9 5 14.5 5C18.5 5 22 7.5 24 11C26 7.5 29.5 5 33.5 5C39 5 44 9 44 16C44 26 32 34 24 41Z' transform='translate(68 18) scale(.55)' fill='%23ff8fb3'/%3E%3C/svg%3E")
+    top 14px left 50% / 110px auto repeat-x #ffdbe7;
+}
+
+html[data-theme='valentine'] .job-dialog .tool-tag {
+  background: #fff;
+}
+
 html[data-theme='valentine'] .modal-close {
   color: #fff;
   background: var(--love-red);

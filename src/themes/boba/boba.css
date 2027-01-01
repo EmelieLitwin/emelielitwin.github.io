@@ -327,7 +327,7 @@ html[data-theme='boba'] :is(.section-title, .about-heading, h3) {
 
 /* The cards take turns: matcha, taro, strawberry. The ones in the lists have the bottom of the cup too */
 html[data-theme='boba']
-  :is(.timeline-content, .skill-category, .education-card, .courses-section, .contact-link) {
+  :is(.timeline-content, .job-dialog, .skill-category, .education-card, .courses-section, .contact-link) {
   --card: var(--matcha-light);
   --base: var(--base-taro);
   background: var(--card);
@@ -339,6 +339,7 @@ html[data-theme='boba']
 html[data-theme='boba']
   :is(
     .timeline-item:nth-child(3n + 2) .timeline-content,
+    .job-dialog-2,
     .skill-category:nth-child(3n + 2),
     .education-card:nth-child(3n + 2),
     .contact-link:nth-child(3n + 2),
@@ -351,6 +352,7 @@ html[data-theme='boba']
 html[data-theme='boba']
   :is(
     .timeline-item:nth-child(3n) .timeline-content,
+    .job-dialog-3,
     .skill-category:nth-child(3n),
     .education-card:nth-child(3n),
     .contact-link:nth-child(3n)
@@ -527,6 +529,16 @@ html[data-theme='boba'] .modal-content {
   background: var(--cream);
   border: 0;
   border-radius: 28px;
+}
+
+/* The same mug as the card */
+html[data-theme='boba'] .job-dialog {
+  padding-bottom: 5.5rem;
+  background: var(--base) bottom left / 190px auto repeat-x var(--card);
+}
+
+html[data-theme='boba'] .job-dialog .tool-tag {
+  background: var(--cream);
 }
 
 html[data-theme='boba'] .modal-close {

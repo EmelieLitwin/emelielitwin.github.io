@@ -355,7 +355,8 @@ html[data-theme='icecream'] :is(.section-title, .contact .section-title, .about-
 }
 
 /* The cards take turns: strawberry, mint, blueberry */
-html[data-theme='icecream'] :is(.timeline-content, .skill-category, .education-card, .contact-link) {
+html[data-theme='icecream']
+  :is(.timeline-content, .job-dialog, .skill-category, .education-card, .contact-link) {
   --card: var(--strawberry-light);
   --glaze: var(--glaze-strawberry);
   --dip: var(--dip-strawberry);
@@ -369,6 +370,7 @@ html[data-theme='icecream'] :is(.timeline-content, .skill-category, .education-c
 html[data-theme='icecream']
   :is(
     .timeline-item:nth-child(3n + 2) .timeline-content,
+    .job-dialog-2,
     .skill-category:nth-child(3n + 2),
     .education-card:nth-child(3n + 2),
     .contact-link:nth-child(3n + 2)
@@ -382,6 +384,7 @@ html[data-theme='icecream']
 html[data-theme='icecream']
   :is(
     .timeline-item:nth-child(3n) .timeline-content,
+    .job-dialog-3,
     .skill-category:nth-child(3n),
     .education-card:nth-child(3n),
     .contact-link:nth-child(3n)
@@ -534,6 +537,19 @@ html[data-theme='icecream'] .modal-content {
   background: #fff8dc;
   border: 0;
   border-radius: 30px;
+}
+
+/* The same glaze as the card, and a wafer underneath */
+html[data-theme='icecream'] .job-dialog {
+  padding-top: 7rem;
+  padding-bottom: 6.5rem;
+  background:
+    var(--glaze) top left / 290px auto repeat-x,
+    var(--run) bottom 42px left / 150px 34px repeat-x,
+    repeating-linear-gradient(45deg, transparent 0 20px, var(--wafer) 20px 23px) bottom / 100% 74px no-repeat,
+    repeating-linear-gradient(-45deg, transparent 0 20px, var(--wafer) 20px 23px) bottom / 100% 74px no-repeat,
+    linear-gradient(var(--wafer-light), var(--wafer-light)) bottom / 100% 74px no-repeat,
+    var(--card);
 }
 
 html[data-theme='icecream'] .modal-close {

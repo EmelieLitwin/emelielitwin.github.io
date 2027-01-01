@@ -281,21 +281,22 @@ html[data-theme='space'] :is(h3, .timeline-open) {
 }
 
 /* Every list goes through the same planets */
-html[data-theme='space'] :is(.timeline, .skills-grid, .education-grid, .contact-methods) > * {
+html[data-theme='space'] :is(.timeline, .skills-grid, .education-grid, .contact-methods) > *,
+html[data-theme='space'] .job-dialog {
   --planet: #5b8def;
   --planet-light: #a5c3ff;
   --planet-dark: #3b62c4;
 }
 
-html[data-theme='space']
-  :is(.timeline, .skills-grid, .education-grid, .contact-methods)
-  > :nth-child(3n + 2) {
+html[data-theme='space'] :is(.timeline, .skills-grid, .education-grid, .contact-methods) > :nth-child(3n + 2),
+html[data-theme='space'] .job-dialog-2 {
   --planet: var(--coral);
   --planet-light: var(--coral-light);
   --planet-dark: var(--coral-dark);
 }
 
-html[data-theme='space'] :is(.timeline, .skills-grid, .education-grid, .contact-methods) > :nth-child(3n) {
+html[data-theme='space'] :is(.timeline, .skills-grid, .education-grid, .contact-methods) > :nth-child(3n),
+html[data-theme='space'] .job-dialog-3 {
   --planet: var(--pink);
   --planet-light: #ffd0e0;
   --planet-dark: #dc6c98;
@@ -468,6 +469,13 @@ html[data-theme='space'] .modal-content {
   border-radius: 28px;
 }
 
+/* The same planet as on the card, only closer */
+html[data-theme='space'] .job-dialog {
+  background:
+    radial-gradient(circle at calc(100% - 90px) calc(100% + 60px), var(--planet) 0 190px, transparent 191px),
+    var(--card);
+}
+
 html[data-theme='space'] .modal-close {
   color: var(--night);
   background: var(--sun);
@@ -570,6 +578,12 @@ html[data-theme='space'] .footer {
 }
 
 @media (max-width: 768px) {
+  html[data-theme='space'] .job-dialog {
+    background:
+      radial-gradient(circle at calc(100% - 30px) calc(100% + 30px), var(--planet) 0 84px, transparent 85px),
+      var(--card);
+  }
+
   html[data-theme='space'] .timeline {
     --marker: 46px;
     padding-left: calc(var(--marker) + 12px);

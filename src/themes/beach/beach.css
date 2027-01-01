@@ -13,9 +13,9 @@ html[data-theme='beach'] {
   --aqua-light: #bdeeee;
   --sun: #ffd166;
   --sun-light: #ffebb0;
-  --flamingo: #ff8fb0;
-  --flamingo-dark: #f26d96;
-  --flamingo-light: #ffb7cc;
+  --flamingo: #ff74b1;
+  --flamingo-dark: #e23f8c;
+  --flamingo-light: #ff9cca;
 
   --font-heading: 'Lexend Variable', sans-serif;
   --font-body: 'Outfit Variable', sans-serif;
@@ -125,7 +125,7 @@ html[data-theme='beach'] .hero::before {
 }
 
 .float {
-  transform-origin: 306px 460px;
+  transform-origin: 346px 460px;
   animation: float-bob 5s ease-in-out infinite alternate;
 }
 
@@ -150,13 +150,6 @@ html[data-theme='beach'] .hero::before {
   }
 }
 
-.float-neck {
-  fill: none;
-  stroke: var(--flamingo);
-  stroke-width: 66;
-  stroke-linecap: round;
-}
-
 .float-shade {
   fill: var(--flamingo-dark);
   opacity: 0.55;
@@ -171,18 +164,7 @@ html[data-theme='beach'] .hero::before {
 }
 
 .float-beak {
-  fill: #fff6e6;
-}
-
-.float-glasses-frame {
-  stroke: var(--ink);
-  stroke-width: 7;
-}
-
-.float-shine-small {
-  stroke: #fff;
-  stroke-width: 5;
-  stroke-linecap: round;
+  fill: #ffdbe8;
 }
 
 .ripples {
@@ -310,25 +292,27 @@ html[data-theme='beach'] :is(.section-title, .contact .section-title, .about-hea
 }
 
 /* The colors take turns: coral, aqua, sun */
-html[data-theme='beach'] :is(.timeline, .skills-grid, .education-grid, .contact-methods) > * {
+html[data-theme='beach'] :is(.timeline, .skills-grid, .education-grid, .contact-methods) > *,
+html[data-theme='beach'] .job-dialog {
   --stripe: var(--coral);
   --towel: var(--coral-light);
 }
 
-html[data-theme='beach']
-  :is(.timeline, .skills-grid, .education-grid, .contact-methods)
-  > :nth-child(3n + 2) {
+html[data-theme='beach'] :is(.timeline, .skills-grid, .education-grid, .contact-methods) > :nth-child(3n + 2),
+html[data-theme='beach'] .job-dialog-2 {
   --stripe: var(--aqua);
   --towel: var(--aqua-light);
 }
 
-html[data-theme='beach'] :is(.timeline, .skills-grid, .education-grid, .contact-methods) > :nth-child(3n) {
+html[data-theme='beach'] :is(.timeline, .skills-grid, .education-grid, .contact-methods) > :nth-child(3n),
+html[data-theme='beach'] .job-dialog-3 {
   --stripe: var(--sun);
   --towel: var(--sun-light);
 }
 
 /* Towels: stripes near the ends, and fringes outside them */
-html[data-theme='beach'] :is(.timeline-content, .skill-category, .education-card, .contact-link) {
+html[data-theme='beach']
+  :is(.timeline-content, .skill-category, .education-card, .contact-link, .job-dialog) {
   --fringe: color-mix(in srgb, var(--stripe) 45%, var(--towel));
   --stripes:
     transparent 0 14px, var(--stripe) 0 30px, #fff 0 38px, var(--stripe) 0 46px,
@@ -341,7 +325,8 @@ html[data-theme='beach'] :is(.timeline-content, .skill-category, .education-card
   border-radius: 5px;
 }
 
-html[data-theme='beach'] :is(.timeline-content, .skill-category, .education-card, .contact-link)::after {
+html[data-theme='beach']
+  :is(.timeline-content, .skill-category, .education-card, .contact-link, .job-dialog)::after {
   content: '';
   position: absolute;
   inset: 3px -11px;
@@ -361,7 +346,7 @@ html[data-theme='beach'] :is(.skill-category, .education-card) {
   background: linear-gradient(var(--stripes)) var(--towel);
 }
 
-html[data-theme='beach'] :is(.skill-category, .education-card)::after {
+html[data-theme='beach'] :is(.skill-category, .education-card, .job-dialog)::after {
   inset: -11px 3px;
   background:
     repeating-linear-gradient(90deg, var(--fringe) 0 3px, transparent 3px 7px) top / 100% 14px no-repeat,
@@ -500,6 +485,17 @@ html[data-theme='beach'] .modal-content {
   border-radius: 24px;
 }
 
+/* The same towel as the card */
+html[data-theme='beach'] .job-dialog {
+  padding-block: 5rem 4.5rem;
+  background: linear-gradient(var(--stripes)) var(--towel);
+  border-radius: 6px;
+}
+
+html[data-theme='beach'] .job-dialog .tool-tag {
+  background: #fffaf1;
+}
+
 html[data-theme='beach'] .modal-close {
   color: #fff;
   background: var(--ink);
@@ -570,7 +566,7 @@ html[data-theme='beach'] .about {
 
 html[data-theme='beach'] .footer {
   position: relative;
-  padding-bottom: 260px;
+  padding-bottom: 210px;
   overflow: hidden;
   border-top: 0;
 }
@@ -578,7 +574,7 @@ html[data-theme='beach'] .footer {
 .footer-sea {
   position: absolute;
   inset: auto 0 0;
-  height: 210px;
+  height: 170px;
 }
 
 .sea-wave {
@@ -619,27 +615,6 @@ html[data-theme='beach'] .footer {
   to {
     translate: 0 -8px;
   }
-}
-
-.boat {
-  position: absolute;
-  top: 0;
-  left: 62%;
-  width: 116px;
-  overflow: visible;
-  cursor: pointer;
-  transform-origin: 50% 90%;
-  animation: float-bob 5s ease-in-out infinite alternate;
-}
-
-.boat-mast {
-  stroke: var(--ink);
-  stroke-width: 5;
-  stroke-linecap: round;
-}
-
-.boat-sail {
-  fill: var(--coral);
 }
 
 /* Small screens ---------------------------------------------------------- */
@@ -697,15 +672,11 @@ html[data-theme='beach'] .footer {
   .crab {
     width: 84px;
   }
-
-  .boat {
-    width: 92px;
-  }
 }
 
 /* With less motion everything stands still where it is */
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme='beach'] :is(.float, .ball, .crab-legs, .sea-wave, .boat),
+  html[data-theme='beach'] :is(.float, .ball, .crab-legs, .sea-wave),
   html[data-theme='beach'] .hero::before,
   html[data-theme='beach'] .hero::after {
     animation: none;

@@ -342,7 +342,7 @@ html[data-theme='sushi'] :is(.section-title, .contact .section-title, .about-hea
 
 /* The cards take turns: salmon, egg, tuna. The ones in the lists have the topping on top */
 html[data-theme='sushi']
-  :is(.timeline-content, .skill-category, .education-card, .courses-section, .contact-link) {
+  :is(.timeline-content, .job-dialog, .skill-category, .education-card, .courses-section, .contact-link) {
   --card: var(--salmon-light);
   --top: var(--top-salmon);
   background: var(--card);
@@ -354,6 +354,7 @@ html[data-theme='sushi']
 html[data-theme='sushi']
   :is(
     .timeline-item:nth-child(3n + 2) .timeline-content,
+    .job-dialog-2,
     .skill-category:nth-child(3n + 2),
     .education-card:nth-child(3n + 2),
     .contact-link:nth-child(3n + 2),
@@ -366,6 +367,7 @@ html[data-theme='sushi']
 html[data-theme='sushi']
   :is(
     .timeline-item:nth-child(3n) .timeline-content,
+    .job-dialog-3,
     .skill-category:nth-child(3n),
     .education-card:nth-child(3n),
     .contact-link:nth-child(3n)
@@ -477,6 +479,12 @@ html[data-theme='sushi'] .modal-content {
   background: var(--rice);
   border: 0;
   border-radius: 30px;
+}
+
+/* The same topping as the card */
+html[data-theme='sushi'] .job-dialog {
+  padding-top: 5.25rem;
+  background: var(--top) top left / 190px auto repeat-x var(--card);
 }
 
 html[data-theme='sushi'] .modal-close {
