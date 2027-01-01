@@ -364,83 +364,106 @@ html[data-theme='christmas'] .timeline-marker[data-checkpoint='current'] .bauble
   }
 }
 
-/* Skills: three presents, with a label for the contents */
+/* Skills: three presents with a lid, and a ribbon that runs down the side */
 html[data-theme='christmas'] .skills-grid {
-  gap: 2.5rem;
-  padding-top: 3.5rem;
+  --ribbon-x: 46px;
+  --ribbon-width: 34px;
+  gap: 2.75rem;
+  padding-top: 4rem;
 }
 
 html[data-theme='christmas'] .skill-category {
-  --ribbon: #f6c453;
-  --tag: #ffe3df;
-  padding: 4.5rem 2.75rem 3.75rem;
+  --paper-color: #b92732;
+  --pattern: url('./pictures/paper-stars.svg') 0 0 / 72px 72px;
+  --ribbon: linear-gradient(90deg, #b37a1c, #f3c556 18%, #ffeaa6 42%, #efb944 62%, #c48c28);
+  --bow: url('./pictures/bow-gold.svg');
+  padding: 1.1rem 1.1rem 2.5rem calc(var(--ribbon-x) + var(--ribbon-width) + 1.4rem);
   overflow: visible;
-  color: var(--ink);
+  text-align: left;
   background:
-    linear-gradient(90deg, transparent calc(50% - 17px), var(--ribbon) 0 calc(50% + 17px), transparent 0),
-    url('./pictures/paper-stars.svg') 0 0 / 60px 60px;
-  border-radius: 8px;
+    var(--ribbon) var(--ribbon-x) 0 / var(--ribbon-width) 100% no-repeat,
+    linear-gradient(100deg, transparent 72%, rgba(0, 0, 0, 0.16)),
+    var(--pattern),
+    var(--paper-color);
+  border-radius: 4px 4px 8px 8px;
   transform: none;
 }
 
-/* The label */
+/* The lid, which is a little wider and throws a shadow on the box */
 html[data-theme='christmas'] .skill-category::before {
   content: '';
   position: absolute;
-  inset: 2.75rem 1.5rem 2rem;
+  inset: -6px -10px auto;
   display: block;
   width: auto;
-  height: auto;
-  background: var(--paper);
-  border-radius: 12px;
+  height: 84px;
+  background:
+    linear-gradient(transparent 74px, rgba(0, 0, 0, 0.36) 74px, transparent),
+    var(--ribbon) calc(var(--ribbon-x) + 10px) 0 / var(--ribbon-width) 100% no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.16), transparent 30px),
+    var(--pattern),
+    var(--paper-color);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 74px,
+    calc(100% - 10px) 74px,
+    calc(100% - 10px) 100%,
+    10px 100%,
+    10px 74px,
+    0 74px
+  );
+  border-radius: 6px 6px 0 0;
   opacity: 1;
   transform: none;
-}
-
-html[data-theme='christmas'] .skill-category > * {
-  position: relative;
 }
 
 html[data-theme='christmas'] .skill-category::after {
   content: '';
   position: absolute;
-  inset: -76px 0 auto;
+  top: -84px;
+  left: calc(var(--ribbon-x) + var(--ribbon-width) / 2 - 86px);
   display: block;
-  width: auto;
-  height: 104px;
-  background: url('./pictures/bow-gold.svg') center / contain no-repeat;
+  width: 172px;
+  height: 146px;
+  background: var(--bow) center / contain no-repeat;
   opacity: 1;
   transform: none;
   pointer-events: none;
 }
 
-html[data-theme='christmas'] .skill-category:nth-child(3n + 2) {
-  --ribbon: #dc3d45;
-  --tag: #d9ecdf;
-  background:
-    linear-gradient(90deg, transparent calc(50% - 17px), var(--ribbon) 0 calc(50% + 17px), transparent 0),
-    url('./pictures/paper-spruces.svg') 0 0 / 64px 72px;
+html[data-theme='christmas'] .skill-category > * {
+  position: relative;
+  z-index: 1;
 }
 
-html[data-theme='christmas'] .skill-category:nth-child(3n + 2)::after {
-  background-image: url('./pictures/bow-red.svg');
+html[data-theme='christmas'] .skill-category:nth-child(3n + 2) {
+  --paper-color: #1f5f4e;
+  --pattern: url('./pictures/paper-spruces.svg') 0 0 / 72px 76px;
+  --ribbon: linear-gradient(90deg, #c3b294, #f4ead8 18%, #fff 42%, #f1e6d2 62%, #cfbfa2);
+  --bow: url('./pictures/bow-cream.svg');
 }
 
 html[data-theme='christmas'] .skill-category:nth-child(3n) {
-  --ribbon: #dc3d45;
-  --tag: #dbe8fb;
-  background:
-    linear-gradient(90deg, transparent calc(50% - 17px), var(--ribbon) 0 calc(50% + 17px), transparent 0),
-    url('./pictures/paper-stripes.svg') 0 0 / 48px 48px;
+  --paper-color: #f6ecd9;
+  --pattern: url('./pictures/paper-flakes.svg') 0 0 / 80px 80px;
+  --ribbon: linear-gradient(90deg, #8a1524, #cf2c38 18%, #f26d6c 42%, #cf2c38 62%, #a01c2b);
+  --bow: url('./pictures/bow-red.svg');
+  --tag: #ffd9d4;
 }
 
-html[data-theme='christmas'] .skill-category:nth-child(3n)::after {
-  background-image: url('./pictures/bow-red.svg');
+html[data-theme='christmas'] .category-title {
+  margin-bottom: 2.75rem;
+}
+
+html[data-theme='christmas'] .skills-tags {
+  align-items: flex-start;
+  justify-content: flex-start;
 }
 
 html[data-theme='christmas'] :is(.skill-tag, .tool-tag) {
   color: var(--ink);
-  background: var(--tag, var(--snow));
+  background: var(--tag, #fffaf0);
   border: 0;
   border-radius: 999px;
   font-weight: 600;
@@ -555,6 +578,10 @@ html[data-theme='christmas'] :is(.footer-text, .view-more, .link-label) {
 }
 
 html[data-theme='christmas'] .category-title {
+  color: var(--snow) !important;
+}
+
+html[data-theme='christmas'] .skill-category:nth-child(3n) .category-title {
   color: var(--ink) !important;
 }
 
@@ -624,21 +651,32 @@ html[data-theme='christmas'] .footer {
   }
 
   html[data-theme='christmas'] .skill-tag {
+    padding-inline: 1.1rem;
     white-space: normal;
   }
 }
 
 @media (min-width: 769px) and (max-width: 1100px) {
+  html[data-theme='christmas'] .skills-grid {
+    --ribbon-x: 18px;
+    --ribbon-width: 24px;
+    gap: 2rem;
+  }
+
   html[data-theme='christmas'] .skill-category {
-    padding-inline: 1.25rem;
+    padding-right: 0.9rem;
+    padding-left: calc(var(--ribbon-x) + var(--ribbon-width) + 0.9rem);
+  }
+
+  html[data-theme='christmas'] .skill-category::after {
+    top: -66px;
+    left: calc(var(--ribbon-x) + var(--ribbon-width) / 2 - 62px);
+    width: 124px;
+    height: 105px;
   }
 
   html[data-theme='christmas'] .skill-tag {
     padding-inline: 0.7rem;
-  }
-
-  html[data-theme='christmas'] .skill-category::before {
-    inset-inline: 0.9rem;
   }
 }
 
@@ -667,16 +705,21 @@ html[data-theme='christmas'] .footer {
   }
 
   html[data-theme='christmas'] .skills-grid {
-    gap: 6rem;
-    padding-top: 4rem;
+    --ribbon-x: 30px;
+    --ribbon-width: 30px;
+    gap: 6.5rem;
+    padding: 4.5rem 10px 0;
   }
 
   html[data-theme='christmas'] .skill-category {
-    padding: 4rem 2rem 3.25rem;
+    padding: 1.1rem 1.1rem 2rem calc(var(--ribbon-x) + var(--ribbon-width) + 1.1rem);
   }
 
-  html[data-theme='christmas'] .skill-category::before {
-    inset: 2.5rem 1rem 1.75rem;
+  html[data-theme='christmas'] .skill-category::after {
+    left: calc(var(--ribbon-x) + var(--ribbon-width) / 2 - 74px);
+    top: -72px;
+    width: 148px;
+    height: 126px;
   }
 
   html[data-theme='christmas'] .education-grid {
