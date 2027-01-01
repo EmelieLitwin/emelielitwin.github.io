@@ -1,7 +1,7 @@
 import './Footer.css'
 import { useTranslation } from '../../hooks/useTranslation'
 
-/** One line about how the page was made. The sparkles are a way in to the hidden theme, see useSecretTheme. */
+/** One line about how the page was made. The emojis are ways in to the hidden themes, see useSecretTheme. */
 export default function Footer() {
   const { t } = useTranslation()
   const currentYear = new Date().getFullYear()
@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="footer-content">
         <p className="footer-text">
           {t.footer.madeWith}{' '}
-          <span role="img" aria-label={t.footer.coffee}>
+          <span className="footer-coffee" role="img" aria-label={t.footer.coffee}>
             ☕
           </span>{' '}
           {t.footer.and}{' '}

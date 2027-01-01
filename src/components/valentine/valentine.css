@@ -1,0 +1,353 @@
+/* Valentine theme: pink paper, a folded heart, and candy colors.
+   This file is only loaded when the theme is on. See sunset.css for why selectors start with "html". */
+
+html[data-theme='valentine'] {
+  --love-blush: #ffe1eb;
+  --love-pink: #ffb9d1;
+  --love-candy: #ff9dbf;
+  --love-red: #c4124f;
+  --love-wine: #4a0826;
+  --love-paper: rgba(255, 255, 255, 0.78);
+
+  --font-heading: 'DynaPuff Variable', sans-serif;
+  --font-body: 'Outfit Variable', sans-serif;
+
+  --color-primary: var(--love-wine);
+  --color-secondary: var(--love-red);
+  --color-accent: var(--love-red);
+  --color-primary-alpha-10: transparent;
+
+  --color-bg: var(--love-blush);
+  --color-bg-elevated: var(--love-blush);
+  --color-surface: var(--love-paper);
+  --color-text: var(--love-wine);
+  --color-text-secondary: var(--love-wine);
+  --color-border: rgba(196, 18, 79, 0.25);
+  --gradient-primary: linear-gradient(var(--love-red), var(--love-red));
+}
+
+html[data-theme='valentine'] body {
+  /* Keeps the drifting hearts in front of this background */
+  isolation: isolate;
+  background: linear-gradient(
+    var(--love-blush) 70px,
+    var(--love-pink) 100lvh,
+    var(--love-candy) 40%,
+    var(--love-blush) 65%,
+    var(--love-candy)
+  );
+}
+
+/* Hearts ----------------------------------------------------------------- */
+
+/* Behind everything, in front of the background */
+.drifting-hearts {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.drifting-heart {
+  position: absolute;
+  top: 100%;
+  fill: #fff;
+  opacity: 0.55;
+  animation: heart-drift linear infinite;
+}
+
+.drifting-heart:nth-child(3n) {
+  fill: #ff7fa8;
+  opacity: 0.45;
+}
+
+@keyframes heart-drift {
+  25% {
+    translate: 18px -30vh;
+  }
+  50% {
+    translate: -14px -60vh;
+  }
+  75% {
+    translate: 16px -90vh;
+  }
+  to {
+    translate: 0 -120vh;
+  }
+}
+
+.burst-heart {
+  position: fixed;
+  z-index: 2000;
+  width: 18px;
+  height: 18px;
+  margin: -9px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 41C16 34 4 26 4 16C4 9 9 5 14.5 5C18.5 5 22 7.5 24 11C26 7.5 29.5 5 33.5 5C39 5 44 9 44 16C44 26 32 34 24 41Z' fill='%23e3175f'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  pointer-events: none;
+  animation: heart-burst 0.9s ease-out forwards;
+}
+
+@keyframes heart-burst {
+  from {
+    scale: 0.3;
+  }
+  40% {
+    scale: 1.1;
+    opacity: 1;
+  }
+  to {
+    translate: var(--x) var(--y);
+    scale: 0.6;
+    opacity: 0;
+  }
+}
+
+.paper-heart-hero {
+  position: absolute;
+  top: 50%;
+  right: max(4vw, 50vw - 600px);
+  width: min(36vw, 70vh);
+  translate: 0 -46%;
+  animation: heart-beat 2.4s ease-in-out infinite;
+}
+
+/* Two beats and a rest, like a real one */
+@keyframes heart-beat {
+  0%,
+  44%,
+  100% {
+    scale: 1;
+  }
+  12% {
+    scale: 1.05;
+  }
+  22% {
+    scale: 1.01;
+  }
+  32% {
+    scale: 1.04;
+  }
+}
+
+.paper-heart-logo {
+  width: 50px;
+  height: 46px;
+}
+
+/* Header and menu -------------------------------------------------------- */
+
+html[data-theme='valentine'] .header {
+  backdrop-filter: none;
+}
+
+html[data-theme='valentine'] .mobile-menu {
+  background: var(--love-pink);
+}
+
+html[data-theme='valentine'] .scroll-progress-bar {
+  background: var(--love-red);
+}
+
+html[data-theme='valentine'] :is(.language-toggle, .theme-toggle) {
+  color: var(--love-wine);
+  background: transparent;
+  border-color: var(--love-red);
+}
+
+html[data-theme='valentine'] :is(.language-toggle, .theme-toggle):hover {
+  color: #fff;
+  background: var(--love-red);
+}
+
+/* Hero ------------------------------------------------------------------- */
+
+html[data-theme='valentine'] .hero-greeting {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+html[data-theme='valentine'] .hero-title {
+  font-size: clamp(2.3rem, 4.9vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+html[data-theme='valentine']
+  :is(.hero-title, .typing-text, .section-title, .about-heading, .modal-header h2) {
+  color: #a80c42;
+}
+
+html[data-theme='valentine'] .hero-subtitle {
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+html[data-theme='valentine'] :is(.btn-primary, .btn-secondary) {
+  border: 2px solid var(--love-red);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+html[data-theme='valentine'] .btn-primary,
+html[data-theme='valentine'] .btn-secondary:hover {
+  color: #fff;
+  background: var(--love-red);
+}
+
+html[data-theme='valentine'] .btn-secondary,
+html[data-theme='valentine'] .btn-primary:hover {
+  color: var(--love-wine);
+  background: #fff;
+}
+
+/* Sections --------------------------------------------------------------- */
+
+html[data-theme='valentine'] :is(.section-title, .about-heading) {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+html[data-theme='valentine']
+  :is(.timeline-content, .skill-category, .education-card, .courses-section, .contact-link) {
+  background: var(--love-paper);
+  backdrop-filter: none;
+  border: 2px solid transparent;
+  border-radius: 28px;
+}
+
+html[data-theme='valentine'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
+  background: #fff;
+  border-color: var(--love-red);
+}
+
+html[data-theme='valentine'] .timeline-content h3 {
+  font-family: var(--font-heading);
+}
+
+/* A seam of red thread, with a heart at each job */
+html[data-theme='valentine'] .timeline::before {
+  width: 4px;
+  background: repeating-linear-gradient(var(--love-red) 0 12px, transparent 12px 22px);
+  border-radius: 2px;
+}
+
+html[data-theme='valentine'] .timeline-marker {
+  background: none;
+  border: 0;
+}
+
+html[data-theme='valentine'] .timeline-icon {
+  width: 44px;
+  height: 44px;
+  overflow: visible;
+  color: var(--love-red);
+  animation: heart-beat 2.4s ease-in-out infinite;
+}
+
+html[data-theme='valentine'] .timeline-item:nth-child(even) .timeline-icon {
+  color: #e8457c;
+  animation-delay: -1.2s;
+}
+
+html[data-theme='valentine'] :is(.footer-text, .view-more, .link-label) {
+  color: var(--love-wine);
+  opacity: 1;
+}
+
+html[data-theme='valentine']
+  :is(
+    .timeline-company,
+    .edu-school,
+    .view-more,
+    .category-title,
+    .contact-icon,
+    .link-value,
+    .courses-title
+  ) {
+  color: #9d0a3e !important;
+}
+
+html[data-theme='valentine'] .edu-icon {
+  color: var(--love-red) !important;
+}
+
+html[data-theme='valentine'] .course-item {
+  background: var(--love-blush);
+  border-left-color: var(--love-red);
+}
+
+/* Candy hearts come in four colors, so the tags do too */
+html[data-theme='valentine'] :is(.skill-tag, .tool-tag) {
+  color: var(--love-wine);
+  background: #ffc2d8;
+  border: 0;
+  font-weight: 600;
+}
+
+html[data-theme='valentine'] :is(.skill-tag, .tool-tag):nth-child(4n + 2) {
+  background: #ffe3a8;
+}
+
+html[data-theme='valentine'] :is(.skill-tag, .tool-tag):nth-child(4n + 3) {
+  background: #e3cdfb;
+}
+
+html[data-theme='valentine'] :is(.skill-tag, .tool-tag):nth-child(4n) {
+  background: #c5efd9;
+}
+
+html[data-theme='valentine'] .skill-tag:hover {
+  color: #fff;
+  background: var(--love-red);
+}
+
+html[data-theme='valentine'] .about-image {
+  background: none;
+  border-color: var(--love-red);
+}
+
+html[data-theme='valentine'] .modal-overlay {
+  background: rgba(74, 8, 38, 0.7);
+  backdrop-filter: none;
+}
+
+html[data-theme='valentine'] .modal-content {
+  background: #fff3f7;
+  border: 0;
+  border-radius: 28px;
+}
+
+html[data-theme='valentine'] .modal-close {
+  color: #fff;
+  background: var(--love-red);
+  border-color: var(--love-red);
+}
+
+/* Small screens ---------------------------------------------------------- */
+
+@media (max-width: 968px) {
+  .paper-heart-hero {
+    position: static;
+    width: 100%;
+    height: 84%;
+    margin-top: 6%;
+    translate: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .paper-heart-logo {
+    width: 40px;
+    height: 37px;
+  }
+
+  html[data-theme='valentine'] .timeline-icon {
+    width: 34px;
+    height: 34px;
+  }
+}

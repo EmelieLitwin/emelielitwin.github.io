@@ -1,11 +1,9 @@
 import './Header.css'
 import ThemeToggle from '../ui/ThemeToggle'
 import LanguageToggle from '../ui/LanguageToggle'
-import Unicorn from '../ui/Unicorn'
+import Mascot from '../ui/Mascot'
 import { useEffect, useRef, useState } from 'react'
-import Palm from '../sunset/Palm'
 import { useScrolledDown } from '../../hooks/useScrolledDown'
-import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
 
 const LINKS = [
@@ -20,7 +18,6 @@ const LINKS = [
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { t } = useTranslation()
-  const { theme } = useTheme()
   const scrolledDown = useScrolledDown(60)
   const hamburgerRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLElement>(null)
@@ -82,7 +79,7 @@ export default function Header() {
           aria-label={`Emelie Litwin, ${t.nav.home}`}
           onClick={closeMobileMenu}
         >
-          {theme === 'sunset' ? <Palm className="palm-logo" small /> : <Unicorn className="logo-svg" />}
+          <Mascot size="logo" unicornClass="logo-svg" />
         </a>
 
         <div className="nav-right">
@@ -96,11 +93,7 @@ export default function Header() {
 
           {/* Mobile unicorn - only visible on mobile */}
           <a href="#hero" className="mobile-unicorn" aria-label={t.a11y.backToTop} onClick={closeMobileMenu}>
-            {theme === 'sunset' ? (
-              <Palm className="palm-logo" small />
-            ) : (
-              <Unicorn className="mobile-unicorn-svg" />
-            )}
+            <Mascot size="logo" unicornClass="mobile-unicorn-svg" />
           </a>
 
           <LanguageToggle />

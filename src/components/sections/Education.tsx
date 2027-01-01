@@ -1,6 +1,6 @@
 import './Education.css'
 import { useTranslation } from '../../hooks/useTranslation'
-import ThemeShape from '../sunset/ThemeShape'
+import ThemeShape from '../ui/ThemeShape'
 
 export default function Education() {
   const { t } = useTranslation()

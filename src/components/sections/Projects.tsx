@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
-import ThemeShape from '../sunset/ThemeShape'
+import ThemeShape from '../ui/ThemeShape'
 import JobDialog from './JobDialog'
 import { JOBS, type Job, type JobIcon, type JobId } from './jobs'
 import './Projects.css'

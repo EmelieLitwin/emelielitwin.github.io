@@ -4,6 +4,9 @@ export const sv: Translation = {
   sunset: {
     unlocked: 'Dolt solnedgångstema på. Använd temaknappen för att lämna det.',
   },
+  valentine: {
+    unlocked: 'Dolt tema för alla hjärtans dag på. Använd temaknappen för att lämna det.',
+  },
 
   a11y: {
     skip: 'Hoppa till innehållet',

@@ -1,14 +1,11 @@
 import './Hero.css'
-import Palm from '../sunset/Palm'
-import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
+import Mascot from '../ui/Mascot'
 import TypingAnimation from '../ui/TypingAnimation'
-import Unicorn from '../ui/Unicorn'
 import WaveIcon from '../ui/WaveIcon'
 
 export default function Hero() {
   const { t } = useTranslation()
-  const { theme } = useTheme()
 
   return (
     <section className="hero" id="hero" aria-labelledby="hero-title">
@@ -51,7 +48,7 @@ export default function Hero() {
         <div className="hero-visual" aria-hidden="true">
           <div className="unicorn-glow"></div>
 
-          {theme === 'sunset' ? <Palm className="palm-hero" /> : <Unicorn className="origami-svg" outlined />}
+          <Mascot size="hero" unicornClass="origami-svg" />
         </div>
       </div>
     </section>

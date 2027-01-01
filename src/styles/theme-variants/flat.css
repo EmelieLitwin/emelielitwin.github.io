@@ -1,0 +1,133 @@
+/* What the hidden themes have in common: one background for the whole page, no glows, and a picture
+   that fills the hero. Imported by each of them, before their own styles. */
+
+html:is([data-theme='sunset'], [data-theme='valentine']) {
+  --color-primary-alpha-05: transparent;
+  --color-primary-alpha-15: transparent;
+  --color-primary-alpha-20: transparent;
+  --color-primary-alpha-30: transparent;
+  --color-primary-alpha-40: transparent;
+  --color-primary-alpha-50: transparent;
+  --color-primary-alpha-60: transparent;
+  --color-primary-alpha-80: transparent;
+  --color-secondary-alpha-05: transparent;
+  --color-secondary-alpha-10: transparent;
+  --color-secondary-alpha-15: transparent;
+  --color-secondary-alpha-20: transparent;
+  --color-secondary-alpha-40: transparent;
+  --color-secondary-alpha-80: transparent;
+  --color-accent-alpha-05: transparent;
+  --color-accent-alpha-10: transparent;
+  --color-accent-alpha-15: transparent;
+  --color-accent-alpha-20: transparent;
+  --color-bg-secondary: transparent;
+}
+
+/* The glows of the dark theme turn into dirty shadows with black colors */
+html:is([data-theme='sunset'], [data-theme='valentine']) :is(body, body *),
+html:is([data-theme='sunset'], [data-theme='valentine']) body *::before,
+html:is([data-theme='sunset'], [data-theme='valentine']) body *::after {
+  text-shadow: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+html:is([data-theme='sunset'], [data-theme='valentine'])
+  :is(.hero, .projects, .skills, .education, .about, .contact, .footer) {
+  background: transparent;
+}
+
+html:is([data-theme='sunset'], [data-theme='valentine']) .hud,
+html:is([data-theme='sunset'], [data-theme='valentine']) .unicorn-glow,
+html:is([data-theme='sunset'], [data-theme='valentine']) .about-image-glow,
+html:is([data-theme='sunset'], [data-theme='valentine']) .wave-icon,
+html:is([data-theme='sunset'], [data-theme='valentine']) .typing-cursor,
+html:is([data-theme='sunset'], [data-theme='valentine']) .card-shine,
+html:is([data-theme='sunset'], [data-theme='valentine']) .scroll-progress-bar::after,
+html:is([data-theme='sunset'], [data-theme='valentine'])
+  :is(.hero, .education, .contact, .skill-category, .education-card, .courses-section)::before,
+html:is([data-theme='sunset'], [data-theme='valentine']) :is(.hero, .education)::after {
+  display: none;
+}
+
+/* Lets the picture be placed in relation to the whole hero */
+html:is([data-theme='sunset'], [data-theme='valentine']) :is(.hero-content, .hero-visual) {
+  position: static;
+}
+
+html:is([data-theme='sunset'], [data-theme='valentine']) .hero-text {
+  position: relative;
+  z-index: 2;
+}
+
+html:is([data-theme='sunset'], [data-theme='valentine']) .hero-visual {
+  touch-action: manipulation;
+}
+
+html:is([data-theme='sunset'], [data-theme='valentine'])
+  :is(.hero-title, .typing-text, .hero-description strong, .section-title, .about-heading, .modal-header h2) {
+  background: none;
+  color: var(--color-text);
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+
+html:is([data-theme='sunset'], [data-theme='valentine'])
+  :is(.timeline-marker, .edu-icon, .contact-icon, .category-title, .courses-title) {
+  animation: none;
+}
+
+/* Small screens */
+@media (max-width: 968px) {
+  /* The text takes the height it needs and the picture gets the rest */
+  html:is([data-theme='sunset'], [data-theme='valentine']) .hero {
+    align-items: stretch;
+    height: 100svh;
+    min-height: 0;
+    padding-top: 72px;
+    padding-bottom: 40px;
+  }
+
+  html:is([data-theme='sunset'], [data-theme='valentine']) .hero-content {
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 1rem;
+    height: 100%;
+  }
+
+  html:is([data-theme='sunset'], [data-theme='valentine']) .hero-visual {
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+  }
+
+  html:is([data-theme='sunset'], [data-theme='valentine']) .hero-greeting {
+    margin-bottom: 0.25rem !important;
+  }
+
+  html:is([data-theme='sunset'], [data-theme='valentine']) .hero-title {
+    margin-bottom: 0.25rem;
+  }
+
+  html:is([data-theme='sunset'], [data-theme='valentine']) .hero .hero-subtitle {
+    margin-bottom: 1.5rem !important;
+    font-size: 1.1rem;
+  }
+}
+
+/* Phones held sideways have no room for the picture */
+@media (max-width: 968px) and (max-height: 540px) {
+  html:is([data-theme='sunset'], [data-theme='valentine']) .hero {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  html:is([data-theme='sunset'], [data-theme='valentine']) .hero-content {
+    display: block;
+    align-self: center;
+    height: auto;
+  }
+
+  html:is([data-theme='sunset'], [data-theme='valentine']) .hero-visual {
+    display: none;
+  }
+}

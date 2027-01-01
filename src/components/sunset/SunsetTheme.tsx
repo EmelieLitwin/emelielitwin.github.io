@@ -1,9 +1,10 @@
-import { useEffect } from 'react'
 import '@fontsource-variable/outfit'
+import { useFavicon } from '../../hooks/useFavicon'
 import { useTranslation } from '../../hooks/useTranslation'
 import SunsetHud from './SunsetHud'
 import SunsetRoute from './SunsetRoute'
 import { getPalm } from './palmShape'
+import '../../styles/theme-variants/flat.css'
 import './sunset.css'
 
 const palm = getPalm('small')
@@ -13,14 +14,7 @@ const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1040"><d
 export default function SunsetTheme({ announce }: { announce: boolean }) {
   const { t } = useTranslation()
 
-  useEffect(() => {
-    const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]')
-    const original = icon?.getAttribute('href')
-    icon?.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(ICON)}`)
-    return () => {
-      if (original) icon?.setAttribute('href', original)
-    }
-  }, [])
+  useFavicon(ICON)
 
   return (
     <>

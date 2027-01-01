@@ -2,6 +2,9 @@ export const en = {
   sunset: {
     unlocked: 'Hidden sunset theme on. Use the theme button to leave.',
   },
+  valentine: {
+    unlocked: 'Hidden Valentine theme on. Use the theme button to leave.',
+  },
 
   a11y: {
     skip: 'Skip to main content',

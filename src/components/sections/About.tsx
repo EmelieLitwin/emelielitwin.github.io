@@ -4,12 +4,14 @@ import { useTranslation } from '../../hooks/useTranslation'
 import PeekingFlamingo from '../sunset/PeekingFlamingo'
 import profileImage from '../../assets/profile-cyberpunk.webp'
 import profileImageLight from '../../assets/profile-cyberpunk-light.webp'
+import profileImageValentine from '../../assets/profile-valentine.webp'
 import profileImageSunset from '../../assets/profile-sunset.webp'
 
 const PROFILE_IMAGES = {
   dark: profileImage,
   light: profileImageLight,
   sunset: profileImageSunset,
+  valentine: profileImageValentine,
 }
 
 export default function About() {

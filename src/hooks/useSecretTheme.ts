@@ -2,17 +2,33 @@ import { useEffect, useState } from 'react'
 import { prefersReducedMotion } from './useReducedMotion'
 import { setTheme, useTheme } from './useTheme'
 
-const WORDS = ['gta', 'palm', 'sunset', 'miami']
-const LONGEST_WORD = Math.max(...WORDS.map((word) => word.length))
+/** The hidden themes. Their code is only loaded when they are needed. */
+export const SECRET_THEMES = {
+  sunset: {
+    words: ['gta', 'palm', 'sunset', 'miami'],
+    link: '#sunset',
+    emoji: '.footer-sparkles',
+    load: () => import('../components/sunset/SunsetTheme'),
+  },
+  valentine: {
+    words: ['love', 'valentine', 'hjärta', 'kärlek'],
+    link: '#valentine',
+    emoji: '.footer-coffee',
+    load: () => import('../components/valentine/ValentineTheme'),
+  },
+}
+
+type SecretTheme = keyof typeof SECRET_THEMES
+const NAMES = Object.keys(SECRET_THEMES) as SecretTheme[]
+const LONGEST_WORD = Math.max(
+  ...NAMES.flatMap((name) => SECRET_THEMES[name].words.map((word) => word.length)),
+)
 const KONAMI = 'ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a'
 const KONAMI_LENGTH = KONAMI.split(' ').length
 
 const TAPS = 6
 const MAX_PAUSE_MS = 900
 const TAP_TARGETS = '.logo, .mobile-unicorn, .hero-visual, .about-image'
-const ONE_TAP_TARGET = '.footer-sparkles'
-
-const LINK = '#sunset'
 
 /** m/s², gravity excluded. Walking stays well below this. */
 const SHAKE_FORCE = 17
@@ -20,18 +36,17 @@ const SHAKE_TURNS = 5
 const SHAKE_WINDOW_MS = 1500
 const SHAKE_REST_MS = 2500
 
-export const loadSunset = () => import('../components/sunset/SunsetTheme')
-
-const isSunset = () => document.documentElement.getAttribute('data-theme') === 'sunset'
+const activeSecret = () => NAMES.find((name) => document.documentElement.getAttribute('data-theme') === name)
 
 /**
- * Ways in to the hidden sunset theme:
- * - type one of WORDS, or the Konami code
- * - tap the unicorn or the portrait six times, or the sparkles in the footer once
- * - shake the phone (Android)
- * - open the page with #sunset
+ * Ways in to the hidden themes:
+ * - type one of their words
+ * - tap their emoji in the footer
+ * - open the page with their link
+ * - sunset only: the Konami code, six taps on the unicorn or the portrait, or shake the phone (Android)
  *
  * All but the link also lead back out, and so does the theme button.
+ * The Valentine theme also comes out by itself on 14 February, see index.html.
  */
 export function useSecretTheme() {
   const { theme } = useTheme()
@@ -46,21 +61,21 @@ export function useSecretTheme() {
     let lastDirection = 0
     let lastShake = 0
 
-    const enter = async () => {
-      if (isSunset()) return
+    const enter = async (name: SecretTheme) => {
+      if (activeSecret() === name) return
       try {
-        await loadSunset()
+        await SECRET_THEMES[name].load()
       } catch {
         return // Offline or a new version was deployed: stay in the current theme
       }
       setJustUnlocked(true)
-      setTheme('sunset')
+      setTheme(name)
       window.scrollTo({ top: 0, behavior: 'instant' })
     }
 
-    const toggle = () => {
-      if (isSunset()) setTheme('dark')
-      else void enter()
+    const toggle = (name: SecretTheme) => {
+      if (activeSecret() === name) setTheme('dark')
+      else void enter(name)
     }
 
     const onKey = (e: KeyboardEvent) => {
@@ -70,31 +85,34 @@ export function useSecretTheme() {
       if (keys.join(' ') === KONAMI) {
         keys = []
         typed = ''
-        toggle()
+        toggle('sunset')
         return
       }
 
       if (e.key.length !== 1) return
       typed = (typed + e.key.toLowerCase()).slice(-LONGEST_WORD)
-      if (WORDS.some((word) => typed.endsWith(word))) {
+      const found = NAMES.find((name) => SECRET_THEMES[name].words.some((word) => typed.endsWith(word)))
+      if (found) {
         typed = ''
-        toggle()
+        toggle(found)
       }
     }
 
     const onClick = (e: MouseEvent) => {
-      if (!(e.target instanceof Element)) return
-      if (e.target.closest(ONE_TAP_TARGET)) {
-        toggle()
+      const { target } = e
+      if (!(target instanceof Element)) return
+      const found = NAMES.find((name) => target.closest(SECRET_THEMES[name].emoji))
+      if (found) {
+        toggle(found)
         return
       }
-      if (!e.target.closest(TAP_TARGETS)) return
+      if (!target.closest(TAP_TARGETS)) return
       const now = Date.now()
       taps = now - lastTap < MAX_PAUSE_MS ? taps + 1 : 1
       lastTap = now
       if (taps === TAPS) {
         taps = 0
-        toggle()
+        toggle(activeSecret() ?? 'sunset')
       }
     }
 
@@ -114,15 +132,16 @@ export function useSecretTheme() {
       if (turns.length >= SHAKE_TURNS) {
         turns = []
         lastShake = now
-        toggle()
+        toggle(activeSecret() ?? 'sunset')
       }
     }
 
     const onHash = () => {
-      if (window.location.hash !== LINK) return
+      const found = NAMES.find((name) => SECRET_THEMES[name].link === window.location.hash)
+      if (!found) return
       // Clean the address, so a reload does not force the theme on somebody who left it
       history.replaceState(null, '', window.location.pathname + window.location.search)
-      void enter()
+      void enter(found)
     }
 
     onHash()
@@ -138,5 +157,5 @@ export function useSecretTheme() {
     }
   }, [])
 
-  return { isSunset: theme === 'sunset', justUnlocked }
+  return { theme, justUnlocked }
 }
