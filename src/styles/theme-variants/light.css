@@ -218,19 +218,7 @@
 
 
 [data-theme="light"] .header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--surface-line-light);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  transform: translate3d(0, 0, 0);
-  -webkit-transform: translate3d(0, 0, 0);
-  will-change: transform;
+  --header-bg: var(--surface-white);
 }
 
 [data-theme="light"] .nav {
@@ -825,10 +813,6 @@
 
 [data-theme="light"] .about-intro::before {
   background: var(--text-black) !important;
-}
-
-[data-theme="light"] .scroll-progress-container {
-  background: #E0E0E0 !important;
 }
 
 [data-theme="light"] .scroll-progress-bar {

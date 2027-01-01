@@ -4,7 +4,6 @@
   left: 0;
   right: 0;
   height: 4px;
-  background: var(--color-primary-alpha-10);
   z-index: 1001;
 }
 
