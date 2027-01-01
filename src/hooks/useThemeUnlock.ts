@@ -1,13 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { prefersReducedMotion } from './useReducedMotion'
-import { setTheme } from './useTheme'
-import {
-  HIDDEN_THEME_NAMES as NAMES,
-  HIDDEN_THEMES,
-  isHiddenTheme,
-  loadHiddenTheme,
-  type HiddenThemeName,
-} from '../themes/registry'
+import { switchTheme } from './useTheme'
+import { HIDDEN_THEME_NAMES as NAMES, HIDDEN_THEMES, type HiddenThemeName } from '../themes/registry'
 
 const LONGEST_WORD = Math.max(
   ...NAMES.flatMap((name) => HIDDEN_THEMES[name].words.map((word) => word.length)),
@@ -30,7 +24,7 @@ const findActive = () => NAMES.find((name) => document.documentElement.getAttrib
 /**
  * Ways in to the hidden themes:
  * - type one of their words
- * - tap their emoji in the footer
+ * - pick one in the window behind the ✨ in the footer, or let the dice in the menu do it
  * - open the page with their name as the link, for example #sunset
  * - sunset only: the Konami code, six taps on the unicorn or the portrait, or shake the phone (Android)
  *
@@ -38,8 +32,6 @@ const findActive = () => NAMES.find((name) => document.documentElement.getAttrib
  * The Valentine theme also comes out by itself on 14 February, see index.html.
  */
 export function useThemeUnlock() {
-  const [justUnlocked, setJustUnlocked] = useState(false)
-
   useEffect(() => {
     let typed = ''
     let keys: string[] = []
@@ -49,21 +41,8 @@ export function useThemeUnlock() {
     let lastDirection = 0
     let lastShake = 0
 
-    const enter = async (name: HiddenThemeName) => {
-      if (findActive() === name) return
-      try {
-        await loadHiddenTheme(name)
-      } catch {
-        return // Offline or a new version was deployed: stay in the current theme
-      }
-      setJustUnlocked(true)
-      setTheme(name)
-      window.scrollTo({ top: 0, behavior: 'instant' })
-    }
-
     const toggle = (name: HiddenThemeName) => {
-      if (findActive() === name) setTheme('dark')
-      else void enter(name)
+      void switchTheme(findActive() === name ? 'dark' : name)
     }
 
     const onKey = (e: KeyboardEvent) => {
@@ -89,11 +68,6 @@ export function useThemeUnlock() {
     const onClick = (e: MouseEvent) => {
       const { target } = e
       if (!(target instanceof Element)) return
-      const found = target.closest<HTMLElement>('[data-unlocks]')?.dataset.unlocks
-      if (isHiddenTheme(found)) {
-        toggle(found)
-        return
-      }
       if (!target.closest(TAP_TARGETS)) return
       const now = Date.now()
       taps = now - lastTap < MAX_PAUSE_MS ? taps + 1 : 1
@@ -129,7 +103,7 @@ export function useThemeUnlock() {
       if (!found) return
       // Clean the address, so a reload does not force the theme on somebody who left it
       history.replaceState(null, '', window.location.pathname + window.location.search)
-      void enter(found)
+      void switchTheme(found)
     }
 
     onHash()
@@ -144,6 +118,4 @@ export function useThemeUnlock() {
       window.removeEventListener('devicemotion', onMotion)
     }
   }, [])
-
-  return justUnlocked
 }

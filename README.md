@@ -47,7 +47,7 @@ public/bikemap/      A separate app at emelielitwin.com/bikemap
 - **Add a job:** the text in both translation files, and a line in `src/components/sections/jobs.ts`.
 - **Change a color or font:** the tokens in `src/styles`, or the CSS file of a hidden theme.
 - **Add a hidden theme:** a folder in `src/themes` whose `index.ts` exports a `HiddenTheme` (see `types.ts`),
-  a line in `registry.ts` and its texts under `themes` in both translation files. The rest follows from that.
+  a line in `registry.ts` and `icons.ts`, and its texts under `themePicker` in both translation files. The rest follows from that.
 
 ## Deploy
 

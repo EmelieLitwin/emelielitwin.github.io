@@ -265,36 +265,19 @@
   transform: scaleX(-1) scale(1.1) rotate(5deg);
 }
 
-[data-theme='light'] .theme-toggle {
+[data-theme='light'] .menu-button {
   background: transparent;
   border: 1px solid var(--surface-line-light);
   color: var(--text-black);
 }
 
-[data-theme='light'] .theme-toggle:hover {
-  background: var(--surface-hover);
-  border-color: var(--text-black);
-}
-
-[data-theme='light'] .theme-toggle:focus-visible {
-  background: var(--surface-hover);
-  border-color: var(--text-black);
-  outline: 3px solid var(--text-black);
-}
-
-[data-theme='light'] .language-toggle {
-  background: transparent;
-  border: 1px solid var(--surface-line-light);
-  color: var(--text-black);
-}
-
-[data-theme='light'] .language-toggle:hover {
+[data-theme='light'] .menu-button:hover {
   background: var(--surface-hover);
   border-color: var(--text-black);
   color: var(--text-black);
 }
 
-[data-theme='light'] .language-toggle:focus-visible {
+[data-theme='light'] .menu-button:focus-visible {
   background: var(--surface-hover);
   border-color: var(--text-black);
   color: var(--text-black);
@@ -1074,4 +1057,11 @@ html[data-theme='light'] :is(.modal-close, .project-link):focus-visible {
   color: #fff;
   background: #000;
   border-color: #000;
+}
+
+[data-theme='light'] .theme-option {
+  font-family: var(--font-body-light);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
 }

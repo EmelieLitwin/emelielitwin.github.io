@@ -1,6 +1,6 @@
 import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
-import './ThemeToggle.css'
+import './MenuButton.css'
 
 /** Switches between dark and light. Leads out of the hidden theme too. */
 export default function ThemeToggle() {
@@ -9,7 +9,13 @@ export default function ThemeToggle() {
   const label = theme === 'dark' ? t.a11y.lightMode : t.a11y.darkMode
 
   return (
-    <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={label} title={label}>
+    <button
+      type="button"
+      className="menu-button theme-toggle"
+      onClick={toggleTheme}
+      aria-label={label}
+      title={label}
+    >
       {theme === 'dark' ? (
         <svg
           width="20"

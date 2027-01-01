@@ -5,22 +5,16 @@ import './shared.css'
 interface Entry {
   /** Words to type anywhere on the page. */
   words: string[]
-  /** Stands in the footer, and is the way in on a phone. */
-  emoji: string
   load: () => Promise<{ default: HiddenTheme }>
 }
 
-/** The hidden themes, in the order their emojis have in the footer. Their code is only loaded when needed. */
+/** The hidden themes. Their code is only loaded when needed. */
 const THEMES = {
-  valentine: {
-    words: ['love', 'valentine', 'hjärta', 'kärlek'],
-    emoji: '☕',
-    load: () => import('./valentine'),
-  },
-  boba: { words: ['boba', 'bubble', 'bubbel'], emoji: '🧋', load: () => import('./boba') },
-  trek: { words: ['trek', 'engage'], emoji: '🖖', load: () => import('./trek') },
-  space: { words: ['space', 'rymd', 'rocket', 'raket'], emoji: '🚀', load: () => import('./space') },
-  sunset: { words: ['gta', 'palm', 'sunset', 'miami'], emoji: '✨', load: () => import('./sunset') },
+  space: { words: ['space', 'rymd', 'rocket', 'raket'], load: () => import('./space') },
+  sunset: { words: ['gta', 'palm', 'sunset', 'miami'], load: () => import('./sunset') },
+  boba: { words: ['boba', 'bubble', 'bubbel'], load: () => import('./boba') },
+  trek: { words: ['trek', 'engage'], load: () => import('./trek') },
+  valentine: { words: ['love', 'valentine', 'hjärta', 'kärlek'], load: () => import('./valentine') },
 } satisfies Record<string, Entry>
 
 export type HiddenThemeName = keyof typeof THEMES

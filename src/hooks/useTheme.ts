@@ -1,5 +1,11 @@
 import { useSyncExternalStore } from 'react'
-import { getHiddenTheme, isHiddenTheme, loadHiddenTheme, type HiddenThemeName } from '../themes/registry'
+import {
+  getHiddenTheme,
+  HIDDEN_THEME_NAMES,
+  isHiddenTheme,
+  loadHiddenTheme,
+  type HiddenThemeName,
+} from '../themes/registry'
 import { writeStorage } from '../utils/storage'
 
 export type Theme = 'dark' | 'light' | HiddenThemeName
@@ -19,10 +25,33 @@ function subscribe(onChange: () => void) {
   return () => observer.disconnect()
 }
 
-/** Hidden themes have to be loaded first, see loadHiddenTheme. */
-export function setTheme(next: Theme) {
+let changed = false
+
+/** False until the visitor changes the theme. */
+export const hasChangedTheme = () => changed
+
+function setTheme(next: Theme) {
+  changed = true
   document.documentElement.setAttribute('data-theme', next)
   writeStorage('theme', next)
+}
+
+/** Loads the theme if it is a hidden one, and shows it from the top of the page. */
+export async function switchTheme(next: Theme) {
+  if (next === getTheme()) return
+  try {
+    if (isHiddenTheme(next)) await loadHiddenTheme(next)
+  } catch {
+    return // Offline, or a new version was deployed: stay in the current theme
+  }
+  setTheme(next)
+  window.scrollTo({ top: 0, behavior: 'instant' })
+}
+
+/** One of the hidden themes, but not the one that is on already. */
+export function switchToRandomTheme() {
+  const others = HIDDEN_THEME_NAMES.filter((name) => name !== getTheme())
+  return switchTheme(others[Math.floor(Math.random() * others.length)])
 }
 
 /** Makes sure that the theme the page starts in can be used. Runs before the first render. */

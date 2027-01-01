@@ -70,7 +70,7 @@ html[data-theme='sunset'] .hamburger:not(.active) .hamburger-line {
   background: #fff;
 }
 
-html[data-theme='sunset'] .nav-right > :is(.language-toggle, .theme-toggle):not(:hover) {
+html[data-theme='sunset'] .nav-right > .menu-button:not(:hover) {
   color: #fff;
   border-color: #fff;
 }
@@ -87,13 +87,13 @@ html[data-theme='sunset'] .mobile-menu {
   background: var(--sunset-paper);
 }
 
-html[data-theme='sunset'] :is(.language-toggle, .theme-toggle) {
+html[data-theme='sunset'] .menu-button {
   color: #000;
   background: transparent;
   border-color: #000;
 }
 
-html[data-theme='sunset'] :is(.language-toggle, .theme-toggle):hover {
+html[data-theme='sunset'] .menu-button:hover {
   color: #fff;
   background: #000;
 }

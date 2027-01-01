@@ -1,27 +1,26 @@
 import type { Translation } from './en'
 
 export const sv: Translation = {
-  /** Said when somebody finds a hidden theme, and what its emoji in the footer is called. */
-  themes: {
-    valentine: {
-      unlocked: 'Dolt tema för alla hjärtans dag på. Använd temaknappen för att lämna det.',
-      emoji: 'kaffe',
+  themePicker: {
+    title: 'Välj tema',
+    random: 'Slumpa tema',
+    surprise: 'Överraska mig',
+    names: {
+      dark: 'Mörkt',
+      light: 'Ljust',
+      space: 'Rymden',
+      sunset: 'Solnedgång',
+      boba: 'Bubble tea',
+      trek: 'Star Trek',
+      valentine: 'Alla hjärtans dag',
     },
-    boba: {
-      unlocked: 'Dolt bubble tea-tema på. Använd temaknappen för att lämna det.',
-      emoji: 'bubble tea',
-    },
-    trek: {
-      unlocked: 'Dolt Star Trek-tema på. Använd temaknappen för att lämna det.',
-      emoji: 'ett långt liv',
-    },
-    space: {
-      unlocked: 'Dolt rymdtema på. Använd temaknappen för att lämna det.',
-      emoji: 'raketbränsle',
-    },
-    sunset: {
-      unlocked: 'Dolt solnedgångstema på. Använd temaknappen för att lämna det.',
-      emoji: 'glitter',
+    /** Said to screen readers when a hidden theme comes on. */
+    unlocked: {
+      space: 'Dolt rymdtema på. Använd temaknappen för att lämna det.',
+      sunset: 'Dolt solnedgångstema på. Använd temaknappen för att lämna det.',
+      boba: 'Dolt bubble tea-tema på. Använd temaknappen för att lämna det.',
+      trek: 'Dolt Star Trek-tema på. Använd temaknappen för att lämna det.',
+      valentine: 'Dolt tema för alla hjärtans dag på. Använd temaknappen för att lämna det.',
     },
   },
 
@@ -31,6 +30,7 @@ export const sv: Translation = {
     mobileNav: 'Mobilmeny',
     openMenu: 'Öppna menyn',
     closeMenu: 'Stäng menyn',
+    closeDialog: 'Stäng dialog',
     backToTop: 'Till toppen',
     lightMode: 'Byt till ljust läge',
     darkMode: 'Byt till mörkt läge',
@@ -68,7 +68,6 @@ export const sv: Translation = {
     title: 'Arbetslivserfarenhet',
     intro: 'Min resa mellan design och utveckling',
     readMore: 'Läs Mer',
-    closeDialog: 'Stäng dialog',
     myRole: 'Min Roll',
     achievements: 'Prestationer',
     process: 'Process & Tillvägagångssätt',
@@ -356,6 +355,7 @@ export const sv: Translation = {
 
   footer: {
     madeWith: 'Gjord med',
+    coffee: 'kaffe',
     and: 'och en nypa',
     by: 'av',
   },

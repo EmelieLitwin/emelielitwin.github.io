@@ -1,48 +1,64 @@
-.language-toggle {
-  position: relative;
+/* The square buttons in the menu, for language and theme */
+.menu-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: 3rem;
+  min-height: 3rem;
   padding: 0.5rem;
-  background: transparent;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
   font-family: var(--font-mono);
   font-size: 0.875rem;
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0.05em;
-  text-transform: uppercase;
-  text-align: center;
   color: var(--color-text);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
   cursor: pointer;
   transition: all var(--transition-normal);
-  overflow: hidden;
-  min-width: 3rem;
-  min-height: 3rem;
 }
 
-.language-toggle:hover {
+.menu-button:hover {
   background: var(--color-bg-hover);
   border-color: var(--color-border-hover);
-  color: var(--color-text);
   transform: translateY(-2px);
 }
 
-.language-toggle:active {
-  transform: translateY(0);
+.menu-button:active {
+  transform: none;
 }
 
-.language-toggle:focus-visible {
+.menu-button:focus-visible {
   background: var(--color-bg-hover);
   border-color: var(--color-border-hover);
   outline: 3px solid var(--color-primary);
   outline-offset: 2px;
 }
 
+.menu-button svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  transition: transform var(--transition-normal);
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(15deg);
+}
+
+.random-theme:hover svg {
+  transform: rotate(90deg);
+}
+
 @media (max-width: 768px) {
-  .language-toggle {
+  .menu-button {
     font-size: 0.8125rem;
     padding: 0.4rem;
+  }
+
+  .menu-button svg {
+    width: 18px;
+    height: 18px;
   }
 }

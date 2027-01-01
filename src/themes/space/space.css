@@ -199,14 +199,14 @@ html[data-theme='space'] .scroll-progress-container .scroll-progress-bar::after 
   animation: none;
 }
 
-html[data-theme='space'] :is(.language-toggle, .theme-toggle) {
+html[data-theme='space'] .menu-button {
   color: var(--cream);
   background: transparent;
   border: 2px solid var(--sun);
   border-radius: 999px;
 }
 
-html[data-theme='space'] :is(.language-toggle, .theme-toggle):hover {
+html[data-theme='space'] .menu-button:hover {
   color: var(--night);
   background: var(--sun);
 }

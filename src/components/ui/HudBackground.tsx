@@ -18,7 +18,7 @@ const TARGETS = [
   ['.hero-visual, .mobile-unicorn', 'unicorn'],
   ['.wave-icon', 'highFive'],
   ['.hero-greeting, .hero-title', 'hello'],
-  ['.theme-toggle', 'theme'],
+  ['.theme-toggle, .random-theme', 'theme'],
   ['.btn-primary', 'workTarget'],
   ['.btn-secondary', 'sayHello'],
   ['.nav-links [href="#work"]', 'workTarget'],

@@ -1,25 +1,24 @@
 export const en = {
-  /** Said when somebody finds a hidden theme, and what its emoji in the footer is called. */
-  themes: {
-    valentine: {
-      unlocked: 'Hidden Valentine theme on. Use the theme button to leave.',
-      emoji: 'coffee',
+  themePicker: {
+    title: 'Choose a theme',
+    random: 'Random theme',
+    surprise: 'Surprise me',
+    names: {
+      dark: 'Dark',
+      light: 'Light',
+      space: 'Space',
+      sunset: 'Sunset',
+      boba: 'Bubble tea',
+      trek: 'Star Trek',
+      valentine: 'Valentine',
     },
-    boba: {
-      unlocked: 'Hidden bubble tea theme on. Use the theme button to leave.',
-      emoji: 'bubble tea',
-    },
-    trek: {
-      unlocked: 'Hidden Star Trek theme on. Use the theme button to leave.',
-      emoji: 'long life',
-    },
-    space: {
-      unlocked: 'Hidden space theme on. Use the theme button to leave.',
-      emoji: 'rocket fuel',
-    },
-    sunset: {
-      unlocked: 'Hidden sunset theme on. Use the theme button to leave.',
-      emoji: 'sparkles',
+    /** Said to screen readers when a hidden theme comes on. */
+    unlocked: {
+      space: 'Hidden space theme on. Use the theme button to leave.',
+      sunset: 'Hidden sunset theme on. Use the theme button to leave.',
+      boba: 'Hidden bubble tea theme on. Use the theme button to leave.',
+      trek: 'Hidden Star Trek theme on. Use the theme button to leave.',
+      valentine: 'Hidden Valentine theme on. Use the theme button to leave.',
     },
   },
 
@@ -29,6 +28,7 @@ export const en = {
     mobileNav: 'Mobile navigation',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
+    closeDialog: 'Close dialog',
     backToTop: 'Back to top',
     lightMode: 'Switch to light mode',
     darkMode: 'Switch to dark mode',
@@ -66,7 +66,6 @@ export const en = {
     title: 'Work Experience',
     intro: 'My journey bridging design and development',
     readMore: 'Read More',
-    closeDialog: 'Close dialog',
     myRole: 'My Role',
     achievements: 'Key Achievements',
     process: 'Process & Approach',
@@ -345,6 +344,7 @@ export const en = {
 
   footer: {
     madeWith: 'Made with',
+    coffee: 'coffee',
     and: 'and a dash of',
     by: 'by',
   },

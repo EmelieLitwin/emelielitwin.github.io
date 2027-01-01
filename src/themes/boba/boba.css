@@ -253,13 +253,13 @@ html[data-theme='boba'] .scroll-progress-container .scroll-progress-bar::after {
   animation: none;
 }
 
-html[data-theme='boba'] :is(.language-toggle, .theme-toggle) {
+html[data-theme='boba'] .menu-button {
   color: var(--ink);
   background: transparent;
   border-color: var(--plum);
 }
 
-html[data-theme='boba'] :is(.language-toggle, .theme-toggle):hover {
+html[data-theme='boba'] .menu-button:hover {
   color: var(--cream);
   background: var(--plum);
 }

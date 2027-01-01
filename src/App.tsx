@@ -18,14 +18,12 @@ const Contact = lazy(() => import('./components/sections/Contact'))
 
 function App() {
   const { theme, hidden } = useTheme()
-  const justUnlocked = useThemeUnlock()
+  useThemeUnlock()
 
   return (
     <TranslationProvider>
       <HudBackground />
-      {hidden && isHiddenTheme(theme) && (
-        <HiddenThemeEffects key={theme} name={theme} parts={hidden} announce={justUnlocked} />
-      )}
+      {hidden && isHiddenTheme(theme) && <HiddenThemeEffects key={theme} name={theme} parts={hidden} />}
       <ScrollProgress />
       <Header />
       <main id="main" tabIndex={-1}>

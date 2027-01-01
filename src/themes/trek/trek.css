@@ -100,7 +100,7 @@ html[data-theme='trek'] .nav-links a::after {
   display: none;
 }
 
-html[data-theme='trek'] :is(.language-toggle, .theme-toggle) {
+html[data-theme='trek'] .menu-button {
   font-family: var(--font-heading);
   color: #000;
   background: var(--blue);
@@ -112,7 +112,7 @@ html[data-theme='trek'] .theme-toggle {
   background: var(--salmon);
 }
 
-html[data-theme='trek'] :is(.language-toggle, .theme-toggle):hover {
+html[data-theme='trek'] .menu-button:hover {
   color: #000;
   background: var(--cream);
   transform: none;
@@ -314,7 +314,7 @@ html[data-theme='trek'] .scroll-progress-bar {
     border-radius: 0;
   }
 
-  html[data-theme='trek'] .nav-right > :is(.language-toggle, .theme-toggle) {
+  html[data-theme='trek'] .nav-right > .menu-button {
     flex: 0 0 44px;
     justify-content: flex-end;
     width: 100%;

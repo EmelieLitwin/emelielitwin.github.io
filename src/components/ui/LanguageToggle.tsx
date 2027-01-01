@@ -1,5 +1,5 @@
 import { useTranslation } from '../../hooks/useTranslation'
-import './LanguageToggle.css'
+import './MenuButton.css'
 
 /** Switches between English and Swedish. The label is written in the language it switches to. */
 export default function LanguageToggle() {
@@ -9,7 +9,7 @@ export default function LanguageToggle() {
   return (
     <button
       type="button"
-      className="language-toggle"
+      className="menu-button language-toggle"
       onClick={toggleLanguage}
       lang={language === 'en' ? 'sv' : 'en'}
       aria-label={label}

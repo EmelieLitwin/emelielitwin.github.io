@@ -1,5 +1,6 @@
 import './Header.css'
 import ThemeToggle from '../ui/ThemeToggle'
+import RandomThemeButton from '../ui/RandomThemeButton'
 import LanguageToggle from '../ui/LanguageToggle'
 import Mascot from '../ui/Mascot'
 import { useEffect, useRef, useState } from 'react'
@@ -97,6 +98,7 @@ export default function Header() {
           </a>
 
           <LanguageToggle />
+          <RandomThemeButton />
           <ThemeToggle />
         </div>
       </nav>
@@ -125,6 +127,7 @@ export default function Header() {
 
         <div className="mobile-menu-footer">
           <LanguageToggle />
+          <RandomThemeButton />
           <ThemeToggle />
         </div>
       </nav>

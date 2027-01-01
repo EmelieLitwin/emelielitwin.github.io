@@ -207,13 +207,13 @@ html[data-theme='valentine'] .scroll-progress-bar {
   background: var(--love-red);
 }
 
-html[data-theme='valentine'] :is(.language-toggle, .theme-toggle) {
+html[data-theme='valentine'] .menu-button {
   color: var(--love-wine);
   background: transparent;
   border-color: var(--love-red);
 }
 
-html[data-theme='valentine'] :is(.language-toggle, .theme-toggle):hover {
+html[data-theme='valentine'] .menu-button:hover {
   color: #fff;
   background: var(--love-red);
 }
