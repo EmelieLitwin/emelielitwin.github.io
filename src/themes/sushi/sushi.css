@@ -1,4 +1,4 @@
-/* Sushi theme: a sea of soft waves, rice white and chopstick red, with salmon, egg and tuna on top.
+/* Sushi theme: a sea of soft waves, rice white and deep blue, with salmon, egg and tuna on top.
    Loaded when the theme is on. See sunset.css for why selectors start with "html". */
 
 html[data-theme='sushi'] {
@@ -7,7 +7,6 @@ html[data-theme='sushi'] {
   --rice-shade: #e9e4d6;
   --nori: #26304a;
   --ink: #1b2440;
-  --red: #ad2b3b;
   --salmon: #ff8a5c;
   --salmon-light: #ffe0d1;
   --tamago: #ffd257;
@@ -24,9 +23,9 @@ html[data-theme='sushi'] {
   --font-heading: 'Zen Maru Gothic', sans-serif;
   --font-body: 'Outfit Variable', sans-serif;
 
-  --color-primary: var(--red);
+  --color-primary: var(--nori);
   --color-secondary: var(--salmon);
-  --color-accent: var(--red);
+  --color-accent: var(--nori);
   --color-primary-alpha-10: transparent;
 
   --color-bg: var(--sea);
@@ -34,8 +33,8 @@ html[data-theme='sushi'] {
   --color-surface: var(--rice);
   --color-text: var(--ink);
   --color-text-secondary: var(--ink);
-  --color-border: color-mix(in srgb, var(--red) 25%, transparent);
-  --gradient-primary: linear-gradient(var(--red), var(--red));
+  --color-border: color-mix(in srgb, var(--nori) 25%, transparent);
+  --gradient-primary: linear-gradient(var(--nori), var(--nori));
 }
 
 html[data-theme='sushi'] body {
@@ -249,7 +248,7 @@ html[data-theme='sushi'] .mobile-menu {
 /* A line across the top, with a maki that rolls along as you scroll */
 html[data-theme='sushi'] .scroll-progress-bar {
   height: 6px;
-  background: var(--red);
+  background: var(--nori);
 }
 
 html[data-theme='sushi'] .scroll-progress-container .scroll-progress-bar::after {
@@ -382,7 +381,7 @@ html[data-theme='sushi'] :is(.timeline-content, .education-card, .skill-category
 
 html[data-theme='sushi'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
   background-color: var(--card);
-  outline: 3px solid var(--red);
+  outline: 3px solid var(--nori);
 }
 
 html[data-theme='sushi'] .timeline::before {
@@ -437,7 +436,7 @@ html[data-theme='sushi']
     .link-value,
     .courses-title
   ) {
-  color: var(--red) !important;
+  color: var(--nori) !important;
 }
 
 html[data-theme='sushi'] :is(.edu-icon, .courses-mark) {
@@ -446,7 +445,7 @@ html[data-theme='sushi'] :is(.edu-icon, .courses-mark) {
 
 html[data-theme='sushi'] .course-item {
   background: var(--rice);
-  border-left-color: var(--red);
+  border-left-color: var(--nori);
 }
 
 /* Rice in nori, like a maki from the side */
@@ -461,7 +460,7 @@ html[data-theme='sushi'] :is(.skill-tag, .tool-tag) {
 
 html[data-theme='sushi'] .skill-tag:hover {
   color: var(--rice);
-  background: var(--red);
+  background: var(--nori);
 }
 
 html[data-theme='sushi'] .about-image {
