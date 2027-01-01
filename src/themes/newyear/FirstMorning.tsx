@@ -1,11 +1,30 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { prefersReducedMotion } from '../../hooks/useReducedMotion'
 import Firework from './Firework'
 import Rocket from './Rocket'
 import morning from './pictures/morning.webp'
 
-/** The bottom of the page: sunrise on New Year's Day. One rocket was left in the snow. Click to send it up. */
+/**
+ * The bottom of the page: sunrise on New Year's Day. One rocket was left in the snow. It goes off when
+ * you get there, and when you click on it.
+ */
 export default function FirstMorning() {
+  const rocket = useRef<SVGPathElement>(null)
   const [isLaunched, setLaunched] = useState(false)
+
+  useEffect(() => {
+    if (!rocket.current || prefersReducedMotion()) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setLaunched(true)
+      },
+      // When nearly all of it can be seen
+      { threshold: 0.9 },
+    )
+    observer.observe(rocket.current)
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <div className="first-morning" aria-hidden="true">
       <svg viewBox="0 0 2000 700" preserveAspectRatio="xMidYMax slice" focusable="false">
@@ -21,7 +40,7 @@ export default function FirstMorning() {
             }}
           >
             {/* Makes it easier to hit */}
-            <path d="M-45-215H45V10H-45Z" fill="transparent" />
+            <path ref={rocket} d="M-45-215H45V10H-45Z" fill="transparent" />
             <g className="last-rocket-body">
               <Rocket />
             </g>

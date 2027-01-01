@@ -164,23 +164,16 @@ html[data-theme='newyear'] .header {
   backdrop-filter: none;
 }
 
-.logo-glasses {
+.logo-bottle {
   width: 58px;
   height: 58px;
   overflow: visible;
-}
-
-.logo-glass {
   transition: rotate 0.25s ease;
 }
 
 @media (hover: hover) {
-  :is(.logo, .mobile-unicorn):hover .logo-glass {
-    rotate: 6deg;
-  }
-
-  :is(.logo, .mobile-unicorn):hover g + g > .logo-glass {
-    rotate: -6deg;
+  :is(.logo, .mobile-unicorn):hover .logo-bottle {
+    rotate: -12deg;
   }
 }
 
@@ -427,85 +420,132 @@ html[data-theme='newyear'] .timeline-marker {
   }
 }
 
-/* Skills: three crackers that stand up, with the text on a label around each */
+/* Skills: three records, with the skills as the list of tracks on the sleeve */
 html[data-theme='newyear'] .skills-grid {
-  --end: 104px;
-  gap: 3rem;
-  padding-block: var(--end);
+  /* How much of the record that sticks up */
+  --record: 92px;
+  gap: 2.5rem;
+  padding-top: var(--record);
 }
 
 html[data-theme='newyear'] .skill-category {
-  --top: url('./pictures/cracker-gold-top.svg');
-  --bottom: url('./pictures/cracker-gold-bottom.svg');
-  --foil: #cf9a45, #f2cf82 16%, #fff3cf 34%, #f2cf82 50% 84%, #cf9a45;
-  --line: #e0527f;
-  padding: 4rem 1.5rem;
+  --sleeve: var(--gold);
+  --label: #e0527f;
+  --stripe: #ffe6ad;
+  padding: 4.25rem 1.75rem 2rem;
+  /* Keeps the sleeve and the record behind the text, but in front of the page */
+  isolation: isolate;
   overflow: visible;
   color: var(--ink);
-  /* The label, the line around it, and the foil */
-  background:
-    linear-gradient(90deg, #e3d3c4, #fffaf0 22% 74%, #e3d3c4) center / 100% calc(100% - 52px) no-repeat,
-    linear-gradient(var(--line), var(--line)) center / 100% calc(100% - 38px) no-repeat,
-    linear-gradient(90deg, var(--foil));
+  background: none;
   border-radius: 0;
   transform: none;
 }
 
-html[data-theme='newyear'] .skill-category::before,
+/* The sleeve, with a hole for the thumb at the top */
 html[data-theme='newyear'] .skill-category::after {
   content: '';
   position: absolute;
-  inset: auto 0 calc(100% - 1px);
+  inset: 0;
+  z-index: -1;
   display: block;
   width: auto;
-  height: var(--end);
-  background: var(--top) center / 100% 100% no-repeat;
+  height: auto;
+  /* The fold at the side, and rays from the record */
+  background:
+    linear-gradient(90deg, rgba(29, 20, 64, 0.16) 7px, transparent 0),
+    repeating-conic-gradient(from 90deg at 50% 0, transparent 0 9deg, rgba(255, 255, 255, 0.17) 9deg 18deg),
+    var(--sleeve);
+  border-radius: 4px;
+  mask-image: radial-gradient(circle at 50% 0, transparent 37px, #000 38px);
   opacity: 1;
   transform: none;
-  pointer-events: none;
 }
 
-html[data-theme='newyear'] .skill-category::after {
-  inset: calc(100% - 1px) 0 auto;
-  background-image: var(--bottom);
+/* The record. Two bright wedges on it look like reflected light */
+html[data-theme='newyear'] .skill-category::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--record) * -1) 7% auto;
+  z-index: -2;
+  display: block;
+  width: auto;
+  height: auto;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(circle, #0f0b26 2%, var(--label) 2.5% 16%, transparent 16.5%),
+    conic-gradient(
+      transparent 20deg,
+      rgba(255, 255, 255, 0.26) 38deg,
+      transparent 56deg 200deg,
+      rgba(255, 255, 255, 0.26) 218deg,
+      transparent 236deg 300deg,
+      rgba(255, 255, 255, 0.16) 318deg,
+      transparent 336deg
+    ),
+    repeating-radial-gradient(circle, #17112f 0 4px, #2f2658 5px 6px);
+  border: 2px solid #4b3f78;
+  border-radius: 50%;
+  opacity: 1;
+  transform: none;
+  animation: record 9s linear infinite;
+}
+
+html[data-theme='newyear'] .skill-category:hover::before {
+  animation: record 9s linear infinite;
+}
+
+@keyframes record {
+  to {
+    rotate: 1turn;
+  }
 }
 
 html[data-theme='newyear'] .skill-category:nth-child(3n + 2) {
-  --top: url('./pictures/cracker-rose-top.svg');
-  --bottom: url('./pictures/cracker-rose-bottom.svg');
-  --foil: #d1557f, #ff8fb1 16%, #ffd3df 34%, #ff8fb1 50% 84%, #d1557f;
-  --line: #c8923f;
+  --sleeve: var(--rose);
+  --label: var(--gold);
 }
 
 html[data-theme='newyear'] .skill-category:nth-child(3n) {
-  --top: url('./pictures/cracker-violet-top.svg');
-  --bottom: url('./pictures/cracker-violet-bottom.svg');
-  --foil: #6f5bc0, #a894f0 16%, #ddd4ff 34%, #a894f0 50% 84%, #6f5bc0;
-  --line: #c8923f;
-}
-
-html[data-theme='newyear'] .skills-tags {
-  position: relative;
-  flex-direction: column;
-  flex-wrap: nowrap;
-  gap: 0.25rem;
-  align-items: center;
+  --sleeve: #b3a1f5;
+  --label: var(--rose);
 }
 
 html[data-theme='newyear'] .category-title {
-  position: relative;
+  margin-bottom: 1.25rem;
+  font-size: 1.7rem;
   color: inherit !important;
+  text-align: center;
+}
+
+html[data-theme='newyear'] .skills-tags {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0;
+  align-items: stretch;
+  counter-reset: track;
 }
 
 html[data-theme='newyear'] .skill-tag {
-  padding: 0.35rem 0.5rem;
+  display: flex;
+  gap: 0.9rem;
+  padding: 0.6rem 0.25rem;
   font-size: 1.1rem;
   font-weight: 600;
   color: inherit;
-  text-align: center;
+  text-align: left;
   white-space: normal;
   background: none;
   border: 0;
+  border-top: 1.5px solid color-mix(in srgb, var(--ink) 35%, transparent);
+  border-radius: 0;
+}
+
+/* The number of the track, which is not read out */
+html[data-theme='newyear'] .skill-tag::before {
+  min-width: 1ch;
+  content: counter(track) / '';
+  counter-increment: track;
 }
 
 html[data-theme='newyear'] .tool-tag {
@@ -549,7 +589,7 @@ html[data-theme='newyear'] .education-card:nth-child(3n + 2)::before {
 }
 
 html[data-theme='newyear'] .education-card:nth-child(3n)::before {
-  background-image: url('./pictures/arch-lobster.svg');
+  background-image: url('./pictures/arch-fruit.svg');
 }
 
 html[data-theme='newyear'] .education-card::after {
@@ -733,6 +773,22 @@ html[data-theme='newyear'] .footer-text {
   }
 }
 
+/* Narrow sleeves */
+@media (min-width: 769px) and (max-width: 1000px) {
+  html[data-theme='newyear'] .skills-grid {
+    gap: 1.5rem;
+  }
+
+  html[data-theme='newyear'] .skill-category {
+    padding-inline: 1.25rem 0.75rem;
+  }
+
+  html[data-theme='newyear'] .skill-tag {
+    gap: 0.6rem;
+    font-size: 1rem;
+  }
+}
+
 @media (max-width: 968px) {
   .city-layer {
     left: 50%;
@@ -763,8 +819,8 @@ html[data-theme='newyear'] .footer-text {
   }
 
   html[data-theme='newyear'] .skills-grid {
-    /* Room for the ends of two crackers */
-    gap: calc(var(--end) * 2 + 2rem);
+    /* Room for the next record */
+    gap: calc(var(--record) + 2.5rem);
   }
 
   html[data-theme='newyear'] .education-grid {
@@ -802,6 +858,7 @@ html[data-theme='newyear'] .footer-text {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html[data-theme='newyear'] .skill-category::before,
   .timeline-marker .clock-firework,
   .spark-rays {
     animation: none !important;
