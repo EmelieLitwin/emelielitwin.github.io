@@ -58,7 +58,8 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 #prog{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-bottom:8px}
 #prog i{display:block;height:100%;width:0;background:var(--cykel);transition:width .4s}
 #head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}
-#install{width:100%;min-height:48px;margin-top:4px}
+#install{width:100%;min-height:48px;margin-top:20px}
+#sheet.idle{display:none}
 #wake{margin:10px 0 0;color:var(--lugn);font-size:15px}
 #hits .empty{padding:14px;color:var(--muted)}
 .star[aria-pressed=true]{color:var(--lugn)}
@@ -180,7 +181,7 @@ p{margin:0 0 10px}
 
 <button id="layer" class="icon"></button>
 
-<section id="sheet" aria-label="Ruttplanering">
+<section id="sheet" class="idle" aria-label="Ruttplanering">
   <button id="grip" aria-label="Minimera rutan" aria-expanded="true" aria-controls="body"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 6 7-6"/></svg><span id="mini" class="num"></span></button>
   <div id="body">
     <fieldset id="sort" hidden><legend class="sr">Sortera rutter</legend>
@@ -189,15 +190,15 @@ p{margin:0 0 10px}
       <label><input type="radio" name="sort" value="short"><span>Kortast</span></label>
     </fieldset>
     <div id="prog" aria-hidden="true" hidden><i></i></div>
-    <div id="head"><p id="status" role="status">Vart vill du cykla? Sök, eller håll fingret på kartan.</p><button id="more" type="button" aria-controls="routes" aria-expanded="false" hidden>Visa fler</button></div>
+    <div id="head"><p id="status" role="status"></p><button id="more" type="button" aria-controls="routes" aria-expanded="false" hidden>Visa fler</button></div>
     <div id="resume" class="cta" hidden><button class="primary" id="resumeGo"></button><button class="second" id="resumeNo">Nej</button></div>
-    <button class="second" id="install" hidden>Installera som app</button>
     <div id="routes"></div><pre id="debug"></pre>
     <div id="cta" class="cta" hidden><button class="primary" id="start">Börja cykla</button><button class="second" id="save">Spara rutt</button></div>
     <div class="deep" id="detail" hidden>
       <h2 id="carsH">Här cyklar du bland bilar</h2><div id="cars"></div>
       <h2>Höjd</h2><div id="elev"></div>
       <h2>Underlag</h2><ul class="legend" id="surf"></ul>
+      <button class="second" id="install" hidden>Installera som app</button>
     </div>
   </div>
 </section>
@@ -245,7 +246,9 @@ const store = {
   get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
 };
-const status = (t, err) => { $('status').textContent = t; $('status').classList.toggle('err', !!err); if (err && $('sheet').classList.contains('low')) minimise(false); };
+const status = (t, err) => { $('status').textContent = t; $('status').classList.toggle('err', !!err); if (err && $('sheet').classList.contains('low')) minimise(false); idle(); };
+// Rutan syns bara när det finns en rutt, ett meddelande eller en tur att fortsätta
+function idle(){ $('sheet').classList.toggle('idle', !$('status').textContent && $('resume').hidden && !routes.length); }
 const rad = Math.PI/180;
 const metres = (a, b) => { const x = (b[0]-a[0])*rad*Math.cos((a[1]+b[1])/2*rad), y = (b[1]-a[1])*rad; return Math.hypot(x, y)*6371000; };
 function decode(s){ // Valhalla: 6 decimaler
@@ -567,7 +570,7 @@ function split(r){ // hur mycket av varje vägtyp
 }
 function cards(){
   if ($('sheet').classList.contains('low')) minimise(true);
-  const n = best3().length - 1; $('sort').hidden = !routes.length; if (routes.length) $('install').hidden = true; compact();
+  const n = best3().length - 1; $('sort').hidden = !routes.length; idle(); compact();
   $('more').hidden = n < 1; $('more').textContent = expanded ? 'Visa färre' : 'Visa fler'; $('more').setAttribute('aria-expanded', expanded);
   $('routes').replaceChildren(...visible().map(r => {
     const b = el('button', 'route num'); b.type = 'button'; b.setAttribute('aria-pressed', r === chosen);
@@ -663,7 +666,7 @@ let favListOpen = false;
 const favOpen = on => { favListOpen = on; $('favBtn').setAttribute('aria-expanded', on); };
 $('favBtn').onclick = () => favListOpen ? closeHits() : openFavs();
 function listFavs(){ showStar(); if (favListOpen) openFavs(); }
-$('clear').onclick = () => { job++; busy = false; to = null; $('to').value = ''; routes = []; chosen = null; picked = expanded = false; closeHits(); cards(); draw(); ends(); progress2(0); $('detail').hidden = $('cta').hidden = true; status('Vart vill du cykla? Sök, eller håll fingret på kartan.'); minimise(false); };
+$('clear').onclick = () => { job++; busy = false; to = null; $('to').value = ''; routes = []; chosen = null; picked = expanded = false; closeHits(); cards(); draw(); ends(); progress2(0); $('detail').hidden = $('cta').hidden = true; status(''); minimise(false); };
 /* Stjärnan i fältet sparar eller tar bort målet du har valt */
 function showStar(){
   $('clear').hidden = !to; $('go').hidden = !!to; $('favBtn').hidden = !!to;
@@ -708,7 +711,7 @@ function showHits(which, groups){
   const rows = groups.filter(g => g[1].length).flatMap(([head, list]) => [...(head ? [el('li', 'head', head)] : []), ...list.map(p => hitRow(which, p))]);
   if (which === 'from' && !$('from').value.trim().replace(/^min position$/i, '')) {
     const li = el('li'), b = el('button'); b.type = 'button'; b.append(el('b', '', 'Min position'));
-    b.onclick = async () => { closeHits(); $('from').value = 'Min position'; document.activeElement?.blur(); await useMe(); if (from) { ends(); to ? plan() : status('Välj vart du ska.'); } };
+    b.onclick = async () => { closeHits(); $('from').value = 'Min position'; document.activeElement?.blur(); await useMe(); if (from) { ends(); to ? plan() : status(''); } };
     li.append(b); rows.unshift(li);
   }
   $('hits').replaceChildren(...rows); $('hits').hidden = !rows.length;
@@ -721,6 +724,7 @@ function own(q, near){ // egna platser som passar det du skrivit
 }
 let typing;
 function suggest(which){ // förslag medan du skriver
+  if (!routes.length && !busy) status(''); // gammalt felmeddelande försvinner när du skriver nytt
   clearTimeout(typing); const n = ++searching, q = $(which).value.trim().replace(/^min position$/i, ''), near = nearOf(which), [f, r] = own(q, near);
   showHits(which, [['Favoriter', f], ['Senaste', r]]);
   if (q.length < 2) return;
@@ -754,7 +758,7 @@ async function setPlace(which, p){
   if (p.sub) store.set('recent', [{name:p.name, sub:p.sub, at:p.at}, ...recent().filter(r => !same(r, p))].slice(0, 8));
   if (which === 'to') to = p; else from = p;
   if (!from && $('from').value === 'Min position') await useMe();
-  ends(); if (from && to) plan(); else if (!$('status').classList.contains('err')) status(to ? 'Välj var du startar.' : 'Välj vart du ska.');
+  ends(); if (from && to) plan(); else if (!$('status').classList.contains('err')) status(to ? 'Välj var du startar.' : '');
 }
 async function useMe(){
   status('Hämtar din position…');
@@ -878,13 +882,13 @@ listFavs(); compact();
 
 /* ---------- Fortsätt efter omladdning ---------- */
 { const r = store.get('ride', null);
-  if (r && Date.now() - r.t < 8*3600e3) { $('resume').hidden = false; $('resumeGo').textContent = `Fortsätt till ${r.to.name}`; $('head').hidden = true;
-    const hide = () => { $('resume').hidden = true; $('head').hidden = false; };
+  if (r && Date.now() - r.t < 8*3600e3) { $('resume').hidden = false; idle(); $('resumeGo').textContent = `Fortsätt till ${r.to.name}`; $('head').hidden = true;
+    const hide = () => { $('resume').hidden = true; $('head').hidden = false; idle(); };
     $('resumeGo').onclick = () => { hide(); openRoute(r); $('start').onclick(); }; $('resumeNo').onclick = () => { hide(); store.set('ride', null); }; } }
 
 /* ---------- Installera ---------- */
 let prompt2 = null;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt2 = e; if (!routes.length) $('install').hidden = false; });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt2 = e; $('install').hidden = false; });
 $('install').onclick = async () => { const e = prompt2; prompt2 = null; $('install').hidden = true; await e?.prompt(); };
 addEventListener('appinstalled', () => { $('install').hidden = true; });
 if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('/bikemap/sw.js', {scope:'/bikemap/'}).catch(() => {});
