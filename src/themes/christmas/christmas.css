@@ -314,16 +314,19 @@ html[data-theme='christmas'] .timeline::after {
   top: -30px;
   left: calc(var(--marker) / 2 - 42px);
   width: 84px;
+  /* There is a light every 40px: end after a whole one */
+  height: round(down, 100% + 30px, 40px);
   background: url('./pictures/lights-off.svg') top / 84px 160px repeat-y;
   opacity: 1;
   pointer-events: none;
 }
 
-/* The same string with the lights on, as far as the visitor has come */
+/* The same string with the lights on, as far as the visitor has come. The fade is ahead of the
+   visitor, so that it has passed the last light at the end. */
 html[data-theme='christmas'] .timeline::after {
-  height: calc(var(--route, 0px) + 30px);
+  --lit: calc(var(--route, 0px) + 30px);
   background-image: url('./pictures/lights-on.svg');
-  mask-image: linear-gradient(#000 calc(100% - 50px), transparent);
+  mask-image: linear-gradient(#000 var(--lit), transparent calc(var(--lit) + 50px));
 }
 
 /* In front of the string */
