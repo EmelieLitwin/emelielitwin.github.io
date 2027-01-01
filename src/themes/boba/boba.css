@@ -16,9 +16,9 @@ html[data-theme='boba'] {
   --strawberry-light: #fcd3e1;
 
   /* The bottom of the cup: a wavy edge and pearls */
-  --base-taro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 46'%3E%3Cpath d='M0 12Q15 24 30 12T60 12T90 12T120 12V46H0Z' fill='%23cbb0ef'/%3E%3Cg fill='%236a3d91'%3E%3Ccircle cx='10' cy='36' r='6.5'/%3E%3Ccircle cx='50' cy='36' r='6.5'/%3E%3Ccircle cx='90' cy='36' r='6.5'/%3E%3C/g%3E%3C/svg%3E");
-  --base-matcha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 46'%3E%3Cpath d='M0 12Q15 24 30 12T60 12T90 12T120 12V46H0Z' fill='%23b9d66a'/%3E%3Cg fill='%236a3d91'%3E%3Ccircle cx='10' cy='36' r='6.5'/%3E%3Ccircle cx='50' cy='36' r='6.5'/%3E%3Ccircle cx='90' cy='36' r='6.5'/%3E%3C/g%3E%3C/svg%3E");
-  --base-strawberry: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 46'%3E%3Cpath d='M0 12Q15 24 30 12T60 12T90 12T120 12V46H0Z' fill='%23f7a8c5'/%3E%3Cg fill='%236a3d91'%3E%3Ccircle cx='10' cy='36' r='6.5'/%3E%3Ccircle cx='50' cy='36' r='6.5'/%3E%3Ccircle cx='90' cy='36' r='6.5'/%3E%3C/g%3E%3C/svg%3E");
+  --base-taro: url('./pictures/bottom-taro.svg');
+  --base-matcha: url('./pictures/bottom-matcha.svg');
+  --base-strawberry: url('./pictures/bottom-strawberry.svg');
 
   --font-heading: 'Fredoka Variable', sans-serif;
   --font-body: 'Outfit Variable', sans-serif;
@@ -246,8 +246,7 @@ html[data-theme='boba'] .scroll-progress-container .scroll-progress-bar::after {
   right: 0;
   width: 20px;
   height: 20px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-28 -28 56 56'%3E%3Ccircle r='28' fill='%236a3d91'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='-9' cy='-3' r='4'/%3E%3Ccircle cx='9' cy='-3' r='4'/%3E%3C/g%3E%3Cpath d='M-7 6Q0 14 7 6' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E")
-    center / contain;
+  background: url('./pictures/pearl.svg') center / contain;
   border-radius: 50%;
   rotate: calc(var(--progress) * 36deg);
   animation: none;
@@ -566,8 +565,7 @@ html[data-theme='boba'] .footer {
   content: '';
   position: absolute;
   inset: 0 0 -20px -240px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M0 12Q15 24 30 12T60 12T90 12T120 12V120H0Z' fill='%23cbb0ef'/%3E%3C/svg%3E")
-    top left / 240px auto repeat-x;
+  background: url('./pictures/footer-tea.svg') top left / 240px auto repeat-x;
   animation:
     footer-wave 40s linear infinite,
     wave-rise 5s ease-in-out infinite alternate;

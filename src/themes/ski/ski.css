@@ -13,7 +13,7 @@ html[data-theme='ski'] {
   --sun: #ffd35c;
   --orange: #ff9654;
   --lilac-light: #cdc6ff;
-  --snow-cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 44' preserveAspectRatio='none'%3E%3Cpath d='M0 13.5L6 14.6L12 15.4L18 15.8L24 16.0L30 15.8L36 15.4L42 14.8L48 14.2L54 13.5L60 13.0L66 12.5L72 12.3L78 12.2L84 12.3L90 12.6L96 12.9L102 13.2L108 13.5L114 13.6L120 13.5L126 13.2L132 12.6L138 11.8L144 10.7L150 9.4L156 8.1L162 6.8L168 5.6L174 4.7L180 4.0L186 3.7L192 3.7L198 4.2L204 5.0L210 6.2L216 7.6L222 9.1L228 10.7L234 12.2L240 13.5L240 36.6L234 35.7L228 34.0L222 31.5L216 28.7L210 26.1L204 24.1L198 23.2L192 23.5L186 25.0L180 27.4L174 30.4L168 33.5L162 36.0L156 37.7L150 38.3L144 37.6L138 36.0L132 33.8L126 31.4L120 29.3L114 27.7L108 27.0L102 27.1L96 27.8L90 28.9L84 30.0L78 30.9L72 31.3L66 31.2L60 30.7L54 30.1L48 29.5L42 29.4L36 29.8L30 30.8L24 32.2L18 33.9L12 35.4L6 36.4L0 36.6Z' fill='%23fff'/%3E%3C/svg%3E");
+  --snow-cap: url('./pictures/snow-cap.svg');
 
   --font-heading: 'Righteous', sans-serif;
   --font-body: 'Outfit Variable', sans-serif;
@@ -95,7 +95,7 @@ html[data-theme='ski'] body {
 
 html[data-theme='ski'] .hero {
   /* The mountains stand behind the cable car, never behind the text */
-  --mountains: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 460'%3E%3Cpath d='M600 410L850 250L930 300L1060 160L1200 270L1460 70L1600 200V460H600Z' fill='%23c9c3f5'/%3E%3Cpath d='M850 250L933 302L900 296L871 318L838 293L812 308L769 302ZM1060 160L1126 212L1103 206L1083 228L1060 203L1041 218L1012 212ZM1460 70L1516 122L1491 116L1469 138L1444 113L1425 128L1392 122Z' fill='%23fff'/%3E%3Cpath d='M660 420L900 310L1000 362L1230 232L1370 350L1530 240L1600 300V460H660Z' fill='%239d97e6'/%3E%3Cpath d='M900 310L977 350L944 345L915 362L882 343L855 355L813 350ZM1230 232L1277 272L1254 267L1233 284L1209 265L1190 277L1159 272ZM1530 240L1577 280L1556 275L1537 292L1516 273L1499 285L1472 280Z' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(700 384) scale(0.4)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(700 384) scale(0.4)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(742 388) scale(0.3)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(742 388) scale(0.3)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(1150 356) scale(0.5)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(1150 356) scale(0.5)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(1192 366) scale(0.38)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(1192 366) scale(0.38)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(1480 372) scale(0.55)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(1480 372) scale(0.55)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(1530 384) scale(0.4)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(1530 384) scale(0.4)' fill='%23fff'/%3E%3Cpath d='M0 384Q260 352 520 388T1060 372T1600 384V460H0Z' fill='%23f4f2ff'/%3E%3Cpath d='M0 416Q300 380 700 414T1600 402V460H0Z' fill='%23e7e6ff'/%3E%3C/svg%3E");
+  --mountains: url('./pictures/mountains.svg');
   --sky-gradient: linear-gradient(var(--sky) 70px, #dcd4ff 60%, #ffd6ea 85%);
   background:
     var(--mountains) bottom right / max(100%, 1100px) auto no-repeat,
@@ -390,8 +390,7 @@ html[data-theme='ski'] .timeline::before {
   top: 0;
   left: calc(var(--route-x) - 20px);
   width: 40px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 120'%3E%3Cg fill='none' stroke='%23fff' stroke-width='4'%3E%3Cpath d='M13.1 -4L15.0 0L16.9 4L18.7 8L20.3 12L21.7 16L22.8 20L23.6 24L24.0 28L24.0 32L23.6 36L22.8 40L21.7 44L20.3 48L18.7 52L16.9 56L15.0 60L13.1 64L11.3 68L9.7 72L8.3 76L7.2 80L6.4 84L6.0 88L6.0 92L6.4 96L7.2 100L8.3 104L9.7 108L11.3 112L13.1 116L15.0 120L16.9 124'/%3E%3Cpath d='M23.1 -4L25.0 0L26.9 4L28.7 8L30.3 12L31.7 16L32.8 20L33.6 24L34.0 28L34.0 32L33.6 36L32.8 40L31.7 44L30.3 48L28.7 52L26.9 56L25.0 60L23.1 64L21.3 68L19.7 72L18.3 76L17.2 80L16.4 84L16.0 88L16.0 92L16.4 96L17.2 100L18.3 104L19.7 108L21.3 112L23.1 116L25.0 120L26.9 124'/%3E%3C/g%3E%3C/svg%3E")
-    top / 40px 120px repeat-y;
+  background: url('./pictures/tracks.svg') top / 40px 120px repeat-y;
   opacity: 1;
 }
 
@@ -403,8 +402,7 @@ html[data-theme='ski'] .timeline::after {
   z-index: 3;
   width: 56px;
   height: 70px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 80'%3E%3Cg stroke='%2326225c' stroke-width='2.600' stroke-linecap='round'%3E%3Cpath d='M9 34L4 62M55 34L60 62'/%3E%3C/g%3E%3Cpath d='M23 46V76M39 46V76' stroke='%2326225c' stroke-width='5.500' stroke-linecap='round'/%3E%3Cpath d='M23 72V77M39 72V77' stroke='%23ffd35c' stroke-width='5.500' stroke-linecap='round'/%3E%3Cpath d='M22 40H31V60H20ZM33 40H42L44 60H33Z' fill='%2326225c'/%3E%3Cpath d='M19 24Q20 19 32 19T45 24L55 35L50 39L42 33V46H22V33L14 39L9 35Z' fill='%23ff5fa2'/%3E%3Cpath d='M22 35H42V40H22Z' fill='%23ffd35c'/%3E%3Ccircle cx='32' cy='12' r='9' fill='%23ffcba4'/%3E%3Cpath d='M22 11Q22 1 32 1T42 11Z' fill='%2338c6cf'/%3E%3Crect x='23.500' y='10' width='17' height='6.500' rx='3.200' fill='%2326225c'/%3E%3C/svg%3E")
-    center / contain no-repeat;
+  background: url('./pictures/skier.svg') center / contain no-repeat;
   rotate: calc(cos(var(--route-number, 0) * 3deg) * -14deg);
   pointer-events: none;
 }

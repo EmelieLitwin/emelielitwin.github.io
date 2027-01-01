@@ -16,9 +16,9 @@ html[data-theme='sushi'] {
   --avocado: #9cc46a;
   --ginger: #ffb3bd;
 
-  --top-salmon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'%3E%3CclipPath id='a'%3E%3Cpath d='M0 0H120V30Q105 40 90 30T60 30T30 30T0 30Z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23a)'%3E%3Cpath d='M0 0H120V30Q105 40 90 30T60 30T30 30T0 30Z' fill='%23ff8a5c'/%3E%3Cg fill='none' stroke='%23ffd6bf' stroke-width='5'%3E%3Cpath d='M14-4Q2 14 12 40M44-4Q32 14 42 40M74-4Q62 14 72 40M104-4Q92 14 102 40'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  --top-tamago: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'%3E%3CclipPath id='a'%3E%3Cpath d='M0 0H120V30Q105 40 90 30T60 30T30 30T0 30Z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23a)'%3E%3Cpath d='M0 0H120V30Q105 40 90 30T60 30T30 30T0 30Z' fill='%23ffd257'/%3E%3Cg fill='none' stroke='%23f0b83f' stroke-width='5'%3E%3Cpath d='M0 9H120M0 19H120'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  --top-tuna: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'%3E%3CclipPath id='a'%3E%3Cpath d='M0 0H120V30Q105 40 90 30T60 30T30 30T0 30Z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23a)'%3E%3Cpath d='M0 0H120V30Q105 40 90 30T60 30T30 30T0 30Z' fill='%23ef5d6c'/%3E%3Cg fill='none' stroke='%23f89aa2' stroke-width='5'%3E%3Cpath d='M14-4Q2 14 12 40M44-4Q32 14 42 40M74-4Q62 14 72 40M104-4Q92 14 102 40'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --top-salmon: url('./pictures/top-salmon.svg');
+  --top-tamago: url('./pictures/top-tamago.svg');
+  --top-tuna: url('./pictures/top-tuna.svg');
 
   --font-heading: 'Zen Maru Gothic', sans-serif;
   --font-body: 'Outfit Variable', sans-serif;
@@ -38,8 +38,7 @@ html[data-theme='sushi'] {
 }
 
 html[data-theme='sushi'] body {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 20 80 40'%3E%3Cg fill='%23b9dedc' stroke='%23c3e3e1' stroke-width='3'%3E%3Ccircle cx='0' cy='20' r='38'/%3E%3Ccircle cx='0' cy='20' r='28'/%3E%3Ccircle cx='0' cy='20' r='18'/%3E%3Ccircle cx='0' cy='20' r='8'/%3E%3Ccircle cx='80' cy='20' r='38'/%3E%3Ccircle cx='80' cy='20' r='28'/%3E%3Ccircle cx='80' cy='20' r='18'/%3E%3Ccircle cx='80' cy='20' r='8'/%3E%3Ccircle cx='40' cy='40' r='38'/%3E%3Ccircle cx='40' cy='40' r='28'/%3E%3Ccircle cx='40' cy='40' r='18'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3Ccircle cx='0' cy='60' r='38'/%3E%3Ccircle cx='0' cy='60' r='28'/%3E%3Ccircle cx='0' cy='60' r='18'/%3E%3Ccircle cx='0' cy='60' r='8'/%3E%3Ccircle cx='80' cy='60' r='38'/%3E%3Ccircle cx='80' cy='60' r='28'/%3E%3Ccircle cx='80' cy='60' r='18'/%3E%3Ccircle cx='80' cy='60' r='8'/%3E%3Ccircle cx='40' cy='80' r='38'/%3E%3Ccircle cx='40' cy='80' r='28'/%3E%3Ccircle cx='40' cy='80' r='18'/%3E%3Ccircle cx='40' cy='80' r='8'/%3E%3C/g%3E%3C/svg%3E")
-    top center / 120px auto;
+  background: url('./pictures/waves.svg') top center / 120px auto;
 }
 
 /* Ingredients ------------------------------------------------------------ */
@@ -257,8 +256,7 @@ html[data-theme='sushi'] .scroll-progress-container .scroll-progress-bar::after 
   right: 0;
   width: 24px;
   height: 24px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Ccircle r='20' fill='%2326304a'/%3E%3Ccircle r='15.500' fill='%23fffdf7'/%3E%3Crect x='-9' y='-9' width='9' height='10' rx='3' fill='%23ff8a5c'/%3E%3Crect x='2' y='-8' width='7' height='9' rx='3' fill='%239cc46a'/%3E%3Crect x='-7' y='3.5' width='14' height='5.500' rx='2.500' fill='%23ffd257'/%3E%3C/svg%3E")
-    center / contain;
+  background: url('./pictures/plate.svg') center / contain;
   border-radius: 50%;
   rotate: calc(var(--progress) * 36deg);
   animation: none;

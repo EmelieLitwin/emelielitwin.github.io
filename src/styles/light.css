@@ -85,7 +85,6 @@
   font-weight: var(--font-weight-black); /* Ultra-bold for sharp impact */
   letter-spacing: var(--letter-spacing-display);
   line-height: var(--line-height-heading);
-  color: var(--text-primary);
   text-transform: uppercase; /* All caps for technical feel */
 }
 
@@ -113,7 +112,6 @@
 
 [data-theme='light'] a {
   font-weight: var(--font-weight-body);
-  color: var(--text-primary);
   text-decoration: none;
   transition:
     font-weight var(--motion-quick) ease,
@@ -147,15 +145,7 @@
 }
 
 [data-theme='light'] .nav-links a {
-  font-weight: var(--font-weight-emphasis);
-  letter-spacing: var(--letter-spacing-label);
   text-transform: uppercase;
-  font-size: 0.85rem;
-}
-
-[data-theme='light'] .nav-links a::after {
-  height: var(--stroke-medium);
-  bottom: -6px;
 }
 
 [data-theme='light'] .nav-links a:hover {
@@ -307,10 +297,6 @@
   padding: 0.875rem 2rem;
   line-height: 1;
   white-space: nowrap;
-}
-
-[data-theme='light'] .btn-primary::before {
-  display: none;
 }
 
 [data-theme='light'] .btn-primary:hover {
@@ -589,14 +575,7 @@
 }
 
 [data-theme='light'] .modal-close {
-  background: var(--surface-white);
   border: 2px solid #000000;
-  color: var(--text-black);
-}
-
-[data-theme='light'] .modal-close:hover {
-  background: var(--text-black);
-  color: var(--text-white);
 }
 
 [data-theme='light'] .modal-header {
@@ -831,10 +810,6 @@
     animation: none !important;
     transition: none !important;
   }
-}
-
-[data-theme='light'] .scroll-progress-bar {
-  background: var(--text-black);
 }
 
 [data-theme='light'] .contact {
