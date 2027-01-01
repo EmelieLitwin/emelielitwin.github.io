@@ -1,5 +1,5 @@
-/* Halloween theme: an almost black night with fog, lit by lanterns and a red moon. Loaded when the
-   theme is on. See sunset.css for why selectors start with "html". */
+/* Halloween theme: fog in cold moonlight, black silhouettes, and the only warm light from lanterns.
+   Loaded when the theme is on. See sunset.css for why selectors start with "html". */
 
 /* The X of the heading font looks like an E, so that letter comes from its sister */
 @font-face {
@@ -11,15 +11,16 @@
 }
 
 html[data-theme='halloween'] {
-  --ink: #07040c;
-  --night: #08050d;
-  --dusk: #160d24;
-  --plum: #2c1b47;
-  --card: #0f0818;
-  --orange: #ff7a1c;
+  --ink: #02080a;
+  --night: #020b0e;
+  --dusk: #0a2c35;
+  --plum: #123f49;
+  --card: #03141a;
+  --line: #1d4f5a;
+  --orange: #ff8a24;
   --glow: #ffc53d;
-  --lilac: #b79be8;
-  --bone: #eee5d3;
+  --mist: #9ad6d4;
+  --bone: #ecebdc;
 
   --font-heading: 'Grenze X', 'Grenze Gotisch Variable', serif;
   --font-body: 'Outfit Variable', sans-serif;
@@ -43,42 +44,151 @@ html[data-theme='halloween'] {
 }
 
 html[data-theme='halloween'] body {
-  background: linear-gradient(var(--night) 70px, var(--dusk) 100lvh, #1e1231 45%, #24153a 80%, #1d1030);
+  /* Keeps the bats in front of this background, and behind everything else */
+  isolation: isolate;
+  background: linear-gradient(var(--night) 100vh, #0d3a45 calc(100vh + 700px), #16505c 50%, #0f414c 85%);
+}
+
+/* Bats -------------------------------------------------------------------- */
+
+.bats {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bats.is-background {
+  position: fixed;
+  z-index: -1;
+}
+
+.bat {
+  position: absolute;
+  top: var(--top);
+  left: 0;
+  width: var(--size);
+  animation: fly var(--time) linear var(--delay) infinite;
+}
+
+.bat.flies-left {
+  animation-direction: reverse;
+}
+
+@keyframes fly {
+  from {
+    transform: translate(-130px, 0);
+  }
+  to {
+    transform: translate(calc(100vw + 40px), var(--climb));
+  }
+}
+
+.bat svg {
+  display: block;
+  overflow: visible;
+  animation: swoop calc(var(--time) / 5) ease-in-out infinite alternate;
+}
+
+@keyframes swoop {
+  from {
+    transform: translateY(-26px) rotate(7deg);
+  }
+  to {
+    transform: translateY(30px) rotate(-7deg);
+  }
+}
+
+.bat-wing {
+  animation: flap var(--flap, 0.2s) ease-in-out infinite alternate;
+}
+
+@keyframes flap {
+  from {
+    transform: scaleY(1.15);
+  }
+  to {
+    transform: scale(0.86, -0.75);
+  }
 }
 
 .splash-bat {
   position: fixed;
   z-index: 10000;
-  width: 46px;
-  height: 24px;
-  margin: -12px -23px;
-  background: url('./pictures/bat.svg') center / contain no-repeat;
+  width: 64px;
+  height: 40px;
+  margin: -20px -32px;
+  background: url('./pictures/bat-wings-up.svg') center / contain no-repeat;
   rotate: calc(var(--i) * 14deg - 35deg);
   pointer-events: none;
 }
 
 /* Hero ------------------------------------------------------------------- */
 
-.pumpkin-scene {
+/* Behind the text, as it covers the whole hero */
+html[data-theme='halloween'] .hero-visual {
+  z-index: 1;
+}
+
+.gate-scene {
   position: absolute;
-  top: 50%;
-  right: max(3vw, 50vw - 640px);
-  width: min(45vw, 80vh, 660px);
-  overflow: visible;
+  inset: 0;
+  overflow: hidden;
   cursor: pointer;
-  translate: 0 -46%;
 }
 
-.hill {
-  fill: #150b24;
+.gate-scene > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.hill-front {
-  fill: #0b0614;
+.rain {
+  position: absolute;
+  inset: -240px -60px 0;
+  background: url('./pictures/rain.svg') 0 0 / 300px 240px;
+  opacity: 0.38;
+  pointer-events: none;
+  animation: rain 0.55s linear infinite;
+}
+
+/* One tile down, and as much to the left as the drops lean. The tile is as wide as ten such steps */
+@keyframes rain {
+  to {
+    transform: translate(-30px, 240px);
+  }
+}
+
+.lightning {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 70% 20%, #f2fffd, #7fd3d6 45%, transparent 90%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hooded {
+  transform-origin: 0 0;
+}
+
+.swarm-bat {
+  position: absolute;
+  top: 48%;
+  left: 72%;
+  width: 120px;
+  margin: -25px -60px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.swarm-bat svg {
+  display: block;
+  overflow: visible;
 }
 
 /* A candle that flutters */
-.pumpkin-light {
+.pumpkin-light,
+.lantern-light {
   animation: candle 2.6s linear infinite;
 }
 
@@ -88,114 +198,12 @@ html[data-theme='halloween'] body {
   46%,
   72%,
   100% {
-    fill: #ffc53d;
+    opacity: 1;
   }
   34%,
   42%,
   80% {
-    fill: #ff8a1f;
-  }
-}
-
-/* Scratches at the air */
-.rising-hand {
-  transform-origin: 0 70px;
-  animation: claw 3.4s ease-in-out infinite alternate;
-}
-
-@keyframes claw {
-  0% {
-    transform: translateY(16px) rotate(-5deg);
-  }
-  60% {
-    transform: none;
-  }
-  100% {
-    transform: translateY(5px) rotate(9deg);
-  }
-}
-
-.fog {
-  animation: fog 17s ease-in-out infinite alternate;
-}
-
-.fog:nth-of-type(2n) {
-  animation-direction: alternate-reverse;
-}
-
-@keyframes fog {
-  from {
-    transform: translateX(-60px);
-  }
-  to {
-    transform: translateX(60px);
-  }
-}
-
-.scene-ghost {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: haunt 4.5s ease-in-out infinite alternate;
-}
-
-@keyframes haunt {
-  from {
-    transform: translateY(-9px) rotate(-3deg);
-  }
-  to {
-    transform: translateY(11px) rotate(4deg);
-  }
-}
-
-.scene-bat {
-  animation: hover 2.4s ease-in-out infinite alternate;
-}
-
-@keyframes hover {
-  from {
-    transform: translateY(-9px);
-  }
-  to {
-    transform: translateY(9px);
-  }
-}
-
-/* Folds the wings in towards the body */
-.bat-wing {
-  animation: flap 0.45s ease-in-out infinite alternate;
-}
-
-@keyframes flap {
-  to {
-    transform: scaleX(0.72) skewY(-9deg);
-  }
-}
-
-.cat-tail {
-  transform-origin: 72px -100px;
-  animation: cat-tail 1.4s ease-in-out infinite alternate;
-}
-
-@keyframes cat-tail {
-  to {
-    transform: rotate(7deg);
-  }
-}
-
-.cat-eyes {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: blink 5.5s infinite;
-}
-
-@keyframes blink {
-  0%,
-  94%,
-  100% {
-    transform: none;
-  }
-  97% {
-    transform: scaleY(0.08);
+    opacity: 0.62;
   }
 }
 
@@ -222,6 +230,10 @@ html[data-theme='halloween']
 html[data-theme='halloween'] .hero-subtitle {
   font-size: 1.35rem;
   font-weight: 600;
+}
+
+html[data-theme='halloween'] .hero-description {
+  max-width: 30rem;
 }
 
 html[data-theme='halloween'] :is(.btn-primary, .btn-secondary) {
@@ -314,7 +326,7 @@ html[data-theme='halloween']
   position: relative;
   background: var(--card);
   backdrop-filter: none;
-  border: 1px solid #3a2658;
+  border: 1px solid var(--line);
   border-radius: 10px;
 }
 
@@ -323,7 +335,7 @@ html[data-theme='halloween'] :is(.timeline-content, .contact-link):hover {
   outline: 3px solid var(--orange);
 }
 
-/* Work: something waits on every card, and a wraith lights the lanterns, see useTimelineRoute */
+/* Work: something waits on every card, and a bat lights the lanterns, see useTimelineRoute */
 html[data-theme='halloween'] .timeline-content {
   overflow: visible;
 }
@@ -378,20 +390,27 @@ html[data-theme='halloween'] .timeline {
 html[data-theme='halloween'] .timeline::before {
   left: calc(var(--marker) / 2 - 2px);
   width: 4px;
-  background: radial-gradient(circle, var(--lilac) 0 1.8px, transparent 2.2px) center top / 4px 16px repeat-y;
+  background: radial-gradient(circle, var(--mist) 0 1.8px, transparent 2.2px) center top / 4px 16px repeat-y;
   opacity: 0.8;
 }
 
 html[data-theme='halloween'] .timeline::after {
   content: '';
   position: absolute;
-  top: calc(var(--route, 0px) - 56px);
-  left: calc(var(--marker) / 2 - 42px + var(--sway));
+  top: calc(var(--route, 0px) - 50px);
+  left: calc(var(--marker) / 2 - 62px + var(--sway));
   z-index: 3;
-  width: 84px;
-  height: 88px;
-  background: url('./pictures/wraith.svg') center / contain no-repeat;
+  width: 124px;
+  height: 78px;
+  background: url('./pictures/bat-wings-up.svg') center / contain no-repeat;
+  animation: two-wings 0.3s step-end infinite;
   pointer-events: none;
+}
+
+@keyframes two-wings {
+  50% {
+    background-image: url('./pictures/bat-wings-down.svg');
+  }
 }
 
 html[data-theme='halloween'] .timeline-marker {
@@ -416,6 +435,7 @@ html[data-theme='halloween'] .timeline-marker .pumpkin-light {
 
 html[data-theme='halloween'] .timeline-marker[data-checkpoint='ahead'] .pumpkin-light {
   opacity: 0;
+  animation: none;
 }
 
 html[data-theme='halloween'] .timeline-marker[data-checkpoint='current'] .pumpkin-mark {
@@ -453,7 +473,7 @@ html[data-theme='halloween'] .skill-category::before {
   display: block;
   width: auto;
   height: 24px;
-  background: #2c1b47;
+  background: #0c2a32;
   border-radius: 12px;
   opacity: 1;
   transform: none;
@@ -478,11 +498,11 @@ html[data-theme='halloween'] .skill-category::after {
 }
 
 html[data-theme='halloween'] .skill-category:nth-child(3n + 2) {
-  --brew: #ab86ee;
+  --brew: #4fd1b8;
 }
 
 html[data-theme='halloween'] .skill-category:nth-child(3n + 2)::after {
-  background-image: url('./pictures/brew-purple.svg'), url('./pictures/fire.svg');
+  background-image: url('./pictures/brew-green.svg'), url('./pictures/fire.svg');
 }
 
 html[data-theme='halloween'] .skill-category:nth-child(3n) {
@@ -494,9 +514,9 @@ html[data-theme='halloween'] .skill-category:nth-child(3n)::after {
 }
 
 html[data-theme='halloween'] :is(.skill-tag, .tool-tag) {
-  color: var(--brew, var(--lilac));
-  background: color-mix(in srgb, var(--brew, var(--lilac)) 13%, var(--ink));
-  border: 1.5px solid color-mix(in srgb, var(--brew, var(--lilac)) 60%, var(--ink));
+  color: var(--brew, var(--mist));
+  background: color-mix(in srgb, var(--brew, var(--mist)) 13%, var(--ink));
+  border: 1.5px solid color-mix(in srgb, var(--brew, var(--mist)) 60%, var(--ink));
   border-radius: 6px;
   font-weight: 600;
 }
@@ -505,8 +525,8 @@ html[data-theme='halloween'] :is(.skill-tag, .tool-tag) {
 html[data-theme='halloween'] .education-grid {
   gap: 2.5rem;
   padding: 2.5rem;
-  background: repeating-linear-gradient(90deg, #160d24 0 46px, #0f0819 0 92px);
-  border: 1px solid #3a2658;
+  background: repeating-linear-gradient(90deg, #072028 0 46px, #041920 0 92px);
+  border: 1px solid var(--line);
   border-radius: 10px;
 }
 
@@ -558,7 +578,7 @@ html[data-theme='halloween'] .education-card::after {
 }
 
 html[data-theme='halloween'] .edu-description {
-  border-color: color-mix(in srgb, var(--lilac) 45%, transparent);
+  border-color: color-mix(in srgb, var(--mist) 45%, transparent);
 }
 
 /* A spider lives in the corner of the courses */
@@ -647,89 +667,24 @@ html[data-theme='halloween'] .modal-close {
 
 html[data-theme='halloween'] .footer {
   position: relative;
-  /* The hills grow with the window */
-  padding-bottom: max(390px, 31vw);
+  /* The picture grows with the window */
+  padding-bottom: max(400px, 29vw);
   overflow: hidden;
-  background: linear-gradient(transparent 20%, #4a1630 58%, #a8360f);
   border-top: 0;
 }
 
 .graveyard {
   position: absolute;
   inset: auto 0 0;
-  height: 350px;
+  pointer-events: none;
 }
 
-.graveyard svg {
+.graveyard img {
   display: block;
   width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.graveyard-far {
-  fill: #35122c;
-}
-
-.graveyard-middle {
-  fill: #1c0c22;
-}
-
-.graveyard-near {
-  fill: #0a0511;
-}
-
-.grave {
-  fill: #54446f;
-}
-
-.grave-text {
-  fill: none;
-  stroke: #2c2140;
-  stroke-width: 5;
-  stroke-linecap: round;
-}
-
-.grave-crack {
-  fill: none;
-  stroke: #2c2140;
-  stroke-width: 4;
-  stroke-linejoin: round;
-}
-
-.house-windows {
-  fill: #f5901f;
-  animation: candle 2.6s linear infinite;
-}
-
-.skeleton-arm {
-  transform-origin: 52px -96px;
-  animation: reach 2.8s ease-in-out infinite alternate;
-}
-
-@keyframes reach {
-  from {
-    transform: rotate(-6deg);
-  }
-  to {
-    transform: rotate(13deg);
-  }
-}
-
-.skeleton-head {
-  transform-origin: 0 -110px;
-  animation: look 5s ease-in-out infinite alternate;
-}
-
-@keyframes look {
-  0%,
-  35% {
-    transform: rotate(-7deg);
-  }
-  55%,
-  100% {
-    transform: rotate(10deg);
-  }
+  height: auto;
+  min-height: 420px;
+  object-fit: cover;
 }
 
 /* Small screens ---------------------------------------------------------- */
@@ -745,11 +700,29 @@ html[data-theme='halloween'] .footer {
 }
 
 @media (max-width: 968px) {
-  .pumpkin-scene {
-    position: static;
-    width: 100%;
-    height: 100%;
-    translate: none;
+  /* The gate fills the upper part, and the text is on the black ground below */
+  .gate-scene > svg {
+    position: absolute;
+    left: 50%;
+    width: auto;
+    min-width: 165vw;
+    /* What is left above the text */
+    height: calc(100% - 325px);
+    overflow: visible;
+    aspect-ratio: 16 / 9;
+    /* The middle of the gate, which is to the right in the picture */
+    transform: translateX(-70%);
+  }
+
+  .gate-scene .rain {
+    bottom: 325px;
+  }
+
+  .swarm-bat {
+    top: 34%;
+    left: 50%;
+    width: 76px;
+    margin: -16px -38px;
   }
 }
 
@@ -761,9 +734,9 @@ html[data-theme='halloween'] .footer {
   }
 
   html[data-theme='halloween'] .timeline::after {
-    left: calc(var(--marker) / 2 - 29px + var(--sway) * 0.5);
-    width: 58px;
-    height: 61px;
+    left: calc(var(--marker) / 2 - 42px + var(--sway) * 0.5);
+    width: 84px;
+    height: 53px;
   }
 
   html[data-theme='halloween'] .timeline-marker {
@@ -823,17 +796,16 @@ html[data-theme='halloween'] .footer {
 
 /* With less motion everyone stays where they are */
 @media (prefers-reduced-motion: reduce) {
+  .bat {
+    left: var(--rest);
+  }
+
   .pumpkin-light,
-  .scene-ghost,
-  .scene-bat,
+  .lantern-light,
+  .bat,
+  .bat svg,
   .bat-wing,
-  .cat-tail,
-  .cat-eyes,
-  .rising-hand,
-  .fog,
-  .house-windows,
-  .skeleton-arm,
-  .skeleton-head,
+  .rain,
   html[data-theme='halloween'] .timeline-marker .pumpkin-mark {
     animation: none;
   }

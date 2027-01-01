@@ -2,17 +2,17 @@ import '@fontsource-variable/grenze-gotisch'
 import '@fontsource-variable/outfit'
 import './halloween.css'
 import type { HiddenTheme } from '../types'
+import GateScene from './GateScene'
 import Graveyard from './Graveyard'
 import HalloweenEffects from './HalloweenEffects'
 import LogoPumpkin from './LogoPumpkin'
 import PumpkinMark from './PumpkinMark'
-import PumpkinScene from './PumpkinScene'
 import icon from './icon'
 import portrait from './portrait.webp'
 
-/** Halloween. A ghost lights the lanterns beside the jobs, and the dead climb out of their graves at the bottom. */
+/** Halloween in moonlight and fog. A bat lights the lanterns beside the jobs, and the dead rise below. */
 export default {
-  Hero: PumpkinScene,
+  Hero: GateScene,
   Logo: LogoPumpkin,
   Effects: HalloweenEffects,
   JobMark: PumpkinMark,

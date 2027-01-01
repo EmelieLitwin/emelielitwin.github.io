@@ -1,17 +1,21 @@
 import { EMBER, INK } from './colors'
 
-const WING = 'M2-8C10-22 22-26 32-40C36-32 48-28 74-28C62-16 58-2 62 16C52 6 42 6 37 20C29 8 18 8 12 22L0 10Z'
+/** One wing, from the shoulder in the origin */
+const WING =
+  'M0-3C8-20 20-26 31-27L33-36L37-26C56-24 74-14 86 4C74-2 66 2 62 15C55 2 46 2 40 18C33 6 24 6 17 18C12 8 6 6 0 9Z'
 
-/** A bat, 148 wide, with its middle in the origin. */
+/** A bat, 180 wide, with its middle in the origin. The wings flap in CSS. */
 export default function Bat({ color = INK }: { color?: string }) {
   return (
-    <>
-      <path d={WING} className="bat-wing" fill={color} />
-      <g transform="scale(-1 1)">
-        <path d={WING} className="bat-wing" fill={color} />
+    <g fill={color}>
+      <g transform="translate(4 0)">
+        <path d={WING} className="bat-wing" />
       </g>
-      <path d="M-10-12L-12-32L-3-20H3L12-32L10-12L13 4L5 20L0 34L-5 20L-13 4Z" fill={color} />
-      <path d="M-9-13L-2-8L-7-6ZM9-13L2-8L7-6Z" fill={EMBER} />
-    </>
+      <g transform="translate(-4 0) scale(-1 1)">
+        <path d={WING} className="bat-wing" />
+      </g>
+      <path d="M-8-8L-10-25L-3-16H3L10-25L8-8L9 6L4 18L0 27L-4 18L-9 6Z" />
+      <path d="M-7-10L-1.500-7L-5-5ZM7-10L1.500-7L5-5Z" fill={EMBER} />
+    </g>
   )
 }

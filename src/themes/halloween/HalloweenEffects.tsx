@@ -1,9 +1,13 @@
 import { useSplash } from '../useSplash'
 import { useTimelineRoute } from '../useTimelineRoute'
+import Bats from './Bats'
 
-/** Bats fly out where you click. Also lets a wraith float past the lanterns beside the jobs. */
+/**
+ * Bats behind everything on the page, and more of them from where you click. Also lets a bat fly past
+ * the jobs, and light the lanterns there.
+ */
 export default function HalloweenEffects() {
   useSplash('splash-bat')
   useTimelineRoute()
-  return null
+  return <Bats count={13} seed={150} isBackground />
 }
