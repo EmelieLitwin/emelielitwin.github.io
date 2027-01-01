@@ -173,51 +173,107 @@ html[data-theme='sunset'] :is(.language-toggle, .theme-toggle):hover {
   height: min(88vh, 62vw);
 }
 
-/* A visitor on the island */
-.flamingo-legs,
-.flamingo-throat {
-  fill: none;
-  stroke: #000;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.flamingo-legs {
-  stroke-width: 5;
-}
-
-.flamingo-throat {
-  stroke-width: 11;
-}
-
-.flamingo-neck {
-  transform-origin: 24px -144px;
-  animation: flamingo-bend 14s ease-in-out infinite;
-}
-
-@keyframes flamingo-bend {
-  0%,
-  62%,
-  92%,
-  100% {
-    transform: rotate(0deg);
-  }
-  70%,
-  84% {
-    transform: rotate(104deg);
-  }
-  74%,
-  80% {
-    transform: rotate(98deg);
-  }
-}
-
 @keyframes palm-sway {
   from {
     transform: rotate(-1.4deg);
   }
   to {
     transform: rotate(1.8deg);
+  }
+}
+
+/* Flamingo, looks in beside the title of the About section ------------------ */
+
+html[data-theme='sunset'] .about {
+  position: relative;
+  overflow: hidden;
+}
+
+.peeking-flamingo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 176px;
+  pointer-events: none;
+}
+
+.flamingo {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: #ffd3e8;
+  stroke: #000;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  transform: translateX(105%);
+  transition: transform 0.5s ease-in;
+}
+
+/* A little careful on the way in, quick on the way out */
+.flamingo-peeking {
+  transform: none;
+  transition: transform 1.4s cubic-bezier(0.3, 1.3, 0.5, 1) 0.3s;
+}
+
+.flamingo-throat,
+.flamingo-throat-edge {
+  fill: none;
+  stroke: #ffd3e8;
+  stroke-width: 15;
+}
+
+/* Covers the seam against the body */
+.flamingo-throat {
+  stroke-linecap: round;
+}
+
+/* Drawn first, so that it shows as an outline */
+.flamingo-throat-edge {
+  stroke: #000;
+  stroke-width: 21;
+}
+
+.flamingo-feathers {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.flamingo-beak {
+  fill: #000;
+}
+
+.flamingo-eye {
+  fill: #000;
+  stroke: none;
+  transform-origin: 88px 50px;
+  animation: flamingo-blink 4s infinite;
+}
+
+.flamingo-peeking .flamingo-neck {
+  transform-origin: 172px 152px;
+  animation: flamingo-look 6s ease-in-out 2s infinite;
+}
+
+@keyframes flamingo-look {
+  0%,
+  35%,
+  100% {
+    transform: none;
+  }
+  45%,
+  75% {
+    transform: rotate(-9deg);
+  }
+}
+
+@keyframes flamingo-blink {
+  0%,
+  92%,
+  100% {
+    transform: none;
+  }
+  96% {
+    transform: scaleY(0.1);
   }
 }
 
@@ -603,6 +659,11 @@ html[data-theme='sunset'] .modal-close {
 }
 
 @media (max-width: 768px) {
+  .peeking-flamingo {
+    top: 0;
+    width: 108px;
+  }
+
   html[data-theme='sunset'] .timeline {
     --route-x: 11px;
   }

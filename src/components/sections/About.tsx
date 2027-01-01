@@ -1,6 +1,7 @@
 import './About.css'
 import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
+import PeekingFlamingo from '../sunset/PeekingFlamingo'
 import profileImage from '../../assets/profile-cyberpunk.webp'
 import profileImageLight from '../../assets/profile-cyberpunk-light.webp'
 import profileImageSunset from '../../assets/profile-sunset.webp'
@@ -17,6 +18,7 @@ export default function About() {
 
   return (
     <section className="about" id="about-me" aria-labelledby="about-title">
+      {theme === 'sunset' && <PeekingFlamingo />}
       <div className="about-container">
         <h2 className="about-heading" id="about-title">
           {t.about.title}
