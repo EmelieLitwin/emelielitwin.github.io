@@ -76,7 +76,7 @@ export default function GateScene() {
           </radialGradient>
         </defs>
         <image href={gate} width="1600" height="900" />
-        <circle className="lantern-light" cx="1275" cy="745" r="180" fill="url(#lantern-glow)" />
+        <circle className="lantern-light" cx="1275" cy="760" r="140" fill="url(#lantern-glow)" />
       </svg>
       <div className="rain" />
       <Bats count={3} seed={30} />
