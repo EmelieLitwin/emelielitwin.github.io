@@ -10,7 +10,7 @@ import MidsummerPole from './MidsummerPole'
 import icon from './icon'
 import portrait from './portrait.webp'
 
-/** A Swedish midsummer. Frogs dance around the pole, and a bumblebee visits the flowers beside the jobs. */
+/** A Swedish midsummer. Birches stand around the pole, and a bumblebee visits the flowers beside the jobs. */
 export default {
   Hero: MidsummerPole,
   Logo: LogoPole,

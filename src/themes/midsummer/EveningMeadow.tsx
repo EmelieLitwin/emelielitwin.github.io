@@ -1,9 +1,8 @@
-import type { MouseEvent } from 'react'
-import { prefersReducedMotion } from '../../hooks/useReducedMotion'
+import Birch from './Birch'
 import Bloom from './Bloom'
 import { BLOOM_NAMES } from './blooms'
-import Frog from './Frog'
-import { growLeaves, LEAF_COLORS, vary, type Point } from './garland'
+import { vary } from './garland'
+import Picnic from './Picnic'
 
 const WIDTH = 1000
 
@@ -19,7 +18,9 @@ const createForest = (seed: number, step: number, tall: number) =>
 const FAR_FOREST = createForest(5, 27, 96)
 const FOREST = createForest(60, 22, 66)
 
-/** The ones at the back are small, and are painted first */
+const PICNIC = { x: 2, y: 312 }
+
+/** The ones at the back are small, and are painted first. None of them grow through the blanket */
 const FLOWERS = Array.from({ length: 78 }, (_, i) => {
   const depth = i / 77
   return {
@@ -29,69 +30,41 @@ const FLOWERS = Array.from({ length: 78 }, (_, i) => {
     height: 30 + vary(i + 60) * 26,
     name: BLOOM_NAMES[Math.floor(vary(i + 80) * 29) % BLOOM_NAMES.length],
   }
-})
+}).filter(({ x, y }) => Math.abs(x - PICNIC.x) > 205 || y < 236)
 
-const BIRCHES = [-640, -560, 560, 655].map((x, i) => {
-  const branch: Point[] = [
-    [x - 50, 44 + (i % 2) * 14],
-    [x + 54, 24 + (i % 2) * 22],
-  ]
-  return {
-    x,
-    leaves: [
-      growLeaves(branch, 96, 20, 1.5),
-      growLeaves(
-        [
-          [x - 26, -10],
-          [x + 34, -16],
-        ],
-        70,
-        19,
-        1.6,
-      ),
-    ],
-  }
-})
-
-const FROGS = [
-  { x: -86, y: 318, size: 0.82 },
-  { x: 6, y: 330, size: 1 },
-  { x: 96, y: 316, size: 0.74 },
+/** From the back to the front */
+const BIRCHES = [
+  { x: -404, y: 214, size: 0.5 },
+  { x: 372, y: 210, size: 0.47 },
+  { x: 434, y: 216, size: 0.56, isMirrored: true },
+  { x: -168, y: 222, size: 0.58 },
+  { x: 170, y: 222, size: 0.53, isMirrored: true },
+  { x: -556, y: 244, size: 0.76, isMirrored: true },
+  { x: 566, y: 246, size: 0.8 },
+  { x: -650, y: 262, size: 0.9 },
+  { x: 664, y: 264, size: 0.93, isMirrored: true },
 ]
 
-function jump({ currentTarget }: MouseEvent<SVGGElement>) {
-  if (prefersReducedMotion()) return
-  currentTarget.animate(
-    { translate: ['0', '0 -46px', '0', '0 -14px', '0'] },
-    { duration: 850, easing: 'ease-in-out' },
-  )
-}
-
-/** The bottom of the page: a meadow by a lake, in the light evening. */
+/** The bottom of the page: a picnic between the birches by a lake, in the light evening. */
 export default function EveningMeadow() {
   return (
     <div className="evening-meadow" aria-hidden="true">
       <svg viewBox="-720 0 1440 360" preserveAspectRatio="xMidYMax slice" focusable="false">
-        <circle cx="180" cy="128" r="120" fill="#ffe9a3" opacity="0.5" />
-        <circle cx="180" cy="128" r="46" fill="#ffd978" />
+        <circle cx="40" cy="128" r="120" fill="#ffe9a3" opacity="0.5" />
+        <circle cx="40" cy="128" r="46" fill="#ffd978" />
         <path d={FAR_FOREST} fill="#a5cbb0" />
         <path d={FOREST} fill="#76a886" />
         <path d={`M${-WIDTH} 148H${WIDTH}V236H${-WIDTH}Z`} fill="#a9d4ea" />
+        <path d="M-20 160H100M-44 172H124M0 184H80" stroke="#ffe9a3" strokeWidth="5" strokeLinecap="round" />
         <path
-          d="M120 160H240M96 172H264M140 184H220"
-          stroke="#ffe9a3"
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M-420 176H-300M-380 188H-240M400 168H520M440 184H600"
+          d="M-420 176H-300M-360 188H-220M400 168H520M440 184H600"
           stroke="#cfe8f5"
           strokeWidth="4"
           strokeLinecap="round"
         />
 
         {/* A cottage on the far shore */}
-        <g transform="translate(-262 150)">
+        <g transform="translate(-78 150)">
           <path d="M-30 0V-26H30V0Z" fill="#b53a31" />
           <path d="M-37-24L0-48L37-24Z" fill="#3b4360" />
           <path d="M-30 0V-26M30 0V-26" stroke="#fff" strokeWidth="4" />
@@ -99,22 +72,8 @@ export default function EveningMeadow() {
         </g>
 
         <path d={`M${-WIDTH} 204Q-500 176-100 202T500 196T${WIDTH} 206V370H${-WIDTH}Z`} fill="#b4d873" />
-        {BIRCHES.map(({ x, leaves }, i) => (
-          <g key={x}>
-            <path d={`M${x - 9} 262L${x - 5} -20H${x + 5}L${x + 9} 262Z`} fill="#fbfaf4" />
-            <path
-              d={`M${x - 7} 90h8M${x + 1} 124h7M${x - 8} 158h10M${x} 186h8M${x - 8} 216h9M${x + 1} 236h7`}
-              stroke="#3b4360"
-              strokeWidth="4"
-            />
-            <path
-              d={`M${x - 44} 62Q${x - 66} 20 ${x - 40} 0Q${x - 30}-40 ${x + 6}-38Q${x + 42}-34 ${x + 46} 2Q${x + 66} 36 ${x + 38} 58Q${x} 84 ${x - 44} 62Z`}
-              fill="#4f9a4a"
-            />
-            {leaves.map((layer, part) =>
-              layer.map((d, shade) => <path key={`${i} ${part} ${shade}`} d={d} fill={LEAF_COLORS[shade]} />),
-            )}
-          </g>
+        {BIRCHES.map((birch) => (
+          <Birch key={birch.x} {...birch} />
         ))}
         <path d={`M${-WIDTH} 262Q-420 226 0 258T${WIDTH} 250V370H${-WIDTH}Z`} className="meadow" />
 
@@ -128,14 +87,7 @@ export default function EveningMeadow() {
             <Bloom name={name} turn={i * 23} />
           </g>
         ))}
-
-        {FROGS.map(({ x, y, size }, i) => (
-          <g key={x} className="meadow-frog" onClick={jump}>
-            <g transform={`translate(${x} ${y}) scale(${size})`}>
-              <Frog index={i * 2} />
-            </g>
-          </g>
-        ))}
+        <Picnic {...PICNIC} />
       </svg>
     </div>
   )

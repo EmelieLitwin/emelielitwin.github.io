@@ -32,7 +32,7 @@ const THEMES = {
   },
   easter: { words: ['easter', 'påsk', 'kyckling'], load: () => import('./easter'), holiday: easterSunday },
   midsummer: {
-    words: ['midsommar', 'midsummer', 'groda', 'grodor'],
+    words: ['midsommar', 'midsummer', 'björk', 'jordgubb'],
     load: () => import('./midsummer'),
     holiday: midsummerEve,
   },

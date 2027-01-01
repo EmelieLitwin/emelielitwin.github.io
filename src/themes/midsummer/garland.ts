@@ -46,7 +46,7 @@ export function growLeaves(corners: Point[], width: number, size = 15, step = 3)
   return LEAF_COLORS.map((_, shade) =>
     walk(corners, step * (1 + shade * 0.35))
       .map(({ x, y, angle }, i) => {
-        const seed = i * 1.37 + shade * 91 + corners[0][0]
+        const seed = i * 1.37 + shade * 91 + corners[0][0] + corners[0][1] * 0.77
         const aside = (vary(seed) - 0.5) * width * (1 - shade * 0.15)
         const turn = angle + (vary(seed + 7) - 0.5) * 3.6
         return leaf(
