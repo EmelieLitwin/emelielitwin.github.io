@@ -589,7 +589,7 @@ html[data-theme='newyear'] .education-card:nth-child(3n + 2)::before {
 }
 
 html[data-theme='newyear'] .education-card:nth-child(3n)::before {
-  background-image: url('./pictures/arch-fruit.svg');
+  background-image: url('./pictures/arch-champagne.svg');
 }
 
 html[data-theme='newyear'] .education-card::after {
