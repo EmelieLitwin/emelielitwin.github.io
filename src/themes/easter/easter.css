@@ -284,79 +284,50 @@ html[data-theme='easter'] .timeline-content:hover {
   background: var(--grass), var(--eggs), var(--paper);
 }
 
-/* The skills are half an egg of paper, with lace around the edge, full of candy */
+/* The skills hang in birch twigs with feathers, which Swedes put in a vase at Easter */
 html[data-theme='easter'] .skill-category {
-  --card: #ff9cc4;
-  padding-top: 3.75rem;
-  padding-bottom: 6.5rem;
-  border-radius: 20px 20px 50% 50% / 20px 20px 42% 42%;
+  --card: var(--paper);
+  --feather: #ffcfe2;
+  padding-top: 7.25rem;
 }
 
 html[data-theme='easter'] .skill-category:nth-child(3n + 2) {
-  --card: #ffd23f;
+  --feather: #ffeb9c;
 }
 
 html[data-theme='easter'] .skill-category:nth-child(3n) {
-  --card: #b9a2ff;
+  --feather: #ddd2ff;
 }
 
 html[data-theme='easter'] .skill-category:hover {
   background: var(--card);
 }
 
-html[data-theme='easter'] :is(.skill-category, .courses-section)::after {
+html[data-theme='easter'] .skill-category::after {
   content: '';
   position: absolute;
-  inset: 0 0 auto;
+  inset: 8px 0 auto;
   display: block;
   width: auto;
-  height: 30px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30'%3E%3Cpath d='M0 0H32V12A16 16 0 0 1 0 12Z' fill='%23fff'/%3E%3Ccircle cx='16' cy='17' r='4' fill='%234a1f5c' fill-opacity='.16'/%3E%3Ccircle cx='5' cy='8' r='2' fill='%234a1f5c' fill-opacity='.16'/%3E%3Ccircle cx='27' cy='8' r='2' fill='%234a1f5c' fill-opacity='.16'/%3E%3C/svg%3E")
-    top left / 32px 30px round no-repeat;
-  background-repeat: round no-repeat;
+  height: 92px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 92'%3E%3Cg fill='none' stroke='%237a4a6b' stroke-linecap='round'%3E%3Cpath d='M-120 23Q-60 35 0 23T120 23T240 23T360 23' stroke-width='6'/%3E%3Cpath d='M34 17Q48 4 66 2M150 29Q170 14 192 12M96 20Q104 30 104 36M208 30Q216 36 218 42' stroke-width='3.500'/%3E%3C/g%3E%3Cellipse cx='68' cy='3' rx='3' ry='6' fill='%238ccc55' transform='rotate(70 68 3)'/%3E%3Cellipse cx='194' cy='12' rx='3' ry='6' fill='%238ccc55' transform='rotate(75 194 12)'/%3E%3Cellipse cx='20' cy='13' rx='3' ry='6' fill='%238ccc55' transform='rotate(-20 20 13)'/%3E%3Cellipse cx='130' cy='20' rx='3' ry='6' fill='%238ccc55' transform='rotate(20 130 20)'/%3E%3Cellipse cx='176' cy='24' rx='3' ry='6' fill='%238ccc55' transform='rotate(30 176 24)'/%3E%3Cellipse cx='48' cy='8' rx='3' ry='6' fill='%238ccc55' transform='rotate(40 48 8)'/%3E%3Cg transform='translate(40 18) rotate(10) scale(1)'%3E%3Cpath d='M0 4C10 10 13 26 9 38L5 36L6 44C4 50 2 54 0 58C-3 54-5 50-7 43L-3 42L-9 35C-12 24-9 10 0 4Z' fill='%23ff9cc4' stroke='%234a1f5c' stroke-width='2.500' stroke-linejoin='round'/%3E%3Cpath d='M0-4V46' stroke='%234a1f5c' stroke-width='2.200' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(84 18) rotate(-8) scale(0.86)'%3E%3Cpath d='M0 4C10 10 13 26 9 38L5 36L6 44C4 50 2 54 0 58C-3 54-5 50-7 43L-3 42L-9 35C-12 24-9 10 0 4Z' fill='%23ffcf3d' stroke='%234a1f5c' stroke-width='2.500' stroke-linejoin='round'/%3E%3Cpath d='M0-4V46' stroke='%234a1f5c' stroke-width='2.200' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(122 26) rotate(6) scale(1)'%3E%3Cpath d='M0 4C10 10 13 26 9 38L5 36L6 44C4 50 2 54 0 58C-3 54-5 50-7 43L-3 42L-9 35C-12 24-9 10 0 4Z' fill='%23b9a2ff' stroke='%234a1f5c' stroke-width='2.500' stroke-linejoin='round'/%3E%3Cpath d='M0-4V46' stroke='%234a1f5c' stroke-width='2.200' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(168 31) rotate(-10) scale(0.9)'%3E%3Cpath d='M0 4C10 10 13 26 9 38L5 36L6 44C4 50 2 54 0 58C-3 54-5 50-7 43L-3 42L-9 35C-12 24-9 10 0 4Z' fill='%23ff9f5a' stroke='%234a1f5c' stroke-width='2.500' stroke-linejoin='round'/%3E%3Cpath d='M0-4V46' stroke='%234a1f5c' stroke-width='2.200' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(214 30) rotate(8) scale(0.82)'%3E%3Cpath d='M0 4C10 10 13 26 9 38L5 36L6 44C4 50 2 54 0 58C-3 54-5 50-7 43L-3 42L-9 35C-12 24-9 10 0 4Z' fill='%23ff9cc4' stroke='%234a1f5c' stroke-width='2.500' stroke-linejoin='round'/%3E%3Cpath d='M0-4V46' stroke='%234a1f5c' stroke-width='2.200' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E")
+    var(--twig, 0) top / 240px 92px repeat-x;
   opacity: 1;
   transform: none;
   pointer-events: none;
 }
 
+html[data-theme='easter'] .skill-category:nth-child(3n + 2)::after {
+  --twig: 90px;
+}
+
+html[data-theme='easter'] .skill-category:nth-child(3n)::after {
+  --twig: 170px;
+}
+
 html[data-theme='easter'] .skill-tag {
-  --candy: #ffd9b3;
-  position: relative;
-  padding: 0.5rem 1.1rem;
-  background: var(--candy);
+  background: var(--feather);
   border-radius: 999px;
-}
-
-html[data-theme='easter'] .skill-tag:nth-child(4n + 2) {
-  --candy: #fff3b0;
-}
-
-html[data-theme='easter'] .skill-tag:nth-child(4n + 3) {
-  --candy: #c5f0f7;
-}
-
-html[data-theme='easter'] .skill-tag:nth-child(4n) {
-  --candy: #e2d8ff;
-}
-
-/* The twisted ends of the wrapper */
-html[data-theme='easter'] .skill-tag::before,
-html[data-theme='easter'] .skill-tag::after {
-  content: '';
-  position: absolute;
-  top: calc(50% - 12px);
-  right: calc(100% - 4px);
-  width: 16px;
-  height: 24px;
-  background: var(--candy);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M16 12L2 2Q5 7 2 12Q5 17 2 22Z'/%3E%3C/svg%3E")
-    center / contain no-repeat;
-}
-
-html[data-theme='easter'] .skill-tag::after {
-  right: auto;
-  left: calc(100% - 4px);
-  scale: -1 1;
 }
 
 /* Each school is a whole painted egg */
@@ -407,6 +378,21 @@ html[data-theme='easter'] .education-card::after {
 html[data-theme='easter'] .courses-section {
   --card: var(--paper);
   padding-top: 3.75rem;
+}
+
+html[data-theme='easter'] .courses-section::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  display: block;
+  width: auto;
+  height: 30px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30'%3E%3Cpath d='M0 0H32V12A16 16 0 0 1 0 12Z' fill='%23fff'/%3E%3Ccircle cx='16' cy='17' r='4' fill='%234a1f5c' fill-opacity='.16'/%3E%3Ccircle cx='5' cy='8' r='2' fill='%234a1f5c' fill-opacity='.16'/%3E%3Ccircle cx='27' cy='8' r='2' fill='%234a1f5c' fill-opacity='.16'/%3E%3C/svg%3E")
+    top left / 32px 30px;
+  background-repeat: round no-repeat;
+  opacity: 1;
+  transform: none;
+  pointer-events: none;
 }
 
 /* Children in Sweden leave Easter letters at the door. These have a painted egg as a seal */
@@ -496,6 +482,11 @@ html[data-theme='easter'] .timeline::after {
     center / contain no-repeat;
   scale: calc(1 + var(--hop) * 0.1);
   pointer-events: none;
+}
+
+/* On the way up the hare turns its back to you */
+html[data-theme='easter'] .timeline[data-direction='up']::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 92'%3E%3Cg stroke='%234a1f5c' stroke-width='3.500' stroke-linejoin='round'%3E%3Cpath d='M26 36C12 20 12 4 20 3S32 18 32 34ZM46 36C60 20 60 4 52 3S40 18 40 34Z' fill='%23fff'/%3E%3Cellipse cx='24' cy='86' rx='9' ry='4.500' fill='%23fff'/%3E%3Cellipse cx='48' cy='86' rx='9' ry='4.500' fill='%23fff'/%3E%3Cpath d='M14 44C14 32 24 28 36 28S58 32 58 44S48 62 36 62S14 56 14 44Z' fill='%23fff'/%3E%3Cellipse cx='36' cy='70' rx='20' ry='18' fill='%23fff'/%3E%3Cpath d='M36 62C40 60 44 62 44 66C48 67 48 73 44 74C44 79 38 80 36 78C34 80 28 79 28 74C24 73 24 67 28 66C28 62 32 60 36 62Z' fill='%23ffd9e8' stroke-width='2.800'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 html[data-theme='easter'] .timeline-marker {
@@ -666,18 +657,6 @@ html[data-theme='easter'] .footer {
 
   .flower-mark {
     width: 38px;
-  }
-
-  html[data-theme='easter'] .skills-tags {
-    gap: 0.7rem 1.9rem;
-  }
-
-  html[data-theme='easter'] .skill-category {
-    padding-bottom: 5.5rem;
-  }
-
-  html[data-theme='easter'] .skill-tag {
-    padding: 0.4rem 0.8rem;
   }
 
   html[data-theme='easter'] .education-card {
