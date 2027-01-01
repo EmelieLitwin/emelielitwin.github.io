@@ -11,6 +11,7 @@ interface Entry {
 /** The hidden themes. Their code is only loaded when needed. */
 const THEMES = {
   space: { words: ['space', 'rymd', 'rocket', 'raket'], load: () => import('./space') },
+  sushi: { words: ['sushi', 'maki', 'nigiri', 'wasabi'], load: () => import('./sushi') },
   sunset: { words: ['gta', 'palm', 'sunset', 'miami'], load: () => import('./sunset') },
   boba: { words: ['boba', 'bubble', 'bubbel'], load: () => import('./boba') },
   trek: { words: ['trek', 'engage'], load: () => import('./trek') },

@@ -3,6 +3,7 @@ import { UNICORN_PARTS } from '../components/ui/unicornShape'
 import boba from './boba/icon'
 import space from './space/icon'
 import sunset from './sunset/icon'
+import sushi from './sushi/icon'
 import trek from './trek/icon'
 import valentine from './valentine/icon'
 
@@ -19,6 +20,7 @@ export const THEME_ICONS: Record<Theme, string> = {
   dark: createUnicorn('#0a0e1a', ['#00f0ff', '#3b82f6', '#ff00ff']),
   light: createUnicorn('#f1f1f1', ['#1a1a1a', '#4d4d4d', '#8a8a8a']),
   space,
+  sushi,
   sunset,
   boba,
   trek,

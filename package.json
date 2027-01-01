@@ -24,6 +24,7 @@
     "@fontsource-variable/unbounded": "^6.0.2",
     "@fontsource/chakra-petch": "^6.0.2",
     "@fontsource/yeseva-one": "^6.0.2",
+    "@fontsource/zen-maru-gothic": "^6.0.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

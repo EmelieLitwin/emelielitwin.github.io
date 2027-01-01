@@ -7,6 +7,7 @@ export const en = {
       dark: 'Dark',
       light: 'Light',
       space: 'Space',
+      sushi: 'Sushi',
       sunset: 'Sunset',
       boba: 'Bubble tea',
       trek: 'Star Trek',
@@ -15,6 +16,7 @@ export const en = {
     /** Said to screen readers when a hidden theme comes on. */
     unlocked: {
       space: 'Hidden space theme on. Use the theme button to leave.',
+      sushi: 'Hidden sushi theme on. Use the theme button to leave.',
       sunset: 'Hidden sunset theme on. Use the theme button to leave.',
       boba: 'Hidden bubble tea theme on. Use the theme button to leave.',
       trek: 'Hidden Star Trek theme on. Use the theme button to leave.',

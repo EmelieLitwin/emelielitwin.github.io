@@ -1,0 +1,612 @@
+/* Sushi theme: a sea of soft waves, rice white and nori green, with salmon, egg and tuna on top.
+   Loaded when the theme is on. See sunset.css for why selectors start with "html". */
+
+html[data-theme='sushi'] {
+  --sea: #b9dedc;
+  --rice: #fffdf7;
+  --rice-shade: #e9e4d6;
+  --nori: #1f4239;
+  --nori-dark: #17352f;
+  --salmon: #ff8a5c;
+  --salmon-light: #ffe0d1;
+  --tamago: #ffd257;
+  --tamago-light: #fff0c0;
+  --tuna: #ef5d6c;
+  --tuna-light: #ffd8dc;
+  --avocado: #9cc46a;
+  --ginger: #ffb3bd;
+
+  --top-salmon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'%3E%3CclipPath id='a'%3E%3Cpath d='M0 0H120V30Q105 40 90 30T60 30T30 30T0 30Z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23a)'%3E%3Cpath d='M0 0H120V30Q105 40 90 30T60 30T30 30T0 30Z' fill='%23ff8a5c'/%3E%3Cg fill='none' stroke='%23ffd6bf' stroke-width='5'%3E%3Cpath d='M14-4Q2 14 12 40M44-4Q32 14 42 40M74-4Q62 14 72 40M104-4Q92 14 102 40'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --top-tamago: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'%3E%3CclipPath id='a'%3E%3Cpath d='M0 0H120V30Q105 40 90 30T60 30T30 30T0 30Z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23a)'%3E%3Cpath d='M0 0H120V30Q105 40 90 30T60 30T30 30T0 30Z' fill='%23ffd257'/%3E%3Cg fill='none' stroke='%23f0b83f' stroke-width='5'%3E%3Cpath d='M0 9H120M0 19H120'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --top-tuna: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'%3E%3CclipPath id='a'%3E%3Cpath d='M0 0H120V30Q105 40 90 30T60 30T30 30T0 30Z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23a)'%3E%3Cpath d='M0 0H120V30Q105 40 90 30T60 30T30 30T0 30Z' fill='%23ef5d6c'/%3E%3Cg fill='none' stroke='%23f89aa2' stroke-width='5'%3E%3Cpath d='M14-4Q2 14 12 40M44-4Q32 14 42 40M74-4Q62 14 72 40M104-4Q92 14 102 40'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+
+  --font-heading: 'Zen Maru Gothic', sans-serif;
+  --font-body: 'Outfit Variable', sans-serif;
+
+  --color-primary: var(--nori);
+  --color-secondary: var(--salmon);
+  --color-accent: var(--nori);
+  --color-primary-alpha-10: transparent;
+
+  --color-bg: var(--sea);
+  --color-bg-elevated: var(--rice);
+  --color-surface: var(--rice);
+  --color-text: var(--nori-dark);
+  --color-text-secondary: var(--nori-dark);
+  --color-border: color-mix(in srgb, var(--nori) 25%, transparent);
+  --gradient-primary: linear-gradient(var(--nori), var(--nori));
+}
+
+html[data-theme='sushi'] body {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 20 80 40'%3E%3Cg fill='%23b9dedc' stroke='%23c3e3e1' stroke-width='3'%3E%3Ccircle cx='0' cy='20' r='38'/%3E%3Ccircle cx='0' cy='20' r='28'/%3E%3Ccircle cx='0' cy='20' r='18'/%3E%3Ccircle cx='0' cy='20' r='8'/%3E%3Ccircle cx='80' cy='20' r='38'/%3E%3Ccircle cx='80' cy='20' r='28'/%3E%3Ccircle cx='80' cy='20' r='18'/%3E%3Ccircle cx='80' cy='20' r='8'/%3E%3Ccircle cx='40' cy='40' r='38'/%3E%3Ccircle cx='40' cy='40' r='28'/%3E%3Ccircle cx='40' cy='40' r='18'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3Ccircle cx='0' cy='60' r='38'/%3E%3Ccircle cx='0' cy='60' r='28'/%3E%3Ccircle cx='0' cy='60' r='18'/%3E%3Ccircle cx='0' cy='60' r='8'/%3E%3Ccircle cx='80' cy='60' r='38'/%3E%3Ccircle cx='80' cy='60' r='28'/%3E%3Ccircle cx='80' cy='60' r='18'/%3E%3Ccircle cx='80' cy='60' r='8'/%3E%3Ccircle cx='40' cy='80' r='38'/%3E%3Ccircle cx='40' cy='80' r='28'/%3E%3Ccircle cx='40' cy='80' r='18'/%3E%3Ccircle cx='40' cy='80' r='8'/%3E%3C/g%3E%3C/svg%3E")
+    top center / 120px auto;
+}
+
+/* Ingredients ------------------------------------------------------------ */
+
+.su-rice {
+  fill: var(--rice);
+}
+
+.su-nori {
+  fill: var(--nori);
+}
+
+.su-salmon {
+  fill: var(--salmon);
+}
+
+.su-tuna {
+  fill: var(--tuna);
+}
+
+.su-shrimp {
+  fill: #ffa48c;
+}
+
+.su-tamago {
+  fill: var(--tamago);
+}
+
+.su-avocado {
+  fill: var(--avocado);
+}
+
+.su-roe {
+  fill: #ff7a3c;
+}
+
+.su-ginger {
+  fill: var(--ginger);
+}
+
+.su-wasabi {
+  fill: var(--avocado);
+}
+
+.su-wood {
+  fill: #ecc48f;
+}
+
+.su-wood-dark {
+  fill: #d3a066;
+}
+
+.su-shadow {
+  fill: var(--nori);
+  opacity: 0.14;
+}
+
+.su-stripe,
+.su-layer,
+.su-wasabi-line,
+.su-ginger-line {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.su-layer {
+  stroke: #eab13a;
+}
+
+.su-wasabi-line {
+  stroke: #7ba44c;
+  stroke-width: 5;
+}
+
+.su-ginger-line {
+  stroke: #f08a9a;
+  stroke-width: 4;
+}
+
+/* Roe that jumps out where you click */
+.splash-roe {
+  position: fixed;
+  z-index: 10000;
+  width: 14px;
+  height: 14px;
+  margin: -7px;
+  background: radial-gradient(circle at 34% 32%, #fff 0 2px, #ff7a3c 2.5px);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Nigiri in the hero ----------------------------------------------------- */
+
+.sushi-scene {
+  position: absolute;
+  top: 50%;
+  right: max(3vw, 50vw - 620px);
+  width: min(45vw, 80vh, 680px);
+  overflow: visible;
+  cursor: pointer;
+  translate: 0 -47%;
+}
+
+.nigiri {
+  transform-origin: 320px 200px;
+  animation: nigiri-lift 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes nigiri-lift {
+  from {
+    translate: 0 6px;
+    rotate: -1deg;
+  }
+  to {
+    translate: 0 -20px;
+    rotate: 1.5deg;
+  }
+}
+
+.nigiri-shadow {
+  transform-origin: 300px 488px;
+  animation: nigiri-shadow 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes nigiri-shadow {
+  to {
+    transform: scaleX(0.82);
+  }
+}
+
+.chopstick {
+  fill: none;
+  stroke: #c2453f;
+  stroke-width: 17;
+  stroke-linecap: round;
+}
+
+.chopstick-back {
+  stroke: #9c3331;
+}
+
+.salmon-stripe {
+  fill: none;
+  stroke: #ffd6bf;
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+
+.salmon-shine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 9;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+.nigiri-eyes {
+  fill: var(--nori-dark);
+  transform-origin: 320px 312px;
+  animation: nigiri-blink 4.8s infinite;
+}
+
+@keyframes nigiri-blink {
+  0%,
+  94%,
+  100% {
+    transform: none;
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+.nigiri-smile {
+  fill: none;
+  stroke: var(--nori-dark);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+/* Header and menu -------------------------------------------------------- */
+
+html[data-theme='sushi'] .header {
+  backdrop-filter: none;
+}
+
+.logo-maki {
+  width: 62px;
+  height: 48px;
+  transition: rotate 0.6s ease;
+}
+
+@media (hover: hover) {
+  :is(.logo, .mobile-unicorn):hover .logo-maki {
+    rotate: 180deg;
+  }
+}
+
+html[data-theme='sushi'] .mobile-menu {
+  background: var(--rice);
+}
+
+/* A strip of nori across the top, with a maki that rolls along as you scroll */
+html[data-theme='sushi'] .scroll-progress-bar {
+  height: 6px;
+  background: var(--nori);
+}
+
+html[data-theme='sushi'] .scroll-progress-container .scroll-progress-bar::after {
+  display: block;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Ccircle r='20' fill='%231f4239'/%3E%3Ccircle r='15.500' fill='%23fffdf7'/%3E%3Crect x='-9' y='-9' width='9' height='10' rx='3' fill='%23ff8a5c'/%3E%3Crect x='2' y='-8' width='7' height='9' rx='3' fill='%239cc46a'/%3E%3Crect x='-7' y='3.5' width='14' height='5.500' rx='2.500' fill='%23ffd257'/%3E%3C/svg%3E")
+    center / contain;
+  border-radius: 50%;
+  rotate: calc(var(--progress) * 36deg);
+  animation: none;
+}
+
+html[data-theme='sushi'] .menu-button {
+  color: var(--nori-dark);
+  background: transparent;
+  border: 2px solid var(--nori);
+  border-radius: 14px;
+}
+
+html[data-theme='sushi'] .menu-button:hover {
+  color: var(--rice);
+  background: var(--nori);
+}
+
+/* Hero ------------------------------------------------------------------- */
+
+html[data-theme='sushi'] .hero-greeting {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+html[data-theme='sushi'] .hero-title {
+  font-size: clamp(2.3rem, 5vw, 4.6rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+html[data-theme='sushi'] .hero-title-mobile * {
+  font-weight: inherit;
+}
+
+html[data-theme='sushi'] .hero-subtitle {
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+html[data-theme='sushi'] :is(.btn-primary, .btn-secondary) {
+  font-weight: 600;
+  border: 2px solid var(--nori);
+  border-radius: 999px;
+}
+
+html[data-theme='sushi'] .btn-primary {
+  color: var(--rice);
+  background: var(--nori);
+}
+
+html[data-theme='sushi'] .btn-secondary {
+  color: var(--nori);
+  background: transparent;
+}
+
+@media (hover: hover) {
+  html[data-theme='sushi'] .btn-primary:hover {
+    color: var(--nori-dark);
+    background: var(--salmon);
+  }
+
+  html[data-theme='sushi'] .btn-secondary:hover {
+    background: color-mix(in srgb, var(--rice) 60%, transparent);
+  }
+}
+
+/* Sections --------------------------------------------------------------- */
+
+html[data-theme='sushi'] :is(.section-title, .about-heading, h3, .modal-header h2) {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+html[data-theme='sushi'] :is(.section-title, .contact .section-title, .about-heading) {
+  font-size: clamp(2rem, 3.4vw + 0.8rem, 3.25rem);
+}
+
+/* The cards take turns: salmon, egg, tuna. The ones in the lists have the topping on top */
+html[data-theme='sushi']
+  :is(.timeline-content, .skill-category, .education-card, .courses-section, .contact-link) {
+  --card: var(--salmon-light);
+  --top: var(--top-salmon);
+  background: var(--card);
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 30px;
+}
+
+html[data-theme='sushi']
+  :is(
+    .timeline-item:nth-child(3n + 2) .timeline-content,
+    .skill-category:nth-child(3n + 2),
+    .education-card:nth-child(3n + 2),
+    .contact-link:nth-child(3n + 2),
+    .courses-section
+  ) {
+  --card: var(--tamago-light);
+  --top: var(--top-tamago);
+}
+
+html[data-theme='sushi']
+  :is(
+    .timeline-item:nth-child(3n) .timeline-content,
+    .skill-category:nth-child(3n),
+    .education-card:nth-child(3n),
+    .contact-link:nth-child(3n)
+  ) {
+  --card: var(--tuna-light);
+  --top: var(--top-tuna);
+}
+
+html[data-theme='sushi'] :is(.timeline-content, .education-card, .skill-category) {
+  padding-top: 4.25rem;
+  background: var(--top) top left / 150px auto repeat-x var(--card);
+}
+
+html[data-theme='sushi'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
+  background-color: var(--card);
+  outline: 3px solid var(--nori);
+}
+
+html[data-theme='sushi'] .timeline::before {
+  display: none;
+}
+
+html[data-theme='sushi'] .timeline {
+  --marker: 92px;
+  padding-left: calc(var(--marker) + 24px);
+}
+
+html[data-theme='sushi'] .timeline-marker {
+  left: calc(-24px - var(--marker));
+  width: var(--marker);
+  height: auto;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+}
+
+.sushi-mark {
+  width: 100%;
+  overflow: visible;
+}
+
+.timeline-item:hover .sushi-mark {
+  animation: sushi-hop 0.6s ease-in-out;
+}
+
+@keyframes sushi-hop {
+  40% {
+    transform: translateY(-12px) rotate(-8deg);
+  }
+  75% {
+    transform: translateY(0) rotate(4deg);
+  }
+}
+
+html[data-theme='sushi'] :is(.footer-text, .view-more, .link-label) {
+  color: var(--nori-dark);
+  opacity: 1;
+}
+
+html[data-theme='sushi']
+  :is(
+    .timeline-company,
+    .edu-school,
+    .view-more,
+    .category-title,
+    .contact-icon,
+    .link-value,
+    .courses-title
+  ) {
+  color: #1d5a4c !important;
+}
+
+html[data-theme='sushi'] :is(.edu-icon, .courses-mark) {
+  display: none;
+}
+
+html[data-theme='sushi'] .course-item {
+  background: var(--rice);
+  border-left-color: var(--nori);
+}
+
+/* Rice in nori, like a maki from the side */
+html[data-theme='sushi'] :is(.skill-tag, .tool-tag) {
+  color: var(--nori-dark);
+  background: var(--rice);
+  border: solid var(--nori);
+  border-width: 0 7px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+html[data-theme='sushi'] .skill-tag:hover {
+  color: var(--rice);
+  background: var(--nori);
+}
+
+html[data-theme='sushi'] .about-image {
+  background: none;
+  border-color: var(--nori);
+}
+
+html[data-theme='sushi'] .modal-overlay {
+  background: color-mix(in srgb, var(--nori-dark) 78%, transparent);
+  backdrop-filter: none;
+}
+
+html[data-theme='sushi'] .modal-content {
+  background: var(--rice);
+  border: 0;
+  border-radius: 30px;
+}
+
+html[data-theme='sushi'] .modal-close {
+  color: var(--rice);
+  background: var(--nori);
+  border-color: var(--nori);
+}
+
+/* Belt in the footer ----------------------------------------------------- */
+
+html[data-theme='sushi'] .footer {
+  position: relative;
+  padding-bottom: 210px;
+  overflow: hidden;
+  border-top: 0;
+}
+
+.sushi-belt {
+  --plate: 168px;
+  position: absolute;
+  inset: auto 0 0;
+  height: 170px;
+  background: linear-gradient(transparent 66px, #2c5a4e 0 142px, var(--nori-dark) 0);
+}
+
+/* The joints of the belt move as fast as the plates */
+.sushi-belt::before {
+  content: '';
+  position: absolute;
+  inset: 66px calc(var(--plate) * -1) 28px 0;
+  background: linear-gradient(90deg, var(--nori) 0 3px, transparent 0) 0 0 / calc(var(--plate) / 4) 100%;
+  animation: belt-joints 5s linear infinite;
+}
+
+@keyframes belt-joints {
+  to {
+    transform: translateX(calc(var(--plate) * -1));
+  }
+}
+
+.belt-plates {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: max-content;
+  animation: belt-plates 60s linear infinite;
+}
+
+@keyframes belt-plates {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.belt-plate {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: var(--plate);
+  height: 128px;
+  cursor: pointer;
+}
+
+.belt-plate::before {
+  content: '';
+  position: absolute;
+  inset: auto 14px 6px;
+  height: 44px;
+  background:
+    radial-gradient(closest-side, var(--rice) 0 72%, transparent 73%) center / 100% 100%,
+    var(--plate-color, var(--salmon));
+  border-radius: 50%;
+}
+
+.belt-plate:nth-child(3n + 2) {
+  --plate-color: var(--tamago);
+}
+
+.belt-plate:nth-child(3n) {
+  --plate-color: #7fb9d6;
+}
+
+.belt-piece {
+  position: absolute;
+  bottom: 24px;
+  width: 92px;
+  overflow: visible;
+}
+
+/* Small screens ---------------------------------------------------------- */
+
+@media (max-width: 968px) {
+  .sushi-scene {
+    position: static;
+    width: 100%;
+    height: 100%;
+    translate: none;
+  }
+}
+
+@media (max-width: 768px) {
+  html[data-theme='sushi'] .timeline {
+    --marker: 54px;
+    padding-left: calc(var(--marker) + 12px);
+  }
+
+  html[data-theme='sushi'] .timeline-marker {
+    left: calc(-12px - var(--marker));
+  }
+
+  html[data-theme='sushi'] :is(.timeline-content, .education-card, .skill-category) {
+    padding-top: 3.75rem;
+    background-size: 125px auto;
+  }
+
+  .sushi-belt {
+    --plate: 132px;
+  }
+
+  .belt-piece {
+    bottom: 22px;
+    width: 76px;
+  }
+}
+
+/* With less motion everything stands still where it is */
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='sushi'] :is(.nigiri, .nigiri-shadow, .nigiri-eyes, .belt-plates, .sushi-belt)::before,
+  html[data-theme='sushi'] :is(.nigiri, .nigiri-shadow, .nigiri-eyes, .belt-plates) {
+    animation: none;
+  }
+}

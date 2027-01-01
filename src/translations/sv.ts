@@ -9,6 +9,7 @@ export const sv: Translation = {
       dark: 'Mörkt',
       light: 'Ljust',
       space: 'Rymden',
+      sushi: 'Sushi',
       sunset: 'Solnedgång',
       boba: 'Bubble tea',
       trek: 'Star Trek',
@@ -17,6 +18,7 @@ export const sv: Translation = {
     /** Said to screen readers when a hidden theme comes on. */
     unlocked: {
       space: 'Dolt rymdtema på. Använd temaknappen för att lämna det.',
+      sushi: 'Dolt sushitema på. Använd temaknappen för att lämna det.',
       sunset: 'Dolt solnedgångstema på. Använd temaknappen för att lämna det.',
       boba: 'Dolt bubble tea-tema på. Använd temaknappen för att lämna det.',
       trek: 'Dolt Star Trek-tema på. Använd temaknappen för att lämna det.',
