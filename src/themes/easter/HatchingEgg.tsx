@@ -1,7 +1,7 @@
 import { useId, useRef, useState } from 'react'
 import { prefersReducedMotion } from '../../hooks/useReducedMotion'
 import Chick from './Chick'
-import { Daffodil, Tulip } from './Flowers'
+import { Daffodil, GrapeHyacinth, Pansy, Tulip } from './Flowers'
 import PaintedEgg, { PATTERN_COUNT } from './PaintedEgg'
 
 /** The chick can only be seen above the crack, and inside the shell */
@@ -63,9 +63,9 @@ export default function HatchingEgg() {
       </clipPath>
       <ellipse cx="280" cy="546" rx="250" ry="46" className="meadow" />
       <Daffodil x={58} y={544} size={1.4} />
-      <Daffodil x={104} y={560} size={1.1} color="#fff" />
+      <Tulip x={108} y={556} size={1.25} color="#ffb02e" />
       <Daffodil x={500} y={540} size={1.45} />
-      <Tulip x={456} y={562} size={1.15} color="#b9a2ff" />
+      <GrapeHyacinth x={458} y={560} size={1.3} />
 
       <g transform="translate(280 322) scale(1.54)">
         <g className="egg">
@@ -91,8 +91,10 @@ export default function HatchingEgg() {
         </g>
       </g>
 
-      <Tulip x={148} y={580} />
-      <Daffodil x={410} y={582} size={0.95} color="#fff" />
+      <GrapeHyacinth x={80} y={576} size={1} />
+      <Pansy x={142} y={586} size={1.15} />
+      <Tulip x={424} y={578} size={0.95} color="#b9a2ff" />
+      <Pansy x={492} y={584} size={1.1} color="#a8327f" />
       <path
         d="M196 572q-6-30-22-40q24 2 32 28q2-30-4-46q20 14 20 44q10-20 26-28q-8 20-8 42ZM318 574q-4-26-18-36q22 2 28 26q4-28 0-42q18 14 16 42q10-18 24-24q-8 18-8 36Z"
         className="leaf"
