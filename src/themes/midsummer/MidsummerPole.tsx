@@ -1,6 +1,5 @@
 import { useRef } from 'react'
 import { prefersReducedMotion } from '../../hooks/useReducedMotion'
-import Birch from './Birch'
 import Bloom from './Bloom'
 import { pickBloom, type BloomName } from './blooms'
 import { circleAt, growLeaves, LEAF_COLORS, vary, type Point } from './garland'
@@ -83,7 +82,7 @@ function Bow() {
   )
 }
 
-/** A midsummer pole covered in birch leaves, with birches behind it. Click, and the wreaths swing. */
+/** A midsummer pole covered in birch leaves. Click, and the wreaths swing. */
 export default function MidsummerPole() {
   const svg = useRef<SVGSVGElement>(null)
 
@@ -106,10 +105,6 @@ export default function MidsummerPole() {
       onClick={swing}
     >
       <ellipse cx="280" cy="594" rx="272" ry="54" className="meadow" />
-      <Birch x={88} y={562} size={0.52} />
-      <Birch x={480} y={560} size={0.49} isMirrored />
-      <Birch x={26} y={584} size={0.63} isMirrored />
-      <Birch x={534} y={586} size={0.65} />
 
       {GRASS.map((d, shade) => (
         <path key={shade} d={d} fill={LEAF_COLORS[shade]} />
