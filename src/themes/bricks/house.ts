@@ -70,11 +70,14 @@ const layers: Brick[][] = [
   [chimney],
 ]
 
+/** Turns the front of the house to the side that shows the most */
+const turn = (brick: Brick): Brick => ({ ...brick, x: brick.y - 1, y: brick.x + 1, w: brick.d, d: brick.w })
+
 export const HOUSE: Model = {
-  layers: stack(layers),
+  layers: stack(layers.map((bricks) => bricks.map(turn))),
   flowerBeds: [
-    [9.2, 3.5],
-    [5.5, 8.2],
-    [8.5, 9.5],
+    [7.2, 6.8],
+    [8.7, 9.2],
+    [2.5, 10],
   ],
 }

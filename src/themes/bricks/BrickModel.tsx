@@ -55,7 +55,7 @@ export default function BrickModel() {
     <svg
       ref={svg}
       className="brick-model"
-      viewBox="-262 -300 490 550"
+      viewBox="-322 -310 490 550"
       aria-hidden="true"
       focusable="false"
       onClick={rebuild}

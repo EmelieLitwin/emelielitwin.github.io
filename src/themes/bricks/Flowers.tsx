@@ -41,7 +41,7 @@ export default function Flowers({ x, y, isTurned, color = 'yellow' }: FlowersPro
               <path d={PETALS} className="brick-right" transform="translate(0 2.500)" />
               <path d={PETALS + ellipse(0, 0, 7, 4.5)} className="brick-top" />
             </g>
-            <g className={`brick-${isYellow ? 'red' : 'yellow'}`}>
+            <g className="brick-leaf">
               <path d="M-4.800-3.500V0A4.800 2.800 0 0 0 4.800 0V-3.500Z" className="brick-right" />
               <path d={ellipse(0, -3.5, 4.8, 2.8)} className="brick-stud" />
             </g>

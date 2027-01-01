@@ -24,10 +24,17 @@ const RX = 7.6
 const RY = 4.4
 const STUD = 4.6
 
+/** How far everything is turned. At 45 degrees both sides show as much, here the right one shows more */
+const TURN = (69 * Math.PI) / 180
+const ACROSS = 1.2247 * UNIT
+const DOWN = 0.7071 * UNIT
+const X_AXIS = { x: ACROSS * Math.cos(TURN), y: DOWN * Math.sin(TURN) }
+const Y_AXIS = { x: -ACROSS * Math.sin(TURN), y: DOWN * Math.cos(TURN) }
+
 /** Where something at this place ends up in the picture */
 export const project = (x: number, y: number, z: number) => ({
-  x: (x - y) * 0.866 * UNIT,
-  y: (x + y) * 0.5 * UNIT - z * LAYER,
+  x: x * X_AXIS.x + y * Y_AXIS.x,
+  y: x * X_AXIS.y + y * Y_AXIS.y - z * LAYER,
 })
 
 const point = (...place: Parameters<typeof project>) => {
@@ -38,7 +45,7 @@ const point = (...place: Parameters<typeof project>) => {
 /** Lets a drawing lie flat on the right side of a brick, with studs as its unit and up as up */
 export const side = (...place: Parameters<typeof project>) => {
   const { x, y } = project(...place)
-  return `matrix(${-0.866 * UNIT} ${0.5 * UNIT} 0 ${-UNIT} ${x} ${y})`
+  return `matrix(${Y_AXIS.x} ${Y_AXIS.y} 0 ${-UNIT} ${x} ${y})`
 }
 
 const face = (...points: string[]) => `M${points.join('L')}Z`
