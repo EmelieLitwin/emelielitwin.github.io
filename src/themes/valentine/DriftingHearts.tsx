@@ -1,14 +1,6 @@
 import { useEffect } from 'react'
-import '@fontsource/yeseva-one'
-import '@fontsource-variable/outfit'
-import { useFavicon } from '../../hooks/useFavicon'
 import { prefersReducedMotion } from '../../hooks/useReducedMotion'
-import { useTranslation } from '../../hooks/useTranslation'
 import { HEART } from './heartShape'
-import '../../styles/theme-variants/flat.css'
-import './valentine.css'
-
-const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="${HEART}" fill="#c2185b"/></svg>`
 
 /** The hearts that drift up behind the page: where, how large, how long it takes, and when it started. */
 const DRIFTING = [
@@ -53,37 +45,28 @@ function useHeartBurst() {
   }, [])
 }
 
-/** Pink and full of hearts. Comes out by itself on 14 February, see index.html. */
-export default function ValentineTheme({ announce }: { announce: boolean }) {
-  const { t } = useTranslation()
-  useFavicon(ICON)
+/** Hearts behind the page, and a few more where you click. */
+export default function DriftingHearts() {
   useHeartBurst()
 
   return (
-    <>
-      <div className="drifting-hearts" aria-hidden="true">
-        {DRIFTING.map(({ left, size, seconds, start, tilt }) => (
-          <svg
-            key={left}
-            className="drifting-heart"
-            viewBox="0 0 48 48"
-            style={{
-              left: `${left}%`,
-              width: size,
-              rotate: `${tilt}deg`,
-              animationDuration: `${seconds}s`,
-              animationDelay: `${-start}s`,
-            }}
-          >
-            <path d={HEART} />
-          </svg>
-        ))}
-      </div>
-      {announce && (
-        <p className="visually-hidden" role="status">
-          {t.valentine.unlocked}
-        </p>
-      )}
-    </>
+    <div className="drifting-hearts" aria-hidden="true">
+      {DRIFTING.map(({ left, size, seconds, start, tilt }) => (
+        <svg
+          key={left}
+          className="drifting-heart"
+          viewBox="0 0 48 48"
+          style={{
+            left: `${left}%`,
+            width: size,
+            rotate: `${tilt}deg`,
+            animationDuration: `${seconds}s`,
+            animationDelay: `${-start}s`,
+          }}
+        >
+          <path d={HEART} />
+        </svg>
+      ))}
+    </div>
   )
 }

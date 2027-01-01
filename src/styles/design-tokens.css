@@ -1,4 +1,4 @@
-@import './theme-variants/light.css';
+@import './light.css';
 
 :root {
   --spacing-xs: 0.5rem; /* 8px */ /* 12px */

@@ -1,0 +1,133 @@
+/* What the hidden themes have in common: one background for the whole page, no glows, and a picture
+   that fills the hero. Loaded before their own styles, see registry.ts. */
+
+html:not([data-theme='dark'], [data-theme='light']) {
+  --color-primary-alpha-05: transparent;
+  --color-primary-alpha-15: transparent;
+  --color-primary-alpha-20: transparent;
+  --color-primary-alpha-30: transparent;
+  --color-primary-alpha-40: transparent;
+  --color-primary-alpha-50: transparent;
+  --color-primary-alpha-60: transparent;
+  --color-primary-alpha-80: transparent;
+  --color-secondary-alpha-05: transparent;
+  --color-secondary-alpha-10: transparent;
+  --color-secondary-alpha-15: transparent;
+  --color-secondary-alpha-20: transparent;
+  --color-secondary-alpha-40: transparent;
+  --color-secondary-alpha-80: transparent;
+  --color-accent-alpha-05: transparent;
+  --color-accent-alpha-10: transparent;
+  --color-accent-alpha-15: transparent;
+  --color-accent-alpha-20: transparent;
+  --color-bg-secondary: transparent;
+}
+
+/* The glows of the dark theme turn into dirty shadows with black colors */
+html:not([data-theme='dark'], [data-theme='light']) :is(body, body *),
+html:not([data-theme='dark'], [data-theme='light']) body *::before,
+html:not([data-theme='dark'], [data-theme='light']) body *::after {
+  text-shadow: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+html:not([data-theme='dark'], [data-theme='light'])
+  :is(.hero, .projects, .skills, .education, .about, .contact, .footer) {
+  background: transparent;
+}
+
+html:not([data-theme='dark'], [data-theme='light']) .hud,
+html:not([data-theme='dark'], [data-theme='light']) .unicorn-glow,
+html:not([data-theme='dark'], [data-theme='light']) .about-image-glow,
+html:not([data-theme='dark'], [data-theme='light']) .wave-icon,
+html:not([data-theme='dark'], [data-theme='light']) .typing-cursor,
+html:not([data-theme='dark'], [data-theme='light']) .card-shine,
+html:not([data-theme='dark'], [data-theme='light']) .scroll-progress-bar::after,
+html:not([data-theme='dark'], [data-theme='light'])
+  :is(.hero, .education, .contact, .skill-category, .education-card, .courses-section)::before,
+html:not([data-theme='dark'], [data-theme='light']) :is(.hero, .education)::after {
+  display: none;
+}
+
+/* Lets the picture be placed in relation to the whole hero */
+html:not([data-theme='dark'], [data-theme='light']) :is(.hero-content, .hero-visual) {
+  position: static;
+}
+
+html:not([data-theme='dark'], [data-theme='light']) .hero-text {
+  position: relative;
+  z-index: 2;
+}
+
+html:not([data-theme='dark'], [data-theme='light']) .hero-visual {
+  touch-action: manipulation;
+}
+
+html:not([data-theme='dark'], [data-theme='light'])
+  :is(.hero-title, .typing-text, .hero-description strong, .section-title, .about-heading, .modal-header h2) {
+  background: none;
+  color: var(--color-text);
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+
+html:not([data-theme='dark'], [data-theme='light'])
+  :is(.timeline-marker, .edu-icon, .contact-icon, .category-title, .courses-title) {
+  animation: none;
+}
+
+/* Small screens */
+@media (max-width: 968px) {
+  /* The text takes the height it needs and the picture gets the rest */
+  html:not([data-theme='dark'], [data-theme='light']) .hero {
+    align-items: stretch;
+    height: 100svh;
+    min-height: 0;
+    padding-top: 72px;
+    padding-bottom: 40px;
+  }
+
+  html:not([data-theme='dark'], [data-theme='light']) .hero-content {
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 1rem;
+    height: 100%;
+  }
+
+  html:not([data-theme='dark'], [data-theme='light']) .hero-visual {
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+  }
+
+  html:not([data-theme='dark'], [data-theme='light']) .hero-greeting {
+    margin-bottom: 0.25rem !important;
+  }
+
+  html:not([data-theme='dark'], [data-theme='light']) .hero-title {
+    margin-bottom: 0.25rem;
+  }
+
+  html:not([data-theme='dark'], [data-theme='light']) .hero .hero-subtitle {
+    margin-bottom: 1.5rem !important;
+    font-size: 1.1rem;
+  }
+}
+
+/* Phones held sideways have no room for the picture */
+@media (max-width: 968px) and (max-height: 540px) {
+  html:not([data-theme='dark'], [data-theme='light']) .hero {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  html:not([data-theme='dark'], [data-theme='light']) .hero-content {
+    display: block;
+    align-self: center;
+    height: auto;
+  }
+
+  html:not([data-theme='dark'], [data-theme='light']) .hero-visual {
+    display: none;
+  }
+}

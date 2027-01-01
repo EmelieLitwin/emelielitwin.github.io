@@ -1,15 +1,16 @@
 import { useSyncExternalStore } from 'react'
+import { getHiddenTheme, isHiddenTheme, loadHiddenTheme, type HiddenThemeName } from '../themes/registry'
 import { writeStorage } from '../utils/storage'
 
-const THEMES = ['dark', 'light', 'sunset', 'valentine', 'boba', 'trek'] as const
+export type Theme = 'dark' | 'light' | HiddenThemeName
 
-export type Theme = (typeof THEMES)[number]
+const readName = () => document.documentElement.getAttribute('data-theme')
 
 // The data-theme attribute on <html> is the single source of truth.
 // index.html sets it before first paint.
 function getTheme(): Theme {
-  const theme = document.documentElement.getAttribute('data-theme')
-  return THEMES.find((name) => name === theme) ?? 'dark'
+  const name = readName()
+  return name === 'light' || isHiddenTheme(name) ? name : 'dark'
 }
 
 function subscribe(onChange: () => void) {
@@ -18,9 +19,23 @@ function subscribe(onChange: () => void) {
   return () => observer.disconnect()
 }
 
+/** Hidden themes have to be loaded first, see loadHiddenTheme. */
 export function setTheme(next: Theme) {
   document.documentElement.setAttribute('data-theme', next)
   writeStorage('theme', next)
+}
+
+/** Makes sure that the theme the page starts in can be used. Runs before the first render. */
+export async function prepareTheme() {
+  let theme = getTheme()
+  if (isHiddenTheme(theme)) {
+    try {
+      await loadHiddenTheme(theme)
+    } catch {
+      theme = 'dark' // Offline, or a new version was deployed
+    }
+  }
+  if (theme !== readName()) document.documentElement.setAttribute('data-theme', theme)
 }
 
 function toggleTheme() {
@@ -28,5 +43,6 @@ function toggleTheme() {
 }
 
 export function useTheme() {
-  return { theme: useSyncExternalStore(subscribe, getTheme), toggleTheme }
+  const theme = useSyncExternalStore(subscribe, getTheme)
+  return { theme, hidden: getHiddenTheme(theme), toggleTheme }
 }

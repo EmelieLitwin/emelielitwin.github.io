@@ -8,8 +8,8 @@ interface PalmProps {
   small?: boolean
 }
 
-/** The palm silhouette that replaces the unicorn in the hidden sunset theme. */
-export default function Palm({ className, small = false }: PalmProps) {
+/** The palm silhouette. */
+function Palm({ className, small = false }: PalmProps) {
   const { trunk, fronds } = getPalm(small ? 'small' : 'large')
 
   return (
@@ -27,3 +27,9 @@ export default function Palm({ className, small = false }: PalmProps) {
     </svg>
   )
 }
+
+/** The large one, on its island. */
+export const HeroPalm = () => <Palm className="palm-hero" />
+
+/** The small one in the menu. */
+export const LogoPalm = () => <Palm className="palm-logo" small />

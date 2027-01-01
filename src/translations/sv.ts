@@ -1,19 +1,24 @@
 import type { Translation } from './en'
 
 export const sv: Translation = {
-  sunset: {
-    unlocked: 'Dolt solnedgångstema på. Använd temaknappen för att lämna det.',
-  },
-  valentine: {
-    unlocked: 'Dolt tema för alla hjärtans dag på. Använd temaknappen för att lämna det.',
-  },
-
-  boba: {
-    unlocked: 'Dolt bubble tea-tema på. Använd temaknappen för att lämna det.',
-  },
-
-  trek: {
-    unlocked: 'Dolt Star Trek-tema på. Använd temaknappen för att lämna det.',
+  /** Said when somebody finds a hidden theme, and what its emoji in the footer is called. */
+  themes: {
+    valentine: {
+      unlocked: 'Dolt tema för alla hjärtans dag på. Använd temaknappen för att lämna det.',
+      emoji: 'kaffe',
+    },
+    boba: {
+      unlocked: 'Dolt bubble tea-tema på. Använd temaknappen för att lämna det.',
+      emoji: 'bubble tea',
+    },
+    trek: {
+      unlocked: 'Dolt Star Trek-tema på. Använd temaknappen för att lämna det.',
+      emoji: 'ett långt liv',
+    },
+    sunset: {
+      unlocked: 'Dolt solnedgångstema på. Använd temaknappen för att lämna det.',
+      emoji: 'glitter',
+    },
   },
 
   a11y: {
@@ -347,10 +352,6 @@ export const sv: Translation = {
 
   footer: {
     madeWith: 'Gjord med',
-    coffee: 'kaffe',
-    boba: 'bubble tea',
-    trek: 'ett långt liv',
-    sparkles: 'glitter',
     and: 'och en nypa',
     by: 'av',
   },

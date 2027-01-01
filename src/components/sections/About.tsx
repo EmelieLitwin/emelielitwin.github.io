@@ -1,30 +1,17 @@
 import './About.css'
 import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
-import PeekingFlamingo from '../sunset/PeekingFlamingo'
-import profileImageBoba from '../../assets/profile-boba.webp'
-import profileImageTrek from '../../assets/profile-trek.webp'
 import profileImage from '../../assets/profile-cyberpunk.webp'
 import profileImageLight from '../../assets/profile-cyberpunk-light.webp'
-import profileImageValentine from '../../assets/profile-valentine.webp'
-import profileImageSunset from '../../assets/profile-sunset.webp'
-
-const PROFILE_IMAGES = {
-  dark: profileImage,
-  light: profileImageLight,
-  sunset: profileImageSunset,
-  valentine: profileImageValentine,
-  boba: profileImageBoba,
-  trek: profileImageTrek,
-}
 
 export default function About() {
   const { t } = useTranslation()
-  const { theme } = useTheme()
+  const { theme, hidden } = useTheme()
+  const image = hidden?.portrait ?? (theme === 'light' ? profileImageLight : profileImage)
 
   return (
     <section className="about" id="about-me" aria-labelledby="about-title">
-      {theme === 'sunset' && <PeekingFlamingo />}
+      {hidden?.AboutExtra && <hidden.AboutExtra />}
       <div className="about-container">
         <h2 className="about-heading" id="about-title">
           {t.about.title}
@@ -34,7 +21,7 @@ export default function About() {
           <div className="about-image-wrapper">
             <div className="about-image-glow"></div>
             <img
-              src={PROFILE_IMAGES[theme]}
+              src={image}
               alt={t.about.imageAlt}
               width={800}
               height={800}

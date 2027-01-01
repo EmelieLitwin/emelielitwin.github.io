@@ -1,4 +1,4 @@
-import Unicorn from '../ui/Unicorn'
+import Unicorn from '../../components/ui/Unicorn'
 import { HEART } from './heartShape'
 
 /** Hearts on their way from the horn to the tail: size, how far from the middle of the stream, and tone. */
@@ -16,9 +16,9 @@ const STREAM = [
 const SECONDS = 9
 
 /** The unicorn in pink, with hearts streaming from its horn. */
-export default function LoveUnicorn({ className }: { className: string }) {
+export default function LoveUnicorn() {
   return (
-    <div className={className}>
+    <div className="love-unicorn">
       <svg className="heart-stream" viewBox="0 -140 1000 1000" aria-hidden="true" focusable="false">
         {STREAM.map(({ size, off, tone }, i) => (
           <g

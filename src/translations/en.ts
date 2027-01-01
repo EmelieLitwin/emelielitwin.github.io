@@ -1,17 +1,22 @@
 export const en = {
-  sunset: {
-    unlocked: 'Hidden sunset theme on. Use the theme button to leave.',
-  },
-  valentine: {
-    unlocked: 'Hidden Valentine theme on. Use the theme button to leave.',
-  },
-
-  boba: {
-    unlocked: 'Hidden bubble tea theme on. Use the theme button to leave.',
-  },
-
-  trek: {
-    unlocked: 'Hidden Star Trek theme on. Use the theme button to leave.',
+  /** Said when somebody finds a hidden theme, and what its emoji in the footer is called. */
+  themes: {
+    valentine: {
+      unlocked: 'Hidden Valentine theme on. Use the theme button to leave.',
+      emoji: 'coffee',
+    },
+    boba: {
+      unlocked: 'Hidden bubble tea theme on. Use the theme button to leave.',
+      emoji: 'bubble tea',
+    },
+    trek: {
+      unlocked: 'Hidden Star Trek theme on. Use the theme button to leave.',
+      emoji: 'long life',
+    },
+    sunset: {
+      unlocked: 'Hidden sunset theme on. Use the theme button to leave.',
+      emoji: 'sparkles',
+    },
   },
 
   a11y: {
@@ -336,10 +341,6 @@ export const en = {
 
   footer: {
     madeWith: 'Made with',
-    coffee: 'coffee',
-    boba: 'bubble tea',
-    trek: 'long life',
-    sparkles: 'sparkles',
     and: 'and a dash of',
     by: 'by',
   },

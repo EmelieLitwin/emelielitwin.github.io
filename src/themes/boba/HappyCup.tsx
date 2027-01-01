@@ -16,7 +16,7 @@ function shake({ currentTarget }: MouseEvent<SVGSVGElement>) {
 }
 
 /** A happy cup of bubble tea. It fills up when it comes into view. */
-export default function BobaCup({ className }: { className: string }) {
+export default function HappyCup() {
   const ref = useRef<SVGSVGElement>(null)
   const clip = useId()
   const [full, setFull] = useState(false)
@@ -37,7 +37,7 @@ export default function BobaCup({ className }: { className: string }) {
   return (
     <svg
       ref={ref}
-      className={`cup ${full ? 'is-full' : ''} ${className}`}
+      className={`cup ${full ? 'is-full' : ''}`}
       viewBox="24 0 252 468"
       aria-hidden="true"
       focusable="false"

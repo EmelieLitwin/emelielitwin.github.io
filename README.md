@@ -4,7 +4,7 @@ Portfolio site built with React, TypeScript and Vite. Live at [emelielitwin.com]
 
 ## Features
 
-- Dark and light theme, plus four hidden ones
+- Dark and light theme, plus a few hidden ones
 - English by default, with Swedish as an option. The choice is remembered
 - Works with keyboard and screen readers, in high contrast and with enlarged text
 - No animations when the device asks for less motion
@@ -30,15 +30,13 @@ npm run dev      # http://localhost:1337
 src/
 ├── assets/          Images and the resume
 ├── components/
-│   ├── boba/        A hidden theme, loaded when somebody finds it
 │   ├── layout/      Header, Footer
 │   ├── sections/    Hero, Projects, Skills, Education, About, Contact
-│   ├── sunset/      Another one
-│   ├── valentine/   Another one, which also comes out on 14 February
 │   └── ui/          Buttons, unicorn, scroll progress, typing animation
 ├── contexts/        Language provider
-├── hooks/           Theme, language, motion, scrolling, ways in to the hidden theme
+├── hooks/           Theme, language, motion, scrolling, ways in to the hidden themes
 ├── styles/          Design tokens and the light theme
+├── themes/          The hidden themes, one folder each. Loaded when somebody finds them
 ├── translations/    All text, one file per language
 └── utils/           Safe localStorage access
 
@@ -47,7 +45,9 @@ public/bikemap/      A separate app at emelielitwin.com/bikemap
 
 - **Change a text:** `src/translations/en.ts` and `sv.ts`. The build fails if one of them misses a key.
 - **Add a job:** the text in both translation files, and a line in `src/components/sections/jobs.ts`.
-- **Change a color or font:** the tokens in `src/styles`.
+- **Change a color or font:** the tokens in `src/styles`, or the CSS file of a hidden theme.
+- **Add a hidden theme:** a folder in `src/themes` whose `index.ts` exports a `HiddenTheme` (see `types.ts`),
+  a line in `registry.ts` and its texts under `themes` in both translation files. The rest follows from that.
 
 ## Deploy
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { UNICORN_PARTS } from '../ui/unicornShape'
+import { UNICORN_PARTS } from '../../components/ui/unicornShape'
 
 const COLUMNS = 9
 const ROWS = 6
