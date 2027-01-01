@@ -1,6 +1,6 @@
 import { useTheme } from '../../hooks/useTheme'
 import Palm from '../sunset/Palm'
-import Heart from '../valentine/Heart'
+import LoveUnicorn from '../valentine/LoveUnicorn'
 import Unicorn from './Unicorn'
 
 interface MascotProps {
@@ -14,6 +14,6 @@ export default function Mascot({ size, unicornClass }: MascotProps) {
   const { theme } = useTheme()
 
   if (theme === 'sunset') return <Palm className={`palm-${size}`} small={size === 'logo'} />
-  if (theme === 'valentine') return <Heart className={`heart-${size}`} />
+  if (theme === 'valentine' && size === 'hero') return <LoveUnicorn className="love-unicorn" />
   return <Unicorn className={unicornClass} outlined={size === 'hero'} />
 }

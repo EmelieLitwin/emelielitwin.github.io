@@ -8,7 +8,7 @@ import { HEART } from './heartShape'
 import '../../styles/theme-variants/flat.css'
 import './valentine.css'
 
-const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="${HEART}" fill="#e3175f"/></svg>`
+const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="${HEART}" fill="#c2185b"/></svg>`
 
 /** The hearts that drift up behind the page: where, how large, how long it takes, and when it started. */
 const DRIFTING = [

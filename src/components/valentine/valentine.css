@@ -1,13 +1,15 @@
-/* Valentine theme: pink, a glossy heart, love letters and candy colors.
+/* Valentine theme: pink, the unicorn with hearts, and love letters.
    This file is only loaded when the theme is on. See sunset.css for why selectors start with "html". */
 
 html[data-theme='valentine'] {
-  --love-blush: #ffe1eb;
-  --love-pink: #ffb9d1;
-  --love-candy: #ff9dbf;
-  --love-red: #c4124f;
-  --love-wine: #4a0826;
-  --love-paper: rgba(255, 255, 255, 0.78);
+  /* One hue, from almost white to almost black. The portrait uses the same tones */
+  --love-blush: #ffeaf2;
+  --love-pink: #ffcfe0;
+  --love-candy: #ffb8d2;
+  --love-rose: #f4659a;
+  --love-red: #c2185b;
+  --love-wine: #4a0d2b;
+  --love-paper: rgba(255, 255, 255, 0.82);
 
   --font-heading: 'Yeseva One', serif;
   --font-body: 'Outfit Variable', sans-serif;
@@ -22,7 +24,7 @@ html[data-theme='valentine'] {
   --color-surface: var(--love-paper);
   --color-text: var(--love-wine);
   --color-text-secondary: var(--love-wine);
-  --color-border: rgba(196, 18, 79, 0.25);
+  --color-border: rgba(194, 24, 91, 0.25);
   --gradient-primary: linear-gradient(var(--love-red), var(--love-red));
 }
 
@@ -58,7 +60,7 @@ html[data-theme='valentine'] body {
 }
 
 .drifting-heart:nth-child(3n) {
-  fill: #ff7fa8;
+  fill: #ff9dc0;
   opacity: 0.45;
 }
 
@@ -83,7 +85,7 @@ html[data-theme='valentine'] body {
   width: 18px;
   height: 18px;
   margin: -9px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 41C16 34 4 26 4 16C4 9 9 5 14.5 5C18.5 5 22 7.5 24 11C26 7.5 29.5 5 33.5 5C39 5 44 9 44 16C44 26 32 34 24 41Z' fill='%23e3175f'/%3E%3C/svg%3E")
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 41C16 34 4 26 4 16C4 9 9 5 14.5 5C18.5 5 22 7.5 24 11C26 7.5 29.5 5 33.5 5C39 5 44 9 44 16C44 26 32 34 24 41Z' fill='%23c2185b'/%3E%3C/svg%3E")
     center / contain no-repeat;
   pointer-events: none;
   animation: heart-burst 0.9s ease-out forwards;
@@ -104,21 +106,73 @@ html[data-theme='valentine'] body {
   }
 }
 
-.heart-hero {
-  position: absolute;
-  top: 50%;
-  right: max(4vw, 50vw - 600px);
-  width: min(36vw, 70vh);
-  translate: 0 -46%;
-  animation: heart-beat 2.4s ease-in-out infinite;
+/* Unicorn ---------------------------------------------------------------- */
+
+html[data-theme='valentine'] .logo-part-1 {
+  fill: var(--love-red);
 }
 
-.heart-gloss {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 15;
-  stroke-linecap: round;
-  opacity: 0.9;
+html[data-theme='valentine'] .logo-part-2 {
+  fill: var(--love-rose);
+}
+
+html[data-theme='valentine'] .logo-part-3 {
+  fill: #ff9dc0;
+}
+
+.love-unicorn {
+  position: absolute;
+  top: 50%;
+  right: max(3vw, 50vw - 620px);
+  width: min(42vw, 78vh, 600px);
+  aspect-ratio: 1;
+  translate: 0 -44%;
+}
+
+.love-unicorn svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.love-unicorn-body {
+  translate: 0 6%;
+}
+
+/* From the horn, over the back and down to the tail */
+.stream-heart {
+  opacity: 0;
+  animation: heart-stream linear infinite;
+}
+
+@keyframes heart-stream {
+  0% {
+    opacity: 0;
+    transform: translate(868px, 20px) scale(0.1);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(800px, -50px) scale(0.45);
+  }
+  30% {
+    transform: translate(655px, -70px) scale(0.85);
+  }
+  50% {
+    transform: translate(490px, 10px) scale(1);
+  }
+  70% {
+    transform: translate(320px, 120px) scale(0.95);
+  }
+  88% {
+    opacity: 1;
+    transform: translate(165px, 205px) scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(60px, 235px) scale(0.4);
+  }
 }
 
 /* Two beats and a rest, like a real one */
@@ -137,11 +191,6 @@ html[data-theme='valentine'] body {
   32% {
     scale: 1.04;
   }
-}
-
-.heart-logo {
-  width: 50px;
-  height: 46px;
 }
 
 /* Header and menu -------------------------------------------------------- */
@@ -187,7 +236,7 @@ html[data-theme='valentine'] .hero-title {
 
 html[data-theme='valentine']
   :is(.hero-title, .typing-text, .section-title, .about-heading, .modal-header h2) {
-  color: #a80c42;
+  color: #a3124d;
 }
 
 html[data-theme='valentine'] .hero-subtitle {
@@ -261,7 +310,7 @@ html[data-theme='valentine'] .timeline-icon {
 }
 
 html[data-theme='valentine'] .timeline-item:nth-child(even) .timeline-icon {
-  color: #e8457c;
+  color: var(--love-rose);
   animation-delay: -1.2s;
 }
 
@@ -280,14 +329,14 @@ html[data-theme='valentine']
     .link-value,
     .courses-title
   ) {
-  color: #9d0a3e !important;
+  color: #a3124d !important;
 }
 
 /* Each education is a love letter: an envelope with a heart as the seal */
 html[data-theme='valentine'] .education-card {
   padding: 0 1.75rem 1.75rem;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100L54 92Q50 100 46 92Z' fill='%23ff9dbf'/%3E%3C/svg%3E")
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100L54 92Q50 100 46 92Z' fill='%23ffb0cd'/%3E%3C/svg%3E")
       top / 100% 76px no-repeat,
     #fff;
   border: 0;
@@ -318,24 +367,11 @@ html[data-theme='valentine'] .courses-mark {
   display: none;
 }
 
-/* Candy hearts come in four colors, so the tags do too */
 html[data-theme='valentine'] :is(.skill-tag, .tool-tag) {
   color: var(--love-wine);
-  background: #ffc2d8;
+  background: #ffdce9;
   border: 0;
   font-weight: 600;
-}
-
-html[data-theme='valentine'] :is(.skill-tag, .tool-tag):nth-child(4n + 2) {
-  background: #ffe3a8;
-}
-
-html[data-theme='valentine'] :is(.skill-tag, .tool-tag):nth-child(4n + 3) {
-  background: #e3cdfb;
-}
-
-html[data-theme='valentine'] :is(.skill-tag, .tool-tag):nth-child(4n) {
-  background: #c5efd9;
 }
 
 html[data-theme='valentine'] .skill-tag:hover {
@@ -349,7 +385,7 @@ html[data-theme='valentine'] .about-image {
 }
 
 html[data-theme='valentine'] .modal-overlay {
-  background: rgba(74, 8, 38, 0.7);
+  background: rgba(74, 13, 43, 0.7);
   backdrop-filter: none;
 }
 
@@ -368,23 +404,32 @@ html[data-theme='valentine'] .modal-close {
 /* Small screens ---------------------------------------------------------- */
 
 @media (max-width: 968px) {
-  .heart-hero {
-    position: static;
+  .love-unicorn {
+    position: relative;
+    top: 0;
+    right: 0;
     width: 100%;
-    height: 84%;
-    margin-top: 6%;
+    height: 100%;
+    aspect-ratio: auto;
     translate: none;
   }
 }
 
 @media (max-width: 768px) {
-  .heart-logo {
-    width: 40px;
-    height: 37px;
-  }
-
   html[data-theme='valentine'] .timeline-icon {
     width: 34px;
     height: 34px;
+  }
+}
+
+/* With less motion the hearts stand still where they are, instead of disappearing */
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='valentine'] :is(.stream-heart, .drifting-heart) {
+    animation-duration: 20s !important;
+    animation-play-state: paused;
+  }
+
+  html[data-theme='valentine'] .stream-heart {
+    animation-duration: 9s !important;
   }
 }
