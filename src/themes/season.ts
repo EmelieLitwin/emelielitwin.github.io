@@ -13,6 +13,12 @@ export const easterSunday: Holiday = (year) => {
   return new Date(year, 2, 22 + days - (isLate ? 7 : 0))
 }
 
+/** A Friday, and always the 19th to the 25th of June. */
+export const midsummerEve: Holiday = (year) => {
+  const first = new Date(year, 5, 19)
+  return new Date(year, 5, 19 + ((5 - first.getDay() + 7) % 7))
+}
+
 /** From one month before the holiday until one week after it. */
 export function isInSeason(holiday: Holiday, today = new Date()) {
   const year = today.getFullYear()

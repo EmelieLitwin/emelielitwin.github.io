@@ -1,3 +1,4 @@
+import midsummer from './midsummer/icon'
 import easter from './easter/icon'
 import type { Theme } from '../hooks/useTheme'
 import { UNICORN_PARTS } from '../components/ui/unicornShape'
@@ -35,4 +36,5 @@ export const THEME_ICONS: Record<Theme, string> = {
   trek,
   valentine,
   easter,
+  midsummer,
 }

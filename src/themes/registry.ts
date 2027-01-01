@@ -1,4 +1,4 @@
-import { easterSunday, isInSeason, valentinesDay, type Holiday } from './season'
+import { easterSunday, isInSeason, midsummerEve, valentinesDay, type Holiday } from './season'
 import type { HiddenTheme } from './types'
 // Always loaded, so that it comes before the styles of each theme
 import './shared.css'
@@ -31,6 +31,11 @@ const THEMES = {
     holiday: valentinesDay,
   },
   easter: { words: ['easter', 'påsk', 'kyckling'], load: () => import('./easter'), holiday: easterSunday },
+  midsummer: {
+    words: ['midsommar', 'midsummer', 'groda', 'grodor'],
+    load: () => import('./midsummer'),
+    holiday: midsummerEve,
+  },
 } satisfies Record<string, Entry>
 
 export type HiddenThemeName = keyof typeof THEMES
