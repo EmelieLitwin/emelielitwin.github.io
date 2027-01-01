@@ -1,16 +1,24 @@
 import BareTree from './BareTree'
 import Bat from './Bat'
-import { SittingCat } from './Cat'
+import { AngryCat } from './Cat'
 import { INK, INK_LIGHT } from './colors'
+import Fog from './Fog'
 import Ghost from './Ghost'
 import Pumpkin from './Pumpkin'
-import { DancingSkeleton } from './Skeleton'
+import { BoneHand, RisingSkeleton } from './Skeleton'
 
 const TREES = [
   { x: -640, y: 268, size: 1, kind: 0 },
   { x: -470, y: 244, size: 0.6, kind: 2 },
   { x: 640, y: 270, size: 1.02, kind: 1 },
   { x: 224, y: 232, size: 0.5, kind: 2 },
+]
+
+const HANDS = [
+  { x: -292, y: 312, size: 0.6, turn: -8 },
+  { x: 262, y: 318, size: 0.68, turn: 10 },
+  { x: 556, y: 316, size: 0.52, turn: -6 },
+  { x: -560, y: 318, size: 0.58, turn: 7 },
 ]
 
 /** Round, pointed and shaped like a cross */
@@ -23,20 +31,20 @@ const GRAVES = [
   { x: -560, y: 268, size: 0.9, kind: 0, turn: -6 },
   { x: -388, y: 262, size: 0.8, kind: 2, turn: 5 },
   { x: -300, y: 276, size: 1, kind: 1, turn: -3 },
-  { x: 330, y: 272, size: 1, kind: 0, turn: 4 },
-  { x: 424, y: 262, size: 0.85, kind: 2, turn: -6 },
+  { x: 334, y: 270, size: 0.85, kind: 2, turn: 8 },
+  { x: 430, y: 262, size: 0.92, kind: 0, turn: 0 },
   { x: 540, y: 276, size: 1, kind: 1, turn: 3 },
 ]
 const PUMPKINS = [
   { x: -640, y: 322, size: 0.5, face: 3 },
-  { x: -215, y: 318, size: 0.42, face: 1 },
-  { x: -148, y: 306, size: 0.62, face: 0 },
-  { x: 178, y: 310, size: 0.54, face: 5 },
+  { x: -222, y: 326, size: 0.4, face: 1 },
+  { x: -172, y: 314, size: 0.58, face: 0 },
+  { x: 172, y: 316, size: 0.54, face: 5 },
   { x: 480, y: 326, size: 0.46, face: 4 },
   { x: 640, y: 316, size: 0.6, face: 2 },
 ]
 
-/** The bottom of the page: the skeletons throw a party below a crooked house. */
+/** The bottom of the page: the dead climb out of their graves below a crooked house. */
 export default function Graveyard() {
   return (
     <div className="graveyard" aria-hidden="true">
@@ -88,27 +96,39 @@ export default function Graveyard() {
             {kind < 2 && <path d="M-12-32H12M-12-20H12M-8-8H8" className="grave-text" />}
           </g>
         ))}
-        <g transform="translate(-462 214) scale(.6)">
+        <g transform="translate(-462 206) scale(.72)">
+          <g className="scene-ghost">
+            <Ghost isScary />
+          </g>
+        </g>
+        <g transform="translate(196 172) scale(-.5 .5)">
           <g className="scene-ghost">
             <Ghost />
           </g>
         </g>
-        <path d="M-1000 300Q-520 262 0 296T1000 288V370H-1000Z" className="graveyard-near" />
-
-        <g className="dancer" transform="translate(-20 330) scale(.86)">
-          <DancingSkeleton />
+        <g transform="translate(0 210)">
+          <Fog y={40} width={1700} height={110} />
         </g>
-        <g className="dancer" transform="translate(88 322) scale(-.66 .66)">
-          <DancingSkeleton />
+        <g transform="translate(430 205) scale(.5)">
+          <AngryCat />
         </g>
+        <g transform="translate(-20 318) scale(.92)">
+          <RisingSkeleton />
+        </g>
+        {HANDS.map(({ x, y, size, turn }, i) => (
+          <g key={x} transform={`translate(${x} ${y}) rotate(${turn}) scale(${size})`}>
+            <g className="rising-hand" style={{ animationDelay: `${i * -1.3}s` }}>
+              <BoneHand arm={40} />
+            </g>
+          </g>
+        ))}
+        <path d="M-1000 308Q-520 290-20 312T1000 304V370H-1000Z" className="graveyard-near" />
         {PUMPKINS.map(({ x, y, size, face }) => (
           <g key={x} transform={`translate(${x} ${y}) scale(${size})`}>
             <Pumpkin face={face} />
           </g>
         ))}
-        <g transform="translate(386 346) scale(.62)">
-          <SittingCat />
-        </g>
+        <Fog y={346} width={1700} height={70} />
       </svg>
     </div>
   )

@@ -1,9 +1,9 @@
 import { useSplash } from '../useSplash'
 import { useTimelineRoute } from '../useTimelineRoute'
 
-/** Bats and candy fly out where you click. Also lets a ghost float past the lanterns beside the jobs. */
+/** Bats fly out where you click. Also lets a wraith float past the lanterns beside the jobs. */
 export default function HalloweenEffects() {
-  useSplash('splash-treat')
+  useSplash('splash-bat')
   useTimelineRoute()
   return null
 }

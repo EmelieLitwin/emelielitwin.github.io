@@ -1,4 +1,4 @@
-import '@fontsource/mystery-quest'
+import '@fontsource-variable/grenze-gotisch'
 import '@fontsource-variable/outfit'
 import './halloween.css'
 import type { HiddenTheme } from '../types'
@@ -10,7 +10,7 @@ import PumpkinScene from './PumpkinScene'
 import icon from './icon'
 import portrait from './portrait.webp'
 
-/** Halloween. A ghost lights the lanterns beside the jobs, and the skeletons have a party at the bottom. */
+/** Halloween. A ghost lights the lanterns beside the jobs, and the dead climb out of their graves at the bottom. */
 export default {
   Hero: PumpkinScene,
   Logo: LogoPumpkin,
