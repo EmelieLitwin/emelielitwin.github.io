@@ -1,0 +1,792 @@
+/* Halloween theme: a dark purple night, with black cats, and orange from the lanterns. Loaded when the
+   theme is on. See sunset.css for why selectors start with "html". */
+
+html[data-theme='halloween'] {
+  --ink: #0d0716;
+  --night: #160d26;
+  --dusk: #2c1950;
+  --plum: #40246f;
+  --card: #241443;
+  --orange: #ff9430;
+  --glow: #ffe07a;
+  --lilac: #c4adff;
+  --bone: #fff3df;
+
+  --font-heading: 'Mystery Quest', serif;
+  --font-body: 'Outfit Variable', sans-serif;
+
+  --color-primary: var(--orange);
+  --color-secondary: var(--orange);
+  --color-accent: var(--orange);
+  --color-primary-alpha-10: transparent;
+
+  --color-bg: var(--night);
+  --color-bg-elevated: var(--card);
+  --color-surface: var(--card);
+  --color-text: var(--bone);
+  --color-text-secondary: var(--bone);
+  --color-border: color-mix(in srgb, var(--bone) 22%, transparent);
+  --gradient-primary: linear-gradient(var(--orange), var(--orange));
+
+  --header-bg: var(--night);
+
+  color-scheme: dark;
+}
+
+/* The night gets lighter further down, so that the black cats can be seen */
+html[data-theme='halloween'] body {
+  background: linear-gradient(var(--night) 70px, var(--dusk) 100lvh, var(--plum) 40%, #4b2980 80%, #5a2f8c);
+}
+
+.splash-treat {
+  position: fixed;
+  z-index: 10000;
+  width: 34px;
+  height: 20px;
+  margin: -10px -17px;
+  background: url('./pictures/candy.svg') center / contain no-repeat;
+  rotate: calc(var(--i) * 50deg);
+  pointer-events: none;
+}
+
+/* Every other one is a bat */
+.splash-treat:nth-of-type(2n) {
+  width: 46px;
+  background-image: url('./pictures/bat.svg');
+  rotate: calc(var(--i) * 8deg - 20deg);
+}
+
+/* Hero ------------------------------------------------------------------- */
+
+.pumpkin-scene {
+  position: absolute;
+  top: 50%;
+  right: max(3vw, 50vw - 640px);
+  width: min(45vw, 80vh, 660px);
+  overflow: visible;
+  cursor: pointer;
+  translate: 0 -46%;
+}
+
+.hill {
+  fill: #2a174c;
+}
+
+.hill-front {
+  fill: #1c0f33;
+}
+
+/* A candle that flutters */
+.pumpkin-light {
+  animation: candle 3.6s ease-in-out infinite;
+}
+
+@keyframes candle {
+  0%,
+  42%,
+  54%,
+  100% {
+    fill: #ffe07a;
+  }
+  36%,
+  50%,
+  80% {
+    fill: #ffc34d;
+  }
+}
+
+.scene-ghost {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: haunt 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes haunt {
+  from {
+    transform: translateY(-9px) rotate(-3deg);
+  }
+  to {
+    transform: translateY(11px) rotate(4deg);
+  }
+}
+
+.scene-bat {
+  animation: hover 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes hover {
+  from {
+    transform: translateY(-9px);
+  }
+  to {
+    transform: translateY(9px);
+  }
+}
+
+/* Folds the wings in towards the body */
+.bat-wing {
+  animation: flap 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes flap {
+  to {
+    transform: scaleX(0.72) skewY(-9deg);
+  }
+}
+
+.cat-tail {
+  transform-origin: 30px -10px;
+  animation: cat-tail 3s ease-in-out infinite alternate;
+}
+
+@keyframes cat-tail {
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+.cat-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5.5s infinite;
+}
+
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: none;
+  }
+  97% {
+    transform: scaleY(0.08);
+  }
+}
+
+html[data-theme='halloween'] .hero-greeting {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html[data-theme='halloween'] .hero-title {
+  font-size: clamp(2.5rem, 5.6vw, 5.2rem);
+  font-weight: 400;
+  margin-bottom: 1.25rem;
+  line-height: 1.02;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* The font only comes in one weight */
+html[data-theme='halloween'] .hero-title-mobile * {
+  font-weight: inherit;
+}
+
+html[data-theme='halloween']
+  :is(.hero-title, .typing-text, .section-title, .about-heading, .modal-header h2) {
+  color: var(--orange);
+}
+
+html[data-theme='halloween'] .hero-subtitle {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+html[data-theme='halloween'] :is(.btn-primary, .btn-secondary) {
+  font-weight: 700;
+  border: 2px solid var(--orange);
+  border-radius: 999px;
+}
+
+html[data-theme='halloween'] .btn-primary {
+  color: var(--ink);
+  background: var(--orange);
+}
+
+html[data-theme='halloween'] .btn-secondary {
+  color: var(--orange);
+  background: transparent;
+}
+
+@media (hover: hover) {
+  html[data-theme='halloween'] :is(.btn-primary, .btn-secondary):hover {
+    color: var(--ink);
+    background: var(--glow);
+    border-color: var(--glow);
+  }
+}
+
+/* Header and menu -------------------------------------------------------- */
+
+html[data-theme='halloween'] .header {
+  backdrop-filter: none;
+}
+
+.logo-pumpkin {
+  width: 54px;
+  height: 50px;
+  overflow: visible;
+  transition: rotate 0.3s ease;
+}
+
+@media (hover: hover) {
+  :is(.logo, .mobile-unicorn):hover .logo-pumpkin {
+    rotate: -12deg;
+  }
+}
+
+html[data-theme='halloween'] .mobile-menu {
+  background: var(--night);
+}
+
+html[data-theme='halloween'] .nav-links a:is(:hover, :focus) {
+  color: var(--orange);
+}
+
+html[data-theme='halloween'] .scroll-progress-bar {
+  height: 7px;
+  background: repeating-linear-gradient(115deg, var(--orange) 0 16px, var(--ink) 0 32px);
+  border-radius: 0 7px 7px 0;
+}
+
+html[data-theme='halloween'] .menu-button {
+  color: var(--bone);
+  background: transparent;
+  border: 2px solid var(--orange);
+  border-radius: 50%;
+}
+
+html[data-theme='halloween'] .menu-button:hover {
+  color: var(--ink);
+  background: var(--orange);
+}
+
+/* Sections --------------------------------------------------------------- */
+
+html[data-theme='halloween'] :is(.section-title, .about-heading, h3, .modal-header h2) {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+html[data-theme='halloween'] :is(.section-title, .contact .section-title, .about-heading) {
+  font-size: clamp(2.4rem, 3.6vw + 0.9rem, 3.9rem);
+}
+
+html[data-theme='halloween'] :is(h3, .timeline-open) {
+  font-size: 1.5rem;
+}
+
+html[data-theme='halloween']
+  :is(.timeline-content, .skill-category, .education-card, .contact-link, .courses-section, .job-dialog) {
+  position: relative;
+  background: var(--card);
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 24px;
+}
+
+html[data-theme='halloween'] :is(.timeline-content, .contact-link):hover {
+  background: var(--card);
+  outline: 3px solid var(--orange);
+}
+
+/* Work: someone sits on every card, and a ghost lights the lanterns, see useTimelineRoute */
+html[data-theme='halloween'] .timeline-content {
+  overflow: visible;
+}
+
+html[data-theme='halloween'] .timeline-item + .timeline-item {
+  margin-top: 7.5rem;
+}
+
+html[data-theme='halloween'] .timeline-content::before {
+  content: '';
+  position: absolute;
+  inset: auto 32px 100% auto;
+  display: block;
+  width: 132px;
+  height: 88px;
+  background: var(--visitor) bottom / contain no-repeat;
+  opacity: 1;
+  transform: none;
+  pointer-events: none;
+}
+
+html[data-theme='halloween'] .timeline-item:nth-child(6n + 1) {
+  --visitor: url('./pictures/on-card-cat.svg');
+}
+
+html[data-theme='halloween'] .timeline-item:nth-child(6n + 2) {
+  --visitor: url('./pictures/on-card-ghost.svg');
+}
+
+html[data-theme='halloween'] .timeline-item:nth-child(6n + 3) {
+  --visitor: url('./pictures/on-card-hat.svg');
+}
+
+html[data-theme='halloween'] .timeline-item:nth-child(6n + 4) {
+  --visitor: url('./pictures/on-card-skull.svg');
+}
+
+html[data-theme='halloween'] .timeline-item:nth-child(6n + 5) {
+  --visitor: url('./pictures/on-card-pumpkins.svg');
+}
+
+html[data-theme='halloween'] .timeline-item:nth-child(6n + 6) {
+  --visitor: url('./pictures/on-card-bats.svg');
+}
+
+html[data-theme='halloween'] .timeline {
+  --marker: 92px;
+  --sway: calc(sin(var(--route-number, 0) * 2.4deg) * 12px);
+  padding-left: calc(var(--marker) + 28px);
+}
+
+html[data-theme='halloween'] .timeline::before {
+  left: calc(var(--marker) / 2 - 2px);
+  width: 4px;
+  background: radial-gradient(circle, var(--lilac) 0 1.8px, transparent 2.2px) center top / 4px 16px repeat-y;
+  opacity: 0.8;
+}
+
+html[data-theme='halloween'] .timeline::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--route, 0px) - 46px);
+  left: calc(var(--marker) / 2 - 36px + var(--sway));
+  z-index: 3;
+  width: 72px;
+  height: 72px;
+  background: url('./pictures/floating-ghost.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+
+html[data-theme='halloween'] .timeline-marker {
+  top: 8px;
+  left: calc(-28px - var(--marker));
+  width: var(--marker);
+  height: auto;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+}
+
+.pumpkin-mark {
+  width: 100%;
+  overflow: visible;
+}
+
+html[data-theme='halloween'] .timeline-marker .pumpkin-light {
+  transition: opacity 0.4s ease;
+}
+
+html[data-theme='halloween'] .timeline-marker[data-checkpoint='ahead'] .pumpkin-light {
+  opacity: 0;
+}
+
+html[data-theme='halloween'] .timeline-marker[data-checkpoint='current'] .pumpkin-mark {
+  animation: pumpkin-jump 0.6s ease-in-out;
+}
+
+@keyframes pumpkin-jump {
+  40% {
+    translate: 0 -12px;
+    rotate: -6deg;
+  }
+}
+
+/* Skills: three cauldrons over a fire */
+html[data-theme='halloween'] .skills-grid {
+  isolation: isolate;
+  gap: 3rem;
+  padding: 4.5rem 1rem 3.5rem;
+}
+
+html[data-theme='halloween'] .skill-category {
+  --brew: #ffa64d;
+  padding: 3.5rem 1.75rem 4.5rem;
+  overflow: visible;
+  background: var(--ink);
+  border-radius: 40px 40px 120px 120px;
+  transform: none;
+}
+
+/* The rim */
+html[data-theme='halloween'] .skill-category::before {
+  content: '';
+  position: absolute;
+  inset: 0 -14px auto;
+  display: block;
+  width: auto;
+  height: 24px;
+  background: #24143f;
+  border-radius: 12px;
+  opacity: 1;
+  transform: none;
+}
+
+/* What boils over the edge, and the fire below */
+html[data-theme='halloween'] .skill-category::after {
+  content: '';
+  position: absolute;
+  inset: -78px 0 -42px;
+  z-index: -1;
+  display: block;
+  width: auto;
+  height: auto;
+  background:
+    url('./pictures/brew-orange.svg') top / 100% 84px no-repeat,
+    url('./pictures/fire.svg') bottom / 66% 92px no-repeat;
+  opacity: 1;
+  transform: none;
+  pointer-events: none;
+}
+
+html[data-theme='halloween'] .skill-category:nth-child(3n + 2) {
+  --brew: #b79bff;
+}
+
+html[data-theme='halloween'] .skill-category:nth-child(3n + 2)::after {
+  background-image: url('./pictures/brew-lilac.svg'), url('./pictures/fire.svg');
+}
+
+html[data-theme='halloween'] .skill-category:nth-child(3n) {
+  --brew: #ffe07a;
+}
+
+html[data-theme='halloween'] .skill-category:nth-child(3n)::after {
+  background-image: url('./pictures/brew-yellow.svg'), url('./pictures/fire.svg');
+}
+
+html[data-theme='halloween'] :is(.skill-tag, .tool-tag) {
+  color: var(--ink);
+  background: var(--brew, var(--lilac));
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* Education: haunted portraits */
+html[data-theme='halloween'] .education-grid {
+  gap: 2.5rem;
+  padding: 2.5rem;
+  background: repeating-linear-gradient(90deg, #331b5e 0 46px, #2b1650 0 92px);
+  border-radius: 24px;
+}
+
+html[data-theme='halloween'] .education-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 260px 0 0;
+  overflow: visible;
+  background: none;
+  border-radius: 0;
+  transform: none;
+}
+
+html[data-theme='halloween'] .education-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  display: block;
+  width: auto;
+  height: 244px;
+  background: url('./pictures/portrait-skeleton.svg') center / contain no-repeat;
+  opacity: 1;
+  transform: none;
+  transform-origin: 50% 4px;
+  rotate: -2deg;
+  transition: rotate 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+html[data-theme='halloween'] .education-card:nth-child(3n + 2)::before {
+  background-image: url('./pictures/portrait-ghost.svg');
+  rotate: 2deg;
+}
+
+html[data-theme='halloween'] .education-card:nth-child(3n)::before {
+  background-image: url('./pictures/portrait-cat.svg');
+  rotate: -3deg;
+}
+
+@media (hover: hover) {
+  html[data-theme='halloween'] .education-card:hover::before {
+    rotate: 5deg;
+  }
+}
+
+html[data-theme='halloween'] .education-card::after {
+  display: none;
+}
+
+html[data-theme='halloween'] .edu-description {
+  border-color: color-mix(in srgb, var(--lilac) 45%, transparent);
+}
+
+/* A spider lives in the corner of the courses */
+html[data-theme='halloween'] .courses-section {
+  overflow: hidden;
+  background:
+    url('./pictures/spider-web.svg') right top / 200px 150px no-repeat,
+    var(--card);
+}
+
+html[data-theme='halloween'] .courses-section::after {
+  display: none;
+}
+
+html[data-theme='halloween'] .course-item {
+  background: var(--plum);
+  border-left-color: var(--orange);
+}
+
+html[data-theme='halloween'] .course-bullet {
+  color: var(--orange);
+}
+
+html[data-theme='halloween'] .about-image {
+  background: none;
+  border-color: var(--orange);
+}
+
+/* Contact: a bat with a letter, two ghosts holding hands and a hand with a CV */
+html[data-theme='halloween'] .contact-link,
+html[data-theme='halloween'] .contact-link:hover {
+  padding: 192px 1.25rem 1.25rem;
+  overflow: hidden;
+  background:
+    var(--picture) top / 100% 170px no-repeat,
+    var(--card);
+}
+
+html[data-theme='halloween'] .email-link {
+  --picture: url('./pictures/contact-email.svg');
+}
+
+html[data-theme='halloween'] .linkedin-link {
+  --picture: url('./pictures/contact-linkedin.svg');
+}
+
+html[data-theme='halloween'] .cv-link {
+  --picture: url('./pictures/contact-cv.svg');
+}
+
+html[data-theme='halloween'] :is(.footer-text, .view-more, .link-label) {
+  color: var(--bone);
+  opacity: 1;
+}
+
+html[data-theme='halloween'] .category-title {
+  color: var(--brew) !important;
+}
+
+html[data-theme='halloween']
+  :is(.timeline-company, .edu-school, .view-more, .contact-icon, .link-value, .courses-title) {
+  color: var(--glow) !important;
+}
+
+html[data-theme='halloween'] :is(.edu-icon, .courses-mark) {
+  display: none;
+}
+
+html[data-theme='halloween'] .modal-overlay {
+  background: color-mix(in srgb, var(--ink) 84%, transparent);
+  backdrop-filter: none;
+}
+
+html[data-theme='halloween'] .theme-picker {
+  background: var(--card);
+  border: 0;
+  border-radius: 24px;
+}
+
+html[data-theme='halloween'] .modal-close {
+  color: var(--ink);
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+/* Footer ----------------------------------------------------------------- */
+
+html[data-theme='halloween'] .footer {
+  position: relative;
+  /* The hills grow with the window */
+  padding-bottom: max(390px, 31vw);
+  overflow: hidden;
+  background: linear-gradient(transparent, #8f3f86 45%, #f0803a);
+  border-top: 0;
+}
+
+.graveyard {
+  position: absolute;
+  inset: auto 0 0;
+  height: 350px;
+}
+
+.graveyard svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.graveyard-far {
+  fill: #6b2f74;
+}
+
+.graveyard-middle {
+  fill: #431f63;
+}
+
+.graveyard-near {
+  fill: #241040;
+}
+
+.grave {
+  fill: #a58cd6;
+}
+
+.grave-text {
+  fill: none;
+  stroke: #6f56a3;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.house-windows {
+  fill: #ffc34d;
+}
+
+.skeleton-arm {
+  transform-origin: -28px -166px;
+  animation: dance 0.55s ease-in-out infinite alternate;
+}
+
+.skeleton-arm.is-right {
+  transform-origin: 28px -166px;
+}
+
+.skeleton-head {
+  transform-origin: 0 -176px;
+  animation: dance 1.1s ease-in-out infinite alternate;
+}
+
+.dancer:nth-of-type(2n) * {
+  animation-delay: -0.3s;
+}
+
+@keyframes dance {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(12deg);
+  }
+}
+
+/* Small screens ---------------------------------------------------------- */
+
+@media (min-width: 769px) {
+  html[data-theme='halloween'] :is(.skills-grid, .education-grid) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  html[data-theme='halloween'] .skill-tag {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 968px) {
+  .pumpkin-scene {
+    position: static;
+    width: 100%;
+    height: 100%;
+    translate: none;
+  }
+}
+
+@media (max-width: 768px) {
+  html[data-theme='halloween'] .timeline {
+    --marker: 58px;
+    margin-top: 5rem;
+    padding-left: calc(var(--marker) + 12px);
+  }
+
+  html[data-theme='halloween'] .timeline::after {
+    left: calc(var(--marker) / 2 - 24px + var(--sway) * 0.5);
+    width: 48px;
+    height: 48px;
+  }
+
+  html[data-theme='halloween'] .timeline-marker {
+    left: calc(-12px - var(--marker));
+  }
+
+  html[data-theme='halloween'] .timeline-item + .timeline-item {
+    margin-top: 5.5rem;
+  }
+
+  html[data-theme='halloween'] .timeline-content::before {
+    right: 20px;
+    width: 102px;
+    height: 68px;
+  }
+
+  html[data-theme='halloween'] .skills-grid {
+    gap: 8.5rem;
+    padding: 4.5rem 14px 3.5rem;
+  }
+
+  html[data-theme='halloween'] .skill-category {
+    padding: 3rem 1.5rem 3.25rem;
+    border-radius: 32px 32px 90px 90px;
+  }
+
+  html[data-theme='halloween'] .education-grid {
+    gap: 3rem;
+    padding: 2rem 1rem;
+  }
+
+  html[data-theme='halloween'] .education-card {
+    padding: 232px 0 0;
+  }
+
+  html[data-theme='halloween'] .education-card::before {
+    height: 220px;
+  }
+
+  html[data-theme='halloween'] .courses-section {
+    background-size:
+      130px 98px,
+      auto;
+  }
+}
+
+/* Keeps the longest Swedish heading on one line */
+@media (max-width: 400px) {
+  html[data-theme='halloween'] :is(.section-title, .contact .section-title, .about-heading) {
+    font-size: 9.4vw;
+  }
+}
+
+/* With less motion everyone stays where they are */
+@media (prefers-reduced-motion: reduce) {
+  .pumpkin-light,
+  .scene-ghost,
+  .scene-bat,
+  .bat-wing,
+  .cat-tail,
+  .cat-eyes,
+  .skeleton-arm,
+  .skeleton-head,
+  html[data-theme='halloween'] .timeline-marker .pumpkin-mark {
+    animation: none;
+  }
+
+  html[data-theme='halloween'] .timeline::after {
+    display: none;
+  }
+}

@@ -19,6 +19,8 @@ export const midsummerEve: Holiday = (year) => {
   return new Date(year, 5, 19 + ((5 - first.getDay() + 7) % 7))
 }
 
+export const halloween: Holiday = (year) => new Date(year, 9, 31)
+
 /** From one month before the holiday until one week after it. */
 export function isInSeason(holiday: Holiday, today = new Date()) {
   const year = today.getFullYear()

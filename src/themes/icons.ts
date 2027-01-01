@@ -1,10 +1,11 @@
-import midsummer from './midsummer/icon'
-import easter from './easter/icon'
 import type { Theme } from '../hooks/useTheme'
 import { UNICORN_PARTS } from '../components/ui/unicornShape'
 import beach from './beach/icon'
 import boba from './boba/icon'
+import easter from './easter/icon'
+import halloween from './halloween/icon'
 import icecream from './icecream/icon'
+import midsummer from './midsummer/icon'
 import bricks from './bricks/icon'
 import ski from './ski/icon'
 import space from './space/icon'
@@ -37,4 +38,5 @@ export const THEME_ICONS: Record<Theme, string> = {
   valentine,
   easter,
   midsummer,
+  halloween,
 }

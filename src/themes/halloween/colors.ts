@@ -1,0 +1,12 @@
+/** The colors in the drawings. The ones for the page itself are in halloween.css. */
+export const INK = '#0d0716'
+export const INK_LIGHT = '#2c1b49'
+export const BONE = '#fff3df'
+export const SHADE = '#dccdf0'
+export const ORANGE = '#ff8a24'
+export const ORANGE_LIGHT = '#ffa64d'
+export const ORANGE_DARK = '#e56a14'
+export const GLOW = '#ffe07a'
+export const LILAC = '#b79bff'
+export const PLUM = '#6a45b0'
+export const PINK = '#ffa3c4'
