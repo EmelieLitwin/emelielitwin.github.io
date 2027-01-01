@@ -1,9 +1,10 @@
 import type { MouseEvent } from 'react'
 import { prefersReducedMotion } from '../../hooks/useReducedMotion'
+import Flowers from './Flowers'
 
 const WIDTH = 80
 const HEIGHT = 40
-const COLORS = ['yellow', 'red', 'blue', 'yellow', 'white', 'red', 'blue']
+const COLORS = ['yellow', 'red', 'blue', 'yellow', 'blue', 'red', 'blue']
 /** How many bricks are missing at the top of each row, from the ground up */
 const ROWS = [() => true, (i: number) => i % 7 !== 3, (i: number) => [0, 1, 5, 9, 12].includes(i % 14)]
 
@@ -17,6 +18,13 @@ const BRICKS = ROWS.flatMap((isBuilt, row) =>
     })),
 ).reverse()
 
+/** On top of the wall, where there are no bricks in the way */
+const FLOWERS = [
+  [-425, 67],
+  [-35, 67],
+  [340, 67],
+]
+
 function hop({ target }: MouseEvent<SVGSVGElement>) {
   if (prefersReducedMotion() || !(target instanceof Element)) return
   target
@@ -29,6 +37,9 @@ export default function BrickWall() {
   return (
     <div className="brick-wall" aria-hidden="true">
       <svg viewBox="-720 0 1440 150" preserveAspectRatio="xMidYMax slice" focusable="false" onClick={hop}>
+        {FLOWERS.map(([x, y], i) => (
+          <Flowers key={x} x={x} y={y} isTurned={i % 2 === 1} />
+        ))}
         {BRICKS.map(({ x, y, color }) => (
           <g key={`${x} ${y}`} className={`wall-brick brick-${color}`}>
             <path

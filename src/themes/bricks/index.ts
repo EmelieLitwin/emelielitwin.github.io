@@ -3,7 +3,7 @@ import '@fontsource-variable/outfit'
 import './bricks.css'
 import type { HiddenTheme } from '../types'
 import BrickEffects from './BrickEffects'
-import BrickHouse from './BrickHouse'
+import BrickModel from './BrickModel'
 import BrickWall from './BrickWall'
 import LogoBrick from './LogoBrick'
 import Stop from './Stop'
@@ -12,7 +12,7 @@ import portrait from './portrait.webp'
 
 /** Building bricks. Everything stands on one big baseplate. */
 export default {
-  Hero: BrickHouse,
+  Hero: BrickModel,
   Logo: LogoBrick,
   Effects: BrickEffects,
   JobMark: Stop,

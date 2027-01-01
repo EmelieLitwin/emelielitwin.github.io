@@ -11,14 +11,35 @@ export interface Brick {
   height?: number
 }
 
+/** Something to build, from the ground up */
+export interface Model {
+  layers: Brick[][]
+  /** The studs where flowers grow */
+  flowerBeds: [x: number, y: number][]
+}
+
 const UNIT = 22
 const LAYER = 1.2 * UNIT
 const RX = 7.6
 const RY = 4.4
 const STUD = 4.6
 
-const point = (x: number, y: number, z: number) =>
-  `${((x - y) * 0.866 * UNIT).toFixed(1)} ${((x + y) * 0.5 * UNIT - z * LAYER).toFixed(1)}`
+/** Where something at this place ends up in the picture */
+export const project = (x: number, y: number, z: number) => ({
+  x: (x - y) * 0.866 * UNIT,
+  y: (x + y) * 0.5 * UNIT - z * LAYER,
+})
+
+const point = (...place: Parameters<typeof project>) => {
+  const { x, y } = project(...place)
+  return `${x.toFixed(1)} ${y.toFixed(1)}`
+}
+
+/** Lets a drawing lie flat on the right side of a brick, with studs as its unit and up as up */
+export const side = (...place: Parameters<typeof project>) => {
+  const { x, y } = project(...place)
+  return `matrix(${-0.866 * UNIT} ${0.5 * UNIT} 0 ${-UNIT} ${x} ${y})`
+}
 
 const face = (...points: string[]) => `M${points.join('L')}Z`
 
@@ -51,4 +72,13 @@ export function split(from: number, to: number, first: number): [start: number, 
     at += length
   }
   return parts
+}
+
+/** Sorts each layer with the bricks furthest away first, which is the order to paint them in. */
+export function stack(layers: Brick[][]) {
+  return layers.map((bricks) => [...bricks].sort((a, b) => depth(a) - depth(b)))
+}
+
+function depth({ x, y, w, d }: Brick) {
+  return x + w / 2 + y + d / 2
 }

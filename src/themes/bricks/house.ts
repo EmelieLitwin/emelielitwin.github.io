@@ -1,4 +1,4 @@
-import { split, type Brick } from './bricks'
+import { split, stack, type Brick, type Model } from './bricks'
 
 const WIDTH = 8
 const DEPTH = 6
@@ -54,19 +54,10 @@ const crown = (isTurned: boolean): Brick[] =>
         { x: -1, y: 9, w: 3, d: 1, color: 'red' },
       ]
 
-const garden: Brick[] = [
-  { x: 2, y: 6, w: 2, d: 5, color: 'white', height: 0.35 },
-  ...[
-    [5, 8, 'red'],
-    [7, 7, 'yellow'],
-    [8, 9, 'white'],
-    [9, 4, 'red'],
-    [9, 1, 'yellow'],
-  ].map(([x, y, color]) => ({ x, y, w: 1, d: 1, color, height: 0.5 }) as Brick),
-]
+const path: Brick = { x: 2, y: 6, w: 2, d: 5, color: 'white', height: 0.35 }
 
 const layers: Brick[][] = [
-  [...walls(0), trunk, ...garden],
+  [...walls(0), trunk, path],
   [...walls(1), trunk],
   [...walls(2), ...crown(false)],
   [...walls(3), ...crown(true)],
@@ -79,11 +70,11 @@ const layers: Brick[][] = [
   [chimney],
 ]
 
-/** From the ground up, with the bricks furthest away first. */
-export const HOUSE = layers.map((bricks) => [...bricks].sort((a, b) => depth(a) - depth(b)))
-
-function depth({ x, y, w, d }: Brick) {
-  return x + w / 2 + y + d / 2
+export const HOUSE: Model = {
+  layers: stack(layers),
+  flowerBeds: [
+    [9.2, 3.5],
+    [5.5, 8.2],
+    [8.5, 9.5],
+  ],
 }
-
-export const GROUND: Brick = { x: -2, y: -1, w: 12, d: 12, color: 'blue', height: 0.4 }
