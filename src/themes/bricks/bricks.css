@@ -1,17 +1,15 @@
-/* Brick theme: everything is built on a blue baseplate, in sunny yellow, coral and orange.
+/* Brick theme: everything is built on a blue baseplate, in the classic yellow, red and blue.
    Loaded when the theme is on. See sunset.css for why selectors start with "html". */
 
 html[data-theme='bricks'] {
   --plate: #73b8fb;
   --ink: #10275c;
-  --yellow: #ffd23f;
-  --coral: #ff8a7a;
-  --orange: #ffb057;
-  --pink: #ffa3cf;
-  --blue: #2f6be0;
-  --yellow-shade: #f5b21a;
-  --coral-shade: #ee6257;
-  --orange-shade: #f58f36;
+  --yellow: #ffcf0a;
+  --yellow-shade: #f2a900;
+  --red: #d91f1f;
+  --red-shade: #ab1115;
+  --blue: #0f57c8;
+  --blue-shade: #0a3f99;
   --studs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 14'%3E%3Cpath d='M10 14V4Q10 0 14 0H38Q42 0 42 4V14Z'/%3E%3C/svg%3E");
 
   --font-heading: 'Lilita One', sans-serif;
@@ -58,22 +56,17 @@ html[data-theme='bricks'] body {
 
 .brick-yellow {
   --brick: var(--yellow);
-  --shade: #f5b21a;
+  --shade: var(--yellow-shade);
 }
 
-.brick-coral {
-  --brick: #ff6f61;
-  --shade: #e24c48;
+.brick-red {
+  --brick: var(--red);
+  --shade: var(--red-shade);
 }
 
-.brick-orange {
-  --brick: #ffa64a;
-  --shade: #f2832a;
-}
-
-.brick-pink {
-  --brick: #ff94c8;
-  --shade: #ea6aae;
+.brick-blue {
+  --brick: var(--blue);
+  --shade: var(--blue-shade);
 }
 
 .brick-white {
@@ -81,19 +74,9 @@ html[data-theme='bricks'] body {
   --shade: #c9dcf7;
 }
 
-.brick-blue {
-  --brick: var(--blue);
-  --shade: #1d4bb5;
-}
-
 .brick-glass {
   --brick: #d8f1ff;
   --shade: #a5d6f7;
-}
-
-.brick-ground {
-  --brick: #4a8df0;
-  --shade: #2c6bd6;
 }
 
 .splash-brick {
@@ -103,7 +86,7 @@ html[data-theme='bricks'] body {
   height: 13px;
   margin: -6px -10px;
   background: var(--yellow);
-  border-bottom: 3px solid rgba(226, 76, 72, 0.5);
+  border-bottom: 3px solid rgba(16, 39, 92, 0.3);
   border-radius: 2px;
   pointer-events: none;
 }
@@ -117,7 +100,7 @@ html[data-theme='bricks'] body {
 }
 
 .splash-brick:nth-of-type(3n) {
-  background-color: var(--coral);
+  background-color: var(--red);
 }
 
 /* Hero ------------------------------------------------------------------- */
@@ -233,8 +216,8 @@ html[data-theme='bricks'] .scroll-progress-bar {
   background: repeating-linear-gradient(
     90deg,
     var(--yellow) 0 56px,
-    var(--coral) 0 112px,
-    var(--orange) 0 168px,
+    var(--red) 0 112px,
+    var(--blue) 0 168px,
     #fff 0 224px
   );
   border-radius: 0 3px 3px 0;
@@ -268,11 +251,19 @@ html[data-theme='bricks'] :is(.section-subtitle, .about-text p, .contact p) {
   font-weight: 500;
 }
 
-/* The cards are bricks that take turns: yellow, coral, orange */
+/* The cards are bricks that take turns: yellow, red, blue. --on is the text on them */
 html[data-theme='bricks']
   :is(.timeline-content, .skill-category, .education-card, .contact-link, .courses-section, .job-dialog) {
   --card: var(--yellow);
   --card-shade: var(--yellow-shade);
+  --on: var(--ink);
+  --color-text: var(--on);
+  --color-text-secondary: var(--on);
+  --color-border: color-mix(in srgb, var(--on) 35%, transparent);
+  --color-primary: var(--on);
+  --color-secondary: var(--on);
+  --color-accent: var(--on);
+  color: var(--on);
   position: relative;
   overflow: visible;
   background: var(--card);
@@ -290,8 +281,9 @@ html[data-theme='bricks']
     .contact-link:nth-child(3n + 2),
     .job-dialog-2
   ) {
-  --card: var(--coral);
-  --card-shade: var(--coral-shade);
+  --card: var(--red);
+  --card-shade: var(--red-shade);
+  --on: #fff;
 }
 
 html[data-theme='bricks']
@@ -303,8 +295,9 @@ html[data-theme='bricks']
     .courses-section,
     .job-dialog-3
   ) {
-  --card: var(--orange);
-  --card-shade: var(--orange-shade);
+  --card: var(--blue);
+  --card-shade: var(--blue-shade);
+  --on: #fff;
 }
 
 /* A row of studs, always a whole number of them */
@@ -323,7 +316,7 @@ html[data-theme='bricks']
   display: block;
   width: auto;
   height: 14px;
-  background: var(--card-shade);
+  background: color-mix(in srgb, var(--card), var(--card-shade) 60%);
   border-radius: 0;
   opacity: 1;
   transform: none;
@@ -341,23 +334,33 @@ html[data-theme='bricks'] :is(.timeline-content, .skill-category, .education-car
   outline: 3px solid var(--ink);
 }
 
-/* A tower that gets one brick taller at a time, see useTimelineRoute */
+/* A railway with a toy train that passes the jobs, see useTimelineRoute */
 html[data-theme='bricks'] .timeline {
-  --marker: 64px;
-  --tower: 48px;
+  --marker: 48px;
+  --train: 168px;
   padding-left: calc(var(--marker) + 34px);
 }
 
 html[data-theme='bricks'] .timeline::before {
   top: 0;
-  bottom: auto;
-  left: calc((var(--marker) - var(--tower)) / 2);
-  width: var(--tower);
-  height: calc(round(down, var(--route, 0px), var(--tower) * 0.625) + 1px);
-  max-height: 100%;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 120'%3E%3Cpath d='M8 91v-4q0-2 2-2h8q2 0 2 2v4zM28 91v-4q0-2 2-2h8q2 0 2 2v4z' fill='%23cfe0f5'/%3E%3Crect y='91' width='48' height='29' rx='2.500' fill='%23ffffff'/%3E%3Cpath d='M0 115h48v5H0z' fill='%23cfe0f5'/%3E%3Cpath d='M8 61v-4q0-2 2-2h8q2 0 2 2v4zM28 61v-4q0-2 2-2h8q2 0 2 2v4z' fill='%23f58f36'/%3E%3Crect y='61' width='48' height='29' rx='2.500' fill='%23ffa64a'/%3E%3Cpath d='M0 85h48v5H0z' fill='%23f58f36'/%3E%3Cpath d='M8 31v-4q0-2 2-2h8q2 0 2 2v4zM28 31v-4q0-2 2-2h8q2 0 2 2v4z' fill='%23ee6257'/%3E%3Crect y='31' width='48' height='29' rx='2.500' fill='%23ff7f70'/%3E%3Cpath d='M0 55h48v5H0z' fill='%23ee6257'/%3E%3Cpath d='M8 1v-4q0-2 2-2h8q2 0 2 2v4zM28 1v-4q0-2 2-2h8q2 0 2 2v4z' fill='%23f5b21a'/%3E%3Crect y='1' width='48' height='29' rx='2.500' fill='%23ffd23f'/%3E%3Cpath d='M0 25h48v5H0z' fill='%23f5b21a'/%3E%3C/svg%3E")
-    top / var(--tower) auto repeat-y;
+  left: 0;
+  width: var(--marker);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'%3E%3Crect x='3' y='7' width='42' height='10' rx='2' fill='%234a8fe0'/%3E%3Cpath d='M12 0V24M36 0V24' stroke='%2310275c' stroke-width='5'/%3E%3C/svg%3E")
+    top / var(--marker) auto repeat-y;
   opacity: 1;
+}
+
+html[data-theme='bricks'] .timeline::after {
+  content: '';
+  position: absolute;
+  top: max(0px, var(--route, 0px) - var(--train));
+  left: 0;
+  z-index: 3;
+  width: var(--marker);
+  height: var(--train);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 168'%3E%3Cpath d='M24 40V62M24 94V112' stroke='%2310275c' stroke-width='7'/%3E%3Crect x='5' y='2' width='38' height='46' rx='4' fill='%230a3f99'/%3E%3Crect x='5' y='2' width='38' height='42' rx='4' fill='%230f57c8'/%3E%3Ccircle cx='15' cy='14.2' r='5.500' fill='%230a3f99'/%3E%3Ccircle cx='15' cy='13' r='5.500' fill='%233f7fe0'/%3E%3Ccircle cx='33' cy='14.2' r='5.500' fill='%230a3f99'/%3E%3Ccircle cx='33' cy='13' r='5.500' fill='%233f7fe0'/%3E%3Ccircle cx='15' cy='33.2' r='5.500' fill='%230a3f99'/%3E%3Ccircle cx='15' cy='32' r='5.500' fill='%233f7fe0'/%3E%3Ccircle cx='33' cy='33.2' r='5.500' fill='%230a3f99'/%3E%3Ccircle cx='33' cy='32' r='5.500' fill='%233f7fe0'/%3E%3Crect x='5' y='55' width='38' height='46' rx='4' fill='%23f2a900'/%3E%3Crect x='5' y='55' width='38' height='42' rx='4' fill='%23ffcf0a'/%3E%3Ccircle cx='15' cy='67.2' r='5.500' fill='%23f2a900'/%3E%3Ccircle cx='15' cy='66' r='5.500' fill='%23ffdd4f'/%3E%3Ccircle cx='33' cy='67.2' r='5.500' fill='%23f2a900'/%3E%3Ccircle cx='33' cy='66' r='5.500' fill='%23ffdd4f'/%3E%3Ccircle cx='15' cy='86.2' r='5.500' fill='%23f2a900'/%3E%3Ccircle cx='15' cy='85' r='5.500' fill='%23ffdd4f'/%3E%3Ccircle cx='33' cy='86.2' r='5.500' fill='%23f2a900'/%3E%3Ccircle cx='33' cy='85' r='5.500' fill='%23ffdd4f'/%3E%3Cpath d='M5 108H43V148Q43 168 24 168T5 148Z' fill='%23ab1115'/%3E%3Cpath d='M5 108H43V144Q43 164 24 164T5 144Z' fill='%23d91f1f'/%3E%3Crect x='9' y='112' width='30' height='18' rx='3' fill='%2310275c'/%3E%3Crect x='12' y='124' width='24' height='6' rx='1.500' fill='%23d8f1ff'/%3E%3Ccircle cx='24' cy='144' r='8' fill='%23f2a900'/%3E%3Ccircle cx='24' cy='143' r='8' fill='%23ffcf0a'/%3E%3Ccircle cx='24' cy='143' r='3.500' fill='%2310275c'/%3E%3Ccircle cx='15' cy='157' r='2.800' fill='%23fff'/%3E%3Ccircle cx='33' cy='157' r='2.800' fill='%23fff'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  pointer-events: none;
 }
 
 html[data-theme='bricks'] .timeline-marker {
@@ -371,40 +374,27 @@ html[data-theme='bricks'] .timeline-marker {
   transform: none;
 }
 
-.job-brick {
-  --brick: var(--yellow);
-  --shade: var(--yellow-shade);
+.stop {
+  --stop: var(--yellow);
   display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
+  width: 30px;
+  height: 30px;
+  margin-inline: auto;
+  background: var(--stop);
+  border: 5px solid #fff;
+  border-radius: 50%;
 }
 
-.job-brick-2 {
-  --brick: var(--coral);
-  --shade: var(--coral-shade);
+.stop-2 {
+  --stop: var(--red);
 }
 
-.job-brick-3 {
-  --brick: var(--orange);
-  --shade: var(--orange-shade);
-}
-
-html[data-theme='bricks'] .timeline-marker[data-checkpoint='current'] .job-brick {
-  animation: click-on 0.35s ease-out;
-}
-
-@keyframes click-on {
-  from {
-    translate: 0 -18px;
-  }
-  70% {
-    translate: 0 2px;
-  }
+.stop-3 {
+  --stop: var(--blue);
 }
 
 html[data-theme='bricks'] :is(.footer-text, .view-more, .link-label) {
-  color: var(--ink);
+  color: var(--on, var(--ink));
   opacity: 1;
 }
 
@@ -418,7 +408,7 @@ html[data-theme='bricks']
     .link-value,
     .courses-title
   ) {
-  color: var(--ink) !important;
+  color: var(--on, var(--ink)) !important;
 }
 
 html[data-theme='bricks'] :is(.edu-icon, .courses-mark) {
@@ -426,6 +416,9 @@ html[data-theme='bricks'] :is(.edu-icon, .courses-mark) {
 }
 
 html[data-theme='bricks'] .course-item {
+  --color-text: var(--ink);
+  --color-text-secondary: var(--ink);
+  color: var(--ink);
   background: #fff;
   border-left-color: var(--blue);
   border-radius: 6px;
@@ -437,6 +430,10 @@ html[data-theme='bricks'] :is(.skill-tag, .tool-tag) {
   border: 0;
   border-radius: 6px;
   font-weight: 600;
+}
+
+html[data-theme='bricks'] .project-link {
+  color: var(--ink);
 }
 
 html[data-theme='bricks'] .skill-tag:hover {
@@ -508,20 +505,23 @@ html[data-theme='bricks'] .footer {
 
 @media (max-width: 768px) {
   html[data-theme='bricks'] .timeline {
-    --marker: 40px;
-    --tower: 30px;
-    padding-left: calc(var(--marker) + 14px);
+    --marker: 34px;
+    --train: 119px;
+    padding-left: calc(var(--marker) + 18px);
   }
 
   html[data-theme='bricks'] .timeline-marker {
-    left: calc(-14px - var(--marker));
+    left: calc(-18px - var(--marker));
   }
 }
 
 /* With less motion the house is already built */
 @media (prefers-reduced-motion: reduce) {
-  .house-layer,
-  html[data-theme='bricks'] .timeline-marker .job-brick {
+  .house-layer {
     animation: none !important;
+  }
+
+  html[data-theme='bricks'] .timeline::after {
+    display: none;
   }
 }

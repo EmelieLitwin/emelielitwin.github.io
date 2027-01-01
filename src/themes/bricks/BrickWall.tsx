@@ -3,7 +3,7 @@ import { prefersReducedMotion } from '../../hooks/useReducedMotion'
 
 const WIDTH = 80
 const HEIGHT = 40
-const COLORS = ['yellow', 'coral', 'orange', 'yellow', 'pink', 'coral', 'white', 'orange']
+const COLORS = ['yellow', 'red', 'blue', 'yellow', 'white', 'red', 'blue']
 /** How many bricks are missing at the top of each row, from the ground up */
 const ROWS = [() => true, (i: number) => i % 7 !== 3, (i: number) => [0, 1, 5, 9, 12].includes(i % 14)]
 

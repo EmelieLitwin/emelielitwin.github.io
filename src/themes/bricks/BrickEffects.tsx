@@ -1,7 +1,7 @@
 import { useSplash } from '../useSplash'
 import { useTimelineRoute } from '../useTimelineRoute'
 
-/** Small bricks fly out where you click. Also builds the tower beside the jobs, see bricks.css. */
+/** Small bricks fly out where you click. Also drives the train beside the jobs. */
 export default function BrickEffects() {
   useSplash('splash-brick')
   useTimelineRoute()

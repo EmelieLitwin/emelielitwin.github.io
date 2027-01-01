@@ -36,7 +36,7 @@ function roof(step: number): Brick[] {
       y: step - 1 + row * 2,
       w,
       d: 2,
-      color: 'coral',
+      color: 'red',
     })),
   ).flat()
 }
@@ -46,21 +46,21 @@ const trunk: Brick = { x: 0, y: 8, w: 1, d: 1, color: 'white' }
 const crown = (isTurned: boolean): Brick[] =>
   isTurned
     ? [
-        { x: -1, y: 7, w: 1, d: 3, color: 'pink' },
-        { x: 0, y: 7, w: 2, d: 3, color: 'pink' },
+        { x: -1, y: 7, w: 1, d: 3, color: 'red' },
+        { x: 0, y: 7, w: 2, d: 3, color: 'red' },
       ]
     : [
-        { x: -1, y: 7, w: 3, d: 2, color: 'pink' },
-        { x: -1, y: 9, w: 3, d: 1, color: 'pink' },
+        { x: -1, y: 7, w: 3, d: 2, color: 'red' },
+        { x: -1, y: 9, w: 3, d: 1, color: 'red' },
       ]
 
 const garden: Brick[] = [
-  { x: 2, y: 6, w: 2, d: 5, color: 'orange', height: 0.35 },
+  { x: 2, y: 6, w: 2, d: 5, color: 'white', height: 0.35 },
   ...[
-    [5, 8, 'pink'],
+    [5, 8, 'red'],
     [7, 7, 'yellow'],
-    [8, 9, 'coral'],
-    [9, 4, 'pink'],
+    [8, 9, 'white'],
+    [9, 4, 'red'],
     [9, 1, 'yellow'],
   ].map(([x, y, color]) => ({ x, y, w: 1, d: 1, color, height: 0.5 }) as Brick),
 ]
@@ -70,7 +70,7 @@ const layers: Brick[][] = [
   [...walls(1), trunk],
   [...walls(2), ...crown(false)],
   [...walls(3), ...crown(true)],
-  [...walls(4), { ...trunk, color: 'pink' }],
+  [...walls(4), { ...trunk, color: 'red' }],
   roof(0),
   roof(1),
   roof(2),
@@ -86,4 +86,4 @@ function depth({ x, y, w, d }: Brick) {
   return x + w / 2 + y + d / 2
 }
 
-export const GROUND: Brick = { x: -2, y: -1, w: 12, d: 12, color: 'ground', height: 0.4 }
+export const GROUND: Brick = { x: -2, y: -1, w: 12, d: 12, color: 'blue', height: 0.4 }

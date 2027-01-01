@@ -5,8 +5,8 @@ import type { HiddenTheme } from '../types'
 import BrickEffects from './BrickEffects'
 import BrickHouse from './BrickHouse'
 import BrickWall from './BrickWall'
-import JobBrick from './JobBrick'
 import LogoBrick from './LogoBrick'
+import Stop from './Stop'
 import icon from './icon'
 import portrait from './portrait.webp'
 
@@ -15,7 +15,7 @@ export default {
   Hero: BrickHouse,
   Logo: LogoBrick,
   Effects: BrickEffects,
-  JobMark: JobBrick,
+  JobMark: Stop,
   FooterExtra: BrickWall,
   portrait,
   icon,
