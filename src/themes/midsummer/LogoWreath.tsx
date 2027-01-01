@@ -4,7 +4,7 @@ import { circleAt, growLeaves, LEAF_COLORS } from './garland'
 
 const LEAVES = growLeaves(circleAt(0, 0, 35), 10, 15, 5)
 
-const FLOWERS: BloomName[] = ['daisy', 'cornflower', 'clover', 'daisy', 'buttercup', 'cornflower']
+const FLOWERS: BloomName[] = ['daisy', 'geranium', 'buttercup', 'daisy', 'bluebell', 'geranium']
 
 /** The logo in the menu: a wreath to wear on your head. */
 export default function LogoWreath() {

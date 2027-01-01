@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { prefersReducedMotion } from '../../hooks/useReducedMotion'
 import Birch from './Birch'
 import Bloom from './Bloom'
-import { BLOOM_NAMES, type BloomName } from './blooms'
+import { pickBloom, type BloomName } from './blooms'
 import { circleAt, growLeaves, LEAF_COLORS, vary, type Point } from './garland'
 
 const TOP: Point = [280, 62]
@@ -35,18 +35,18 @@ const RING = growLeaves(circleAt(0, 70, 50), 24, 16, 2.2)
 /** Just a few, as it is the leaves that matter */
 const POLE_FLOWERS: [BloomName, number, number][] = [
   ['daisy', 280, 66],
-  ['cornflower', 222, 116],
-  ['daisy', 176, 162],
-  ['cornflower', 338, 116],
-  ['daisy', 384, 162],
-  ['clover', 280, 208],
+  ['geranium', 222, 116],
+  ['cowParsley', 176, 162],
+  ['geranium', 338, 116],
+  ['cowParsley', 384, 162],
+  ['daisy', 280, 208],
 ]
 const RING_FLOWERS: [BloomName, number, number][] = [
   ['daisy', -48, 78],
-  ['cornflower', -28, 110],
-  ['clover', 3, 120],
-  ['daisy', 34, 107],
-  ['buttercup', 50, 72],
+  ['geranium', -28, 110],
+  ['buttercup', 3, 120],
+  ['cowParsley', 34, 107],
+  ['bluebell', 50, 72],
 ]
 
 const GRASS = growLeaves(
@@ -66,7 +66,7 @@ const MEADOW = Array.from({ length: 26 }, (_, i) => {
   return {
     x: 280 + Math.cos(angle) * 262 * away,
     y: 592 + Math.sin(angle) * 46 * away,
-    name: BLOOM_NAMES[i % BLOOM_NAMES.length],
+    name: pickBloom(i),
   }
 }).sort((a, b) => a.y - b.y)
 

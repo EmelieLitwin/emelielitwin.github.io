@@ -32,10 +32,14 @@ export const circleAt = (x: number, y: number, r: number): Point[] =>
 
 const round = (value: number) => Number(value.toFixed(1))
 
+/** A birch leaf, which is widest near the stalk and has a sharp tip */
 function leaf(x: number, y: number, angle: number, length: number) {
   const [dx, dy] = [Math.cos(angle) * length, Math.sin(angle) * length]
-  const [sx, sy] = [-dy * 0.42, dx * 0.42]
-  return `M${round(x)} ${round(y)}q${round(dx * 0.45 + sx)} ${round(dy * 0.45 + sy)} ${round(dx)} ${round(dy)}q${round(-dx * 0.55 - sx)} ${round(-dy * 0.55 - sy)} ${round(-dx)} ${round(-dy)}Z`
+  const [sx, sy] = [-dy * 0.68, dx * 0.68]
+  const side = (sign: number) =>
+    [round(x + dx * 0.16 + sx * sign), round(y + dy * 0.16 + sy * sign)].join(' ')
+  const tip = `${round(x + dx)} ${round(y + dy)}`
+  return `M${round(x)} ${round(y)}Q${side(1)} ${tip}Q${side(-1)} ${round(x)} ${round(y)}Z`
 }
 
 /** The darkest leaves come first, and the lightest are on top */

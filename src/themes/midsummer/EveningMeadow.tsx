@@ -1,6 +1,6 @@
 import Birch from './Birch'
 import Bloom from './Bloom'
-import { BLOOM_NAMES } from './blooms'
+import { pickBloom } from './blooms'
 import { vary } from './garland'
 import Picnic from './Picnic'
 
@@ -28,7 +28,7 @@ const FLOWERS = Array.from({ length: 78 }, (_, i) => {
     y: 222 + depth * 92 + vary(i + 20) * 14,
     size: 0.34 + depth * 0.5,
     height: 30 + vary(i + 60) * 26,
-    name: BLOOM_NAMES[Math.floor(vary(i + 80) * 29) % BLOOM_NAMES.length],
+    name: pickBloom(vary(i + 80) * 97),
   }
 }).filter(({ x, y }) => Math.abs(x - PICNIC.x) > 205 || y < 236)
 
@@ -77,16 +77,25 @@ export default function EveningMeadow() {
         ))}
         <path d={`M${-WIDTH} 262Q-420 226 0 258T${WIDTH} 250V370H${-WIDTH}Z`} className="meadow" />
 
-        {FLOWERS.map(({ x, y, size, height, name }, i) => (
-          <g key={i} transform={`translate(${x} ${y}) scale(${size})`}>
-            <path d={`M0 0Q${i % 2 ? 8 : -8} ${height / 2} 0 ${height + 24}`} className="stem" />
-            <path
-              d={`M0 ${height}q14-4 20-20q-16 2-20 20ZM0 ${height + 8}q-14-4-20-18q16 0 20 18Z`}
-              className="leaf"
-            />
-            <Bloom name={name} turn={i * 23} />
-          </g>
-        ))}
+        {FLOWERS.map(({ x, y, size, height, name }, i) => {
+          // Cow parsley grows above the others, and bluebells hang
+          const isTall = name === 'cowParsley'
+          const stalk = height * (isTall ? 1.7 : 1)
+          return (
+            <g key={i} transform={`translate(${x} ${y - (isTall ? 16 * size : 0)}) scale(${size})`}>
+              <path d={`M0 0Q${i % 2 ? 8 : -8} ${stalk / 2} 0 ${stalk + 24}`} className="stem" />
+              <path
+                d={`M0 ${stalk}q14-4 20-20q-16 2-20 20ZM0 ${stalk + 8}q-14-4-20-18q16 0 20 18Z`}
+                className="leaf"
+              />
+              <Bloom
+                name={name}
+                size={isTall ? 1.3 : 1}
+                turn={name === 'bluebell' ? (i % 2 ? 14 : -14) : i * 23}
+              />
+            </g>
+          )
+        })}
         <Picnic {...PICNIC} />
       </svg>
     </div>
