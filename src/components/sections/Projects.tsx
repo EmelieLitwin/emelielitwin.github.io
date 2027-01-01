@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
 import ThemeShape from '../sunset/ThemeShape'
 import JobDialog from './JobDialog'
@@ -15,7 +16,10 @@ const ICONS: Record<JobIcon, string> = {
 export default function Projects() {
   const { t } = useTranslation()
   const [openJob, setOpenJob] = useState<JobId | null>(null)
+  const { theme } = useTheme()
   const jobs: Record<JobId, Job> = t.work.jobs
+  // The hidden theme drives through life, from the first job to the current one
+  const order = theme === 'sunset' ? [...JOBS].reverse() : JOBS
 
   return (
     <section className="projects" id="work" aria-labelledby="work-title">
@@ -26,7 +30,7 @@ export default function Projects() {
         <p className="section-intro">{t.work.intro}</p>
 
         <ol className="timeline" role="list">
-          {JOBS.map(({ id, icon }, index) => {
+          {order.map(({ id, icon }, index) => {
             const job = jobs[id]
             return (
               <li key={id} className="timeline-item">

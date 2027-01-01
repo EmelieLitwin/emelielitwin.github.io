@@ -23,7 +23,7 @@ export default function SunsetRoute() {
         const box = marker.getBoundingClientRect()
         return box.top + box.height / 2 - top
       })
-      const driven = Math.max(0, Math.min(window.innerHeight * DRIVE_LINE - top, stops[stops.length - 1]))
+      const driven = Math.max(0, Math.min(window.innerHeight * DRIVE_LINE - top, timeline.offsetHeight))
       const current = stops.filter((stop) => driven >= stop).length - 1
 
       timeline.style.setProperty('--route', `${driven}px`)
