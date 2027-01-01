@@ -29,14 +29,6 @@ const INGREDIENTS: ReactNode[] = [
     ))}
     <path d="M10 16.500L11.500 15M22 16L23.500 14.500M16 26.500L17.500 25" className="in-line" />
   </>,
-  // A slice of lime
-  <>
-    <circle cx="24" cy="24" r="20" className="in-matcha-dark" />
-    <circle cx="24" cy="24" r="17" className="in-cream" />
-    {turns(7).map((angle) => (
-      <path key={angle} d={SEGMENT} transform={`translate(24 24) rotate(${angle})`} className="in-matcha" />
-    ))}
-  </>,
   // A strawberry
   <>
     <path
@@ -45,6 +37,14 @@ const INGREDIENTS: ReactNode[] = [
     />
     <path d="M24 17L13 15L18 9L15 4L24 7L33 4L30 9L35 15Z" className="in-matcha-dark in-round" />
     <path d="M16 23V25M24 23V25M32 23V25M20 30V32M28 30V32M24 37V38.500" className="in-line" />
+  </>,
+  // A slice of lime
+  <>
+    <circle cx="24" cy="24" r="20" className="in-matcha-dark" />
+    <circle cx="24" cy="24" r="17" className="in-cream" />
+    {turns(7).map((angle) => (
+      <path key={angle} d={SEGMENT} transform={`translate(24 24) rotate(${angle})`} className="in-matcha" />
+    ))}
   </>,
   // Ice cubes
   <>
@@ -64,7 +64,7 @@ const INGREDIENTS: ReactNode[] = [
   <>
     <path
       d="M24 7L29 18.500L41 19.500L32 28L35 40L24 33.500L13 40L16 28L7 19.500L19 18.500Z"
-      className="in-matcha in-round"
+      className="in-pink in-round"
     />
     <path d="M17 23L21.500 22.500L23 18.500" className="in-line" />
   </>,

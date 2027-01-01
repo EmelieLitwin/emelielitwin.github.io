@@ -1,9 +1,12 @@
+import FooterTea from '../boba/FooterTea'
 import './Footer.css'
+import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
 
 /** One line about how the page was made. The emojis are ways in to the hidden themes, see useSecretTheme. */
 export default function Footer() {
   const { t } = useTranslation()
+  const { theme } = useTheme()
   const currentYear = new Date().getFullYear()
 
   return (
@@ -25,6 +28,7 @@ export default function Footer() {
           {t.footer.by} Emelie Litwin © {currentYear}
         </p>
       </div>
+      {theme === 'boba' && <FooterTea />}
     </footer>
   )
 }

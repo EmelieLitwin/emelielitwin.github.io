@@ -1,4 +1,4 @@
-/* Bubble tea theme: matcha green, taro lilac and a cream lid, flat and round like a printed mug.
+/* Bubble tea theme: matcha green, taro lilac, strawberry pink and a cream lid, flat and round like a printed mug.
    Loaded when the theme is on. See sunset.css for why selectors start with "html". */
 
 html[data-theme='boba'] {
@@ -12,11 +12,13 @@ html[data-theme='boba'] {
   --taro-deep: #b692e2;
   --plum: #6a3d91;
   --ink: #2a1838;
-  --cheek: #f490b6;
+  --strawberry: #f490b6;
+  --strawberry-light: #fcd3e1;
 
   /* The bottom of the cup: a wavy edge and pearls */
   --base-taro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 46'%3E%3Cpath d='M0 12Q15 24 30 12T60 12T90 12T120 12V46H0Z' fill='%23cbb0ef'/%3E%3Cg fill='%236a3d91'%3E%3Ccircle cx='10' cy='36' r='6.5'/%3E%3Ccircle cx='50' cy='36' r='6.5'/%3E%3Ccircle cx='90' cy='36' r='6.5'/%3E%3C/g%3E%3C/svg%3E");
   --base-matcha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 46'%3E%3Cpath d='M0 12Q15 24 30 12T60 12T90 12T120 12V46H0Z' fill='%23b9d66a'/%3E%3Cg fill='%236a3d91'%3E%3Ccircle cx='10' cy='36' r='6.5'/%3E%3Ccircle cx='50' cy='36' r='6.5'/%3E%3Ccircle cx='90' cy='36' r='6.5'/%3E%3C/g%3E%3C/svg%3E");
+  --base-strawberry: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 46'%3E%3Cpath d='M0 12Q15 24 30 12T60 12T90 12T120 12V46H0Z' fill='%23f7a8c5'/%3E%3Cg fill='%236a3d91'%3E%3Ccircle cx='10' cy='36' r='6.5'/%3E%3Ccircle cx='50' cy='36' r='6.5'/%3E%3Ccircle cx='90' cy='36' r='6.5'/%3E%3C/g%3E%3C/svg%3E");
 
   --font-heading: 'Fredoka Variable', sans-serif;
   --font-body: 'Outfit Variable', sans-serif;
@@ -60,8 +62,12 @@ html[data-theme='boba'] body {
   animation: bubble-rise linear infinite;
 }
 
-.tea-bubble:nth-child(even) {
+.tea-bubble:nth-child(3n + 2) {
   background: var(--matcha-light);
+}
+
+.tea-bubble:nth-child(3n) {
+  background: var(--strawberry-light);
 }
 
 @keyframes bubble-rise {
@@ -105,7 +111,7 @@ html[data-theme='boba'] .logo-part-3 {
 .cup {
   --tea: var(--matcha);
   --base: var(--taro-light);
-  --straw: var(--taro-deep);
+  --straw: var(--strawberry);
   overflow: visible;
   transform-origin: 50% 95%;
 }
@@ -194,7 +200,7 @@ html[data-theme='boba'] .logo-part-3 {
 }
 
 .cup-cheek {
-  fill: var(--cheek);
+  fill: var(--strawberry);
 }
 
 .cup-large {
@@ -219,7 +225,7 @@ html[data-theme='boba'] .mobile-menu {
 /* A straw across the top, with a pearl that rolls along as you scroll */
 html[data-theme='boba'] .scroll-progress-bar {
   height: 6px;
-  background: var(--taro-deep);
+  background: var(--strawberry);
 }
 
 html[data-theme='boba'] .scroll-progress-container .scroll-progress-bar::after {
@@ -301,7 +307,7 @@ html[data-theme='boba'] :is(.section-title, .about-heading, h3) {
   letter-spacing: 0;
 }
 
-/* Every other card is matcha, every other taro. The ones in the lists have the bottom of the cup too */
+/* The cards take turns: matcha, taro, strawberry. The ones in the lists have the bottom of the cup too */
 html[data-theme='boba']
   :is(.timeline-content, .skill-category, .education-card, .courses-section, .contact-link) {
   --card: var(--matcha-light);
@@ -314,13 +320,24 @@ html[data-theme='boba']
 
 html[data-theme='boba']
   :is(
-    .timeline-item:nth-child(even) .timeline-content,
-    .skill-category:nth-child(even),
-    .education-card:nth-child(even),
-    .contact-link:nth-child(even),
+    .timeline-item:nth-child(3n + 2) .timeline-content,
+    .skill-category:nth-child(3n + 2),
+    .education-card:nth-child(3n + 2),
+    .contact-link:nth-child(3n + 2),
     .courses-section
   ) {
   --card: var(--taro-light);
+  --base: var(--base-strawberry);
+}
+
+html[data-theme='boba']
+  :is(
+    .timeline-item:nth-child(3n) .timeline-content,
+    .skill-category:nth-child(3n),
+    .education-card:nth-child(3n),
+    .contact-link:nth-child(3n)
+  ) {
+  --card: var(--strawberry-light);
   --base: var(--base-matcha);
 }
 
@@ -382,7 +399,7 @@ html[data-theme='boba'] .timeline-marker {
 }
 
 .in-pink {
-  fill: var(--cheek);
+  fill: var(--strawberry);
 }
 
 .in-cream {
@@ -408,6 +425,10 @@ html[data-theme='boba'] .timeline-marker {
   stroke: var(--matcha);
   stroke-width: 5;
   stroke-linejoin: round;
+}
+
+.in-pink.in-round {
+  stroke: var(--strawberry);
 }
 
 .in-matcha-dark.in-round {
@@ -498,10 +519,55 @@ html[data-theme='boba'] .modal-close {
 
 /* The bottom of the cup */
 html[data-theme='boba'] .footer {
-  padding-bottom: 210px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Cpath d='M0 12Q15 24 30 12T60 12T90 12T120 12V90H0Z' fill='%23cbb0ef'/%3E%3Cg fill='%236a3d91'%3E%3Ccircle cx='10' cy='36' r='6.5'/%3E%3Ccircle cx='50' cy='36' r='6.5'/%3E%3Ccircle cx='90' cy='36' r='6.5'/%3E%3Ccircle cx='30' cy='56' r='6.5'/%3E%3Ccircle cx='70' cy='56' r='6.5'/%3E%3Ccircle cx='110' cy='56' r='6.5'/%3E%3Ccircle cx='10' cy='76' r='6.5'/%3E%3Ccircle cx='50' cy='76' r='6.5'/%3E%3Ccircle cx='90' cy='76' r='6.5'/%3E%3C/g%3E%3C/svg%3E")
-    bottom center / 240px auto repeat-x;
+  position: relative;
+  padding-bottom: 220px;
+  overflow: hidden;
+  background: none;
   border-top: 0;
+}
+
+.footer-tea {
+  position: absolute;
+  inset: auto 0 0;
+  height: 190px;
+}
+
+.footer-tea::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 -240px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M0 12Q15 24 30 12T60 12T90 12T120 12V120H0Z' fill='%23cbb0ef'/%3E%3C/svg%3E")
+    top left / 240px auto repeat-x;
+  animation: footer-wave 9s linear infinite;
+}
+
+@keyframes footer-wave {
+  to {
+    transform: translateX(240px);
+  }
+}
+
+.footer-pearl {
+  position: absolute;
+  bottom: calc(12px + var(--row) * 42px);
+  left: calc(50% + var(--column) * max(64px, 5.2vw));
+  width: 26px;
+  height: 26px;
+  background: var(--plum);
+  border-radius: 50%;
+  animation: pearl-drift ease-in-out infinite alternate;
+}
+
+@keyframes pearl-drift {
+  from {
+    translate: calc(var(--x) * -1) 4px;
+  }
+  50% {
+    translate: 0 var(--y);
+  }
+  to {
+    translate: var(--x) 2px;
+  }
 }
 
 /* Small screens ---------------------------------------------------------- */
@@ -529,16 +595,12 @@ html[data-theme='boba'] .footer {
     padding-bottom: 4.25rem;
     background-size: 120px auto;
   }
-
-  html[data-theme='boba'] .footer {
-    padding-bottom: 170px;
-    background-size: 190px auto;
-  }
 }
 
 /* With less motion everything stands still where it is, instead of disappearing */
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme='boba'] :is(.tea-bubble, .cup-eyes, .cup-base) {
+  html[data-theme='boba'] :is(.tea-bubble, .cup-eyes, .cup-base, .footer-pearl),
+  .footer-tea::before {
     animation-duration: 20s !important;
     animation-play-state: paused;
   }
