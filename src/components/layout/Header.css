@@ -355,6 +355,11 @@
   .header {
     height: 60px;
   }
+
+  /* Gives the content the whole screen on the way down. Stays when a keyboard user is in it */
+  .header-away:not(:has(:focus-visible)) {
+    transform: translateY(calc(-100% - 20px));
+  }
   
   .nav {
     padding: 0 var(--spacing-md);
