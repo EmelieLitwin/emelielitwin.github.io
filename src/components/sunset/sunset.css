@@ -326,43 +326,37 @@ html[data-theme='sunset'] .timeline-marker[data-checkpoint='current'] {
   animation: checkpoint-reached 0.5s ease-out;
 }
 
-/* Rings that spread from the checkpoint you are at */
-html[data-theme='sunset'] .timeline-marker[data-checkpoint='current']::before,
-html[data-theme='sunset'] .timeline-marker[data-checkpoint='current']::after {
+/* A ring that spreads from the checkpoint you are at */
+html[data-theme='sunset'] .timeline-marker[data-checkpoint='current']::before {
   content: '';
   position: absolute;
   inset: -3px;
-  border: 4px solid var(--sunset-blue);
+  border: 2px solid var(--sunset-blue);
   border-radius: 50%;
-  animation: checkpoint-ring 2s ease-out infinite;
-}
-
-html[data-theme='sunset'] .timeline-marker[data-checkpoint='current']::after {
-  border-color: #fff;
-  animation-delay: -1s;
+  animation: checkpoint-ring 3s ease-out infinite;
 }
 
 @keyframes checkpoint-reached {
   40% {
-    transform: translateX(-50%) scale(1.35);
+    transform: translateX(-50%) scale(1.12);
   }
 }
 
 @keyframes checkpoint-ring {
   from {
-    opacity: 1;
+    opacity: 0.6;
     transform: scale(1);
   }
+  70%,
   to {
     opacity: 0;
-    transform: scale(2);
+    transform: scale(1.5);
   }
 }
 
-/* Without motion the rings would only cover the marker */
+/* Without motion the ring would only cover the marker */
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme='sunset'] .timeline-marker::before,
-  html[data-theme='sunset'] .timeline-marker::after {
+  html[data-theme='sunset'] .timeline-marker::before {
     content: none !important;
   }
 }
