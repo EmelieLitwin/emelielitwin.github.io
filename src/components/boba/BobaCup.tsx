@@ -62,7 +62,7 @@ export default function BobaCup({ className }: { className: string }) {
         <g className="cup-drink">
           <rect y="206" width="300" height="270" className="cup-tea" />
           <path
-            d="M-100 350Q-75 374-50 350T0 350T50 350T100 350T150 350T200 350T250 350T300 350T350 350V480H-100Z"
+            d="M-100 350Q-75 374-50 350T0 350T50 350T100 350T150 350T200 350T250 350T300 350T350 350V490H-100Z"
             className="cup-base"
           />
           {PEARLS.map(({ x, y }) => (

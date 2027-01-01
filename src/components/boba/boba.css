@@ -137,7 +137,19 @@ html[data-theme='boba'] .logo-part-3 {
 
 .cup-base {
   fill: var(--base);
-  animation: tea-wave 7s linear infinite;
+  animation:
+    tea-wave 26s linear infinite,
+    wave-rise 5s ease-in-out infinite alternate;
+}
+
+/* The waves go slowly up and down, and even slower sideways */
+@keyframes wave-rise {
+  from {
+    translate: 0 -7px;
+  }
+  to {
+    translate: 0 7px;
+  }
 }
 
 @keyframes tea-wave {
@@ -283,20 +295,26 @@ html[data-theme='boba'] :is(.btn-primary, .btn-secondary) {
   font-weight: 600;
 }
 
-html[data-theme='boba'] .btn-primary,
-html[data-theme='boba'] .btn-secondary:hover {
+html[data-theme='boba'] .btn-primary {
   color: var(--cream);
   background: var(--plum);
 }
 
-html[data-theme='boba'] .btn-secondary {
+html[data-theme='boba'] :is(.btn-secondary, .btn-secondary:hover) {
   color: var(--plum);
   background: transparent;
 }
 
-html[data-theme='boba'] .btn-primary:hover {
-  color: var(--ink);
-  background: var(--matcha-light);
+/* Not on touch screens, where a button stays hovered after a tap */
+@media (hover: hover) {
+  html[data-theme='boba'] .btn-primary:hover {
+    color: var(--ink);
+    background: var(--matcha-light);
+  }
+
+  html[data-theme='boba'] .btn-secondary:hover {
+    background: color-mix(in srgb, var(--taro-light) 55%, transparent);
+  }
 }
 
 /* Sections --------------------------------------------------------------- */
@@ -535,10 +553,12 @@ html[data-theme='boba'] .footer {
 .footer-tea::before {
   content: '';
   position: absolute;
-  inset: 0 0 0 -240px;
+  inset: 0 0 -20px -240px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M0 12Q15 24 30 12T60 12T90 12T120 12V120H0Z' fill='%23cbb0ef'/%3E%3C/svg%3E")
     top left / 240px auto repeat-x;
-  animation: footer-wave 9s linear infinite;
+  animation:
+    footer-wave 40s linear infinite,
+    wave-rise 5s ease-in-out infinite alternate;
 }
 
 @keyframes footer-wave {
