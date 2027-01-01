@@ -1,6 +1,5 @@
 import { useEffect, useId, useRef, useState, type MouseEvent } from 'react'
 import { prefersReducedMotion } from '../../hooks/useReducedMotion'
-import { UNICORN_PARTS } from '../ui/unicornShape'
 
 const CUP = 'M42 214H258L240 440Q238 464 212 464H88Q62 464 60 440Z'
 
@@ -16,15 +15,8 @@ function shake({ currentTarget }: MouseEvent<SVGSVGElement>) {
   currentTarget.animate({ rotate }, { duration: 700, easing: 'ease-in-out' })
 }
 
-interface BobaCupProps {
-  className: string
-  flavour?: 'matcha' | 'taro'
-  /** Put the unicorn on top of the lid. */
-  unicorn?: boolean
-}
-
-/** A happy cup of bubble tea. It fills up the first time you scroll to it. */
-export default function BobaCup({ className, flavour = 'matcha', unicorn = false }: BobaCupProps) {
+/** A happy cup of bubble tea. It fills up when it comes into view. */
+export default function BobaCup({ className }: { className: string }) {
   const ref = useRef<SVGSVGElement>(null)
   const clip = useId()
   const [full, setFull] = useState(false)
@@ -45,7 +37,7 @@ export default function BobaCup({ className, flavour = 'matcha', unicorn = false
   return (
     <svg
       ref={ref}
-      className={`cup cup-${flavour} ${full ? 'is-full' : ''} ${className}`}
+      className={`cup ${full ? 'is-full' : ''} ${className}`}
       viewBox="24 0 252 468"
       aria-hidden="true"
       focusable="false"
@@ -96,14 +88,6 @@ export default function BobaCup({ className, flavour = 'matcha', unicorn = false
       <path d="M130 296Q150 320 170 296" className="cup-smile" />
       <circle cx="82" cy="304" r="12" className="cup-cheek" />
       <circle cx="218" cy="304" r="12" className="cup-cheek" />
-
-      {unicorn && (
-        <g transform="translate(70 2) scale(0.1)">
-          {UNICORN_PARTS.map(({ points, color }) => (
-            <polygon key={points} points={points} className={`logo-part-${color}`} />
-          ))}
-        </g>
-      )}
     </svg>
   )
 }

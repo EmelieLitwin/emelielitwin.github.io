@@ -110,12 +110,6 @@ html[data-theme='boba'] .logo-part-3 {
   transform-origin: 50% 95%;
 }
 
-.cup-taro {
-  --tea: var(--taro);
-  --base: var(--matcha-light);
-  --straw: #9cbd4a;
-}
-
 .cup-straw {
   stroke: var(--straw);
   stroke-width: 32;
@@ -179,10 +173,6 @@ html[data-theme='boba'] .logo-part-3 {
   fill: var(--ink);
   transform-origin: 150px 276px;
   animation: blink 4.5s infinite;
-}
-
-.timeline-item:nth-child(even) .cup-eyes {
-  animation-delay: -1.7s;
 }
 
 @keyframes blink {
@@ -293,7 +283,11 @@ html[data-theme='boba'] .btn-secondary:hover {
   background: var(--plum);
 }
 
-html[data-theme='boba'] .btn-secondary,
+html[data-theme='boba'] .btn-secondary {
+  color: var(--plum);
+  background: transparent;
+}
+
 html[data-theme='boba'] .btn-primary:hover {
   color: var(--ink);
   background: var(--matcha-light);
@@ -340,19 +334,19 @@ html[data-theme='boba'] :is(.timeline-content, .skill-category, .education-card,
   outline: 3px solid var(--plum);
 }
 
-/* A happy cup beside each job */
+/* Something from the drink beside each job */
 html[data-theme='boba'] .timeline::before {
   display: none;
 }
 
 html[data-theme='boba'] .timeline {
-  --cup: 84px;
-  padding-left: calc(var(--cup) + 24px);
+  --marker: 64px;
+  padding-left: calc(var(--marker) + 24px);
 }
 
 html[data-theme='boba'] .timeline-marker {
-  left: calc(-24px - var(--cup));
-  width: var(--cup);
+  left: calc(-24px - var(--marker));
+  width: var(--marker);
   height: auto;
   background: none;
   border: 0;
@@ -361,15 +355,71 @@ html[data-theme='boba'] .timeline-marker {
   animation: none;
 }
 
-.cup-small {
+.ingredient {
   width: 100%;
+  overflow: visible;
 }
 
-.timeline-item:hover .cup-small {
-  animation: cup-wiggle 0.6s ease-in-out;
+.in-matcha {
+  fill: var(--matcha);
 }
 
-@keyframes cup-wiggle {
+.in-matcha-dark {
+  fill: #8fb342;
+  stroke: #8fb342;
+}
+
+.in-taro {
+  fill: var(--taro-deep);
+}
+
+.in-taro-light {
+  fill: var(--taro-light);
+}
+
+.in-plum {
+  fill: var(--plum);
+}
+
+.in-pink {
+  fill: var(--cheek);
+}
+
+.in-cream {
+  fill: var(--cream);
+}
+
+.in-line,
+.in-stem {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.in-stem {
+  stroke: #8fb342;
+  stroke-width: 2.6;
+}
+
+/* Soft corners */
+.in-round {
+  stroke: var(--matcha);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.in-matcha-dark.in-round {
+  stroke: #8fb342;
+  stroke-width: 2;
+}
+
+.timeline-item:hover .ingredient {
+  animation: wiggle 0.6s ease-in-out;
+}
+
+@keyframes wiggle {
   25% {
     rotate: -9deg;
   }
@@ -467,12 +517,12 @@ html[data-theme='boba'] .footer {
 
 @media (max-width: 768px) {
   html[data-theme='boba'] .timeline {
-    --cup: 50px;
-    padding-left: calc(var(--cup) + 12px);
+    --marker: 44px;
+    padding-left: calc(var(--marker) + 12px);
   }
 
   html[data-theme='boba'] .timeline-marker {
-    left: calc(-12px - var(--cup));
+    left: calc(-12px - var(--marker));
   }
 
   html[data-theme='boba'] :is(.timeline-content, .education-card) {

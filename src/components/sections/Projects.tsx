@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
-import BobaCup from '../boba/BobaCup'
+import Ingredient from '../boba/Ingredient'
 import ThemeShape from '../ui/ThemeShape'
 import JobDialog from './JobDialog'
 import { JOBS, type Job, type JobIcon, type JobId } from './jobs'
@@ -37,7 +37,7 @@ export default function Projects() {
               <li key={id} className="timeline-item">
                 <div className="timeline-marker" aria-hidden="true">
                   {theme === 'boba' ? (
-                    <BobaCup className="cup-small" flavour={index % 2 ? 'taro' : 'matcha'} />
+                    <Ingredient index={index} />
                   ) : (
                     <svg className="timeline-icon" viewBox="0 0 20 20">
                       <ThemeShape index={index} size={20}>
