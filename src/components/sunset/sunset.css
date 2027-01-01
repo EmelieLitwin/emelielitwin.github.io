@@ -193,7 +193,7 @@ html[data-theme='sunset'] .about {
   position: absolute;
   top: 0;
   right: 0;
-  width: 176px;
+  width: 116px;
   pointer-events: none;
 }
 
@@ -216,7 +216,7 @@ html[data-theme='sunset'] .about {
 }
 
 .flamingo-peeking .flamingo-neck {
-  transform-origin: 230px 205px;
+  transform-origin: 190px 250px;
   animation: flamingo-look 6s ease-in-out 2s infinite;
 }
 
@@ -627,7 +627,7 @@ html[data-theme='sunset'] .modal-close {
 @media (max-width: 768px) {
   .peeking-flamingo {
     top: 0;
-    width: 108px;
+    width: 84px;
   }
 
   html[data-theme='sunset'] .timeline {
