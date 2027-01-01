@@ -17,16 +17,26 @@ export function Tulip({ x, y, size = 1, color = '#ff8fbd' }: FlowerProps) {
 }
 
 /** A daffodil that stands with its stem at the given place. */
-export function Daffodil({ x, y, size = 1 }: FlowerProps) {
+export function Daffodil({ x, y, size = 1, color = '#ffdd4a' }: FlowerProps) {
   return (
     <g transform={`translate(${x} ${y}) scale(${size})`}>
-      <path d="M0 0V-74" className="stem" />
-      <path d="M0-2Q-22-20-20-58Q-2-38 0-2ZM0-2Q20-16 20-46Q2-34 0-2Z" className="leaf" />
-      <g transform="translate(0 -88)">
+      <path d="M0 0V-82" className="stem" />
+      <path d="M-2 0Q-22-26-17-70Q-4-44-2 0ZM2 0Q22-20 20-56Q5-36 2 0Z" className="leaf" />
+      <g transform="translate(0 -92)">
         {[0, 60, 120, 180, 240, 300].map((angle) => (
-          <ellipse key={angle} cy="-17" rx="9.500" ry="14" fill="#ffe066" transform={`rotate(${angle})`} />
+          <path
+            key={angle}
+            d="M0 0C-15-9-13-25 0-36C13-25 15-9 0 0Z"
+            fill={color}
+            transform={`rotate(${angle})`}
+          />
         ))}
-        <circle r="11" fill="#ff9d3d" />
+        {/* The trumpet has a frilly edge */}
+        <path
+          d="M0-16Q5-19 8-14Q14-14 14-8Q19-5 16 0Q19 5 14 8Q14 14 8 14Q5 19 0 16Q-5 19-8 14Q-14 14-14 8Q-19 5-16 0Q-19-5-14-8Q-14-14-8-14Q-5-19 0-16Z"
+          fill="#ff9d3d"
+        />
+        <circle r="8" fill="#e8762a" />
       </g>
     </g>
   )

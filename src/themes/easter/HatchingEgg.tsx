@@ -1,6 +1,7 @@
 import { useId, useRef, useState } from 'react'
 import { prefersReducedMotion } from '../../hooks/useReducedMotion'
 import Chick from './Chick'
+import EasterTwigs from './EasterTwigs'
 import { Daffodil, Tulip } from './Flowers'
 import PaintedEgg, { PATTERN_COUNT } from './PaintedEgg'
 
@@ -62,8 +63,11 @@ export default function HatchingEgg() {
         <path d={VISIBLE} />
       </clipPath>
       <ellipse cx="280" cy="546" rx="250" ry="46" className="meadow" />
-      <Daffodil x={70} y={536} size={1.5} />
-      <Tulip x={490} y={528} size={1.45} color="#b9a2ff" />
+      <EasterTwigs x={280} y={546} />
+      <Daffodil x={58} y={544} size={1.4} />
+      <Daffodil x={104} y={560} size={1.1} color="#fff" />
+      <Daffodil x={500} y={540} size={1.45} />
+      <Tulip x={456} y={562} size={1.15} color="#b9a2ff" />
 
       <g transform="translate(280 322) scale(1.54)">
         <g className="egg">
@@ -89,8 +93,8 @@ export default function HatchingEgg() {
         </g>
       </g>
 
-      <Tulip x={132} y={572} size={1.1} />
-      <Daffodil x={434} y={574} size={1.05} />
+      <Tulip x={148} y={580} />
+      <Daffodil x={410} y={582} size={0.95} color="#fff" />
       <path
         d="M196 572q-6-30-22-40q24 2 32 28q2-30-4-46q20 14 20 44q10-20 26-28q-8 20-8 42ZM318 574q-4-26-18-36q22 2 28 26q4-28 0-42q18 14 16 42q10-18 24-24q-8 18-8 36Z"
         className="leaf"
