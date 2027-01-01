@@ -126,7 +126,7 @@
         try {
           // Somebody who has chosen a theme keeps it, also on 14 February
           const saved = localStorage.getItem('theme')
-          if (['dark', 'light', 'sunset', 'valentine'].includes(saved)) theme = saved
+          if (['dark', 'light', 'sunset', 'valentine', 'boba'].includes(saved)) theme = saved
         } catch {
           // Site data is blocked, keep the default
         }

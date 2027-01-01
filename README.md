@@ -4,7 +4,7 @@ Portfolio site built with React, TypeScript and Vite. Live at [emelielitwin.com]
 
 ## Features
 
-- Dark and light theme, plus two hidden ones
+- Dark and light theme, plus three hidden ones
 - English by default, with Swedish as an option. The choice is remembered
 - Works with keyboard and screen readers, in high contrast and with enlarged text
 - No animations when the device asks for less motion
@@ -30,9 +30,10 @@ npm run dev      # http://localhost:1337
 src/
 ├── assets/          Images and the resume
 ├── components/
+│   ├── boba/        A hidden theme, loaded when somebody finds it
 │   ├── layout/      Header, Footer
 │   ├── sections/    Hero, Projects, Skills, Education, About, Contact
-│   ├── sunset/      A hidden theme, loaded when somebody finds it
+│   ├── sunset/      Another one
 │   ├── valentine/   Another one, which also comes out on 14 February
 │   └── ui/          Buttons, unicorn, scroll progress, typing animation
 ├── contexts/        Language provider

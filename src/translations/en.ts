@@ -6,6 +6,10 @@ export const en = {
     unlocked: 'Hidden Valentine theme on. Use the theme button to leave.',
   },
 
+  boba: {
+    unlocked: 'Hidden bubble tea theme on. Use the theme button to leave.',
+  },
+
   a11y: {
     skip: 'Skip to main content',
     mainNav: 'Main navigation',
@@ -329,6 +333,7 @@ export const en = {
   footer: {
     madeWith: 'Made with',
     coffee: 'coffee',
+    boba: 'bubble tea',
     sparkles: 'sparkles',
     and: 'and a dash of',
     by: 'by',

@@ -8,6 +8,10 @@ export const sv: Translation = {
     unlocked: 'Dolt tema för alla hjärtans dag på. Använd temaknappen för att lämna det.',
   },
 
+  boba: {
+    unlocked: 'Dolt bubble tea-tema på. Använd temaknappen för att lämna det.',
+  },
+
   a11y: {
     skip: 'Hoppa till innehållet',
     mainNav: 'Huvudmeny',
@@ -340,6 +344,7 @@ export const sv: Translation = {
   footer: {
     madeWith: 'Gjord med',
     coffee: 'kaffe',
+    boba: 'bubble tea',
     sparkles: 'glitter',
     and: 'och en nypa',
     by: 'av',

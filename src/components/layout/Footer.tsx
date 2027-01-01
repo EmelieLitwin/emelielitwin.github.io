@@ -13,6 +13,10 @@ export default function Footer() {
           {t.footer.madeWith}{' '}
           <span className="footer-coffee" role="img" aria-label={t.footer.coffee}>
             ☕
+          </span>
+          {', '}
+          <span className="footer-boba" role="img" aria-label={t.footer.boba}>
+            🧋
           </span>{' '}
           {t.footer.and}{' '}
           <span className="footer-sparkles" role="img" aria-label={t.footer.sparkles}>

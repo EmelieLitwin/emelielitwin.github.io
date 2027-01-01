@@ -12,9 +12,12 @@ const SUNSET_SHAPES = [
   'M24 9L28.4 19L39 20L31 27.3L33.5 38L24 32.3L14.5 38L17 27.3L9 20L19.6 19Z',
 ]
 
+const PEARL = 'M24 8A16 16 0 1 0 24 40A16 16 0 1 0 24 8ZM17 14A4 4 0 1 1 17 22A4 4 0 1 1 17 14Z'
+
 function getShape(theme: Theme, index: number) {
   if (theme === 'sunset') return SUNSET_SHAPES[index]
   if (theme === 'valentine') return HEART
+  if (theme === 'boba') return PEARL
 }
 
 interface ThemeShapeProps {
@@ -25,7 +28,7 @@ interface ThemeShapeProps {
   children: ReactNode
 }
 
-/** Swaps the shapes in the lists for letters or hearts in the hidden themes. */
+/** Swaps the shapes in the lists for letters, hearts or pearls in the hidden themes. */
 export default function ThemeShape({ index, size, children }: ThemeShapeProps) {
   const { theme } = useTheme()
   const shape = getShape(theme, index)

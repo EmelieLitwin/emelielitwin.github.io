@@ -1,0 +1,400 @@
+/* Bubble tea theme: the page is the drink, and everything in it is milk, tea and brown sugar.
+   Taro purple only on the straws. Loaded when the theme is on. See sunset.css for why selectors start with "html". */
+
+html[data-theme='boba'] {
+  --milk: #fff8ec;
+  --milk-tea: #f6dfc0;
+  --tea: #e3b987;
+  --caramel: #c98f5c;
+  --brown-sugar: #6b3a20;
+  --pearl: #2b150c;
+  --taro: #a88bd0;
+
+  --font-heading: 'Fredoka Variable', sans-serif;
+  --font-body: 'Outfit Variable', sans-serif;
+
+  --color-primary: var(--pearl);
+  --color-secondary: var(--brown-sugar);
+  --color-accent: var(--brown-sugar);
+  --color-primary-alpha-10: transparent;
+
+  --color-bg: var(--milk);
+  --color-bg-elevated: var(--milk);
+  --color-surface: var(--milk);
+  --color-text: var(--pearl);
+  --color-text-secondary: var(--pearl);
+  --color-border: rgba(107, 58, 32, 0.22);
+  --gradient-primary: linear-gradient(var(--brown-sugar), var(--brown-sugar));
+}
+
+html[data-theme='boba'] body {
+  /* Keeps the bubbles in front of this background */
+  isolation: isolate;
+  background: linear-gradient(
+    var(--milk) 70px,
+    var(--milk-tea) 100lvh,
+    #ecca9f 35%,
+    var(--tea) 65%,
+    var(--caramel)
+  );
+}
+
+/* Bubbles ---------------------------------------------------------------- */
+
+.tea-bubbles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tea-bubble {
+  position: absolute;
+  top: 100%;
+  background: radial-gradient(
+    circle at 34% 30%,
+    #fff 0 12%,
+    rgba(255, 255, 255, 0.25) 14% 60%,
+    rgba(255, 255, 255, 0.6) 96%
+  );
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: bubble-rise linear infinite;
+}
+
+@keyframes bubble-rise {
+  33% {
+    translate: 12px -40vh;
+  }
+  66% {
+    translate: -10px -80vh;
+  }
+  to {
+    translate: 0 -120vh;
+  }
+}
+
+/* Cup -------------------------------------------------------------------- */
+
+html[data-theme='boba'] .logo-part-1 {
+  fill: var(--brown-sugar);
+}
+
+html[data-theme='boba'] .logo-part-2 {
+  fill: #a9683a;
+}
+
+html[data-theme='boba'] .logo-part-3 {
+  fill: #dca56b;
+}
+
+.boba-cup {
+  position: absolute;
+  top: 50%;
+  right: max(8vw, 50vw - 500px);
+  height: min(78vh, 72vw, 760px);
+  overflow: visible;
+  rotate: 4deg;
+  translate: 0 -46%;
+}
+
+.cup-shine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 14;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.cup-pearl {
+  animation: pearl-bob 5s ease-in-out infinite;
+}
+
+@keyframes pearl-bob {
+  0%,
+  70%,
+  100% {
+    transform: none;
+  }
+  84% {
+    transform: translateY(-9px);
+  }
+}
+
+/* Sucked up through the straw */
+.straw-pearl {
+  animation: pearl-up 4.8s linear infinite;
+}
+
+@keyframes pearl-up {
+  from {
+    transform: translate(359px, 400px);
+  }
+  to {
+    transform: translate(408px, -10px);
+  }
+}
+
+/* Header and menu -------------------------------------------------------- */
+
+html[data-theme='boba'] .header {
+  backdrop-filter: none;
+}
+
+html[data-theme='boba'] .mobile-menu {
+  background: var(--milk-tea);
+}
+
+html[data-theme='boba'] .scroll-progress-bar {
+  background: var(--brown-sugar);
+}
+
+html[data-theme='boba'] :is(.language-toggle, .theme-toggle) {
+  color: var(--pearl);
+  background: transparent;
+  border-color: var(--brown-sugar);
+}
+
+html[data-theme='boba'] :is(.language-toggle, .theme-toggle):hover {
+  color: var(--milk);
+  background: var(--brown-sugar);
+}
+
+/* Hero ------------------------------------------------------------------- */
+
+html[data-theme='boba'] .hero-greeting {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+html[data-theme='boba'] .hero-title {
+  font-size: clamp(2.4rem, 5.2vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+html[data-theme='boba'] :is(.hero-title, .typing-text, .section-title, .about-heading, .modal-header h2) {
+  color: #55290f;
+}
+
+html[data-theme='boba'] .hero-subtitle {
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+html[data-theme='boba'] :is(.btn-primary, .btn-secondary) {
+  border: 2px solid var(--brown-sugar);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+html[data-theme='boba'] .btn-primary,
+html[data-theme='boba'] .btn-secondary:hover {
+  color: var(--milk);
+  background: var(--brown-sugar);
+}
+
+html[data-theme='boba'] .btn-secondary,
+html[data-theme='boba'] .btn-primary:hover {
+  color: var(--pearl);
+  background: var(--milk);
+}
+
+/* Sections --------------------------------------------------------------- */
+
+html[data-theme='boba'] :is(.section-title, .about-heading, h3) {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html[data-theme='boba']
+  :is(.timeline-content, .skill-category, .education-card, .courses-section, .contact-link) {
+  background: rgba(255, 248, 236, 0.88);
+  backdrop-filter: none;
+  border: 2px solid transparent;
+  border-radius: 26px;
+}
+
+html[data-theme='boba'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
+  background: var(--milk);
+  border-color: var(--brown-sugar);
+}
+
+/* The timeline is a straw, with small pearls on their way up between the jobs */
+html[data-theme='boba'] .timeline {
+  --straw: 20px;
+}
+
+html[data-theme='boba'] .timeline::before {
+  top: -14px;
+  bottom: -14px;
+  left: calc(var(--straw) - 10px);
+  width: 20px;
+  background:
+    radial-gradient(circle at 10px 10px, #3f1f12 0 6.5px, transparent 7px) 0 0 / 20px 64px,
+    linear-gradient(90deg, #9c7cc8, #dccbf1 35%, #b59ad9);
+  border-radius: 10px;
+  opacity: 1;
+  animation: straw-flow 3s linear infinite;
+}
+
+@keyframes straw-flow {
+  to {
+    background-position:
+      0 -64px,
+      0 0;
+  }
+}
+
+html[data-theme='boba'] .timeline-marker {
+  background: none;
+  border: 0;
+}
+
+html[data-theme='boba'] .timeline-icon {
+  width: 52px;
+  height: 52px;
+  overflow: visible;
+  color: var(--pearl);
+}
+
+html[data-theme='boba'] :is(.footer-text, .view-more, .link-label) {
+  color: var(--pearl);
+  opacity: 1;
+}
+
+html[data-theme='boba']
+  :is(
+    .timeline-company,
+    .edu-school,
+    .view-more,
+    .category-title,
+    .contact-icon,
+    .link-value,
+    .courses-title
+  ) {
+  color: #7d4322 !important;
+}
+
+html[data-theme='boba'] .edu-icon {
+  color: var(--pearl) !important;
+}
+
+/* Each education is a cup: a lid, milk tea and pearls in the bottom */
+html[data-theme='boba'] .education-card {
+  padding: 2.75rem 1.75rem 4.75rem;
+  background:
+    linear-gradient(#e9cfa9, #e9cfa9) top / 100% 14px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -10 480 150'%3E%3Cdefs%3E%3CradialGradient id='p' cx='.35' cy='.3' r='.85'%3E%3Cstop stop-color='%238a5233'/%3E%3Cstop offset='.5' stop-color='%233f1f12'/%3E%3Cstop offset='1' stop-color='%231f0f09'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='189' cy='21' r='28' fill='url(%23p)'/%3E%3Ccircle cx='180' cy='11' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='86' cy='22' r='26' fill='url(%23p)'/%3E%3Ccircle cx='77' cy='12' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='400' cy='22' r='27' fill='url(%23p)'/%3E%3Ccircle cx='391' cy='12' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='353' cy='23' r='27' fill='url(%23p)'/%3E%3Ccircle cx='344' cy='13' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='34' cy='25' r='29' fill='url(%23p)'/%3E%3Ccircle cx='25' cy='15' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='247' cy='27' r='29' fill='url(%23p)'/%3E%3Ccircle cx='238' cy='17' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='325' cy='48' r='28' fill='url(%23p)'/%3E%3Ccircle cx='316' cy='38' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='109' cy='49' r='28' fill='url(%23p)'/%3E%3Ccircle cx='100' cy='39' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='167' cy='49' r='28' fill='url(%23p)'/%3E%3Ccircle cx='158' cy='39' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='217' cy='49' r='26' fill='url(%23p)'/%3E%3Ccircle cx='208' cy='39' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='56' cy='55' r='27' fill='url(%23p)'/%3E%3Ccircle cx='47' cy='45' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='272' cy='55' r='25' fill='url(%23p)'/%3E%3Ccircle cx='263' cy='45' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='376' cy='55' r='29' fill='url(%23p)'/%3E%3Ccircle cx='367' cy='45' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='7' cy='55' r='27' fill='url(%23p)'/%3E%3Ccircle cx='-2' cy='45' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='487' cy='55' r='28' fill='url(%23p)'/%3E%3Ccircle cx='478' cy='45' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='431' cy='56' r='26' fill='url(%23p)'/%3E%3Ccircle cx='422' cy='46' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='185' cy='82' r='29' fill='url(%23p)'/%3E%3Ccircle cx='176' cy='72' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='294' cy='83' r='26' fill='url(%23p)'/%3E%3Ccircle cx='285' cy='73' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='348' cy='85' r='29' fill='url(%23p)'/%3E%3Ccircle cx='339' cy='75' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='240' cy='85' r='26' fill='url(%23p)'/%3E%3Ccircle cx='231' cy='75' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='457' cy='85' r='26' fill='url(%23p)'/%3E%3Ccircle cx='448' cy='75' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='-23' cy='85' r='28' fill='url(%23p)'/%3E%3Ccircle cx='-32' cy='75' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='80' cy='86' r='27' fill='url(%23p)'/%3E%3Ccircle cx='71' cy='76' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='28' cy='87' r='28' fill='url(%23p)'/%3E%3Ccircle cx='19' cy='77' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='508' cy='87' r='29' fill='url(%23p)'/%3E%3Ccircle cx='499' cy='77' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='136' cy='87' r='25' fill='url(%23p)'/%3E%3Ccircle cx='127' cy='77' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='401' cy='87' r='28' fill='url(%23p)'/%3E%3Ccircle cx='392' cy='77' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='54' cy='115' r='25' fill='url(%23p)'/%3E%3Ccircle cx='45' cy='105' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='109' cy='116' r='26' fill='url(%23p)'/%3E%3Ccircle cx='100' cy='106' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='163' cy='118' r='28' fill='url(%23p)'/%3E%3Ccircle cx='154' cy='108' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='-2' cy='118' r='26' fill='url(%23p)'/%3E%3Ccircle cx='-11' cy='108' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='478' cy='118' r='27' fill='url(%23p)'/%3E%3Ccircle cx='469' cy='108' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='375' cy='119' r='26' fill='url(%23p)'/%3E%3Ccircle cx='366' cy='109' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='213' cy='119' r='26' fill='url(%23p)'/%3E%3Ccircle cx='204' cy='109' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='321' cy='119' r='25' fill='url(%23p)'/%3E%3Ccircle cx='312' cy='109' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='424' cy='121' r='27' fill='url(%23p)'/%3E%3Ccircle cx='415' cy='111' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='267' cy='121' r='27' fill='url(%23p)'/%3E%3Ccircle cx='258' cy='111' r='5' fill='%23fff' opacity='.6'/%3E%3C/svg%3E")
+      bottom -62px center / 300px auto repeat-x,
+    linear-gradient(var(--milk) 30%, #f3d9b6);
+  border: 0;
+  border-radius: 18px 18px 44px 44px;
+}
+
+html[data-theme='boba'] .education-card .edu-icon {
+  display: none;
+}
+
+html[data-theme='boba'] .courses-mark {
+  display: none;
+}
+
+html[data-theme='boba'] .course-item {
+  background: var(--milk-tea);
+  border-left-color: var(--brown-sugar);
+}
+
+html[data-theme='boba'] :is(.skill-tag, .tool-tag) {
+  color: var(--pearl);
+  background: #f3d9b6;
+  border: 0;
+  font-weight: 600;
+}
+
+html[data-theme='boba'] .skill-tag:hover {
+  color: var(--milk);
+  background: var(--brown-sugar);
+}
+
+html[data-theme='boba'] .about-image {
+  background: none;
+  border-color: var(--milk);
+}
+
+html[data-theme='boba'] .modal-overlay {
+  background: rgba(43, 21, 12, 0.72);
+  backdrop-filter: none;
+}
+
+html[data-theme='boba'] .modal-content {
+  background: var(--milk);
+  border: 0;
+  border-radius: 26px;
+}
+
+html[data-theme='boba'] .modal-close {
+  color: var(--milk);
+  background: var(--brown-sugar);
+  border-color: var(--brown-sugar);
+}
+
+/* The bottom of the cup */
+html[data-theme='boba'] .footer {
+  padding-bottom: 170px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -10 480 150'%3E%3Cdefs%3E%3CradialGradient id='p' cx='.35' cy='.3' r='.85'%3E%3Cstop stop-color='%238a5233'/%3E%3Cstop offset='.5' stop-color='%233f1f12'/%3E%3Cstop offset='1' stop-color='%231f0f09'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='189' cy='21' r='28' fill='url(%23p)'/%3E%3Ccircle cx='180' cy='11' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='86' cy='22' r='26' fill='url(%23p)'/%3E%3Ccircle cx='77' cy='12' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='400' cy='22' r='27' fill='url(%23p)'/%3E%3Ccircle cx='391' cy='12' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='353' cy='23' r='27' fill='url(%23p)'/%3E%3Ccircle cx='344' cy='13' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='34' cy='25' r='29' fill='url(%23p)'/%3E%3Ccircle cx='25' cy='15' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='247' cy='27' r='29' fill='url(%23p)'/%3E%3Ccircle cx='238' cy='17' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='325' cy='48' r='28' fill='url(%23p)'/%3E%3Ccircle cx='316' cy='38' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='109' cy='49' r='28' fill='url(%23p)'/%3E%3Ccircle cx='100' cy='39' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='167' cy='49' r='28' fill='url(%23p)'/%3E%3Ccircle cx='158' cy='39' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='217' cy='49' r='26' fill='url(%23p)'/%3E%3Ccircle cx='208' cy='39' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='56' cy='55' r='27' fill='url(%23p)'/%3E%3Ccircle cx='47' cy='45' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='272' cy='55' r='25' fill='url(%23p)'/%3E%3Ccircle cx='263' cy='45' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='376' cy='55' r='29' fill='url(%23p)'/%3E%3Ccircle cx='367' cy='45' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='7' cy='55' r='27' fill='url(%23p)'/%3E%3Ccircle cx='-2' cy='45' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='487' cy='55' r='28' fill='url(%23p)'/%3E%3Ccircle cx='478' cy='45' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='431' cy='56' r='26' fill='url(%23p)'/%3E%3Ccircle cx='422' cy='46' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='185' cy='82' r='29' fill='url(%23p)'/%3E%3Ccircle cx='176' cy='72' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='294' cy='83' r='26' fill='url(%23p)'/%3E%3Ccircle cx='285' cy='73' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='348' cy='85' r='29' fill='url(%23p)'/%3E%3Ccircle cx='339' cy='75' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='240' cy='85' r='26' fill='url(%23p)'/%3E%3Ccircle cx='231' cy='75' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='457' cy='85' r='26' fill='url(%23p)'/%3E%3Ccircle cx='448' cy='75' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='-23' cy='85' r='28' fill='url(%23p)'/%3E%3Ccircle cx='-32' cy='75' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='80' cy='86' r='27' fill='url(%23p)'/%3E%3Ccircle cx='71' cy='76' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='28' cy='87' r='28' fill='url(%23p)'/%3E%3Ccircle cx='19' cy='77' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='508' cy='87' r='29' fill='url(%23p)'/%3E%3Ccircle cx='499' cy='77' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='136' cy='87' r='25' fill='url(%23p)'/%3E%3Ccircle cx='127' cy='77' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='401' cy='87' r='28' fill='url(%23p)'/%3E%3Ccircle cx='392' cy='77' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='54' cy='115' r='25' fill='url(%23p)'/%3E%3Ccircle cx='45' cy='105' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='109' cy='116' r='26' fill='url(%23p)'/%3E%3Ccircle cx='100' cy='106' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='163' cy='118' r='28' fill='url(%23p)'/%3E%3Ccircle cx='154' cy='108' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='-2' cy='118' r='26' fill='url(%23p)'/%3E%3Ccircle cx='-11' cy='108' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='478' cy='118' r='27' fill='url(%23p)'/%3E%3Ccircle cx='469' cy='108' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='375' cy='119' r='26' fill='url(%23p)'/%3E%3Ccircle cx='366' cy='109' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='213' cy='119' r='26' fill='url(%23p)'/%3E%3Ccircle cx='204' cy='109' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='321' cy='119' r='25' fill='url(%23p)'/%3E%3Ccircle cx='312' cy='109' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='424' cy='121' r='27' fill='url(%23p)'/%3E%3Ccircle cx='415' cy='111' r='5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='267' cy='121' r='27' fill='url(%23p)'/%3E%3Ccircle cx='258' cy='111' r='5' fill='%23fff' opacity='.6'/%3E%3C/svg%3E")
+    bottom -6px center / 480px auto repeat-x;
+  border-top: 0;
+}
+
+/* Small screens ---------------------------------------------------------- */
+
+@media (max-width: 968px) {
+  .boba-cup {
+    position: static;
+    width: 100%;
+    height: 100%;
+    translate: none;
+  }
+}
+
+@media (max-width: 768px) {
+  html[data-theme='boba'] .timeline {
+    --straw: 11px;
+  }
+
+  html[data-theme='boba'] .timeline::before {
+    left: calc(var(--straw) - 8px);
+    width: 16px;
+    background-position:
+      -2px 0,
+      0 0;
+  }
+
+  html[data-theme='boba'] .timeline-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  html[data-theme='boba'] .footer {
+    padding-bottom: 130px;
+    background-size: 360px auto;
+  }
+}
+
+/* With less motion everything stands still where it is, instead of disappearing */
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='boba'] :is(.tea-bubble, .straw-pearl, .cup-pearl) {
+    animation-duration: 20s !important;
+    animation-play-state: paused;
+  }
+
+  html[data-theme='boba'] .straw-pearl {
+    animation-duration: 4.8s !important;
+  }
+}

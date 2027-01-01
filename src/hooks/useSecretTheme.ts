@@ -16,6 +16,12 @@ export const SECRET_THEMES = {
     emoji: '.footer-coffee',
     load: () => import('../components/valentine/ValentineTheme'),
   },
+  boba: {
+    words: ['boba', 'bubble', 'bubbel'],
+    link: '#boba',
+    emoji: '.footer-boba',
+    load: () => import('../components/boba/BobaTheme'),
+  },
 }
 
 type SecretTheme = keyof typeof SECRET_THEMES
