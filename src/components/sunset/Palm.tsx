@@ -1,3 +1,4 @@
+import Flamingo from './Flamingo'
 import { CROWN, getPalm, VIEW_BOX } from './palmShape'
 
 /** A low island for the large palm to stand on. */
@@ -24,6 +25,7 @@ export default function Palm({ className, small = false }: PalmProps) {
           d={d}
         />
       ))}
+      {!small && <Flamingo x={486} y={1006} />}
     </svg>
   )
 }
