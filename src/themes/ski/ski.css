@@ -94,10 +94,12 @@ html[data-theme='ski'] body {
 /* Hero ------------------------------------------------------------------- */
 
 html[data-theme='ski'] .hero {
+  /* The mountains stand behind the cable car, never behind the text */
+  --mountains: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 460'%3E%3Cpath d='M600 410L850 250L930 300L1060 160L1200 270L1460 70L1600 200V460H600Z' fill='%23c9c3f5'/%3E%3Cpath d='M850 250L933 302L900 296L871 318L838 293L812 308L769 302ZM1060 160L1126 212L1103 206L1083 228L1060 203L1041 218L1012 212ZM1460 70L1516 122L1491 116L1469 138L1444 113L1425 128L1392 122Z' fill='%23fff'/%3E%3Cpath d='M660 420L900 310L1000 362L1230 232L1370 350L1530 240L1600 300V460H660Z' fill='%239d97e6'/%3E%3Cpath d='M900 310L977 350L944 345L915 362L882 343L855 355L813 350ZM1230 232L1277 272L1254 267L1233 284L1209 265L1190 277L1159 272ZM1530 240L1577 280L1556 275L1537 292L1516 273L1499 285L1472 280Z' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(700 384) scale(0.4)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(700 384) scale(0.4)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(742 388) scale(0.3)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(742 388) scale(0.3)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(1150 356) scale(0.5)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(1150 356) scale(0.5)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(1192 366) scale(0.38)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(1192 366) scale(0.38)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(1480 372) scale(0.55)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(1480 372) scale(0.55)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(1530 384) scale(0.4)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(1530 384) scale(0.4)' fill='%23fff'/%3E%3Cpath d='M0 384Q260 352 520 388T1060 372T1600 384V460H0Z' fill='%23f4f2ff'/%3E%3Cpath d='M0 416Q300 380 700 414T1600 402V460H0Z' fill='%23e7e6ff'/%3E%3C/svg%3E");
+  --sky-gradient: linear-gradient(var(--sky) 70px, #dcd4ff 60%, #ffd6ea 85%);
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 460' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 300L150 190L260 260L430 110L560 220L700 140L860 270L1010 150L1170 250L1330 90L1480 220L1600 160V460H0Z' fill='%23c9c3f5'/%3E%3Cpath d='M430 110L496 166L462 160L440 186L412 158L380 154ZM1330 90L1402 152L1362 146L1338 176L1306 140L1276 139ZM700 140L752 183L716 176L696 196L672 172L654 167ZM1010 150L1056 180L1024 178L1006 196L984 180L976 178Z' fill='%23fff'/%3E%3Cpath d='M0 380L220 250L380 350L600 230L820 372L1040 262L1240 366L1420 250L1600 350V460H0Z' fill='%239d97e6'/%3E%3Cpath d='M600 230L668 274L626 268L602 296L572 262L546 259ZM1420 250L1482 284L1444 282L1420 306L1392 278L1366 284ZM220 250L268 280L238 276L218 298L194 274L170 279Z' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(90 360) scale(0.5)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(90 360) scale(0.5)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(130 372) scale(0.36)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(130 372) scale(0.36)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(420 386) scale(0.42)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(420 386) scale(0.42)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(1180 352) scale(0.5)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(1180 352) scale(0.5)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(1222 362) scale(0.38)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(1222 362) scale(0.38)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(1480 372) scale(0.55)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(1480 372) scale(0.55)' fill='%23fff'/%3E%3Cpath d='M0-92L26-52H14L36-22H20L46 12H6V28H-6V12H-46L-20-22H-36L-14-52H-26Z' transform='translate(1530 384) scale(0.4)' fill='%236d68c4'/%3E%3Cpath d='M0-92L26-52L14-58L0-48L-14-58L-26-52Z' transform='translate(1530 384) scale(0.4)' fill='%23fff'/%3E%3Cpath d='M0 372Q260 330 520 382T1060 372T1600 384V460H0Z' fill='%23f4f2ff'/%3E%3Cpath d='M0 410Q300 372 700 412T1600 402V460H0Z' fill='%23e7e6ff'/%3E%3C/svg%3E")
-      bottom center / max(100%, 1100px) auto no-repeat,
-    linear-gradient(var(--sky) 70px, #dcd4ff 60%, #ffd6ea 78%);
+    var(--mountains) bottom right / max(100%, 1100px) auto no-repeat,
+    var(--sky-gradient);
 }
 
 .gondola-scene {
@@ -562,6 +564,30 @@ html[data-theme='ski'] .footer {
 /* Small screens ---------------------------------------------------------- */
 
 @media (max-width: 968px) {
+  html[data-theme='ski'] .hero {
+    background: var(--sky-gradient);
+  }
+
+  html[data-theme='ski'] .hero-visual {
+    position: relative;
+    z-index: 1;
+  }
+
+  html[data-theme='ski'] .hero-text {
+    z-index: 0;
+  }
+
+  /* The text stands on the snow, with the mountains above it */
+  html[data-theme='ski'] .hero-text::before {
+    content: '';
+    position: absolute;
+    inset: -300px calc(50% - 50vw) -50vh;
+    z-index: -1;
+    background:
+      var(--mountains) top right / 1100px auto no-repeat,
+      linear-gradient(transparent 310px, var(--snow) 0);
+  }
+
   .gondola-scene {
     position: static;
     width: 100%;
@@ -599,6 +625,13 @@ html[data-theme='ski'] .footer {
 
   html[data-theme='ski'] .modal-close {
     top: 1.6rem;
+  }
+}
+
+/* Phones held sideways show only the text */
+@media (max-width: 968px) and (max-height: 540px) {
+  html[data-theme='ski'] .hero-text::before {
+    display: none;
   }
 }
 
