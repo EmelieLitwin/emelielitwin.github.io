@@ -1,0 +1,742 @@
+/* New Year theme: gold, rose and violet, from the last minutes of the old year to the first morning.
+   Loaded when the theme is on. See sunset.css for why selectors start with "html". */
+
+html[data-theme='newyear'] {
+  --night: #0f0b26;
+  --dawn: #4a2760;
+  --card: #1d1440;
+  --gold: #f2cf82;
+  --rose: #ff8fb1;
+  --cream: #fff4d8;
+  --ink: #1d1440;
+
+  --font-heading: 'Limelight', serif;
+  --font-body: 'Josefin Sans Variable', sans-serif;
+
+  --color-primary: var(--gold);
+  --color-secondary: var(--gold);
+  --color-accent: var(--gold);
+  --color-primary-alpha-10: transparent;
+
+  --color-bg: var(--night);
+  --color-bg-elevated: var(--card);
+  --color-surface: var(--card);
+  --color-text: #fffaf0;
+  --color-text-secondary: #f1eafc;
+  --color-border: color-mix(in srgb, var(--gold) 45%, transparent);
+  --gradient-primary: linear-gradient(var(--gold), var(--gold));
+
+  /* The sky continues behind the menu, see useSkyBehindHeader */
+  --header-bg: transparent;
+
+  color-scheme: dark;
+}
+
+html[data-theme='newyear'][data-below-sky] {
+  --header-bg: #120d2c;
+}
+
+/* It gets lighter the further down you come */
+html[data-theme='newyear'] body {
+  background: linear-gradient(var(--night) 100vh, #1a1240 45%, #331d54 80%, var(--dawn));
+}
+
+.splash-confetti {
+  position: fixed;
+  z-index: 10000;
+  width: 14px;
+  height: 8px;
+  margin: -4px -7px;
+  background: var(--gold);
+  border-radius: 1px;
+  rotate: calc(var(--i) * 37deg);
+  pointer-events: none;
+}
+
+.splash-confetti:nth-of-type(3n) {
+  background: var(--rose);
+}
+
+.splash-confetti:nth-of-type(3n + 1) {
+  background: #a9d8ff;
+}
+
+/* Hero ------------------------------------------------------------------- */
+
+/* Behind the text, as it covers the whole hero */
+html[data-theme='newyear'] .hero-visual {
+  z-index: 1;
+}
+
+.midnight-city {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* The picture ends softly */
+.midnight-city::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 110px;
+  background: linear-gradient(transparent, var(--night));
+  pointer-events: none;
+}
+
+.city-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.city-water {
+  opacity: 0.55;
+}
+
+.city-water canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(#000 40%, transparent);
+}
+
+html[data-theme='newyear'] .hero-greeting {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html[data-theme='newyear'] .hero-title {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.5rem, 5.2vw, 4.9rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* The font only comes in one weight */
+html[data-theme='newyear'] .hero-title-mobile * {
+  font-weight: inherit;
+}
+
+html[data-theme='newyear'] .hero-subtitle {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+html[data-theme='newyear'] .hero-description {
+  max-width: 30rem;
+}
+
+html[data-theme='newyear'] :is(.btn-primary, .btn-secondary) {
+  font-weight: 700;
+  border: 2px solid var(--gold);
+  border-radius: 4px;
+}
+
+html[data-theme='newyear'] .btn-primary {
+  color: var(--ink);
+  background: var(--gold);
+}
+
+html[data-theme='newyear'] .btn-secondary {
+  color: var(--gold);
+  background: transparent;
+}
+
+@media (hover: hover) {
+  html[data-theme='newyear'] :is(.btn-primary, .btn-secondary):hover {
+    color: var(--ink);
+    background: var(--cream);
+    border-color: var(--cream);
+  }
+}
+
+/* Header and menu -------------------------------------------------------- */
+
+html[data-theme='newyear'] .header {
+  backdrop-filter: none;
+}
+
+.logo-firework {
+  width: 52px;
+  height: 52px;
+  overflow: visible;
+  transition: rotate 0.6s ease;
+}
+
+@media (hover: hover) {
+  :is(.logo, .mobile-unicorn):hover .logo-firework {
+    rotate: 51.4deg;
+  }
+}
+
+html[data-theme='newyear'] .mobile-menu {
+  background: var(--night);
+}
+
+html[data-theme='newyear'] .nav-links a:is(:hover, :focus) {
+  color: var(--gold);
+}
+
+html[data-theme='newyear'] .scroll-progress-bar {
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold), var(--rose));
+}
+
+html[data-theme='newyear'] .menu-button {
+  color: var(--cream);
+  background: transparent;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+}
+
+html[data-theme='newyear'] .menu-button:hover {
+  color: var(--ink);
+  background: var(--gold);
+}
+
+/* Sections --------------------------------------------------------------- */
+
+html[data-theme='newyear'] :is(.section-title, .about-heading, h3, .modal-header h2) {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+html[data-theme='newyear'] :is(.section-title, .contact .section-title, .about-heading) {
+  font-size: clamp(2.1rem, 3.2vw + 0.9rem, 3.5rem);
+}
+
+html[data-theme='newyear'] :is(h3, .timeline-open) {
+  font-size: 1.35rem;
+}
+
+html[data-theme='newyear']
+  :is(.timeline-content, .skill-category, .education-card, .contact-link, .courses-section, .job-dialog) {
+  position: relative;
+  background: var(--card);
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 4px;
+}
+
+/* A card with the corners cut out and a thin line of gold inside */
+html[data-theme='newyear'] :is(.timeline-content, .courses-section) {
+  background: none;
+  border: 1px solid transparent;
+  border-image: url('./pictures/frame.svg') 44 fill / 44px;
+  border-radius: 0;
+}
+
+html[data-theme='newyear'] .timeline-content:hover {
+  background: none;
+  border-image-source: url('./pictures/frame-lit.svg');
+}
+
+/* Work: a sparkler that burns down as you scroll, see useTimelineRoute */
+html[data-theme='newyear'] .timeline {
+  --marker: 84px;
+  --spark: 96px;
+  padding-left: calc(var(--marker) + 28px);
+}
+
+html[data-theme='newyear'] .timeline::before,
+html[data-theme='newyear'] .timeline::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  opacity: 1;
+  pointer-events: none;
+}
+
+html[data-theme='newyear'] .timeline::before {
+  left: calc(var(--marker) / 2 - 6px);
+  width: 12px;
+  height: 100%;
+  background: url('./pictures/sparkler.svg') top / 12px 60px repeat-y;
+  border-radius: 0 0 6px 6px;
+  mask-image: linear-gradient(transparent var(--route, 0px), #000 0);
+}
+
+/* The wire that is left, and the spark at the end of it */
+html[data-theme='newyear'] .timeline::after {
+  left: calc((var(--marker) - var(--spark)) / 2);
+  width: var(--spark);
+  height: calc(var(--route, 0px) + var(--spark) / 2);
+  background:
+    url('./pictures/spark.svg') bottom / var(--spark) var(--spark) no-repeat,
+    linear-gradient(transparent, #7c6a52 60px, #b98a4a calc(100% - 200px), var(--gold)) top / 3px
+      calc(100% - var(--spark) / 2) no-repeat;
+}
+
+/* In front of the sparkler */
+html[data-theme='newyear'] .timeline-item {
+  z-index: 1;
+}
+
+html[data-theme='newyear'] .timeline-marker {
+  top: 12px;
+  left: calc(-28px - var(--marker));
+  width: var(--marker);
+  height: auto;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+}
+
+.clock-mark {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.clock-face {
+  fill: #2c2155;
+  stroke: #8d86ad;
+  stroke-width: 5;
+  transition:
+    fill 0.5s ease,
+    stroke 0.5s ease;
+}
+
+.clock-line {
+  fill: none;
+  stroke: #b9b3d4;
+  stroke-linecap: round;
+  transition: stroke 0.5s ease;
+}
+
+.clock-middle {
+  fill: #b9b3d4;
+  transition: fill 0.5s ease;
+}
+
+/* They light up when the spark gets there */
+.timeline-marker:is([data-checkpoint='current'], [data-checkpoint='passed']) .clock-face {
+  fill: var(--cream);
+  stroke: var(--gold);
+}
+
+.timeline-marker:is([data-checkpoint='current'], [data-checkpoint='passed']) .clock-line {
+  stroke: var(--ink);
+}
+
+.timeline-marker:is([data-checkpoint='current'], [data-checkpoint='passed']) .clock-middle {
+  fill: #c2366b;
+}
+
+.clock-firework {
+  opacity: 0;
+}
+
+.timeline-marker[data-checkpoint='current'] .clock-firework {
+  animation: clock-firework 1.1s ease-out;
+}
+
+@keyframes clock-firework {
+  from {
+    opacity: 1;
+    scale: 0.4;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 1.15;
+  }
+}
+
+/* Skills: three glasses of champagne */
+html[data-theme='newyear'] .skills-grid {
+  --stem: 120px;
+  gap: 2.5rem;
+  padding-bottom: var(--stem);
+}
+
+html[data-theme='newyear'] .skill-category {
+  --drink: linear-gradient(#ffe9b0, #f7ce77 55%, #eeb657);
+  padding: 5rem 1.5rem 6rem;
+  overflow: visible;
+  color: var(--ink);
+  background: color-mix(in srgb, #fff 16%, transparent);
+  border: 3px solid #e9e2ff;
+  border-top: 0;
+  border-radius: 10px 10px 50% 50% / 10px 10px 150px 150px;
+  transform: none;
+}
+
+/* The drink, with foam on top and bubbles that rise */
+html[data-theme='newyear'] .skill-category::before {
+  content: '';
+  position: absolute;
+  inset: 34px 5px 5px;
+  display: block;
+  width: auto;
+  height: auto;
+  background:
+    url('./pictures/foam.svg') top / 120px 24px round no-repeat,
+    url('./pictures/bubbles.svg') 0 0 / 120px 240px,
+    var(--drink);
+  background-repeat:
+    round no-repeat,
+    repeat,
+    no-repeat;
+  border-radius: 6px 6px 50% 50% / 6px 6px 145px 145px;
+  opacity: 1;
+  transform: none;
+  animation: bubbles 9s linear infinite;
+}
+
+html[data-theme='newyear'] .skill-category:hover::before {
+  animation: bubbles 9s linear infinite;
+}
+
+@keyframes bubbles {
+  to {
+    background-position:
+      top,
+      0 -240px,
+      0 0;
+  }
+}
+
+html[data-theme='newyear'] .skill-category::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px);
+  left: calc(50% - var(--stem) / 1.3);
+  display: block;
+  width: calc(var(--stem) * 2 / 1.3);
+  height: var(--stem);
+  background: url('./pictures/stem.svg') center / contain no-repeat;
+  opacity: 1;
+  transform: none;
+  pointer-events: none;
+}
+
+html[data-theme='newyear'] .skill-category:nth-child(3n + 2) {
+  --drink: linear-gradient(#ffdbe3, #ffb0c2 55%, #f893ac);
+}
+
+html[data-theme='newyear'] .skill-category:nth-child(3n) {
+  --drink: linear-gradient(#f4f2ff, #d5d0fb 55%, #b9b1f3);
+}
+
+html[data-theme='newyear'] .skills-tags {
+  position: relative;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+html[data-theme='newyear'] .category-title {
+  position: relative;
+  color: inherit !important;
+}
+
+html[data-theme='newyear'] .skill-tag {
+  padding: 0.35rem 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: inherit;
+  text-align: center;
+  white-space: normal;
+  background: none;
+  border: 0;
+}
+
+html[data-theme='newyear'] .tool-tag {
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--cream);
+  border: 0;
+  border-radius: 4px;
+}
+
+/* Education: the party, seen through three arches */
+html[data-theme='newyear'] .education-grid {
+  gap: 2.5rem;
+}
+
+html[data-theme='newyear'] .education-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 320px 0 0;
+  overflow: visible;
+  background: none;
+  border-radius: 0;
+  transform: none;
+}
+
+html[data-theme='newyear'] .education-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  display: block;
+  width: auto;
+  height: 300px;
+  background: url('./pictures/arch-gramophone.svg') center / contain no-repeat;
+  opacity: 1;
+  transform: none;
+}
+
+html[data-theme='newyear'] .education-card:nth-child(3n + 2)::before {
+  background-image: url('./pictures/arch-disco.svg');
+}
+
+html[data-theme='newyear'] .education-card:nth-child(3n)::before {
+  background-image: url('./pictures/arch-oysters.svg');
+}
+
+html[data-theme='newyear'] .education-card::after {
+  display: none;
+}
+
+html[data-theme='newyear'] .courses-section {
+  padding-top: 4rem;
+  overflow: visible;
+}
+
+/* Streamers along the top */
+html[data-theme='newyear'] .courses-section::after {
+  content: '';
+  position: absolute;
+  inset: -12px 14px auto;
+  display: block;
+  width: auto;
+  height: 46px;
+  background: url('./pictures/streamers.svg') top / 260px 46px round;
+  opacity: 1;
+  transform: none;
+  pointer-events: none;
+}
+
+html[data-theme='newyear'] .course-item {
+  background: #2c1f5a;
+  border-left-color: var(--gold);
+  border-radius: 4px;
+}
+
+html[data-theme='newyear'] .course-bullet {
+  color: var(--gold);
+}
+
+html[data-theme='newyear'] .about-image {
+  background: none;
+  border-color: var(--gold);
+}
+
+/* Contact: a bottle, two glasses and a rocket */
+html[data-theme='newyear'] .contact-link,
+html[data-theme='newyear'] .contact-link:hover {
+  padding: 192px 1.25rem 1.25rem;
+  overflow: hidden;
+  background:
+    var(--picture) top / 100% 170px no-repeat,
+    var(--card);
+}
+
+html[data-theme='newyear'] .contact-link:hover {
+  outline: 3px solid var(--gold);
+}
+
+html[data-theme='newyear'] .email-link {
+  --picture: url('./pictures/contact-email.svg');
+}
+
+html[data-theme='newyear'] .linkedin-link {
+  --picture: url('./pictures/contact-linkedin.svg');
+}
+
+html[data-theme='newyear'] .cv-link {
+  --picture: url('./pictures/contact-cv.svg');
+}
+
+html[data-theme='newyear'] :is(.footer-text, .view-more, .link-label) {
+  color: var(--cream);
+  opacity: 1;
+}
+
+html[data-theme='newyear']
+  :is(.timeline-company, .edu-school, .view-more, .contact-icon, .link-value, .courses-title) {
+  color: var(--gold) !important;
+}
+
+html[data-theme='newyear'] :is(.edu-icon, .courses-mark) {
+  display: none;
+}
+
+html[data-theme='newyear'] .modal-overlay {
+  background: color-mix(in srgb, #080516 82%, transparent);
+  backdrop-filter: none;
+}
+
+html[data-theme='newyear'] .theme-picker {
+  background: var(--card);
+  border: 0;
+  border-radius: 4px;
+}
+
+html[data-theme='newyear'] .modal-close {
+  color: var(--ink);
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+/* Footer ----------------------------------------------------------------- */
+
+html[data-theme='newyear'] .footer {
+  position: relative;
+  /* The picture grows with the window */
+  padding-bottom: max(440px, 31vw);
+  overflow: hidden;
+  border-top: 0;
+}
+
+/* In front of the picture */
+html[data-theme='newyear'] .footer-text {
+  position: relative;
+  z-index: 1;
+}
+
+.first-morning {
+  position: absolute;
+  inset: auto 0 0;
+  /* Only the rocket can be clicked, as the picture reaches up behind the text */
+  pointer-events: none;
+}
+
+.first-morning > svg {
+  display: block;
+  width: 100%;
+  height: max(490px, 35vw);
+}
+
+.last-rocket {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.last-rocket.is-launched .last-rocket-body {
+  animation: last-rocket 5s linear;
+}
+
+@keyframes last-rocket {
+  4% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  8% {
+    transform: translateY(0) rotate(2deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  24% {
+    opacity: 1;
+    transform: translateY(-330px);
+  }
+  25%,
+  92% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+.last-firework {
+  opacity: 0;
+  animation: last-firework 3.8s 1.2s ease-out;
+}
+
+@keyframes last-firework {
+  from {
+    opacity: 1;
+    transform: scale(0.1);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  60%,
+  to {
+    opacity: 0;
+    transform: translateY(30px) scale(1.08);
+  }
+}
+
+/* Small screens ---------------------------------------------------------- */
+
+@media (min-width: 769px) {
+  html[data-theme='newyear'] :is(.skills-grid, .education-grid) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 968px) {
+  .city-layer {
+    left: 50%;
+    width: auto;
+    min-width: 176vw;
+    /* What is left above the text */
+    height: calc(100% - 325px);
+    overflow: visible;
+    aspect-ratio: 16 / 9;
+    /* The city, which is to the right in the picture */
+    transform: translateX(-71%);
+  }
+}
+
+@media (max-width: 768px) {
+  html[data-theme='newyear'] .timeline {
+    --marker: 56px;
+    --spark: 72px;
+    padding-left: calc(var(--marker) + 12px);
+  }
+
+  html[data-theme='newyear'] .timeline-marker {
+    left: calc(-12px - var(--marker));
+  }
+
+  html[data-theme='newyear'] .skills-grid {
+    --stem: 90px;
+    gap: calc(var(--stem) + 2.5rem);
+  }
+
+  html[data-theme='newyear'] .education-grid {
+    gap: 3.5rem;
+  }
+
+  html[data-theme='newyear'] .education-card {
+    padding-top: 280px;
+  }
+
+  html[data-theme='newyear'] .education-card::before {
+    height: 260px;
+  }
+}
+
+/* Keeps the longest Swedish heading on one line */
+@media (max-width: 400px) {
+  html[data-theme='newyear'] :is(.section-title, .contact .section-title, .about-heading) {
+    font-size: 7vw;
+  }
+
+  html[data-theme='newyear'] :is(h3, .timeline-open) {
+    font-size: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='newyear'] .skill-category::before,
+  .timeline-marker .clock-firework {
+    animation: none !important;
+  }
+}

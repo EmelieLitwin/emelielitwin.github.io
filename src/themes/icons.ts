@@ -8,6 +8,7 @@ import halloween from './halloween/icon'
 import icecream from './icecream/icon'
 import midsummer from './midsummer/icon'
 import bricks from './bricks/icon'
+import newyear from './newyear/icon'
 import ski from './ski/icon'
 import space from './space/icon'
 import sunset from './sunset/icon'
@@ -41,4 +42,5 @@ export const THEME_ICONS: Record<Theme, string> = {
   midsummer,
   halloween,
   christmas,
+  newyear,
 }

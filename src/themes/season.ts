@@ -23,6 +23,8 @@ export const halloween: Holiday = (year) => new Date(year, 9, 31)
 
 export const christmasEve: Holiday = (year) => new Date(year, 11, 24)
 
+export const newYearsEve: Holiday = (year) => new Date(year, 11, 31)
+
 /** From one month before the holiday until one week after it. */
 export function isInSeason(holiday: Holiday, today = new Date()) {
   const year = today.getFullYear()

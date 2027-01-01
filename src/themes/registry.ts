@@ -4,6 +4,7 @@ import {
   halloween,
   isInSeason,
   midsummerEve,
+  newYearsEve,
   valentinesDay,
   type Holiday,
 } from './season'
@@ -53,6 +54,11 @@ const THEMES = {
     words: ['christmas', 'xmas', 'tomte', 'julgran', 'god jul', 'lucia'],
     load: () => import('./christmas'),
     holiday: christmasEve,
+  },
+  newyear: {
+    words: ['newyear', 'new year', 'nyår', 'champagne', 'fyrverkeri', 'firework'],
+    load: () => import('./newyear'),
+    holiday: newYearsEve,
   },
 } satisfies Record<string, Entry>
 
