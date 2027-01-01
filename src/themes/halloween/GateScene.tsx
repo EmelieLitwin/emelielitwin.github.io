@@ -5,12 +5,6 @@ import Bats from './Bats'
 import gate from './pictures/gate.webp'
 import { vary } from './vary'
 
-/** Where the lanterns are in the picture, and how far they shine */
-const LANTERNS = [
-  { x: 914, y: 440, r: 150 },
-  { x: 1362, y: 440, r: 150 },
-  { x: 1180, y: 764, r: 230 },
-]
 const SWARM = 8
 
 /**
@@ -48,6 +42,20 @@ export default function GateScene() {
     return () => clearTimeout(timer)
   }, [releaseBats])
 
+  // The header has no color of its own at the top of the page, so that the sky continues behind it
+  useEffect(() => {
+    const root = document.documentElement
+    const observer = new IntersectionObserver(
+      ([entry]) => root.toggleAttribute('data-below-sky', entry.intersectionRatio < 0.95),
+      { threshold: 0.95 },
+    )
+    if (scene.current) observer.observe(scene.current)
+    return () => {
+      observer.disconnect()
+      root.removeAttribute('data-below-sky')
+    }
+  }, [])
+
   function strike() {
     if (prefersReducedMotion()) return
     releaseBats()
@@ -68,17 +76,7 @@ export default function GateScene() {
           </radialGradient>
         </defs>
         <image href={gate} width="1600" height="900" />
-        {LANTERNS.map(({ x, y, r }, i) => (
-          <circle
-            key={x}
-            className="lantern-light"
-            cx={x}
-            cy={y}
-            r={r}
-            fill="url(#lantern-glow)"
-            style={{ animationDelay: `${i * -1.1}s` }}
-          />
-        ))}
+        <circle className="lantern-light" cx="1180" cy="745" r="180" fill="url(#lantern-glow)" />
       </svg>
       <div className="rain" />
       <Bats count={3} seed={30} />
