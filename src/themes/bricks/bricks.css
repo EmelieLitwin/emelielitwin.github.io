@@ -1,0 +1,527 @@
+/* Brick theme: everything is built on a blue baseplate, in sunny yellow, coral and orange.
+   Loaded when the theme is on. See sunset.css for why selectors start with "html". */
+
+html[data-theme='bricks'] {
+  --plate: #73b8fb;
+  --ink: #10275c;
+  --yellow: #ffd23f;
+  --coral: #ff8a7a;
+  --orange: #ffb057;
+  --pink: #ffa3cf;
+  --blue: #2f6be0;
+  --yellow-shade: #f5b21a;
+  --coral-shade: #ee6257;
+  --orange-shade: #f58f36;
+  --studs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 14'%3E%3Cpath d='M10 14V4Q10 0 14 0H38Q42 0 42 4V14Z'/%3E%3C/svg%3E");
+
+  --font-heading: 'Lilita One', sans-serif;
+  --font-body: 'Outfit Variable', sans-serif;
+
+  --color-primary: var(--ink);
+  --color-secondary: var(--ink);
+  --color-accent: var(--ink);
+  --color-primary-alpha-10: transparent;
+
+  --color-bg: var(--plate);
+  --color-bg-elevated: #fff;
+  --color-surface: #fff;
+  --color-text: var(--ink);
+  --color-text-secondary: var(--ink);
+  --color-border: color-mix(in srgb, var(--ink) 30%, transparent);
+  --gradient-primary: linear-gradient(var(--ink), var(--ink));
+
+  --header-bg: var(--plate);
+}
+
+html[data-theme='bricks'] body {
+  background: var(--plate)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='26' r='14' fill='%2367aff6'/%3E%3Ccircle cx='24' cy='23.500' r='14' fill='%237abdfd'/%3E%3C/svg%3E")
+    top center / 48px;
+}
+
+/* A brick has one color, and a shade for the sides that face away from the light */
+.brick-top {
+  fill: var(--brick);
+}
+
+.brick-stud {
+  fill: color-mix(in srgb, var(--brick), #fff 22%);
+}
+
+.brick-left {
+  fill: color-mix(in srgb, var(--brick), var(--shade) 55%);
+}
+
+.brick-right {
+  fill: var(--shade);
+}
+
+.brick-yellow {
+  --brick: var(--yellow);
+  --shade: #f5b21a;
+}
+
+.brick-coral {
+  --brick: #ff6f61;
+  --shade: #e24c48;
+}
+
+.brick-orange {
+  --brick: #ffa64a;
+  --shade: #f2832a;
+}
+
+.brick-pink {
+  --brick: #ff94c8;
+  --shade: #ea6aae;
+}
+
+.brick-white {
+  --brick: #fff;
+  --shade: #c9dcf7;
+}
+
+.brick-blue {
+  --brick: var(--blue);
+  --shade: #1d4bb5;
+}
+
+.brick-glass {
+  --brick: #d8f1ff;
+  --shade: #a5d6f7;
+}
+
+.brick-ground {
+  --brick: #4a8df0;
+  --shade: #2c6bd6;
+}
+
+.splash-brick {
+  position: fixed;
+  z-index: 10000;
+  width: 20px;
+  height: 13px;
+  margin: -6px -10px;
+  background: var(--yellow);
+  border-bottom: 3px solid rgba(226, 76, 72, 0.5);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.splash-brick::before {
+  content: '';
+  position: absolute;
+  inset: -4px 3px auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--yellow) 5px, transparent 0 9px, var(--yellow) 0);
+}
+
+.splash-brick:nth-of-type(3n) {
+  background-color: var(--coral);
+}
+
+/* Hero ------------------------------------------------------------------- */
+
+.brick-house {
+  position: absolute;
+  top: 50%;
+  right: max(4vw, 50vw - 600px);
+  width: min(44vw, 76vh, 640px);
+  overflow: visible;
+  cursor: pointer;
+  translate: 0 -47%;
+}
+
+.brick-house .brick path {
+  stroke: var(--shade);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+
+/* Builds the house when the page opens */
+.house-layer {
+  animation: build 0.45s cubic-bezier(0.5, 0, 0.8, 0.6) backwards;
+  animation-delay: calc(var(--i) * 110ms + 250ms);
+}
+
+@keyframes build {
+  from {
+    opacity: 0;
+    transform: translateY(-120px);
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+html[data-theme='bricks'] .hero-greeting {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html[data-theme='bricks'] .hero-title {
+  font-size: clamp(3rem, 6vw, 5.6rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* The font only comes in one weight */
+html[data-theme='bricks'] .hero-title-mobile * {
+  font-weight: inherit;
+}
+
+html[data-theme='bricks'] .hero-subtitle {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+html[data-theme='bricks'] .hero-description {
+  font-weight: 500;
+}
+
+html[data-theme='bricks'] :is(.btn-primary, .btn-secondary) {
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+}
+
+html[data-theme='bricks'] .btn-primary {
+  color: #fff;
+  background: var(--ink);
+}
+
+html[data-theme='bricks'] .btn-secondary {
+  color: var(--ink);
+  background: var(--plate);
+}
+
+@media (hover: hover) {
+  html[data-theme='bricks'] :is(.btn-primary, .btn-secondary):hover {
+    color: var(--ink);
+    background: var(--yellow);
+  }
+}
+
+/* Header and menu -------------------------------------------------------- */
+
+html[data-theme='bricks'] .header {
+  backdrop-filter: none;
+}
+
+.logo-brick {
+  width: 52px;
+  height: 52px;
+  overflow: visible;
+  transition: translate 0.25s ease;
+}
+
+@media (hover: hover) {
+  :is(.logo, .mobile-unicorn):hover .logo-brick {
+    translate: 0 -5px;
+  }
+}
+
+html[data-theme='bricks'] .mobile-menu {
+  background: var(--plate);
+}
+
+html[data-theme='bricks'] .scroll-progress-bar {
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--yellow) 0 56px,
+    var(--coral) 0 112px,
+    var(--orange) 0 168px,
+    #fff 0 224px
+  );
+  border-radius: 0 3px 3px 0;
+}
+
+html[data-theme='bricks'] .menu-button {
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+}
+
+html[data-theme='bricks'] .menu-button:hover {
+  color: #fff;
+  background: var(--ink);
+}
+
+/* Sections --------------------------------------------------------------- */
+
+html[data-theme='bricks'] :is(.section-title, .about-heading, h3, .modal-header h2) {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+html[data-theme='bricks'] :is(.section-title, .contact .section-title, .about-heading) {
+  font-size: clamp(2.3rem, 3.6vw + 0.8rem, 3.7rem);
+}
+
+html[data-theme='bricks'] :is(.section-subtitle, .about-text p, .contact p) {
+  font-weight: 500;
+}
+
+/* The cards are bricks that take turns: yellow, coral, orange */
+html[data-theme='bricks']
+  :is(.timeline-content, .skill-category, .education-card, .contact-link, .courses-section, .job-dialog) {
+  --card: var(--yellow);
+  --card-shade: var(--yellow-shade);
+  position: relative;
+  overflow: visible;
+  background: var(--card);
+  backdrop-filter: none;
+  border: 0;
+  border-bottom: 12px solid var(--card-shade);
+  border-radius: 8px;
+}
+
+html[data-theme='bricks']
+  :is(
+    .timeline-item:nth-child(3n + 2) .timeline-content,
+    .skill-category:nth-child(3n + 2),
+    .education-card:nth-child(3n + 2),
+    .contact-link:nth-child(3n + 2),
+    .job-dialog-2
+  ) {
+  --card: var(--coral);
+  --card-shade: var(--coral-shade);
+}
+
+html[data-theme='bricks']
+  :is(
+    .timeline-item:nth-child(3n) .timeline-content,
+    .skill-category:nth-child(3n),
+    .education-card:nth-child(3n),
+    .contact-link:nth-child(3n),
+    .courses-section,
+    .job-dialog-3
+  ) {
+  --card: var(--orange);
+  --card-shade: var(--orange-shade);
+}
+
+/* A row of studs, always a whole number of them */
+html[data-theme='bricks']
+  :is(
+    .timeline-content,
+    .skill-category,
+    .education-card,
+    .contact-link,
+    .courses-section,
+    .job-dialog
+  )::after {
+  content: '';
+  position: absolute;
+  inset: -13px 6px auto;
+  display: block;
+  width: auto;
+  height: 14px;
+  background: var(--card-shade);
+  border-radius: 0;
+  opacity: 1;
+  transform: none;
+  mask: var(--studs) left / 52px 14px round no-repeat;
+  pointer-events: none;
+}
+
+html[data-theme='bricks'] .contact-methods {
+  row-gap: 2.25rem;
+}
+
+html[data-theme='bricks'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
+  background: var(--card);
+  border-color: var(--card-shade);
+  outline: 3px solid var(--ink);
+}
+
+/* A tower that gets one brick taller at a time, see useTimelineRoute */
+html[data-theme='bricks'] .timeline {
+  --marker: 64px;
+  --tower: 48px;
+  padding-left: calc(var(--marker) + 34px);
+}
+
+html[data-theme='bricks'] .timeline::before {
+  top: 0;
+  bottom: auto;
+  left: calc((var(--marker) - var(--tower)) / 2);
+  width: var(--tower);
+  height: calc(round(down, var(--route, 0px), var(--tower) * 0.625) + 1px);
+  max-height: 100%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 120'%3E%3Cpath d='M8 91v-4q0-2 2-2h8q2 0 2 2v4zM28 91v-4q0-2 2-2h8q2 0 2 2v4z' fill='%23cfe0f5'/%3E%3Crect y='91' width='48' height='29' rx='2.500' fill='%23ffffff'/%3E%3Cpath d='M0 115h48v5H0z' fill='%23cfe0f5'/%3E%3Cpath d='M8 61v-4q0-2 2-2h8q2 0 2 2v4zM28 61v-4q0-2 2-2h8q2 0 2 2v4z' fill='%23f58f36'/%3E%3Crect y='61' width='48' height='29' rx='2.500' fill='%23ffa64a'/%3E%3Cpath d='M0 85h48v5H0z' fill='%23f58f36'/%3E%3Cpath d='M8 31v-4q0-2 2-2h8q2 0 2 2v4zM28 31v-4q0-2 2-2h8q2 0 2 2v4z' fill='%23ee6257'/%3E%3Crect y='31' width='48' height='29' rx='2.500' fill='%23ff7f70'/%3E%3Cpath d='M0 55h48v5H0z' fill='%23ee6257'/%3E%3Cpath d='M8 1v-4q0-2 2-2h8q2 0 2 2v4zM28 1v-4q0-2 2-2h8q2 0 2 2v4z' fill='%23f5b21a'/%3E%3Crect y='1' width='48' height='29' rx='2.500' fill='%23ffd23f'/%3E%3Cpath d='M0 25h48v5H0z' fill='%23f5b21a'/%3E%3C/svg%3E")
+    top / var(--tower) auto repeat-y;
+  opacity: 1;
+}
+
+html[data-theme='bricks'] .timeline-marker {
+  top: 22px;
+  left: calc(-34px - var(--marker));
+  width: var(--marker);
+  height: auto;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+}
+
+.job-brick {
+  --brick: var(--yellow);
+  --shade: var(--yellow-shade);
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.job-brick-2 {
+  --brick: var(--coral);
+  --shade: var(--coral-shade);
+}
+
+.job-brick-3 {
+  --brick: var(--orange);
+  --shade: var(--orange-shade);
+}
+
+html[data-theme='bricks'] .timeline-marker[data-checkpoint='current'] .job-brick {
+  animation: click-on 0.35s ease-out;
+}
+
+@keyframes click-on {
+  from {
+    translate: 0 -18px;
+  }
+  70% {
+    translate: 0 2px;
+  }
+}
+
+html[data-theme='bricks'] :is(.footer-text, .view-more, .link-label) {
+  color: var(--ink);
+  opacity: 1;
+}
+
+html[data-theme='bricks']
+  :is(
+    .timeline-company,
+    .edu-school,
+    .view-more,
+    .category-title,
+    .contact-icon,
+    .link-value,
+    .courses-title
+  ) {
+  color: var(--ink) !important;
+}
+
+html[data-theme='bricks'] :is(.edu-icon, .courses-mark) {
+  display: none;
+}
+
+html[data-theme='bricks'] .course-item {
+  background: #fff;
+  border-left-color: var(--blue);
+  border-radius: 6px;
+}
+
+html[data-theme='bricks'] :is(.skill-tag, .tool-tag) {
+  color: var(--ink);
+  background: #fff;
+  border: 0;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+html[data-theme='bricks'] .skill-tag:hover {
+  color: #fff;
+  background: var(--ink);
+}
+
+html[data-theme='bricks'] .about-image {
+  background: none;
+  border-color: var(--yellow);
+}
+
+html[data-theme='bricks'] .modal-overlay {
+  background: color-mix(in srgb, var(--ink) 82%, transparent);
+  backdrop-filter: none;
+}
+
+html[data-theme='bricks'] .theme-picker {
+  background: var(--plate);
+  border: 0;
+  border-radius: 14px;
+}
+
+html[data-theme='bricks'] .modal-close {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Footer ----------------------------------------------------------------- */
+
+html[data-theme='bricks'] .footer {
+  position: relative;
+  padding-bottom: 200px;
+  overflow: hidden;
+  border-top: 0;
+}
+
+.brick-wall {
+  position: absolute;
+  inset: auto 0 0;
+  height: 150px;
+}
+
+.brick-wall svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wall-brick {
+  cursor: pointer;
+}
+
+/* Small screens ---------------------------------------------------------- */
+
+@media (max-width: 968px) {
+  .brick-house {
+    position: static;
+    width: 100%;
+    height: 100%;
+    translate: none;
+  }
+
+  html[data-theme='bricks'] :is(.skills-grid, .education-grid) {
+    row-gap: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  html[data-theme='bricks'] .timeline {
+    --marker: 40px;
+    --tower: 30px;
+    padding-left: calc(var(--marker) + 14px);
+  }
+
+  html[data-theme='bricks'] .timeline-marker {
+    left: calc(-14px - var(--marker));
+  }
+}
+
+/* With less motion the house is already built */
+@media (prefers-reduced-motion: reduce) {
+  .house-layer,
+  html[data-theme='bricks'] .timeline-marker .job-brick {
+    animation: none !important;
+  }
+}

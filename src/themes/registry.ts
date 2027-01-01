@@ -17,6 +17,7 @@ const THEMES = {
     load: () => import('./icecream'),
   },
   beach: { words: ['beach', 'strand', 'flamingo'], load: () => import('./beach') },
+  bricks: { words: ['lego', 'bricks', 'klossar'], load: () => import('./bricks') },
   ski: { words: ['skidor', 'skiing', 'slalom', 'snow', 'snö'], load: () => import('./ski') },
   sunset: { words: ['gta', 'palm', 'sunset', 'miami'], load: () => import('./sunset') },
   boba: { words: ['boba', 'bubble', 'bubbel'], load: () => import('./boba') },
