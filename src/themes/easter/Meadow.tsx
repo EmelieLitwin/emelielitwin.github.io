@@ -15,17 +15,15 @@ const CHICKS = [
 const TWIGS = [-470, -142, 480]
 
 const DAFFODILS = [
-  [-670, 170, 1.05],
-  [-618, 176, 0.9],
-  [-360, 170, 1.15],
-  [-304, 176, 0.95],
-  [-252, 170, 1.05],
+  [-690, 170, 1.05],
+  [-640, 176, 0.9],
+  [-338, 172, 1.1],
+  [-288, 178, 0.9],
   [224, 174, 1.05],
-  [276, 180, 0.85],
-  [390, 172, 1.1],
-  [590, 170, 1.15],
-  [644, 176, 0.9],
-  [694, 170, 1.05],
+  [272, 180, 0.85],
+  [620, 172, 1.1],
+  [668, 178, 0.9],
+  [712, 170, 1.05],
 ]
 
 function jump({ currentTarget }: MouseEvent<SVGGElement>) {
@@ -43,13 +41,13 @@ export default function Meadow() {
       <svg viewBox="-720 0 1440 240" preserveAspectRatio="xMidYMax slice" focusable="false">
         <path d="M-1600 130Q-1000 70-420 128T560 110T1600 140V250H-1600Z" className="meadow-back" />
         {TWIGS.map((x) => (
-          <EasterTwigs key={x} x={x} y={162} size={0.28} hasVase />
+          <EasterTwigs key={x} x={x} y={176} size={0.28} />
         ))}
         {DAFFODILS.map(([x, y, size], i) => (
           <Daffodil key={x} x={x} y={y} size={size} color={i % 3 === 1 ? '#fff' : undefined} />
         ))}
-        <Tulip x={-566} y={172} color="#ff8fbd" />
-        <Tulip x={342} y={172} color="#b9a2ff" />
+        <Tulip x={-598} y={172} color="#ff8fbd" />
+        <Tulip x={322} y={172} color="#b9a2ff" />
         <path d="M-1600 166Q-900 140-300 166T700 156T1600 170V250H-1600Z" className="meadow" />
 
         {CHICKS.map(({ x, y, size, hasHat }) => (

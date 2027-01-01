@@ -1,74 +1,71 @@
-const FEATHER = 'M0 4C10 10 13 26 9 38L5 36L6 44C4 50 2 54 0 58C-3 54-5 50-7 43L-3 42L-9 35C-12 24-9 10 0 4Z'
-const COLORS = ['#ff8fbd', '#ffc21c', '#b9a2ff', '#ff9f5a', '#fff']
+import { TWIGS } from './twigs'
 
-/** Where the twigs end, when they start at 0, 0 */
-const TIPS = [
-  [-252, -300],
-  [-216, -404],
-  [-140, -492],
-  [-50, -530],
-  [50, -522],
-  [142, -496],
-  [220, -400],
-  [256, -292],
+/** Eggs that hang in strings, with where the string is tied and which way the egg is painted */
+const EGGS = [
+  { x: -292, y: -330, isYellow: false },
+  { x: -196, y: -440, isYellow: true },
+  { x: -150, y: -268, isYellow: true },
+  { x: -62, y: -520, isYellow: false },
+  { x: 8, y: -360, isYellow: false },
+  { x: 84, y: -500, isYellow: true },
+  { x: 168, y: -290, isYellow: false },
+  { x: 214, y: -430, isYellow: true },
+  { x: 300, y: -310, isYellow: true },
 ]
 
-function Feather({ x, y, index, size }: { x: number; y: number; index: number; size: number }) {
-  const tilt = x / 9 + (index % 2 ? 6 : -6)
+/** An egg with marbled paint */
+function MarbledEgg({ isYellow }: { isYellow: boolean }) {
   return (
-    <g transform={`translate(${x} ${y}) rotate(${-tilt}) scale(${size})`}>
-      <path d={FEATHER} fill={COLORS[index % COLORS.length]} />
-      <path d="M0-3V45" className="feather-quill" />
-    </g>
+    <>
+      <path
+        d="M0-34C20-34 33-8 33 12S18 46 0 46S-33 32-33 12S-20-34 0-34Z"
+        fill={isYellow ? '#ffd23f' : '#ffc4dc'}
+      />
+      <path
+        d="M-27-2Q-12-16 2-8T27-8Q31 2 32 8Q16 0 4 8T-32 8ZM-31 22Q-14 14 0 24T28 26Q20 40 8 45Q0 34-12 34T-31 22Z"
+        fill={isYellow ? '#ffc4dc' : '#ffd23f'}
+      />
+      <path d="M-14-24Q-2-30 10-22Q2-16-14-24Z" fill="#fff" />
+    </>
   )
 }
 
 interface EasterTwigsProps {
   x: number
   y: number
-  size?: number
-  /** Without a vase they stand behind something, which hides the ones in the middle */
-  hasVase?: boolean
+  size: number
 }
 
-/** Birch twigs with feathers, which Swedes bring inside before Easter. */
-export default function EasterTwigs({ x, y, size = 1, hasVase }: EasterTwigsProps) {
-  const tips = hasVase ? TIPS : TIPS.filter(([tipX]) => Math.abs(tipX) > 100)
-  const feather = hasVase ? 1.9 : 1.3
-
+/** Birch twigs in a vase, with painted eggs, which Swedes bring inside before Easter. */
+export default function EasterTwigs({ x, y, size }: EasterTwigsProps) {
   return (
     <g transform={`translate(${x} ${y}) scale(${size})`}>
-      {tips.map(([tipX, tipY], i) => {
-        const side = i % 2 ? 1 : -1
-        // A shoot that leaves the twig a bit below the top
-        const fork = { x: tipX * 0.66, y: tipY * 0.76 }
-        const shoot = { x: fork.x + side * 44, y: fork.y - 50 }
-        return (
-          <g key={tipX}>
-            <path
-              d={`M${tipX * 0.05} 0Q${tipX * 0.35} ${tipY * 0.55} ${tipX} ${tipY}M${fork.x} ${fork.y}Q${fork.x + side * 14} ${fork.y - 34} ${shoot.x} ${shoot.y}`}
-              className="twig"
-            />
-            <ellipse
-              rx="5"
-              ry="10"
-              className="leaf"
-              transform={`translate(${tipX * 0.84 + side * 9} ${tipY * 0.88}) rotate(${side * 35})`}
-            />
-            <Feather x={tipX} y={tipY} index={i} size={feather} />
-            <Feather x={shoot.x} y={shoot.y} index={i + 2} size={feather} />
+      <path
+        d="M-30-150L34-8M-14-150L-44-14M4-150L4-6M20-150L-20-4M34-150L50-20M-40-150L14-10"
+        className="twig"
+      />
+      <path d={TWIGS.shoot} className="twig twig-shoot" />
+      <path d={TWIGS.branch} className="twig twig-branch" />
+      <path d={TWIGS.stem} className="twig" />
+      <path d={TWIGS.buds} className="twig-buds" />
+
+      {/* A glass vase with water */}
+      <path d="M-82-92H82V-8Q82 12 62 12H-62Q-82 12-82-8Z" fill="#8fd3e8" opacity="0.55" />
+      <path
+        d="M-58-168H58Q50-152 52-140Q82-126 82-98V-8Q82 12 62 12H-62Q-82 12-82-8V-98Q-82-126-52-140Q-50-152-58-168Z"
+        fill="#fff"
+        opacity="0.45"
+      />
+      <path d="M-64-92V-14" stroke="#fff" strokeWidth="9" strokeLinecap="round" opacity="0.8" />
+
+      {EGGS.map(({ x: eggX, y: eggY, isYellow }) => (
+        <g key={eggX} transform={`translate(${eggX} ${eggY})`}>
+          <path d="M0 0L-4 46M0 0L4 46" className="twig-string" />
+          <g transform="translate(0 78)">
+            <MarbledEgg isYellow={isYellow} />
           </g>
-        )
-      })}
-      {hasVase && (
-        <>
-          <path
-            d="M-62-120H62C52-84 92-62 92-10C92 30 62 46 0 46S-92 30-92-10C-92-62-52-84-62-120Z"
-            fill="#86d9ee"
-          />
-          <path d="M-90-22Q-60-40-30-22T30-22T90-22" fill="none" stroke="#fff" strokeWidth="13" />
-        </>
-      )}
+        </g>
+      ))}
     </g>
   )
 }

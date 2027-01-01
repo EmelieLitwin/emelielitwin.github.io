@@ -1,7 +1,6 @@
 import { useId, useRef, useState } from 'react'
 import { prefersReducedMotion } from '../../hooks/useReducedMotion'
 import Chick from './Chick'
-import EasterTwigs from './EasterTwigs'
 import { Daffodil, Tulip } from './Flowers'
 import PaintedEgg, { PATTERN_COUNT } from './PaintedEgg'
 
@@ -63,7 +62,6 @@ export default function HatchingEgg() {
         <path d={VISIBLE} />
       </clipPath>
       <ellipse cx="280" cy="546" rx="250" ry="46" className="meadow" />
-      <EasterTwigs x={280} y={546} />
       <Daffodil x={58} y={544} size={1.4} />
       <Daffodil x={104} y={560} size={1.1} color="#fff" />
       <Daffodil x={500} y={540} size={1.45} />
