@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@fontsource-variable/antonio": "^6.0.1",
+    "@fontsource-variable/baloo-2": "^6.0.3",
     "@fontsource-variable/fredoka": "^6.0.1",
     "@fontsource-variable/inter": "^6.0.2",
     "@fontsource-variable/jetbrains-mono": "^6.0.2",

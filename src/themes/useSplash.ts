@@ -17,6 +17,7 @@ export function useSplash(className: string) {
         drop.setAttribute('aria-hidden', 'true')
         drop.style.left = `${clientX}px`
         drop.style.top = `${clientY}px`
+        drop.style.setProperty('--i', String(i)) // So that they can look different
         parent.append(drop)
         const x = (i - (COUNT - 1) / 2) * 26 + Math.random() * 16
         const up = -50 - Math.random() * 60

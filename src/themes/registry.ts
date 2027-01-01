@@ -12,6 +12,10 @@ interface Entry {
 const THEMES = {
   space: { words: ['space', 'rymd', 'rocket', 'raket'], load: () => import('./space') },
   sushi: { words: ['sushi', 'maki', 'nigiri', 'wasabi'], load: () => import('./sushi') },
+  icecream: {
+    words: ['icecream', 'ice cream', 'glass', 'strössel', 'sprinkle'],
+    load: () => import('./icecream'),
+  },
   sunset: { words: ['gta', 'palm', 'sunset', 'miami'], load: () => import('./sunset') },
   boba: { words: ['boba', 'bubble', 'bubbel'], load: () => import('./boba') },
   trek: { words: ['trek', 'engage'], load: () => import('./trek') },

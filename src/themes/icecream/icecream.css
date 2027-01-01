@@ -1,0 +1,638 @@
+/* Ice cream theme: a sunny yellow day with strawberry, mint and blueberry, and sprinkles on everything.
+   Loaded when the theme is on. See sunset.css for why selectors start with "html". */
+
+html[data-theme='icecream'] {
+  --sun: #ffe893;
+  --strawberry: #ff8fbc;
+  --strawberry-soft: #ff9cc4;
+  --strawberry-light: #ffc4dc;
+  --mint: #5fd8cb;
+  --mint-light: #b3efe5;
+  --blueberry: #8f8af0;
+  --blueberry-light: #cfccff;
+  --wafer: #f0ad5c;
+  --wafer-light: #f9cf93;
+  --wafer-dark: #d48a3c;
+  --ink: #2f2870;
+
+  --glaze-strawberry: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 78'%3E%3Cpath d='M0 0V34Q0 27 5.78 36V38.78A11.22 11.22 0 0 0 28.22 38.78V36Q28.22 27 34 34Q34 27 38.76 36V56.76A9.24 9.24 0 0 0 57.24 56.76V36Q57.24 27 62 34Q62 27 68.12 36V32.12A11.88 11.88 0 0 0 91.88 32.12V36Q91.88 27 98 34Q98 27 103.1 36V48.1A9.9 9.9 0 0 0 122.9 48.1V36Q122.9 27 128 34Q128 27 133.78 36V62.78A11.22 11.22 0 0 0 156.22 62.78V36Q156.22 27 162 34Q162 27 166.76 36V38.76A9.24 9.24 0 0 0 185.24 38.76V36Q185.24 27 190 34Q190 27 195.1 36V50.1A9.9 9.9 0 0 0 214.9 50.1V36Q214.9 27 220 34V0Z' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(74 9) rotate(153) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(140 8) rotate(0) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(117 14) rotate(2) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(21 18) rotate(137) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(95 25) rotate(77) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(34 11) rotate(117) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(136 28) rotate(71) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(206 7) rotate(80) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(182 13) rotate(165) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(71 25) rotate(62) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(46 19) rotate(121) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(101 13) rotate(134) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(169 22) rotate(60) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(156 13) rotate(140) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(202 22) rotate(63) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(9 9) rotate(7) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(60 14) rotate(105) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(116 29) rotate(166) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(150 26) rotate(78) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(187 28) rotate(14) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(58 28) rotate(5) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(87 11) rotate(49) scale(1.0)' fill='%23ffe27d'/%3E%3C/svg%3E");
+  --glaze-mint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 78'%3E%3Cpath d='M0 0V34Q0 27 6.12 36V32.12A11.88 11.88 0 0 0 29.88 32.12V36Q29.88 27 36 34Q36 27 41.1 36V48.1A9.9 9.9 0 0 0 60.9 48.1V36Q60.9 27 66 34Q66 27 71.78 36V62.78A11.22 11.22 0 0 0 94.22 62.78V36Q94.22 27 100 34Q100 27 104.76 36V38.76A9.24 9.24 0 0 0 123.24 38.76V36Q123.24 27 128 34Q128 27 133.1 36V50.1A9.9 9.9 0 0 0 152.9 50.1V36Q152.9 27 158 34Q158 27 163.78 36V38.78A11.22 11.22 0 0 0 186.22 38.78V36Q186.22 27 192 34Q192 27 196.76 36V56.76A9.24 9.24 0 0 0 215.24 56.76V36Q215.24 27 220 34V0Z' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(110 22) rotate(26) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(94 12) rotate(64) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(144 27) rotate(137) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(55 7) rotate(161) scale(1.0)' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(77 16) rotate(100) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(147 11) rotate(95) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(170 23) rotate(67) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(205 13) rotate(96) scale(1.0)' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(54 23) rotate(94) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(69 28) rotate(147) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(39 15) rotate(37) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(21 15) rotate(92) scale(1.0)' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(190 26) rotate(84) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(157 29) rotate(20) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(160 7) rotate(113) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(84 27) rotate(58) scale(1.0)' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(190 7) rotate(45) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(10 23) rotate(157) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(132 14) rotate(12) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(107 7) rotate(75) scale(1.0)' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(176 10) rotate(132) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(126 26) rotate(64) scale(1.0)' fill='%23ffe27d'/%3E%3C/svg%3E");
+  --glaze-blueberry: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 78'%3E%3Cpath d='M0 0V34Q0 27 5.78 36V62.78A11.22 11.22 0 0 0 28.22 62.78V36Q28.22 27 34 34Q34 27 38.76 36V38.76A9.24 9.24 0 0 0 57.24 38.76V36Q57.24 27 62 34Q62 27 67.1 36V50.1A9.9 9.9 0 0 0 86.9 50.1V36Q86.9 27 92 34Q92 27 97.78 36V38.78A11.22 11.22 0 0 0 120.22 38.78V36Q120.22 27 126 34Q126 27 130.76 36V56.76A9.24 9.24 0 0 0 149.24 56.76V36Q149.24 27 154 34Q154 27 160.12 36V32.12A11.88 11.88 0 0 0 183.88 32.12V36Q183.88 27 190 34Q190 27 195.1 36V48.1A9.9 9.9 0 0 0 214.9 48.1V36Q214.9 27 220 34V0Z' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(72 28) rotate(63) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(185 27) rotate(96) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(160 11) rotate(99) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(93 14) rotate(175) scale(1.0)' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(19 17) rotate(96) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(133 7) rotate(154) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(117 16) rotate(59) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(70 9) rotate(115) scale(1.0)' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(41 6) rotate(72) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(171 22) rotate(176) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(38 21) rotate(0) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(204 7) rotate(82) scale(1.0)' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(9 7) rotate(67) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(139 21) rotate(68) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(97 27) rotate(108) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(179 11) rotate(40) scale(1.0)' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(207 25) rotate(150) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(56 26) rotate(10) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(105 9) rotate(73) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(153 25) rotate(36) scale(1.0)' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(194 17) rotate(146) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(127 28) rotate(37) scale(1.0)' fill='%23ffe27d'/%3E%3C/svg%3E");
+  --dip-strawberry: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 120'%3E%3Cpath d='M90 0H22Q4 15 22 30T22 60T22 90T22 120H90Z' fill='%23ff8fbc'/%3E%3Cg transform='translate(26 0)'%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(21 99) rotate(77) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(45 81) rotate(101) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(49 44) rotate(25) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(13 66) rotate(150) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(44 28) rotate(3) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(42 108) rotate(171) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(39 57) rotate(7) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(18 34) rotate(50) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(29 16) rotate(44) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(11 115) rotate(127) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(37 92) rotate(141) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(10 10) rotate(145) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(30 68) rotate(68) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(52 12) rotate(165) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(15 80) rotate(136) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(31 41) rotate(131) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(14 50) rotate(36) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(52 94) rotate(147) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(51 68) rotate(50) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(39 6) rotate(105) scale(1.0)' fill='%238f8af0'/%3E%3C/g%3E%3C/svg%3E");
+  --dip-mint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 120'%3E%3Cpath d='M90 0H22Q4 15 22 30T22 60T22 90T22 120H90Z' fill='%235fd8cb'/%3E%3Cg transform='translate(26 0)'%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(35 22) rotate(146) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(32 62) rotate(135) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(10 14) rotate(149) scale(1.0)' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(51 59) rotate(35) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(44 77) rotate(178) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(15 32) rotate(8) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(37 100) rotate(143) scale(1.0)' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(51 13) rotate(24) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(17 74) rotate(51) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(26 89) rotate(109) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(48 113) rotate(162) scale(1.0)' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(16 47) rotate(146) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(9 102) rotate(162) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(44 32) rotate(25) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(49 94) rotate(92) scale(1.0)' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(39 50) rotate(72) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(24 106) rotate(60) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(10 59) rotate(36) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(27 12) rotate(174) scale(1.0)' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(53 45) rotate(18) scale(1.0)' fill='%238f8af0'/%3E%3C/g%3E%3C/svg%3E");
+  --dip-blueberry: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 120'%3E%3Cpath d='M90 0H22Q4 15 22 30T22 60T22 90T22 120H90Z' fill='%238f8af0'/%3E%3Cg transform='translate(26 0)'%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(22 89) rotate(81) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(42 61) rotate(16) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(37 44) rotate(28) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(12 43) rotate(30) scale(1.0)' fill='%23ffb3d1'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(23 114) rotate(124) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(20 32) rotate(34) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(9 101) rotate(134) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(29 55) rotate(109) scale(1.0)' fill='%23ffb3d1'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(16 13) rotate(0) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(50 43) rotate(45) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(12 59) rotate(57) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(40 30) rotate(175) scale(1.0)' fill='%23ffb3d1'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(36 100) rotate(138) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(35 15) rotate(37) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(48 76) rotate(162) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(11 74) rotate(139) scale(1.0)' fill='%23ffb3d1'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(52 12) rotate(128) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(36 85) rotate(28) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(43 113) rotate(135) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(10 114) rotate(90) scale(1.0)' fill='%23ffb3d1'/%3E%3C/g%3E%3C/svg%3E");
+  --cap-strawberry: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 84'%3E%3Cpath d='M0 0H120V66Q105 84 90 66T60 66T30 66T0 66Z' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(95 55) rotate(114) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(17 55) rotate(97) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(32 10) rotate(100) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(81 7) rotate(134) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(36 55) rotate(106) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(36 23) rotate(127) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(13 29) rotate(164) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(51 57) rotate(6) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(85 20) rotate(27) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(52 34) rotate(151) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(48 14) rotate(144) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(80 43) rotate(118) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(110 48) rotate(118) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(66 41) rotate(179) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(65 25) rotate(111) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(98 24) rotate(106) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(36 40) rotate(121) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(111 9) rotate(45) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(96 39) rotate(16) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(62 6) rotate(112) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(72 56) rotate(101) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(97 10) rotate(125) scale(1.0)' fill='%23ffe27d'/%3E%3C/svg%3E");
+  --cap-mint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 84'%3E%3Cpath d='M0 0H120V66Q105 84 90 66T60 66T30 66T0 66Z' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(23 44) rotate(165) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(10 18) rotate(59) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(103 21) rotate(127) scale(1.0)' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(43 26) rotate(170) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(56 11) rotate(154) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(95 35) rotate(35) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(11 31) rotate(166) scale(1.0)' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(55 48) rotate(93) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(29 23) rotate(37) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(85 49) rotate(99) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(64 33) rotate(82) scale(1.0)' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(77 21) rotate(10) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(40 13) rotate(94) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(106 48) rotate(168) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(30 56) rotate(166) scale(1.0)' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(39 39) rotate(46) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(94 10) rotate(179) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(18 6) rotate(58) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(66 56) rotate(4) scale(1.0)' fill='%23ff8fbc'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(76 38) rotate(153) scale(1.0)' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(11 51) rotate(117) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(79 8) rotate(20) scale(1.0)' fill='%23ffe27d'/%3E%3C/svg%3E");
+  --cap-blueberry: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 84'%3E%3Cpath d='M0 0H120V66Q105 84 90 66T60 66T30 66T0 66Z' fill='%238f8af0'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(55 49) rotate(112) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(38 56) rotate(5) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(95 22) rotate(153) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(41 16) rotate(162) scale(1.0)' fill='%23ffb3d1'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(16 7) rotate(86) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(26 24) rotate(169) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(58 9) rotate(101) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(85 40) rotate(130) scale(1.0)' fill='%23ffb3d1'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(86 8) rotate(37) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(57 34) rotate(12) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(66 20) rotate(143) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(111 13) rotate(132) scale(1.0)' fill='%23ffb3d1'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(17 48) rotate(36) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(108 42) rotate(127) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(93 55) rotate(44) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(108 56) rotate(176) scale(1.0)' fill='%23ffb3d1'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(74 51) rotate(98) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(75 30) rotate(40) scale(1.0)' fill='%23ffe27d'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(34 36) rotate(176) scale(1.0)' fill='%235fd8cb'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(11 32) rotate(165) scale(1.0)' fill='%23ffb3d1'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(73 9) rotate(1) scale(1.0)' fill='%23fff'/%3E%3Crect x='-5' y='-1.800' width='10' height='3.600' rx='1.800' transform='translate(99 7) rotate(128) scale(1.0)' fill='%23ffe27d'/%3E%3C/svg%3E");
+
+  --font-heading: 'Baloo 2 Variable', sans-serif;
+  --font-body: 'Outfit Variable', sans-serif;
+
+  --color-primary: var(--ink);
+  --color-secondary: var(--strawberry);
+  --color-accent: var(--ink);
+  --color-primary-alpha-10: transparent;
+
+  --color-bg: var(--sun);
+  --color-bg-elevated: #fff8dc;
+  --color-surface: #fff8dc;
+  --color-text: var(--ink);
+  --color-text-secondary: var(--ink);
+  --color-border: color-mix(in srgb, var(--ink) 25%, transparent);
+  --gradient-primary: linear-gradient(var(--ink), var(--ink));
+}
+
+html[data-theme='icecream'] body {
+  /* Keeps the sprinkles in front of this background */
+  isolation: isolate;
+  background: var(--sun);
+}
+
+/* Sprinkles -------------------------------------------------------------- */
+
+.sprinkle,
+.splash-sprinkle {
+  width: 20px;
+  height: 7px;
+  background: var(--strawberry);
+  border-radius: 4px;
+}
+
+.sprinkle:nth-child(5n + 2) {
+  background: var(--mint);
+}
+
+.sprinkle:nth-child(5n + 3) {
+  background: var(--blueberry);
+}
+
+.sprinkle:nth-child(5n + 4) {
+  background: #fff;
+}
+
+.sprinkle:nth-child(5n) {
+  background: #ff9f5a;
+}
+
+.sprinkle-rain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sprinkle-rain .sprinkle {
+  position: absolute;
+  top: -30px;
+  rotate: calc(var(--i) * 47deg);
+  opacity: 0.45;
+  animation: sprinkle-fall linear infinite;
+}
+
+@keyframes sprinkle-fall {
+  to {
+    translate: 0 calc(100vh + 60px);
+    rotate: calc(var(--i) * 47deg + 540deg);
+  }
+}
+
+/* A handful where you click */
+.splash-sprinkle {
+  position: fixed;
+  z-index: 10000;
+  margin: -3px -10px;
+  rotate: calc(var(--i) * 53deg);
+  background: hsl(calc(var(--i) * 62deg + 330deg) 85% 70%);
+  pointer-events: none;
+}
+
+/* Cone ------------------------------------------------------------------- */
+
+.cone {
+  fill: var(--wafer);
+}
+
+.cone-lines {
+  fill: none;
+  stroke: var(--wafer-dark);
+  stroke-width: 7;
+}
+
+.cone-scene {
+  position: absolute;
+  top: 50%;
+  right: max(9vw, 50vw - 480px);
+  height: min(82vh, 78vw, 800px);
+  overflow: visible;
+  cursor: pointer;
+  rotate: 5deg;
+  translate: 0 -46%;
+}
+
+.scoop {
+  transform-origin: 260px 420px;
+  animation: scoop-breathe 3.2s ease-in-out infinite alternate;
+}
+
+.scoop-mint {
+  animation-delay: -1s;
+}
+
+.scoop-strawberry {
+  animation-delay: -2s;
+}
+
+@keyframes scoop-breathe {
+  to {
+    transform: scale(1.02, 0.985);
+  }
+}
+
+.scoop-blueberry {
+  fill: #a9a5f7;
+}
+
+.scoop-mint {
+  fill: #7fe2d6;
+}
+
+.scoop-strawberry {
+  fill: var(--strawberry-soft);
+}
+
+.scoop-shine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 11;
+  stroke-linecap: round;
+  opacity: 0.65;
+}
+
+.scoop-eyes,
+.scoop-open-mouth {
+  fill: var(--ink);
+}
+
+.scoop-mouth {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 6.5;
+  stroke-linecap: round;
+}
+
+.scoop-cheek {
+  fill: #ff6fa8;
+  opacity: 0.55;
+}
+
+.sprinkle-0 {
+  fill: #fff;
+}
+
+.sprinkle-1 {
+  fill: var(--sun);
+}
+
+.sprinkle-2 {
+  fill: var(--mint);
+}
+
+.sprinkle-3 {
+  fill: var(--blueberry);
+}
+
+/* Header and menu -------------------------------------------------------- */
+
+/* The header is strawberry ice cream that melts */
+html[data-theme='icecream'] .header {
+  background: var(--strawberry-soft);
+  backdrop-filter: none;
+}
+
+html[data-theme='icecream'] .header::after {
+  top: calc(100% - 1px);
+  height: 38px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 48'%3E%3Cpath d='M0 0V8Q0 1 7.82 10V6.82A15.18 15.18 0 0 0 38.18 6.82V10Q38.18 1 46 8Q46 1 51.78 10V28.78A11.22 11.22 0 0 0 74.22 28.78V10Q74.22 1 80 8Q80 1 88.84 10V-0.16A17.16 17.16 0 0 0 123.16 -0.16V10Q123.16 1 132 8Q132 1 138.46 10V17.46A12.54 12.54 0 0 0 163.54 17.46V10Q163.54 1 170 8Q170 1 177.48 10V31.48A14.52 14.52 0 0 0 206.52 31.48V10Q206.52 1 214 8Q214 1 220.12 10V8.12A11.88 11.88 0 0 0 243.88 8.12V10Q243.88 1 250 8Q250 1 258.5 10V17.5A16.5 16.5 0 0 0 291.5 17.5V10Q291.5 1 300 8V0Z' fill='%23ff9cc4'/%3E%3C/svg%3E")
+    top left / auto 100% repeat-x;
+  transform-origin: top;
+  animation: melt 5s ease-in-out infinite alternate;
+}
+
+@keyframes melt {
+  from {
+    transform: scaleY(0.72);
+  }
+}
+
+.logo-cone {
+  width: 44px;
+  height: 56px;
+  overflow: visible;
+}
+
+.logo-cone .cone-lines {
+  stroke-width: 1.2;
+}
+
+.logo-scoop {
+  fill: #fff8dc;
+}
+
+.logo-sprinkles {
+  fill: none;
+  stroke: var(--blueberry);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+html[data-theme='icecream'] .mobile-menu {
+  background: var(--strawberry-light);
+}
+
+/* A line with a scoop of mint that rolls along as you scroll */
+html[data-theme='icecream'] .scroll-progress-bar {
+  height: 6px;
+  background: var(--ink);
+}
+
+html[data-theme='icecream'] .scroll-progress-container .scroll-progress-bar::after {
+  display: block;
+  top: 0;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Ccircle r='20' fill='%235fd8cb'/%3E%3Cg stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M-10-6L-5-9' stroke='%23fff'/%3E%3Cpath d='M6-10L9-5' stroke='%23ffe27d'/%3E%3Cpath d='M-8 7L-4 11' stroke='%238f8af0'/%3E%3Cpath d='M5 6L11 7' stroke='%23ff8fbc'/%3E%3C/g%3E%3C/svg%3E")
+    center / contain;
+  border-radius: 50%;
+  rotate: calc(var(--progress) * 36deg);
+  animation: none;
+}
+
+html[data-theme='icecream'] .menu-button {
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+}
+
+html[data-theme='icecream'] .menu-button:hover {
+  color: #fff;
+  background: var(--ink);
+}
+
+/* Hero ------------------------------------------------------------------- */
+
+html[data-theme='icecream'] .hero-greeting {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+html[data-theme='icecream'] .hero-title {
+  font-size: clamp(2.6rem, 5.6vw, 5.2rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+html[data-theme='icecream'] .hero-title-mobile * {
+  font-weight: inherit;
+}
+
+html[data-theme='icecream'] .hero-subtitle {
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+html[data-theme='icecream'] :is(.btn-primary, .btn-secondary) {
+  font-weight: 600;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+
+html[data-theme='icecream'] .btn-primary {
+  color: #fff;
+  background: var(--ink);
+}
+
+html[data-theme='icecream'] .btn-secondary {
+  color: var(--ink);
+  background: transparent;
+}
+
+@media (hover: hover) {
+  html[data-theme='icecream'] .btn-primary:hover {
+    color: var(--ink);
+    background: var(--strawberry-soft);
+  }
+
+  html[data-theme='icecream'] .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.5);
+  }
+}
+
+/* Sections --------------------------------------------------------------- */
+
+html[data-theme='icecream'] :is(.section-title, .about-heading, h3, .modal-header h2) {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+html[data-theme='icecream'] :is(.section-title, .contact .section-title, .about-heading) {
+  font-size: clamp(2.3rem, 3.6vw + 1rem, 3.75rem);
+  line-height: 1.1;
+}
+
+/* The cards take turns: strawberry, mint, blueberry */
+html[data-theme='icecream'] :is(.timeline-content, .skill-category, .education-card, .contact-link) {
+  --card: var(--strawberry-light);
+  --glaze: var(--glaze-strawberry);
+  --dip: var(--dip-strawberry);
+  --cap: var(--cap-strawberry);
+  background: var(--card);
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 30px;
+}
+
+html[data-theme='icecream']
+  :is(
+    .timeline-item:nth-child(3n + 2) .timeline-content,
+    .skill-category:nth-child(3n + 2),
+    .education-card:nth-child(3n + 2),
+    .contact-link:nth-child(3n + 2)
+  ) {
+  --card: var(--mint-light);
+  --glaze: var(--glaze-mint);
+  --dip: var(--dip-mint);
+  --cap: var(--cap-mint);
+}
+
+html[data-theme='icecream']
+  :is(
+    .timeline-item:nth-child(3n) .timeline-content,
+    .skill-category:nth-child(3n),
+    .education-card:nth-child(3n),
+    .contact-link:nth-child(3n)
+  ) {
+  --card: var(--blueberry-light);
+  --glaze: var(--glaze-blueberry);
+  --dip: var(--dip-blueberry);
+  --cap: var(--cap-blueberry);
+}
+
+html[data-theme='icecream'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
+  background-color: var(--card);
+  outline: 3px solid var(--ink);
+}
+
+/* Every job is an ice lolly, lying down and dipped at the end */
+html[data-theme='icecream'] .timeline::before {
+  display: none;
+}
+
+html[data-theme='icecream'] .timeline {
+  --stick: 92px;
+  padding-left: var(--stick);
+}
+
+html[data-theme='icecream'] .timeline-content {
+  padding-right: 130px;
+  background: var(--dip) top right / 90px auto repeat-y var(--card);
+  border-radius: 28px 84px 84px 28px;
+}
+
+html[data-theme='icecream'] .timeline-marker {
+  top: calc(50% - 21px);
+  left: calc(-1 * var(--stick));
+  width: calc(var(--stick) + 2px);
+  height: 42px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+}
+
+.lolly-stick {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#f6d3a0 0 70%, #e3b272 70%);
+  border-radius: 21px 0 0 21px;
+}
+
+/* Every degree is a standing one */
+html[data-theme='icecream'] .education-grid {
+  margin-bottom: 8rem;
+}
+
+html[data-theme='icecream'] .education-card {
+  padding-top: 7.5rem;
+  overflow: visible;
+  background: var(--cap) top left / 120px auto repeat-x var(--card);
+  border-radius: 130px 130px 30px 30px;
+}
+
+html[data-theme='icecream'] .education-card::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 21px);
+  width: 42px;
+  height: 78px;
+  background: linear-gradient(90deg, #f6d3a0 0 72%, #e3b272 72%);
+  border-radius: 0 0 21px 21px;
+}
+
+html[data-theme='icecream'] .skill-category {
+  padding-top: 6rem;
+  background: var(--glaze) top left / 250px auto repeat-x var(--card);
+}
+
+/* A wafer */
+html[data-theme='icecream'] .courses-section {
+  background:
+    repeating-linear-gradient(45deg, transparent 0 32px, var(--wafer) 32px 36px),
+    repeating-linear-gradient(-45deg, transparent 0 32px, var(--wafer) 32px 36px), var(--wafer-light);
+  border: 0;
+  border-radius: 30px;
+}
+
+html[data-theme='icecream'] .courses-title {
+  display: table;
+  width: auto;
+  margin-inline: auto;
+  padding: 0.1em 0.8em;
+  background: #fff8dc;
+  border-radius: 999px;
+}
+
+html[data-theme='icecream'] .courses-title::after {
+  display: none;
+}
+
+html[data-theme='icecream'] .course-item {
+  background: #fff8dc;
+  border-left-color: var(--strawberry);
+}
+
+html[data-theme='icecream'] :is(.footer-text, .view-more, .link-label) {
+  color: var(--ink);
+  opacity: 1;
+}
+
+html[data-theme='icecream']
+  :is(
+    .timeline-company,
+    .edu-school,
+    .view-more,
+    .category-title,
+    .contact-icon,
+    .link-value,
+    .courses-title
+  ) {
+  color: var(--ink) !important;
+}
+
+html[data-theme='icecream'] :is(.edu-icon, .courses-mark) {
+  display: none;
+}
+
+/* Skills are large sprinkles */
+html[data-theme='icecream'] :is(.skill-tag, .tool-tag) {
+  color: var(--ink);
+  background: #fff8dc;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+html[data-theme='icecream'] :is(.skill-tag, .tool-tag):nth-child(3n + 2) {
+  background: var(--sun);
+}
+
+html[data-theme='icecream'] :is(.skill-tag, .tool-tag):nth-child(3n) {
+  background: #ffc69b;
+}
+
+html[data-theme='icecream'] .skill-tag:hover {
+  color: #fff;
+  background: var(--ink);
+}
+
+html[data-theme='icecream'] .about-image {
+  background: none;
+  border-color: var(--strawberry);
+}
+
+html[data-theme='icecream'] .modal-overlay {
+  background: color-mix(in srgb, var(--ink) 78%, transparent);
+  backdrop-filter: none;
+}
+
+html[data-theme='icecream'] .modal-content {
+  background: #fff8dc;
+  border: 0;
+  border-radius: 30px;
+}
+
+html[data-theme='icecream'] .modal-close {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Footer ----------------------------------------------------------------- */
+
+html[data-theme='icecream'] .footer {
+  position: relative;
+  padding-bottom: 230px;
+  overflow: hidden;
+  border-top: 0;
+}
+
+.sprinkle-pile {
+  position: absolute;
+  inset: auto 0 0;
+  height: 150px;
+}
+
+.sprinkle-pile .sprinkle {
+  position: absolute;
+  width: clamp(32px, 4.2vw, 68px);
+  height: clamp(11px, 1.35vw, 22px);
+  border-radius: 11px;
+}
+
+/* Small screens ---------------------------------------------------------- */
+
+@media (max-width: 968px) {
+  .cone-scene {
+    position: static;
+    width: 100%;
+    height: 100%;
+    translate: none;
+  }
+
+  /* Room for the drops */
+  html[data-theme='icecream'] .hero {
+    padding-top: 92px;
+  }
+
+  html[data-theme='icecream'] .education-grid {
+    row-gap: 7.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  html[data-theme='icecream'] .header::after {
+    height: 28px;
+  }
+
+  html[data-theme='icecream'] .header-away::after {
+    display: none;
+  }
+
+  .logo-cone {
+    width: 36px;
+    height: 46px;
+  }
+
+  html[data-theme='icecream'] .timeline {
+    --stick: 38px;
+  }
+
+  html[data-theme='icecream'] .timeline-marker {
+    top: calc(50% - 15px);
+    height: 30px;
+  }
+
+  html[data-theme='icecream'] .timeline-content {
+    padding-right: 76px;
+    background-size: 60px auto;
+    border-radius: 24px 60px 60px 24px;
+  }
+
+  html[data-theme='icecream'] .education-card {
+    padding-top: 6.5rem;
+  }
+
+  .sprinkle-rain .sprinkle:nth-child(even) {
+    display: none;
+  }
+}
+
+/* With less motion everything stands still where it is */
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='icecream'] .sprinkle-rain .sprinkle {
+    animation-duration: 20s !important;
+    animation-play-state: paused;
+  }
+
+  html[data-theme='icecream'] .scoop,
+  html[data-theme='icecream'] .header::after {
+    animation: none;
+  }
+}

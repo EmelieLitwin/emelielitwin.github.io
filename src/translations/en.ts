@@ -8,6 +8,7 @@ export const en = {
       light: 'Light',
       space: 'Space',
       sushi: 'Sushi',
+      icecream: 'Ice cream',
       sunset: 'Sunset',
       boba: 'Bubble tea',
       trek: 'Star Trek',
@@ -17,6 +18,7 @@ export const en = {
     unlocked: {
       space: 'Hidden space theme on. Use the theme button to leave.',
       sushi: 'Hidden sushi theme on. Use the theme button to leave.',
+      icecream: 'Hidden ice cream theme on. Use the theme button to leave.',
       sunset: 'Hidden sunset theme on. Use the theme button to leave.',
       boba: 'Hidden bubble tea theme on. Use the theme button to leave.',
       trek: 'Hidden Star Trek theme on. Use the theme button to leave.',

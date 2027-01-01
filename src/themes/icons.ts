@@ -1,6 +1,7 @@
 import type { Theme } from '../hooks/useTheme'
 import { UNICORN_PARTS } from '../components/ui/unicornShape'
 import boba from './boba/icon'
+import icecream from './icecream/icon'
 import space from './space/icon'
 import sunset from './sunset/icon'
 import sushi from './sushi/icon'
@@ -21,6 +22,7 @@ export const THEME_ICONS: Record<Theme, string> = {
   light: createUnicorn('#f1f1f1', ['#1a1a1a', '#4d4d4d', '#8a8a8a']),
   space,
   sushi,
+  icecream,
   sunset,
   boba,
   trek,
