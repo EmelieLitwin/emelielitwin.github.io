@@ -7,7 +7,7 @@ Portfolio site built with React, TypeScript and Vite. Live at [emelielitwin.com]
 - Dark and light theme, plus a hidden one
 - English by default, with Swedish as an option. The choice is remembered
 - Works with keyboard and screen readers, in high contrast and with enlarged text
-- Animations can be paused, and stay off when the device asks for less motion
+- No animations when the device asks for less motion
 - Self-hosted fonts, no requests to third parties
 
 ## Get started

@@ -144,20 +144,6 @@ main:focus {
   outline: none;
 }
 
-/* The pause button, see useMotion */
-html[data-motion='paused'] {
-  scroll-behavior: auto;
-}
-
-[data-motion='paused'] *,
-[data-motion='paused'] *::before,
-[data-motion='paused'] *::after {
-  animation-duration: 0.01ms !important;
-  animation-delay: 0s !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
-}
-
 /* High contrast mode removes backgrounds, so the buttons need an edge */
 @media (forced-colors: active) {
   .btn-primary,

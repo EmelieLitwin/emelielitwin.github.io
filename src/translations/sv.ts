@@ -14,8 +14,6 @@ export const sv: Translation = {
     backToTop: 'Till toppen',
     lightMode: 'Byt till ljust läge',
     darkMode: 'Byt till mörkt läge',
-    pauseMotion: 'Pausa animationer',
-    playMotion: 'Starta animationer',
     newTab: '(öppnas i ny flik)',
     pageTitle: 'Emelie Litwin - Designteknolog | Designsystem & tillgänglighet',
   },

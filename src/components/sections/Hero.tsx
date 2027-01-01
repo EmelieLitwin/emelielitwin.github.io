@@ -2,7 +2,6 @@ import './Hero.css'
 import Palm from '../sunset/Palm'
 import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
-import MotionToggle from '../ui/MotionToggle'
 import TypingAnimation from '../ui/TypingAnimation'
 import Unicorn from '../ui/Unicorn'
 import WaveIcon from '../ui/WaveIcon'
@@ -55,7 +54,6 @@ export default function Hero() {
           {theme === 'sunset' ? <Palm className="palm-hero" /> : <Unicorn className="origami-svg" outlined />}
         </div>
       </div>
-      <MotionToggle />
     </section>
   )
 }

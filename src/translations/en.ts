@@ -12,8 +12,6 @@ export const en = {
     backToTop: 'Back to top',
     lightMode: 'Switch to light mode',
     darkMode: 'Switch to dark mode',
-    pauseMotion: 'Pause animations',
-    playMotion: 'Play animations',
     newTab: '(opens in a new tab)',
     pageTitle: 'Emelie Litwin - Design Technologist | Design Systems & Accessibility',
   },
