@@ -8,6 +8,12 @@ import WaveIcon from '../ui/WaveIcon'
 import HudCallouts from '../ui/HudCallouts'
 import HudLines from '../ui/HudLines'
 
+/**
+ * Set to true to type out "A developer", "A designer" and "A design technologist" on phones and tablets.
+ * Otherwise the title stands still everywhere.
+ */
+const TYPE_TITLE_ON_MOBILE: boolean = false
+
 export default function Hero() {
   const { t } = useTranslation()
   const { theme, hidden } = useTheme()
@@ -23,18 +29,23 @@ export default function Hero() {
             {t.hero.greeting}
           </p>
 
-          {/* Large screens show the title, small ones type out all three */}
           <h1 className="hero-title" id="hero-title">
-            <span className="hero-title-desktop">{t.hero.title}</span>
-            <span className="hero-title-mobile">
-              <TypingAnimation
-                prefix={t.hero.titlePrefix}
-                words={t.hero.animatedTitles}
-                typingSpeed={150}
-                deletingSpeed={75}
-                delayBetweenWords={3000}
-              />
-            </span>
+            {TYPE_TITLE_ON_MOBILE ? (
+              <>
+                <span className="hero-title-desktop">{t.hero.title}</span>
+                <span className="hero-title-mobile">
+                  <TypingAnimation
+                    prefix={t.hero.titlePrefix}
+                    words={t.hero.animatedTitles}
+                    typingSpeed={150}
+                    deletingSpeed={75}
+                    delayBetweenWords={3000}
+                  />
+                </span>
+              </>
+            ) : (
+              t.hero.title
+            )}
           </h1>
 
           <p className="hero-subtitle">{t.hero.subtitle}</p>

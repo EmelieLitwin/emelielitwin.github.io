@@ -735,3 +735,10 @@ html[data-theme='newyear'] .footer-text {
     display: none;
   }
 }
+
+/* The Swedish title is one long word */
+@media (max-width: 389px) {
+  html[data-theme='newyear'] .hero-title {
+    font-size: 9.8vw;
+  }
+}
