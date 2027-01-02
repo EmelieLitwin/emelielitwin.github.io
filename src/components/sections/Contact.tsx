@@ -19,7 +19,18 @@ export default function Contact() {
             <a href="mailto:emelielitwin@gmail.com" className="contact-link email-link">
               <div className="link-glow"></div>
               <span className="contact-icon" aria-hidden="true">
-                ✉
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M4.5 5h15a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 6.5l9 6.5 9-6.5" />
+                </svg>
               </span>
               <div className="contact-text">
                 <span className="link-label">{t.contact.email}</span>

@@ -577,10 +577,15 @@ html[data-theme='sunset'] .contact-link .contact-icon {
   width: 58px;
   height: 58px;
   color: #fff !important;
-  font-size: 1.9rem !important;
   line-height: 1;
   background: var(--sunset-blue);
   border-radius: 16px;
+}
+
+html[data-theme='sunset'] .contact-icon svg {
+  display: block;
+  width: 28px;
+  height: 28px;
 }
 
 html[data-theme='sunset'] .linkedin-link .contact-icon {
