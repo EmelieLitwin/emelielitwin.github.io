@@ -273,77 +273,248 @@ html[data-theme='sushi'] :is(.section-title, .contact .section-title, .about-hea
   font-size: clamp(2rem, 3.4vw + 0.8rem, 3.25rem);
 }
 
-/* Every job has the same kind as its piece of sushi, and the other lists mix them in their own way.
+/* Every job is the same kind of sushi as the piece beside it.
    --top goes along the top of the card, and --extra is one more background, such as a strip of nori. */
-html[data-theme='sushi']
-  :is(.timeline-content, .job-dialog, .skill-category, .education-card, .contact-link) {
+html[data-theme='sushi'] :is(.timeline-content, .job-dialog) {
   --card: var(--salmon-light);
   --top: url('./pictures/top-salmon.svg');
   --extra: linear-gradient(transparent, transparent);
   --top-width: 150px;
-  background: var(--card);
+  padding-top: 4.25rem;
+  background:
+    var(--extra),
+    var(--top) top left / var(--top-width) auto round no-repeat,
+    var(--card);
   backdrop-filter: none;
   border: 0;
   border-radius: 30px;
 }
 
-/* Maki: wrapped in nori, with the filling in a row */
-html[data-theme='sushi']
-  :is(.timeline-item:nth-child(2) .timeline-content, .job-dialog-no-2, .skill-category:nth-child(2)) {
-  --card: var(--rice);
+/* Maki from the side: rolled in nori, with rice and filling at the end */
+html[data-theme='sushi'] .timeline-item:nth-child(2) .timeline-content {
+  --card: var(--nori);
   --top: url('./pictures/top-maki.svg');
-  border: 11px solid var(--nori);
+  --color-primary: var(--tamago);
+}
+
+html[data-theme='sushi'] .timeline-item:nth-child(2) .timeline-content * {
+  color: var(--rice) !important;
+}
+
+html[data-theme='sushi'] .job-dialog-no-2 {
+  --card: #dfe6f2;
+  --top: url('./pictures/top-maki.svg');
 }
 
 /* Tamago: egg, tied with a strip of nori */
-html[data-theme='sushi']
-  :is(.timeline-item:nth-child(3) .timeline-content, .job-dialog-no-3, .education-card:nth-child(2)) {
+html[data-theme='sushi'] :is(.timeline-item:nth-child(3) .timeline-content, .job-dialog-no-3) {
   --card: var(--tamago-light);
   --top: url('./pictures/top-tamago.svg');
   --extra: url('./pictures/nori-strap.svg') 50% 0 / calc(var(--top-width) * 0.3) auto no-repeat;
 }
 
-html[data-theme='sushi']
-  :is(
-    .timeline-item:nth-child(4) .timeline-content,
-    .job-dialog-no-4,
-    .skill-category:nth-child(3),
-    .contact-link:nth-child(2)
-  ) {
+html[data-theme='sushi'] :is(.timeline-item:nth-child(4) .timeline-content, .job-dialog-no-4) {
   --card: var(--avocado-light);
   --top: url('./pictures/top-avocado.svg');
 }
 
 /* Onigiri: rice with sesame seeds, and nori to hold it in */
-html[data-theme='sushi']
-  :is(.timeline-item:nth-child(5) .timeline-content, .job-dialog-no-5, .education-card:nth-child(3)) {
+html[data-theme='sushi'] :is(.timeline-item:nth-child(5) .timeline-content, .job-dialog-no-5) {
   --card: var(--rice);
   --top: url('./pictures/top-sesame.svg');
   --extra: url('./pictures/nori-foot.svg') 50% 100% / 160px auto no-repeat;
   padding-bottom: 3.75rem;
 }
 
-html[data-theme='sushi']
-  :is(.timeline-item:nth-child(6) .timeline-content, .job-dialog-no-6, .education-card:nth-child(1)) {
+html[data-theme='sushi'] :is(.timeline-item:nth-child(6) .timeline-content, .job-dialog-no-6) {
   --card: var(--shrimp-light);
   --top: url('./pictures/top-shrimp.svg');
 }
 
-html[data-theme='sushi'] :is(.skill-category:nth-child(1), .contact-link:nth-child(3)) {
-  --card: var(--tuna-light);
-  --top: url('./pictures/top-tuna.svg');
+html[data-theme='sushi'] .contact-link {
+  background: var(--salmon-light);
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 30px;
 }
 
-html[data-theme='sushi'] :is(.timeline-content, .education-card, .skill-category) {
-  padding-top: 4.25rem;
-  background:
-    var(--extra),
-    var(--top) top left / var(--top-width) auto round no-repeat,
-    var(--card);
+html[data-theme='sushi'] .contact-link:nth-child(2) {
+  background: var(--avocado-light);
 }
 
-html[data-theme='sushi'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
+html[data-theme='sushi'] .contact-link:nth-child(3) {
+  background: var(--tuna-light);
+}
+
+html[data-theme='sushi'] :is(.timeline-content, .contact-link):hover {
   outline: 3px solid var(--nori);
+}
+
+/* Skills: pieces served on a wooden board and two lacquered ones, each on two feet */
+html[data-theme='sushi'] .skill-category {
+  --board: #ecc48f;
+  --edge: #d3a066;
+  --on-board: var(--ink);
+  margin-bottom: 30px;
+  padding: 2.25rem 1.5rem 3rem;
+  overflow: visible;
+  background:
+    linear-gradient(var(--edge), var(--edge)) bottom / 100% 14px no-repeat,
+    var(--grain, linear-gradient(transparent, transparent)) 0 0 / 240px 60px,
+    var(--board);
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 22px;
+}
+
+html[data-theme='sushi'] .skill-category:nth-child(1) {
+  --grain: url('./pictures/wood.svg');
+}
+
+html[data-theme='sushi'] .skill-category:nth-child(2) {
+  --board: #3a4666;
+  --edge: var(--nori);
+  --on-board: var(--rice);
+}
+
+html[data-theme='sushi'] .skill-category:nth-child(3) {
+  --board: #b23c40;
+  --edge: #862a31;
+  --on-board: var(--rice);
+}
+
+/* The feet */
+html[data-theme='sushi'] .skill-category::after {
+  content: '';
+  position: absolute;
+  inset: 100% 14% -24px;
+  background:
+    linear-gradient(var(--edge), var(--edge)) left / 46px 100% no-repeat,
+    linear-gradient(var(--edge), var(--edge)) right / 46px 100% no-repeat;
+  filter: brightness(0.88);
+}
+
+html[data-theme='sushi'] .category-title {
+  color: var(--on-board) !important;
+}
+
+/* Nigiri: a topping, and the rice under it */
+html[data-theme='sushi'] .skill-tag {
+  --topping: var(--salmon);
+  color: var(--ink);
+  background: var(--rice);
+  border: 0;
+  border-top: 11px solid var(--topping);
+  border-radius: 16px 16px 12px 12px;
+  box-shadow: 0 3px 0 rgb(0 0 0 / 0.14);
+}
+
+html[data-theme='sushi'] .skill-tag:nth-child(4n + 2) {
+  --topping: var(--tamago);
+}
+
+html[data-theme='sushi'] .skill-tag:nth-child(4n + 3) {
+  --topping: var(--tuna);
+}
+
+html[data-theme='sushi'] .skill-tag:nth-child(4n) {
+  --topping: var(--avocado);
+}
+
+html[data-theme='sushi'] .skill-tag:hover {
+  background: var(--tamago-light);
+}
+
+/* Education: the cloths that hang over the door of a sushi bar, each with a crest */
+html[data-theme='sushi'] .education-card {
+  --cloth: var(--nori);
+  --crest: url('./pictures/crest-salmon.svg');
+  isolation: isolate;
+  padding: 8.25rem 2rem 6rem;
+  overflow: visible;
+  color: var(--rice);
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+html[data-theme='sushi'] .education-card:nth-child(2) {
+  --cloth: #a8363c;
+  --crest: url('./pictures/crest-maki.svg');
+}
+
+html[data-theme='sushi'] .education-card:nth-child(3) {
+  --cloth: #3f6a3c;
+  --crest: url('./pictures/crest-onigiri.svg');
+}
+
+html[data-theme='sushi'] .education-card :is(h3, p) {
+  color: var(--rice) !important;
+}
+
+html[data-theme='sushi'] .edu-description {
+  border-color: rgb(255 255 255 / 0.3);
+}
+
+/* The pole */
+html[data-theme='sushi'] .education-card::before {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 0 -14px auto;
+  width: auto;
+  height: 14px;
+  background: linear-gradient(#ecc48f 50%, #d3a066 0);
+  border-radius: 7px;
+  opacity: 1;
+  transform: none;
+}
+
+/* The cloth, which is cut open in two places at the bottom */
+html[data-theme='sushi'] .education-card::after {
+  --cut: 64px;
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 18px, var(--sea) 0 34px) 9px 14px / 100% 10px no-repeat,
+    var(--crest) 50% 42px / 76px no-repeat,
+    linear-gradient(
+      90deg,
+      rgb(0 0 0 / 0.12),
+      transparent 8% 30%,
+      rgb(0 0 0 / 0.12) 33.3%,
+      transparent 37% 63%,
+      rgb(0 0 0 / 0.12) 66.6%,
+      transparent 71% 92%,
+      rgb(0 0 0 / 0.12)
+    ),
+    var(--cloth);
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--cut)) no-repeat,
+    linear-gradient(
+        90deg,
+        #000 0 calc(33.3% - 3px),
+        transparent 0 calc(33.3% + 3px),
+        #000 0 calc(66.6% - 3px),
+        transparent 0 calc(66.6% + 3px),
+        #000 0
+      )
+      bottom / 100% calc(var(--cut) + 1px) no-repeat;
+  transform-origin: top;
+  transition: transform 0.5s ease;
+}
+
+@media (hover: hover) {
+  html[data-theme='sushi'] .education-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  html[data-theme='sushi'] .education-card:hover::after {
+    transform: skewX(-1.5deg) scaleY(0.985);
+  }
 }
 
 html[data-theme='sushi'] .timeline::before {
@@ -371,23 +542,17 @@ html[data-theme='sushi'] .timeline {
   }
 }
 
-html[data-theme='sushi']
-  :is(.timeline-company, .edu-school, .view-more, .category-title, .contact-icon, .link-value) {
+html[data-theme='sushi'] :is(.timeline-company, .view-more, .contact-icon, .link-value) {
   color: var(--nori) !important;
 }
 
 /* Rice in nori, like a maki from the side */
-html[data-theme='sushi'] :is(.skill-tag, .tool-tag) {
+html[data-theme='sushi'] .tool-tag {
   color: var(--ink);
   background: var(--rice);
   border: solid var(--nori);
   border-width: 0 7px;
   border-radius: 12px;
-}
-
-html[data-theme='sushi'] .skill-tag:hover {
-  color: var(--rice);
-  background: var(--nori);
 }
 
 html[data-theme='sushi'] .modal-content {
@@ -500,9 +665,28 @@ html[data-theme='sushi'] .footer {
     --marker: 54px;
   }
 
-  html[data-theme='sushi'] :is(.timeline-content, .education-card, .skill-category) {
-    padding-top: 3.75rem;
+  html[data-theme='sushi'] .timeline-content {
     --top-width: 125px;
+    padding-top: 3.75rem;
+  }
+
+  html[data-theme='sushi'] .skill-category {
+    margin-bottom: 36px;
+    padding: 1.5rem 1rem 2.25rem;
+  }
+
+  html[data-theme='sushi'] .education-card {
+    margin-inline: 14px;
+    padding: 7rem 1rem 4rem;
+  }
+
+  html[data-theme='sushi'] .education-card::after {
+    --cut: 40px;
+    background-size:
+      100% 10px,
+      60px,
+      auto,
+      auto;
   }
 
   .sushi-belt {
