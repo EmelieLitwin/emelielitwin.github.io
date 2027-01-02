@@ -1,4 +1,5 @@
 /* Bubble tea theme: matcha green, taro lilac, strawberry pink and a cream lid, flat and round like a printed mug.
+   The skills are cups, the degrees are sweets on lace paper, and the contact cards have large pearls.
    Loaded when the theme is on. See sunset.css for why selectors start with "html". */
 
 html[data-theme='boba'] {
@@ -265,7 +266,7 @@ html[data-theme='boba'] :is(.section-title, .about-heading, h3) {
   letter-spacing: 0;
 }
 
-/* The cards take turns: matcha, taro, strawberry. The ones in the lists have the bottom of the cup too */
+/* The colors take turns: matcha, taro, strawberry */
 html[data-theme='boba'] :is(.timeline-content, .job-dialog, .skill-category, .education-card, .contact-link) {
   --card: var(--matcha-light);
   --base: var(--base-taro);
@@ -299,13 +300,146 @@ html[data-theme='boba']
   --base: var(--base-matcha);
 }
 
-html[data-theme='boba'] :is(.timeline-content, .education-card) {
+/* Jobs: mugs with a wave and a row of pearls at the bottom */
+html[data-theme='boba'] .timeline-content {
   padding-bottom: 5rem;
   background: var(--base) bottom left / 150px auto repeat-x var(--card);
 }
 
-html[data-theme='boba'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
+html[data-theme='boba'] :is(.timeline-content, .contact-link):hover {
   outline: 3px solid var(--plum);
+}
+
+/* Skills: cups, where the lid is as wide as the cup and the rest grows with the text ---- */
+
+html[data-theme='boba'] .skills-grid {
+  /* Room for the lids */
+  margin-top: 16rem;
+}
+
+html[data-theme='boba'] .skill-category {
+  --pearls: url('./pictures/cup-taro.svg');
+  --lid: url('./pictures/lid-round.svg');
+  --tea: var(--matcha-light);
+  isolation: isolate;
+  width: 100%;
+  max-width: 360px;
+  margin-inline: auto;
+  padding: 2rem 12% 9.5rem;
+  overflow: visible;
+  background: none;
+}
+
+html[data-theme='boba'] .skill-category:nth-child(2) {
+  --pearls: url('./pictures/cup-strawberry.svg');
+  --lid: url('./pictures/lid-cream.svg');
+  --tea: var(--taro-light);
+}
+
+html[data-theme='boba'] .skill-category:nth-child(3) {
+  --pearls: url('./pictures/cup-matcha.svg');
+  --lid: url('./pictures/lid-film.svg');
+  --tea: var(--strawberry-light);
+}
+
+html[data-theme='boba'] .skill-category::before {
+  content: '';
+  position: absolute;
+  inset: auto -5% calc(100% - 14px);
+  z-index: 1;
+  display: block;
+  width: auto;
+  height: auto;
+  aspect-ratio: 400 / 230;
+  background: var(--lid) center / 100%;
+  opacity: 1;
+  transform: none;
+}
+
+/* The tea, with a shine down the left side and pearls at the bottom */
+html[data-theme='boba'] .skill-category::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(96deg, transparent 7%, rgb(255 255 255 / 0.6) 7.5% 10.5%, transparent 11%) top / 100%
+      calc(100% - 150px) no-repeat,
+    var(--pearls) bottom / 80px 140px repeat-x,
+    var(--tea);
+  mask: url('./pictures/cup-shape.svg') center / 100% 100%;
+}
+
+html[data-theme='boba'] .category-title {
+  font-size: 1.6rem;
+}
+
+/* Education: cards with a lace edge like the paper under a cake, and something sweet on top */
+html[data-theme='boba'] .education-card {
+  isolation: isolate;
+  padding: 2rem 2rem 2.25rem;
+  overflow: visible;
+  background: none;
+}
+
+html[data-theme='boba'] .education-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: auto;
+  height: auto;
+  background: var(--card);
+  opacity: 1;
+  transform: none;
+  mask:
+    linear-gradient(#000, #000) center / calc(100% - 22px) calc(100% - 22px) no-repeat,
+    radial-gradient(circle, #000 10.5px, transparent 11px) 0 0 / 22px 22px round;
+}
+
+/* The holes in the lace */
+html[data-theme='boba'] .education-card::after {
+  content: '';
+  position: absolute;
+  inset: 15px;
+  z-index: -1;
+  border: 5px dotted #fff;
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+html[data-theme='boba'] .education-card h3 {
+  padding-top: calc(60% + 0.75rem);
+  background: url('./pictures/dessert-macarons.svg') top / 100% auto no-repeat;
+}
+
+html[data-theme='boba'] .education-card:nth-child(2) h3 {
+  background-image: url('./pictures/dessert-mochi.svg');
+}
+
+html[data-theme='boba'] .education-card:nth-child(3) h3 {
+  background-image: url('./pictures/dessert-bowl.svg');
+}
+
+/* Contact: the icons are on large pearls */
+html[data-theme='boba'] .contact-link {
+  padding: 14px 18px 14px 14px;
+  border-radius: 999px;
+}
+
+html[data-theme='boba'] .contact-link .contact-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  color: #fff !important;
+  background: url('./pictures/pearl-icon.svg') center / 100%;
+}
+
+html[data-theme='boba'] .contact-icon svg {
+  display: block;
 }
 
 /* Something from the drink beside each job */
@@ -498,7 +632,21 @@ html[data-theme='boba'] .footer {
     --marker: 44px;
   }
 
-  html[data-theme='boba'] :is(.timeline-content, .education-card) {
+  html[data-theme='boba'] .skills-grid {
+    row-gap: 14rem;
+    margin-top: 13.5rem;
+  }
+
+  html[data-theme='boba'] .skill-category {
+    width: 88%;
+  }
+
+  html[data-theme='boba'] .education-card {
+    justify-self: center;
+    width: min(100%, 400px);
+  }
+
+  html[data-theme='boba'] .timeline-content {
     padding-bottom: 4.25rem;
     background-size: 120px auto;
   }

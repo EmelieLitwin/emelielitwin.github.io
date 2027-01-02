@@ -9,7 +9,7 @@ import TeaBubbles from './TeaBubbles'
 import icon from './icon'
 import portrait from './portrait.webp'
 
-/** Bubble tea in matcha, taro and strawberry. The cards and the footer are decorated like the cup. */
+/** Bubble tea in matcha, taro and strawberry. The cards and the footer are things from the café. */
 export default {
   Hero: HappyCup,
   Effects: TeaBubbles,
