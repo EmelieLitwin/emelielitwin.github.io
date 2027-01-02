@@ -241,44 +241,51 @@ html[data-theme='ski'] :is(.section-title, .contact .section-title, .about-headi
   font-size: clamp(2.1rem, 3.4vw + 0.8rem, 3.4rem);
 }
 
-/* The colors take turns: pink, teal, lilac */
-html[data-theme='ski'] :is(.timeline-content, .skill-category, .education-card, .contact-link, .job-dialog) {
+/* The colors take turns: pink, teal, lilac. --card is the light one, and --paint the strong one */
+html[data-theme='ski'] :is(.timeline, .skills-grid, .education-grid, .contact-methods) > *,
+html[data-theme='ski'] .job-dialog {
   --card: var(--pink-light);
+  --paint: #ff7db3;
+  --paint-dark: var(--pink-dark);
+}
+
+html[data-theme='ski'] :is(.timeline, .skills-grid, .education-grid, .contact-methods) > :nth-child(3n + 2),
+html[data-theme='ski'] .job-dialog-2 {
+  --card: var(--teal-light);
+  --paint: #5cd3da;
+  --paint-dark: #2398a5;
+}
+
+html[data-theme='ski'] :is(.timeline, .skills-grid, .education-grid, .contact-methods) > :nth-child(3n),
+html[data-theme='ski'] .job-dialog-3 {
+  --card: var(--lilac-light);
+  --paint: #aaa1fb;
+  --paint-dark: #6f64d0;
+}
+
+/* Jobs: signs by the slope, and it has snowed on them */
+html[data-theme='ski'] :is(.timeline-content, .job-dialog) {
+  overflow: visible;
   background: var(--card);
   backdrop-filter: none;
   border: 0;
   border-radius: 26px;
 }
 
-html[data-theme='ski']
-  :is(
-    .timeline-item:nth-child(3n + 2) .timeline-content,
-    .skill-category:nth-child(3n + 2),
-    .education-card:nth-child(3n + 2),
-    .contact-link:nth-child(3n + 2),
-    .job-dialog-2
-  ) {
-  --card: var(--teal-light);
+html[data-theme='ski'] .timeline-content {
+  padding-top: 3.25rem;
 }
 
-html[data-theme='ski']
-  :is(
-    .timeline-item:nth-child(3n) .timeline-content,
-    .skill-category:nth-child(3n),
-    .education-card:nth-child(3n),
-    .contact-link:nth-child(3n),
-    .job-dialog-3
-  ) {
-  --card: var(--lilac-light);
+/* The second time around they have the three stripes of an old ski suit */
+html[data-theme='ski'] .timeline-item:nth-child(n + 4) .timeline-content {
+  padding-bottom: 3.5rem;
+  background:
+    linear-gradient(transparent 14px, var(--sun) 0 21px, var(--orange) 0 28px, var(--pink) 0) bottom / 100%
+      35px no-repeat,
+    var(--card);
 }
 
-/* It has snowed on everything */
-html[data-theme='ski'] :is(.timeline-content, .skill-category, .education-card, .contact-link, .job-dialog) {
-  overflow: visible;
-}
-
-html[data-theme='ski']
-  :is(.timeline-content, .skill-category, .education-card, .contact-link, .job-dialog)::after {
+html[data-theme='ski'] :is(.timeline-content, .job-dialog)::after {
   content: '';
   position: absolute;
   inset: -17px -7px auto;
@@ -288,24 +295,142 @@ html[data-theme='ski']
   pointer-events: none;
 }
 
-html[data-theme='ski'] :is(.timeline-content, .skill-category, .education-card) {
-  padding-top: 3.25rem;
-}
-
-html[data-theme='ski'] .contact-link {
-  padding-top: 2.5rem;
-}
-
 html[data-theme='ski'] .job-dialog .modal-header {
   padding-top: 2.5rem;
 }
 
-html[data-theme='ski'] .contact-methods {
-  row-gap: 2.5rem;
+html[data-theme='ski'] :is(.timeline-content, .contact-link):hover {
+  outline: 3px solid var(--ink);
 }
 
-html[data-theme='ski'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
-  outline: 3px solid var(--ink);
+/* Skills: cable cars like the one at the top, on a cable of their own. The skills sit by the window */
+html[data-theme='ski'] .skills-grid {
+  --arm: 92px;
+  position: relative;
+  margin-top: calc(var(--arm) + 5rem);
+}
+
+html[data-theme='ski'] .skills-grid::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + var(--arm) + 16px);
+  left: calc(50% - 50vw);
+  width: 100vw;
+  height: 6px;
+  background: var(--ink);
+}
+
+html[data-theme='ski'] .skill-category {
+  padding: 2.75rem 1.25rem 5rem;
+  overflow: visible;
+  background:
+    linear-gradient(var(--sun) 9px, var(--orange) 0 18px, var(--paint-dark) 0) bottom / 100% 54px no-repeat,
+    var(--paint);
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 24px 24px 54px 54px;
+  transform-origin: 50% -110px;
+  transition: rotate 0.6s ease;
+}
+
+html[data-theme='ski'] .skill-category::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 calc(100% - 4px);
+  display: block;
+  width: auto;
+  height: 120px;
+  background: url('./pictures/cabin-arm.svg') top / auto 110px no-repeat;
+  opacity: 1;
+  transform: none;
+}
+
+html[data-theme='ski'] .skill-category::after {
+  content: '';
+  position: absolute;
+  inset: -38px -12px auto;
+  height: 62px;
+  background: url('./pictures/cabin-snow.svg') center / 100% 100%;
+}
+
+html[data-theme='ski'] .skills-tags {
+  flex: 1;
+  align-content: center;
+  width: 100%;
+  padding: 1.5rem 0.75rem;
+  background: url('./pictures/cabin-view.svg') bottom / cover #dff2ff;
+  border: 8px solid var(--ink);
+  border-radius: 20px;
+}
+
+/* Keeps them apart from the snow outside */
+html[data-theme='ski'] .skills-tags .skill-tag {
+  outline: 2px solid rgb(38 34 92 / 0.16);
+}
+
+@media (hover: hover) {
+  html[data-theme='ski'] .skill-category:hover {
+    rotate: 1.5deg;
+  }
+}
+
+/* Education: hot chocolate, in mugs with a knitted pattern */
+html[data-theme='ski'] .education-grid {
+  margin-top: 9rem;
+}
+
+html[data-theme='ski'] .education-card {
+  isolation: isolate;
+  margin-right: 38px;
+  padding: 2.25rem 1.5rem 8.75rem;
+  overflow: visible;
+  background:
+    url('./pictures/knit.svg') bottom 26px center / 60px 76px repeat-x,
+    linear-gradient(var(--paint), var(--paint)) bottom / 100% 116px no-repeat,
+    var(--card);
+  border: 0;
+  border-radius: 10px 10px 52px 52px;
+}
+
+html[data-theme='ski'] .education-card::before {
+  content: '';
+  position: absolute;
+  inset: auto -6px calc(100% - 10px);
+  display: block;
+  width: auto;
+  height: 124px;
+  background: url('./pictures/cocoa.svg') center / 100% 100%;
+  opacity: 1;
+  transform: none;
+}
+
+/* The handle */
+html[data-theme='ski'] .education-card::after {
+  content: '';
+  position: absolute;
+  top: 46px;
+  left: 100%;
+  width: 46px;
+  height: 130px;
+  border: 17px solid var(--paint);
+  border-left: 0;
+  border-radius: 0 46px 46px 0;
+}
+
+@media (hover: hover) {
+  html[data-theme='ski'] .education-card:hover {
+    transform: translateY(-6px);
+    box-shadow: none;
+  }
+}
+
+html[data-theme='ski'] .contact-link {
+  background:
+    linear-gradient(90deg, var(--pink) 7px, var(--orange) 0 14px, var(--sun) 0 21px, transparent 0),
+    var(--card);
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 20px;
 }
 
 /* Tracks in the snow, and a skier who follows them, see useTimelineRoute. They turn every 120 px */
@@ -488,8 +613,51 @@ html[data-theme='ski'] .footer {
     translate: none;
   }
 
-  html[data-theme='ski'] :is(.skills-grid, .education-grid) {
-    row-gap: 2.75rem;
+  html[data-theme='ski'] .skills-grid {
+    --arm: 60px;
+    row-gap: 7.5rem;
+    margin-top: 7.5rem;
+  }
+
+  /* One cable for each */
+  html[data-theme='ski'] .skills-grid::before {
+    display: none;
+  }
+
+  html[data-theme='ski'] .skill-category {
+    justify-self: center;
+    width: min(100% - 24px, 460px);
+    padding: 2.25rem 0.9rem 4.25rem;
+  }
+
+  html[data-theme='ski'] .skill-category::before {
+    inset-inline: -50vw;
+    height: 88px;
+    background:
+      url('./pictures/cabin-arm.svg') top / auto 84px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) 0 8px / 100% 5px no-repeat;
+  }
+
+  html[data-theme='ski'] .education-grid {
+    row-gap: 8.5rem;
+    margin-top: 8rem;
+  }
+
+  html[data-theme='ski'] .education-card {
+    justify-self: center;
+    width: min(100% - 64px, 360px);
+    padding: 1.5rem 1rem 7.75rem;
+    background-size:
+      48px auto,
+      100% 96px,
+      auto;
+  }
+
+  html[data-theme='ski'] .education-card::after {
+    top: 34px;
+    width: 38px;
+    height: 96px;
+    border-width: 14px;
   }
 }
 
