@@ -232,7 +232,7 @@
   display: none;
 }
 
-@media (max-width: 968px) {
+@media (--mobile) {
   .hero-title-desktop {
     display: none;
   }
@@ -264,7 +264,7 @@
   user-select: none;
 }
 
-@media (max-width: 968px) {
+@media (--mobile) {
   .hero-greeting {
     margin-bottom: 1.4rem !important;
   }
@@ -344,7 +344,7 @@
   outline-offset: 2px;
 }
 
-@media (max-width: 968px) {
+@media (--mobile) {
   .hero {
     padding: var(--spacing-xl);
     padding-top: 100px;
@@ -424,6 +424,21 @@
   }
 }
 
+/* Tablets have room for more */
+@media (--mobile) and (min-width: 700px) {
+  .origami-svg {
+    max-width: 400px;
+  }
+
+  .hero-title {
+    font-size: 2.4rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.25rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wave-icon {
     animation: none;
@@ -450,7 +465,7 @@
   }
 }
 
-@media (min-width: 969px) {
+@media (--desktop) {
   .hero-title {
     margin-bottom: var(--spacing-sm);
   }

@@ -329,7 +329,7 @@ html[data-theme='sunset'] .modal-content {
   display: none;
 }
 
-@media (min-width: 969px) {
+@media (--desktop) {
   .sunset-hud {
     position: fixed;
     /* Below the header, which is 70px high */
@@ -386,7 +386,7 @@ html[data-theme='sunset'] .modal-content {
 }
 
 /* Narrow desktops: move the content in a little, so the map never covers it */
-@media (min-width: 969px) and (max-width: 1365px) {
+@media (--desktop) and (max-width: 1365px) {
   html[data-theme='sunset'] :is(.projects, .skills, .education, .about, .contact) {
     padding-inline: 72px;
   }
@@ -411,7 +411,7 @@ html[data-theme='sunset'] .modal-content {
 
 /* Small screens ---------------------------------------------------------- */
 
-@media (max-width: 968px) {
+@media (--mobile) {
   .palm-hero {
     position: static;
     width: 100%;
@@ -419,7 +419,7 @@ html[data-theme='sunset'] .modal-content {
   }
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   .peeking-flamingo {
     width: 84px;
   }

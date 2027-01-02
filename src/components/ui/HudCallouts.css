@@ -113,7 +113,7 @@
   scale: 1.4;
 }
 
-@media (max-width: 968px) {
+@media (--mobile) {
   .hud-callouts {
     max-width: 250px;
   }
@@ -145,5 +145,27 @@
     left: 50%;
     width: max-content;
     transform: translateX(-50%);
+  }
+}
+
+@media (--mobile) and (min-width: 700px) {
+  .hud-callouts {
+    max-width: 400px;
+  }
+
+  .hud-pointer path {
+    stroke-width: 2.5;
+  }
+
+  .hud-pointer circle {
+    r: 9px;
+  }
+
+  [data-theme='light'] .hud-callout button {
+    font-size: 16px;
+  }
+
+  [data-theme='light'] .hud-callout p {
+    font-size: 16px;
   }
 }

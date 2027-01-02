@@ -495,7 +495,7 @@ html[data-theme='boba'] .footer {
 
 /* Small screens ---------------------------------------------------------- */
 
-@media (max-width: 968px) {
+@media (--mobile) {
   .cup {
     position: static;
     width: 100%;
@@ -504,7 +504,7 @@ html[data-theme='boba'] .footer {
   }
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   html[data-theme='boba'] {
     --marker-gap: 12px;
   }

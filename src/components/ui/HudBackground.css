@@ -189,13 +189,13 @@
 }
 
 /* The end of the page must not hide behind the bar */
-@media (min-width: 969px) and (max-width: 1500px) {
+@media (--desktop) and (max-width: 1500px) {
   [data-theme='light'] .footer {
     padding-bottom: calc(var(--spacing-xl) + var(--hud-bar-height));
   }
 }
 
-@media (max-width: 968px) {
+@media (--mobile) {
   .hud {
     display: none;
   }

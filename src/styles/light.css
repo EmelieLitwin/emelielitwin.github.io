@@ -751,7 +751,7 @@ html[data-theme='light'] :is(.modal-close, .project-link):focus-visible {
 }
 
 /* The lines behind the page stop short of the text */
-@media (min-width: 969px) {
+@media (--desktop) {
   [data-theme='light'] :is(.hero-text, .section-title, .section-intro, .contact-intro, .about-text) {
     background: var(--surface-white) !important;
     box-shadow: 0 0 20px 20px var(--surface-white);
@@ -764,7 +764,7 @@ html[data-theme='light'] :is(.modal-close, .project-link):focus-visible {
 }
 
 /* The text is centred here, so a line beside it would stand on its own */
-@media (max-width: 968px) {
+@media (--mobile) {
   [data-theme='light'] .hero-subtitle {
     padding-left: 0;
     border-left: 0;

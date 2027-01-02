@@ -176,7 +176,7 @@ html[data-theme='light'] :is(.btn-primary, .btn-secondary, .menu-button, .modal-
   outline: 7px solid var(--surface-white);
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   [data-theme='light'] .timeline {
     --ruler-middle: 12px;
   }

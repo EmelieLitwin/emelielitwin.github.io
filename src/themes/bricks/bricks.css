@@ -517,7 +517,7 @@ html[data-theme='bricks'] .footer {
 
 /* Small screens ---------------------------------------------------------- */
 
-@media (max-width: 968px) {
+@media (--mobile) {
   .brick-model {
     position: static;
     width: 100%;
@@ -534,7 +534,7 @@ html[data-theme='bricks'] .footer {
   }
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   html[data-theme='bricks'] {
     --marker-gap: 18px;
   }

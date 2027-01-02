@@ -343,7 +343,7 @@
   transition: all var(--transition-normal);
 }
 
-@media (max-width: 968px) {
+@media (--mobile) {
   .education-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -353,7 +353,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   .education {
     padding: var(--spacing-3xl) var(--spacing-md);
   }

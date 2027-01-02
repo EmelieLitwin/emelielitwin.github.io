@@ -479,7 +479,7 @@ html[data-theme='ski'] .footer {
 
 /* Small screens ---------------------------------------------------------- */
 
-@media (max-width: 968px) {
+@media (--mobile) {
   html[data-theme='ski'] .hero {
     background: var(--sky-gradient);
   }
@@ -516,7 +516,7 @@ html[data-theme='ski'] .footer {
   }
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   html[data-theme='ski'] {
     --marker-gap: 14px;
   }
@@ -546,7 +546,7 @@ html[data-theme='ski'] .footer {
 }
 
 /* Phones held sideways show only the text */
-@media (max-width: 968px) and (max-height: 540px) {
+@media (--mobile) and (max-height: 540px) {
   html[data-theme='ski'] .hero-text::before {
     display: none;
   }

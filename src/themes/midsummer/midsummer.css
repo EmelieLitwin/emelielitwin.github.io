@@ -217,7 +217,7 @@ html[data-theme='midsummer'] .timeline-item:nth-child(6n + 6) .timeline-content 
   --flowers: url('./pictures/flowers-6.svg');
 }
 
-@media (min-width: 769px) {
+@media (--desktop) {
   html[data-theme='midsummer'] .timeline-description {
     max-width: calc(100% - 190px);
   }
@@ -263,7 +263,7 @@ html[data-theme='midsummer'] .skills-grid {
   --bluebell: url('./pictures/bluebell.svg');
 }
 
-@media (min-width: 769px) {
+@media (--desktop) {
   html[data-theme='midsummer'] .skills-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -382,12 +382,6 @@ html[data-theme='midsummer'] .education-card h3 {
   max-width: 9.5em;
   font-size: 1.2rem;
   line-height: 1.15;
-}
-
-@media (max-width: 1200px) {
-  html[data-theme='midsummer'] .education-card h3 {
-    font-size: 1.1rem;
-  }
 }
 
 /* A menu beside each plate */
@@ -581,7 +575,7 @@ html[data-theme='midsummer'] .footer {
 
 /* Small screens ---------------------------------------------------------- */
 
-@media (max-width: 968px) {
+@media (--mobile) {
   .pole-scene {
     position: static;
     width: 100%;
@@ -594,7 +588,7 @@ html[data-theme='midsummer'] .footer {
   }
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   html[data-theme='midsummer'] .timeline {
     --marker: 48px;
   }

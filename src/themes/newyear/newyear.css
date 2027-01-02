@@ -653,29 +653,15 @@ html[data-theme='newyear'] .footer-text {
 
 /* Small screens ---------------------------------------------------------- */
 
-@media (min-width: 769px) {
+@media (--desktop) {
   html[data-theme='newyear'] :is(.skills-grid, .education-grid) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 /* Narrow sleeves */
-@media (min-width: 769px) and (max-width: 1000px) {
-  html[data-theme='newyear'] .skills-grid {
-    gap: 1.5rem;
-  }
 
-  html[data-theme='newyear'] .skill-category {
-    padding-inline: 1.25rem 0.75rem;
-  }
-
-  html[data-theme='newyear'] .skill-tag {
-    gap: 0.6rem;
-    font-size: 1rem;
-  }
-}
-
-@media (max-width: 968px) {
+@media (--mobile) {
   .city-layer {
     left: 50%;
     width: auto;
@@ -689,7 +675,7 @@ html[data-theme='newyear'] .footer-text {
   }
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   html[data-theme='newyear'] .timeline {
     --marker: 56px;
     --spark: 72px;

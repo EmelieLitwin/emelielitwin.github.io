@@ -493,13 +493,13 @@ html[data-theme='christmas'] .footer {
 
 /* Small screens ---------------------------------------------------------- */
 
-@media (min-width: 769px) {
+@media (--desktop) {
   html[data-theme='christmas'] :is(.skills-grid, .education-grid) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 968px) {
+@media (--mobile) {
   .evening-layer {
     left: 50%;
     width: auto;
@@ -513,7 +513,7 @@ html[data-theme='christmas'] .footer {
   }
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   html[data-theme='christmas'] .timeline {
     --marker: 56px;
   }

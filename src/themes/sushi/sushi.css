@@ -473,7 +473,7 @@ html[data-theme='sushi'] .footer {
 
 /* Small screens ---------------------------------------------------------- */
 
-@media (max-width: 968px) {
+@media (--mobile) {
   .sushi-scene {
     position: static;
     width: 100%;
@@ -482,7 +482,7 @@ html[data-theme='sushi'] .footer {
   }
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   html[data-theme='sushi'] {
     --marker-gap: 12px;
   }

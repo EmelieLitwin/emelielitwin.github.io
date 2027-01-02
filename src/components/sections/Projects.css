@@ -353,7 +353,7 @@
   transform: translate(2px, -2px);
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   .projects {
     padding: 5rem var(--spacing-md);
   }

@@ -63,7 +63,7 @@
   width: 60px;
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   .theme-options {
     grid-template-columns: repeat(3, 1fr);
     gap: 0.25rem;

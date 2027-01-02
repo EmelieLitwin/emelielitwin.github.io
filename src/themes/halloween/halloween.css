@@ -582,7 +582,7 @@ html[data-theme='halloween'] .footer {
 
 /* Small screens ---------------------------------------------------------- */
 
-@media (min-width: 769px) {
+@media (--desktop) {
   html[data-theme='halloween'] :is(.skills-grid, .education-grid) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -592,7 +592,7 @@ html[data-theme='halloween'] .footer {
   }
 }
 
-@media (max-width: 968px) {
+@media (--mobile) {
   /* The gate fills the upper part, and the text is on the black ground below */
   .gate-scene > svg {
     position: absolute;
@@ -619,7 +619,7 @@ html[data-theme='halloween'] .footer {
   }
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   html[data-theme='halloween'] .timeline {
     --marker: 58px;
     margin-top: 6.5rem;
@@ -647,6 +647,9 @@ html[data-theme='halloween'] .footer {
   }
 
   html[data-theme='halloween'] .skill-category {
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
     padding: 4.75rem 1.5rem 3.5rem;
     border-radius: 32px 32px 90px 90px;
   }

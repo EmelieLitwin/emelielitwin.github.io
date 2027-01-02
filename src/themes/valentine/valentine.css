@@ -345,7 +345,7 @@ html[data-theme='valentine'] .job-dialog .tool-tag {
 
 /* Small screens ---------------------------------------------------------- */
 
-@media (max-width: 968px) {
+@media (--mobile) {
   .love-unicorn {
     position: relative;
     top: 0;
@@ -357,7 +357,7 @@ html[data-theme='valentine'] .job-dialog .tool-tag {
   }
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   html[data-theme='valentine'] .timeline-icon {
     width: 34px;
     height: 34px;

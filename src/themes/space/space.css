@@ -467,7 +467,7 @@ html[data-theme='space'] .footer {
 
 /* Small screens ---------------------------------------------------------- */
 
-@media (max-width: 968px) {
+@media (--mobile) {
   .planet-scene {
     position: static;
     width: 100%;
@@ -476,7 +476,7 @@ html[data-theme='space'] .footer {
   }
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   html[data-theme='space'] .job-dialog {
     background:
       radial-gradient(circle at calc(100% - 30px) calc(100% + 30px), var(--planet) 0 84px, transparent 85px),

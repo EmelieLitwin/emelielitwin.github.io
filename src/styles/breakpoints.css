@@ -1,0 +1,5 @@
+/* The one line between the mobile design and the desktop design. Phones and tablets get the mobile design
+   however wide they are, and so do small windows. HudBackground.tsx has the same line in a script. */
+
+@custom-media --mobile (max-width: 1199px), (pointer: coarse);
+@custom-media --desktop (min-width: 1200px) and (pointer: fine), (min-width: 1200px) and (pointer: none);

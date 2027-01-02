@@ -120,13 +120,14 @@
   font-weight: var(--font-weight-bold);
 }
 
-@media (max-width: 968px) {
+@media (--mobile) {
   .about-content {
     grid-template-columns: 1fr;
     gap: var(--spacing-2xl);
   }
 
   .about-image-wrapper {
+    width: 100%;
     max-width: 300px;
     margin: 0 auto;
   }

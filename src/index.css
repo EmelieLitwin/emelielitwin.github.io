@@ -76,7 +76,7 @@ pre {
   color: var(--color-bg);
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   :root {
     font-size: 16px;
   }
@@ -127,6 +127,14 @@ pre {
   z-index: 1;
   max-width: 1200px;
   margin: 0 auto;
+}
+
+/* One column of cards gets too wide on a tablet */
+@media (--mobile) {
+  .container,
+  .about-container {
+    max-width: 720px;
+  }
 }
 
 .section-title {
@@ -185,7 +193,7 @@ pre {
   }
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   .section-title {
     margin-bottom: var(--spacing-xl);
     font-size: 2rem;

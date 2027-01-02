@@ -491,7 +491,7 @@ html[data-theme='icecream'] .footer {
 
 /* Small screens ---------------------------------------------------------- */
 
-@media (max-width: 968px) {
+@media (--mobile) {
   .cone-scene {
     position: static;
     width: 100%;
@@ -500,7 +500,7 @@ html[data-theme='icecream'] .footer {
   }
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   .logo-cone {
     width: 36px;
     height: 46px;

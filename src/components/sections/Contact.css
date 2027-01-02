@@ -55,7 +55,7 @@
   margin: 0 auto;
 }
 
-@media (max-width: 1100px) {
+@media (--mobile) {
   .contact-methods {
     grid-template-columns: 1fr;
     gap: var(--spacing-xl);
@@ -240,7 +240,7 @@
   outline-offset: 3px;
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   .contact {
     padding: 5rem var(--spacing-md);
   }
@@ -286,7 +286,7 @@
 }
 
 /* Three cards side by side need the full container so addresses fit on one line */
-@media (min-width: 1101px) {
+@media (--desktop) {
   .contact-content {
     max-width: 1100px;
   }

@@ -65,8 +65,8 @@ export default function HudBackground() {
   const sectionRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    // The data panels are not shown on small screens (see HudBackground.css)
-    if (!window.matchMedia('(min-width: 969px)').matches) {
+    // The data panels are only in the desktop design, see breakpoints.css
+    if (window.matchMedia('(max-width: 1199px), (pointer: coarse)').matches) {
       return
     }
 

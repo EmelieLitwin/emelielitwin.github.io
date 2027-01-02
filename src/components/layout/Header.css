@@ -305,14 +305,8 @@
 }
 
 /* Small tablets have just enough room */
-@media (max-width: 900px) {
-  .nav-right,
-  .nav-links {
-    gap: var(--spacing-md);
-  }
-}
 
-@media (max-width: 768px) {
+@media (--mobile) {
   .header {
     height: 60px;
   }

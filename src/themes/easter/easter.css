@@ -556,7 +556,7 @@ html[data-theme='easter'] .footer {
 
 /* Small screens ---------------------------------------------------------- */
 
-@media (max-width: 968px) {
+@media (--mobile) {
   .egg-scene {
     position: static;
     width: 100%;
@@ -565,6 +565,7 @@ html[data-theme='easter'] .footer {
   }
 
   html[data-theme='easter'] .education-grid {
+    justify-items: center;
     row-gap: 3rem;
   }
 
@@ -573,7 +574,7 @@ html[data-theme='easter'] .footer {
   }
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   html[data-theme='easter'] {
     --marker-gap: 14px;
   }

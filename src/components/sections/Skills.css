@@ -184,7 +184,7 @@
   box-shadow: 0 6px 20px var(--color-secondary);
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   .skills {
     padding: var(--spacing-2xl) var(--spacing-md);
   }

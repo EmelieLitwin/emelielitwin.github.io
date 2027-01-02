@@ -157,7 +157,7 @@
   outline-offset: 4px;
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   .modal-overlay {
     padding: var(--spacing-md);
   }

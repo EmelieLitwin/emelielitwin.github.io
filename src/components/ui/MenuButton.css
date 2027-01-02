@@ -51,7 +51,7 @@
   transform: rotate(90deg);
 }
 
-@media (max-width: 768px) {
+@media (--mobile) {
   .menu-button {
     font-size: 0.8125rem;
     padding: 0.4rem;
