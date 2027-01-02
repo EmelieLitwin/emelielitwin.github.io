@@ -1,5 +1,3 @@
-import Book from './Book'
-
 /** One toy for each job, in the same order as the jobs. Every letter is a stud in one color. */
 const TOYS = [
   // A bank
@@ -10,8 +8,8 @@ const TOYS = [
   ['...NNN...', '...N.N...', 'NNNNNNNNN', 'NNNNYNNNN', 'NNNNNNNNN', 'NNNNNNNNN'],
   // A heart
   ['.RR...RR.', 'RPRR.RRRR', 'RRRRRRRRR', '.RRRRRRR.', '..RRRRR..', '....R....'],
-  // An open book, see Book
-  null,
+  // Two books with white pages
+  ['..YYYYYYY.', '..YWWWWWW.', '..YYYYYYY.', 'BBBBBBBBBB', 'BWWWWWWWWW', 'BBBBBBBBBB'],
   // A ball of yarn with knitting needles
   ['N.......N', '.N.RRR.N.', '..RRYRR..', '.RRYRRYR.', '.RYRRYRR.', '..RYRRR..'],
 ]
@@ -71,10 +69,9 @@ function Mosaic({ rows }: { rows: string[] }) {
 
 /** Something built of bricks that has to do with the job. It stands on top of the card. */
 export default function JobToy({ index }: { index: number }) {
-  const rows = TOYS[index % TOYS.length]
   return (
     <svg className="job-toy" viewBox="0 -4 110 64" focusable="false">
-      {rows ? <Mosaic rows={rows} /> : <Book />}
+      <Mosaic rows={TOYS[index % TOYS.length]} />
     </svg>
   )
 }
