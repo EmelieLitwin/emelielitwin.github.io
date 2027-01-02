@@ -13,10 +13,9 @@ html[data-theme='sushi'] {
   --tuna: #ef5d6c;
   --tuna-light: #ffd8dc;
   --avocado: #9cc46a;
+  --avocado-light: #e7f1cf;
+  --shrimp-light: #ffe9e0;
   --ginger: #ffb3bd;
-  --top-salmon: url('./pictures/top-salmon.svg');
-  --top-tamago: url('./pictures/top-tamago.svg');
-  --top-tuna: url('./pictures/top-tuna.svg');
 
   --font-heading: 'Zen Maru Gothic', sans-serif;
 
@@ -67,10 +66,6 @@ html[data-theme='sushi'] body {
   fill: var(--avocado);
 }
 
-.su-roe {
-  fill: #ff7a3c;
-}
-
 .su-ginger {
   fill: var(--ginger);
 }
@@ -94,6 +89,7 @@ html[data-theme='sushi'] body {
 
 .su-stripe,
 .su-layer,
+.su-peel,
 .su-wasabi-line,
 .su-ginger-line {
   fill: none;
@@ -107,6 +103,12 @@ html[data-theme='sushi'] body {
   stroke: #eab13a;
 }
 
+.su-peel {
+  stroke: #6f9d45;
+  stroke-width: 4;
+  opacity: 1;
+}
+
 .su-wasabi-line {
   stroke: #7ba44c;
   stroke-width: 5;
@@ -115,18 +117,6 @@ html[data-theme='sushi'] body {
 .su-ginger-line {
   stroke: #f08a9a;
   stroke-width: 4;
-}
-
-/* Roe that jumps out where you click */
-.splash-roe {
-  position: fixed;
-  z-index: 10000;
-  width: 14px;
-  height: 14px;
-  margin: -7px;
-  background: radial-gradient(circle at 34% 32%, #fff 0 2px, #ff7a3c 2.5px);
-  border-radius: 50%;
-  pointer-events: none;
 }
 
 /* Nigiri in the hero ----------------------------------------------------- */
@@ -283,44 +273,73 @@ html[data-theme='sushi'] :is(.section-title, .contact .section-title, .about-hea
   font-size: clamp(2rem, 3.4vw + 0.8rem, 3.25rem);
 }
 
-/* The cards take turns: salmon, egg, tuna. The ones in the lists have the topping on top */
+/* Every job has the same kind as its piece of sushi, and the other lists mix them in their own way.
+   --top goes along the top of the card, and --extra is one more background, such as a strip of nori. */
 html[data-theme='sushi']
   :is(.timeline-content, .job-dialog, .skill-category, .education-card, .contact-link) {
   --card: var(--salmon-light);
-  --top: var(--top-salmon);
+  --top: url('./pictures/top-salmon.svg');
+  --extra: linear-gradient(transparent, transparent);
+  --top-width: 150px;
   background: var(--card);
   backdrop-filter: none;
   border: 0;
   border-radius: 30px;
 }
 
+/* Maki: wrapped in nori, with the filling in a row */
 html[data-theme='sushi']
-  :is(
-    .timeline-item:nth-child(3n + 2) .timeline-content,
-    .job-dialog-2,
-    .skill-category:nth-child(3n + 2),
-    .education-card:nth-child(3n + 2),
-    .contact-link:nth-child(3n + 2)
-  ) {
+  :is(.timeline-item:nth-child(2) .timeline-content, .job-dialog-no-2, .skill-category:nth-child(2)) {
+  --card: var(--rice);
+  --top: url('./pictures/top-maki.svg');
+  border: 11px solid var(--nori);
+}
+
+/* Tamago: egg, tied with a strip of nori */
+html[data-theme='sushi']
+  :is(.timeline-item:nth-child(3) .timeline-content, .job-dialog-no-3, .education-card:nth-child(2)) {
   --card: var(--tamago-light);
-  --top: var(--top-tamago);
+  --top: url('./pictures/top-tamago.svg');
+  --extra: url('./pictures/nori-strap.svg') 50% 0 / calc(var(--top-width) * 0.3) auto no-repeat;
 }
 
 html[data-theme='sushi']
   :is(
-    .timeline-item:nth-child(3n) .timeline-content,
-    .job-dialog-3,
-    .skill-category:nth-child(3n),
-    .education-card:nth-child(3n),
-    .contact-link:nth-child(3n)
+    .timeline-item:nth-child(4) .timeline-content,
+    .job-dialog-no-4,
+    .skill-category:nth-child(3),
+    .contact-link:nth-child(2)
   ) {
+  --card: var(--avocado-light);
+  --top: url('./pictures/top-avocado.svg');
+}
+
+/* Onigiri: rice with sesame seeds, and nori to hold it in */
+html[data-theme='sushi']
+  :is(.timeline-item:nth-child(5) .timeline-content, .job-dialog-no-5, .education-card:nth-child(3)) {
+  --card: var(--rice);
+  --top: url('./pictures/top-sesame.svg');
+  --extra: url('./pictures/nori-foot.svg') 50% 100% / 160px auto no-repeat;
+  padding-bottom: 3.75rem;
+}
+
+html[data-theme='sushi']
+  :is(.timeline-item:nth-child(6) .timeline-content, .job-dialog-no-6, .education-card:nth-child(1)) {
+  --card: var(--shrimp-light);
+  --top: url('./pictures/top-shrimp.svg');
+}
+
+html[data-theme='sushi'] :is(.skill-category:nth-child(1), .contact-link:nth-child(3)) {
   --card: var(--tuna-light);
-  --top: var(--top-tuna);
+  --top: url('./pictures/top-tuna.svg');
 }
 
 html[data-theme='sushi'] :is(.timeline-content, .education-card, .skill-category) {
   padding-top: 4.25rem;
-  background: var(--top) top left / 150px auto repeat-x var(--card);
+  background:
+    var(--extra),
+    var(--top) top left / var(--top-width) auto round no-repeat,
+    var(--card);
 }
 
 html[data-theme='sushi'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
@@ -379,7 +398,10 @@ html[data-theme='sushi'] .modal-content {
 /* The same topping as the card */
 html[data-theme='sushi'] .job-dialog {
   padding-top: 5.25rem;
-  background: var(--top) top left / 190px auto repeat-x var(--card);
+  background:
+    var(--extra),
+    var(--top) top left / 190px auto round no-repeat,
+    var(--card);
 }
 
 /* Belt in the footer ----------------------------------------------------- */
@@ -480,7 +502,7 @@ html[data-theme='sushi'] .footer {
 
   html[data-theme='sushi'] :is(.timeline-content, .education-card, .skill-category) {
     padding-top: 3.75rem;
-    background-size: 125px auto;
+    --top-width: 125px;
   }
 
   .sushi-belt {

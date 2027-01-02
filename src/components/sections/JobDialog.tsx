@@ -6,17 +6,21 @@ import type { Job } from './jobs'
 interface JobDialogProps {
   job: Job
   image?: string
-  /** Its place in the list, 1 to 3 and over again. Lets the hidden themes give it the colors of its card. */
-  color: number
+  /** Its place in the list. Lets the hidden themes give it the colors of its card. */
+  index: number
   onClose: () => void
 }
 
 /** Everything about one job. */
-export default function JobDialog({ job, image, color, onClose }: JobDialogProps) {
+export default function JobDialog({ job, image, index, onClose }: JobDialogProps) {
   const { t } = useTranslation()
 
   return (
-    <Dialog labelledBy="modal-title" className={`job-dialog job-dialog-${color}`} onClose={onClose}>
+    <Dialog
+      labelledBy="modal-title"
+      className={`job-dialog job-dialog-${(index % 3) + 1} job-dialog-no-${index + 1}`}
+      onClose={onClose}
+    >
       <div className="modal-header">
         <h2 id="modal-title">{job.role}</h2>
         <p className="modal-company">{job.company}</p>

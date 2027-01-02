@@ -76,7 +76,7 @@ export default function Projects() {
         <JobDialog
           job={jobs[openJob]}
           image={JOBS.find(({ id }) => id === openJob)?.image}
-          color={(order.findIndex(({ id }) => id === openJob) % 3) + 1}
+          index={order.findIndex(({ id }) => id === openJob)}
           onClose={() => setOpenJob(null)}
         />
       )}

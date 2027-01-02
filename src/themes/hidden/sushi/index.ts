@@ -5,7 +5,6 @@ import './sushi.css'
 import type { HiddenTheme } from '../types'
 import HappyNigiri from './HappyNigiri'
 import SushiBelt from './SushiBelt'
-import SushiEffects from './SushiEffects'
 import { LogoMaki, SushiMark } from './SushiMark'
 import icon from './icon'
 import portrait from './portrait.webp'
@@ -14,7 +13,6 @@ import portrait from './portrait.webp'
 export default {
   Hero: HappyNigiri,
   Logo: LogoMaki,
-  Effects: SushiEffects,
   JobMark: SushiMark,
   FooterExtra: SushiBelt,
   portrait,

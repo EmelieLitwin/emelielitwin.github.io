@@ -28,23 +28,16 @@ const PIECES: ReactNode[] = [
     <path d="M10 16H54M10 22H54" className="su-layer" />
     <path d="M27 8H37V43.500H27Z" className="su-nori" />
   </>,
-  // Gunkan with roe
+  // Avocado nigiri
   <>
-    <rect x="9" y="17" width="46" height="26" rx="11" className="su-nori" />
-    <ellipse cx="32" cy="19" rx="21" ry="7" className="su-rice" />
-    <g className="su-roe">
-      <circle cx="18" cy="16" r="5" />
-      <circle cx="46" cy="16" r="5" />
-      <circle cx="27" cy="18" r="5.500" />
-      <circle cx="37.500" cy="18" r="5.500" />
-      <circle cx="23" cy="10.500" r="5" />
-      <circle cx="41" cy="10.500" r="5" />
-      <circle cx="32" cy="9.500" r="5.500" />
-    </g>
+    {RICE}
     <path
-      d="M21 9.500L22 8.500M30 8L31 7M39 9.500L40 8.500M25 17L26 16M35.500 17L36.500 16"
-      className="su-stripe"
+      d="M5 26C3 14 12 8 24 8H42C54 8 61 14 59 26C58 32 52 30 46 28Q32 24 18 28C12 30 6 32 5 26Z"
+      className="su-avocado"
     />
+    <path d="M12 14Q32 5 52 14" className="su-peel" />
+    <path d="M18 11V26M46 11V27" className="su-stripe" />
+    <path d="M27 7H37V43.500H27Z" className="su-nori" />
   </>,
   // Onigiri
   <>
