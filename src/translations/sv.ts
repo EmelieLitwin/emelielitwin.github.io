@@ -81,8 +81,8 @@ export const sv: Translation = {
     animatedTitles: ['utvecklare', 'designer', 'designteknolog'],
     callouts: {
       design: { label: 'Design', explanation: 'Huvudet är fullt av idéer' },
-      code: { label: 'Kod', explanation: 'Kroppen bär allt' },
-      accessibility: { label: 'Tillgänglighet', explanation: 'Benen håller allt uppe' },
+      code: { label: 'Kod', explanation: 'Benen håller allt uppe' },
+      accessibility: { label: 'Tillgänglighet', explanation: 'Webben ska vara för alla' },
     },
     cta: {
       work: 'Se Projekt',

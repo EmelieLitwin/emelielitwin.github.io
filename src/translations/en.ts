@@ -79,8 +79,8 @@ export const en = {
     animatedTitles: ['developer', 'designer', 'design technologist'],
     callouts: {
       design: { label: 'Design', explanation: 'The head is full of ideas' },
-      code: { label: 'Code', explanation: 'The body carries it all' },
-      accessibility: { label: 'Accessibility', explanation: 'The legs hold it all up' },
+      code: { label: 'Code', explanation: 'The legs hold it all up' },
+      accessibility: { label: 'Accessibility', explanation: 'The web should be for everyone' },
     },
     cta: {
       work: 'View My Work',

@@ -25,13 +25,9 @@
   stroke-width: 2;
 }
 
-.hud-pointer circle {
+.hud-pointer :is(circle, .hud-heart) {
+  fill: #fff;
   stroke: none;
-}
-
-/* The long word needs all of its line on a small screen, but not on a large one */
-.hud-pointer-accessibility path {
-  stroke-dasharray: 395 1000;
 }
 
 /* Sits on the end of its line. --x and --y are where that is in the square. */
@@ -48,13 +44,14 @@
   --y: 17.5%;
 }
 
-.hud-callout-code {
-  --x: 80%;
+.hud-callout-accessibility {
+  --x: 64%;
   --y: 27%;
+  --room: 124px;
 }
 
-.hud-callout-accessibility {
-  --x: -4%;
+.hud-callout-code {
+  --x: 0%;
   --y: 82%;
 }
 
@@ -97,16 +94,23 @@
   transition: fill 0.2s ease;
 }
 
+/* The heart is no part of its own, so then they all do */
 [data-theme='light']
   .hero-visual:has(.hud-callout-design button:is(:hover, :focus))
   .unicorn-part:nth-child(-n + 11),
+[data-theme='light'] .hero-visual:has(.hud-callout-accessibility button:is(:hover, :focus)) .unicorn-part,
 [data-theme='light']
   .hero-visual:has(.hud-callout-code button:is(:hover, :focus))
-  .unicorn-part:is(:nth-child(-n + 2), :nth-child(n + 11)),
-[data-theme='light']
-  .hero-visual:has(.hud-callout-accessibility button:is(:hover, :focus))
   .unicorn-part:not(:nth-child(-n + 2), :nth-child(11)) {
   fill: #d4d4d4;
+}
+
+[data-theme='light'] .hud-heart {
+  transition: scale 0.25s ease-out;
+}
+
+[data-theme='light'] .hud-callouts:has(.hud-callout-accessibility button:is(:hover, :focus)) .hud-heart {
+  scale: 1.4;
 }
 
 @media (max-width: 968px) {
@@ -120,14 +124,6 @@
 
   .hud-pointer circle {
     r: 12px;
-  }
-
-  .hud-pointer-accessibility path {
-    stroke-dasharray: none;
-  }
-
-  .hud-callout-accessibility {
-    --x: -23%;
   }
 
   [data-theme='light'] .hud-callout button {
