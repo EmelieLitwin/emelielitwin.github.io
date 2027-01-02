@@ -520,6 +520,14 @@ html[data-theme='ski'] .contact-link {
   backdrop-filter: none;
   border: 0;
   border-radius: 20px;
+  padding-left: calc(21px + 1.25rem);
+}
+
+/* As wide for all three, so that the texts begin at the same place */
+html[data-theme='ski'] .contact-icon {
+  flex: none;
+  width: 28px;
+  text-align: center;
 }
 
 /* Tracks in the snow, and a skier who follows them, see useTimelineRoute. They turn every 120 px */
