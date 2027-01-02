@@ -2,7 +2,7 @@
   display: none;
 }
 
-@media (min-width: 1281px) {
+@media (min-width: 969px) {
   [data-theme='light'] .hud-lines {
     display: block;
     position: absolute;
@@ -12,7 +12,7 @@
     height: 100%;
     pointer-events: none;
     /* On the whole drawing, so that the lines do not get darker where they cross */
-    opacity: 0.13;
+    opacity: 0.24;
   }
 
   /* Keeps the lines above the background of the section, and below everything else in it */

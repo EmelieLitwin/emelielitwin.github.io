@@ -2,7 +2,7 @@
    design-tokens.css, so that these values win. */
 
 [data-theme='light'] {
-  --font-display-light: 'Chakra Petch', sans-serif;
+  --font-heading: 'Chakra Petch', sans-serif;
   --font-data: 'Roboto Mono Variable', monospace;
 
   --font-weight-body: 400;
@@ -21,7 +21,6 @@
   --line-height-heading: 1.05;
 
   --radius-sharp: 2px;
-  --radius-button: 4px;
   --radius-modal: 10px;
 
   --stroke-thin: 2px;
@@ -88,7 +87,7 @@
 [data-theme='light'] h6,
 [data-theme='light'] .section-title,
 [data-theme='light'] .hero-title {
-  font-family: var(--font-display-light);
+  font-family: var(--font-heading);
   font-weight: var(--font-weight-black); /* Ultra-bold for sharp impact */
   letter-spacing: var(--letter-spacing-display);
   line-height: var(--line-height-heading);
@@ -101,7 +100,7 @@
 [data-theme='light'] .nav-links a,
 [data-theme='light'] .category-title,
 [data-theme='light'] label {
-  font-family: var(--font-display-light);
+  font-family: var(--font-heading);
   font-weight: var(--font-weight-display);
   letter-spacing: var(--letter-spacing-ultra); /* Very wide spacing */
   text-transform: uppercase;
@@ -245,48 +244,6 @@
 
 [data-theme='light'] .hero::before {
   background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.05), transparent);
-}
-
-[data-theme='light'] .btn-primary {
-  background: var(--text-primary);
-  color: var(--surface-bg);
-  border: var(--stroke-medium) solid var(--text-primary);
-  border-radius: var(--radius-button);
-  font-weight: var(--font-weight-strong);
-  letter-spacing: var(--letter-spacing-label);
-  box-shadow: none;
-  transition: all var(--motion-quick) ease;
-  position: relative;
-  padding: 0.875rem 2rem;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-[data-theme='light'] .btn-primary:hover {
-  background: var(--surface-bg);
-  color: var(--text-primary);
-  border-width: var(--stroke-thick);
-  letter-spacing: var(--letter-spacing-wide);
-  box-shadow: none;
-}
-
-[data-theme='light'] .btn-secondary {
-  color: var(--text-primary);
-  border: var(--stroke-medium) solid var(--text-primary);
-  border-radius: var(--radius-button);
-  font-weight: var(--font-weight-strong);
-  letter-spacing: var(--letter-spacing-label);
-  transition: all var(--motion-quick) ease;
-  padding: 0.875rem 2rem;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-[data-theme='light'] .btn-secondary:hover {
-  background: var(--text-primary);
-  color: var(--surface-bg);
-  border-width: var(--stroke-thick);
-  letter-spacing: var(--letter-spacing-wide);
 }
 
 [data-theme='light'] .btn-primary::before,
@@ -716,12 +673,6 @@
   color: var(--text-black);
 }
 
-[data-theme='light'] .modal-close:hover {
-  background: var(--text-black);
-  color: var(--surface-white);
-  border-color: var(--text-black);
-}
-
 [data-theme='light'] .modal-body::-webkit-scrollbar-track {
   background: var(--color-scrollbar-track);
   border-radius: var(--radius-modal);
@@ -798,7 +749,7 @@ html[data-theme='light'] :is(.modal-close, .project-link):focus-visible {
 }
 
 /* The lines behind the page stop short of the text */
-@media (min-width: 1281px) {
+@media (min-width: 969px) {
   [data-theme='light'] :is(.hero-text, .section-title, .section-intro, .contact-intro, .about-text) {
     background: var(--surface-white) !important;
     box-shadow: 0 0 20px 20px var(--surface-white);

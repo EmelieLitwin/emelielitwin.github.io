@@ -6,6 +6,8 @@
   --frame-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='60' fill='none'%3E%3Cpath d='M.5 .5H57.5L79.5 22.5V59.5H22.5L.5 37.5Z' stroke='%23c8c8c8'/%3E%3Cpath d='M0 1H44' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
   --frame-card-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='60' fill='none'%3E%3Cpath d='M.5 .5H57.5L79.5 22.5V59.5H22.5L.5 37.5Z' stroke='%23000'/%3E%3Cpath d='M0 1H44' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
   --frame-tag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' fill='none'%3E%3Cpath d='M.75 .75H17.7L27.25 10.3V27.25H10.3L.75 17.7Z' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+  --frame-filled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' fill='none'%3E%3Cpath d='M.75 .75H17.7L27.25 10.3V27.25H10.3L.75 17.7Z' fill='%23000' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+  --frame-quiet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' fill='none'%3E%3Cpath d='M.75 .75H17.7L27.25 10.3V27.25H10.3L.75 17.7Z' stroke='%23c8c8c8' stroke-width='1.5'/%3E%3C/svg%3E");
   --tag-shape: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
 }
 
@@ -53,6 +55,53 @@ html[data-theme='light'] .skill-tag:is(.cyan, .blue, .magenta):hover {
   background: var(--text-black);
   box-shadow: none;
   transform: none;
+}
+
+/* Buttons. Filled and outlined change places under the pointer. */
+
+html[data-theme='light'] :is(.btn-primary, .btn-secondary, .menu-button, .modal-close) {
+  background: none;
+  border: 1px solid transparent;
+  border-image: var(--frame-tag) 13 fill / 13px;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+html[data-theme='light'] :is(.btn-primary, .btn-secondary) {
+  padding: 1.05rem 2.1rem;
+  font-weight: var(--font-weight-strong);
+  line-height: 1;
+  letter-spacing: var(--letter-spacing-label);
+  white-space: nowrap;
+}
+
+html[data-theme='light'] :is(.btn-primary, .btn-secondary)::after {
+  content: none;
+}
+
+html[data-theme='light'] :is(.btn-primary, .modal-close:is(:hover, :focus-visible)) {
+  color: var(--text-white);
+  border-image-source: var(--frame-filled);
+}
+
+html[data-theme='light'] :is(.btn-secondary, .btn-primary:hover) {
+  color: var(--text-black);
+  border-image-source: var(--frame-tag);
+}
+
+html[data-theme='light'] .btn-secondary:hover {
+  color: var(--text-white);
+  border-image-source: var(--frame-filled);
+}
+
+html[data-theme='light'] :is(.menu-button, .modal-close):not(:hover, :focus-visible) {
+  border-image-source: var(--frame-quiet);
+}
+
+html[data-theme='light'] :is(.btn-primary, .btn-secondary, .menu-button, .modal-close):focus-visible {
+  outline: 2px solid var(--text-black);
+  outline-offset: 3px;
 }
 
 /* The sight */
@@ -135,6 +184,28 @@ html[data-theme='light'] .skill-tag:is(.cyan, .blue, .magenta):hover {
 
 /* The job dialog */
 
-[data-theme='light'] :is(.modal-image-item, .project-link, .modal-close) {
+[data-theme='light'] .modal-content {
+  --cut: 22px;
+  border: 1px solid transparent;
+  border-image: var(--frame-card-active) 28 28 28 46 / 28px 28px 28px 46px;
+  border-radius: 0;
+  box-shadow: none;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut))
+  );
+}
+
+[data-theme='light'] :is(.modal-image-item, .project-link) {
+  border-radius: 0;
+}
+
+/* The menu on small screens */
+
+[data-theme='light'] .mobile-menu-links a {
   border-radius: 0;
 }
