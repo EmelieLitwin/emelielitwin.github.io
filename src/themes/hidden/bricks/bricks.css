@@ -224,7 +224,7 @@ html[data-theme='bricks'] :is(.section-subtitle, .about-text p, .contact p) {
 
 /* The cards are bricks that take turns: yellow, red, blue. --on is the text on them */
 html[data-theme='bricks']
-  :is(.timeline-content, .skill-category, .education-card, .contact-link, .courses-section, .job-dialog) {
+  :is(.timeline-content, .skill-category, .education-card, .contact-link, .job-dialog) {
   --card: var(--yellow);
   --card-shade: var(--yellow-shade);
   --on: var(--ink);
@@ -262,7 +262,6 @@ html[data-theme='bricks']
     .skill-category:nth-child(3n),
     .education-card:nth-child(3n),
     .contact-link:nth-child(3n),
-    .courses-section,
     .job-dialog-3
   ) {
   --card: var(--blue);
@@ -272,14 +271,7 @@ html[data-theme='bricks']
 
 /* A row of studs, always a whole number of them */
 html[data-theme='bricks']
-  :is(
-    .timeline-content,
-    .skill-category,
-    .education-card,
-    .contact-link,
-    .courses-section,
-    .job-dialog
-  )::after {
+  :is(.timeline-content, .skill-category, .education-card, .contact-link, .job-dialog)::after {
   content: '';
   position: absolute;
   inset: -13px 6px auto;
@@ -449,24 +441,8 @@ html[data-theme='bricks'] .timeline-marker {
 }
 
 html[data-theme='bricks']
-  :is(
-    .timeline-company,
-    .edu-school,
-    .view-more,
-    .category-title,
-    .contact-icon,
-    .link-value,
-    .courses-title
-  ) {
+  :is(.timeline-company, .edu-school, .view-more, .category-title, .contact-icon, .link-value) {
   color: var(--on, var(--ink)) !important;
-}
-
-html[data-theme='bricks'] .course-item {
-  --color-text: var(--ink);
-  --color-text-secondary: var(--ink);
-  background: #fff;
-  border-left-color: var(--blue);
-  border-radius: 6px;
 }
 
 html[data-theme='bricks'] :is(.skill-tag, .tool-tag) {

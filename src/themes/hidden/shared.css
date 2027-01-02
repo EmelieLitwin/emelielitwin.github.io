@@ -72,14 +72,13 @@ html:not([data-theme='dark'], [data-theme='light']) .typing-cursor,
 html:not([data-theme='dark'], [data-theme='light']) .card-shine,
 html:not([data-theme='dark'], [data-theme='light']) .scroll-progress-bar::after,
 html:not([data-theme='dark'], [data-theme='light'])
-  :is(.hero, .education, .contact, .skill-category, .education-card, .courses-section)::before,
+  :is(.hero, .education, .contact, .skill-category, .education-card)::before,
 html:not([data-theme='dark'], [data-theme='light']) :is(.hero, .education)::after {
   display: none;
 }
 
 /* The shine that sweeps over a card, as the themes draw other things there. Without this they fly away */
-html:not([data-theme='dark'], [data-theme='light'])
-  :is(.education-card, .skill-category, .courses-section, .course-item):hover::before {
+html:not([data-theme='dark'], [data-theme='light']) :is(.education-card, .skill-category):hover::before {
   animation: none;
 }
 
@@ -106,7 +105,7 @@ html:not([data-theme='dark'], [data-theme='light'])
 }
 
 html:not([data-theme='dark'], [data-theme='light'])
-  :is(.timeline-marker, .edu-icon, .contact-icon, .category-title, .courses-title) {
+  :is(.timeline-marker, .edu-icon, .contact-icon, .category-title) {
   animation: none;
 }
 

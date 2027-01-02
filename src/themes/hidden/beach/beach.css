@@ -303,11 +303,6 @@ html[data-theme='beach'] :is(.timeline-item, .skills-grid, .education-grid, .con
   isolation: isolate;
 }
 
-html[data-theme='beach'] .courses-section {
-  border: 0;
-  border-radius: 24px;
-}
-
 html[data-theme='beach'] .timeline::before {
   display: none;
 }
@@ -346,21 +341,8 @@ html[data-theme='beach'] .timeline {
 }
 
 html[data-theme='beach']
-  :is(
-    .timeline-company,
-    .edu-school,
-    .view-more,
-    .category-title,
-    .contact-icon,
-    .link-value,
-    .courses-title
-  ) {
+  :is(.timeline-company, .edu-school, .view-more, .category-title, .contact-icon, .link-value) {
   color: var(--ink) !important;
-}
-
-html[data-theme='beach'] .course-item {
-  background: var(--aqua-light);
-  border-left-color: var(--aqua);
 }
 
 /* Pebbles */

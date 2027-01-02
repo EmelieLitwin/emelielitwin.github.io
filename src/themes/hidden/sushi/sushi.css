@@ -285,7 +285,7 @@ html[data-theme='sushi'] :is(.section-title, .contact .section-title, .about-hea
 
 /* The cards take turns: salmon, egg, tuna. The ones in the lists have the topping on top */
 html[data-theme='sushi']
-  :is(.timeline-content, .job-dialog, .skill-category, .education-card, .courses-section, .contact-link) {
+  :is(.timeline-content, .job-dialog, .skill-category, .education-card, .contact-link) {
   --card: var(--salmon-light);
   --top: var(--top-salmon);
   background: var(--card);
@@ -300,8 +300,7 @@ html[data-theme='sushi']
     .job-dialog-2,
     .skill-category:nth-child(3n + 2),
     .education-card:nth-child(3n + 2),
-    .contact-link:nth-child(3n + 2),
-    .courses-section
+    .contact-link:nth-child(3n + 2)
   ) {
   --card: var(--tamago-light);
   --top: var(--top-tamago);
@@ -354,20 +353,8 @@ html[data-theme='sushi'] .timeline {
 }
 
 html[data-theme='sushi']
-  :is(
-    .timeline-company,
-    .edu-school,
-    .view-more,
-    .category-title,
-    .contact-icon,
-    .link-value,
-    .courses-title
-  ) {
+  :is(.timeline-company, .edu-school, .view-more, .category-title, .contact-icon, .link-value) {
   color: var(--nori) !important;
-}
-
-html[data-theme='sushi'] .course-item {
-  background: var(--rice);
 }
 
 /* Rice in nori, like a maki from the side */

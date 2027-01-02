@@ -215,7 +215,7 @@ html[data-theme='christmas'] :is(h3, .timeline-open) {
 }
 
 html[data-theme='christmas']
-  :is(.timeline-content, .skill-category, .education-card, .contact-link, .courses-section, .job-dialog) {
+  :is(.timeline-content, .skill-category, .education-card, .contact-link, .job-dialog) {
   background: var(--card);
   backdrop-filter: none;
   border: 0;
@@ -413,24 +413,6 @@ html[data-theme='christmas'] .edu-description {
   border-color: color-mix(in srgb, var(--snow) 40%, transparent);
 }
 
-html[data-theme='christmas'] .courses-section {
-  overflow: visible;
-}
-
-/* A garland of spruce along the top */
-html[data-theme='christmas'] .courses-section::after {
-  content: '';
-  position: absolute;
-  inset: -16px 0 auto;
-  height: 40px;
-  background: url('./pictures/spruce-garland.svg') top / 240px 40px round;
-  pointer-events: none;
-}
-
-html[data-theme='christmas'] .course-item {
-  background: var(--dusk);
-}
-
 /* Contact: a letter box, two mugs of mulled wine and a CV on a string of lights */
 html[data-theme='christmas'] .contact-link,
 html[data-theme='christmas'] .contact-link:hover {
@@ -456,8 +438,7 @@ html[data-theme='christmas'] .category-title {
   color: inherit !important;
 }
 
-html[data-theme='christmas']
-  :is(.timeline-company, .edu-school, .view-more, .contact-icon, .link-value, .courses-title) {
+html[data-theme='christmas'] :is(.timeline-company, .edu-school, .view-more, .contact-icon, .link-value) {
   color: var(--gold) !important;
 }
 

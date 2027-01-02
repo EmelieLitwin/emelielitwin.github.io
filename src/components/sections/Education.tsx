@@ -39,27 +39,6 @@ export default function Education() {
             </li>
           ))}
         </ul>
-
-        <div className="courses-section">
-          <h3 className="courses-title">
-            {hasShapes && (
-              <span className="courses-mark" aria-hidden="true">
-                ◆{' '}
-              </span>
-            )}
-            {t.education.additionalCourses}
-          </h3>
-          <ul className="courses-list" role="list">
-            {t.education.courses.map((course) => (
-              <li key={course} className="course-item">
-                <span className="course-bullet" aria-hidden="true">
-                  ▸
-                </span>
-                {course}
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   )

@@ -318,7 +318,6 @@ export const en = {
 
   education: {
     title: 'Education',
-    additionalCourses: 'Additional Courses',
     degrees: [
       {
         degree: 'Frontend Development',
@@ -342,7 +341,6 @@ export const en = {
           "Bachelor's degree in nutrition science with focus on health, metabolism, and evidence-based practices.",
       },
     ],
-    courses: ['Programming and problem solving with Python', 'Introduction to Java'],
   },
 
   about: {

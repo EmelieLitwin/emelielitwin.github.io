@@ -439,10 +439,6 @@
   color: var(--text-secondary);
 }
 
-[data-theme='light'] .course-item {
-  border-radius: var(--radius-sharp);
-}
-
 [data-theme='light'] .education-card::before {
   display: none;
 }
@@ -465,27 +461,6 @@
   color: var(--text-black) !important;
 }
 
-[data-theme='light'] .course-item {
-  background: var(--surface-white);
-  border: 1px solid var(--surface-line-light) !important;
-  border-left: 3px solid var(--text-black) !important;
-}
-
-[data-theme='light'] .course-item::before {
-  display: none;
-}
-
-[data-theme='light'] .course-item:hover {
-  background: var(--surface-hover);
-  box-shadow: var(--shadow-card);
-  transform: translateX(4px);
-}
-
-[data-theme='light'] .course-item:hover .course-bullet {
-  color: var(--text-black);
-  animation: none !important;
-}
-
 [data-theme='light'] .about-intro::before {
   background: var(--text-black);
 }
@@ -497,14 +472,6 @@
 
 [data-theme='light'] .scroll-progress-bar::after {
   display: none;
-}
-
-[data-theme='light'] .courses-section::before {
-  display: none;
-}
-
-[data-theme='light'] .courses-title::after {
-  background: linear-gradient(90deg, var(--text-black), transparent);
 }
 
 [data-theme='light'] .timeline-marker {

@@ -192,8 +192,7 @@ html[data-theme='dark'] .btn-secondary:hover {
 
 /* Cards */
 
-html[data-theme='dark']
-  :is(.timeline-content, .skill-category, .education-card, .courses-section, .contact-link) {
+html[data-theme='dark'] :is(.timeline-content, .skill-category, .education-card, .contact-link) {
   background: var(--surface-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -204,7 +203,7 @@ html[data-theme='dark']
 }
 
 html[data-theme='dark']
-  :is(.timeline-content, .skill-category, .education-card, .courses-section, .contact-link):is(
+  :is(.timeline-content, .skill-category, .education-card, .contact-link):is(
     :hover,
     :has(:focus-visible),
     :focus-visible
@@ -215,7 +214,7 @@ html[data-theme='dark']
   transform: none;
 }
 
-[data-theme='dark'] :is(.education-card, .courses-section)::before,
+[data-theme='dark'] :is(.education-card)::before,
 [data-theme='dark'] :is(.skills, .education, .contact)::before,
 [data-theme='dark'] .education::after,
 [data-theme='dark'] :is(.card-shine, .link-glow) {

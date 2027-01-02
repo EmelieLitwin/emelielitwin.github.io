@@ -247,8 +247,7 @@ html[data-theme='space'] .job-dialog-3 {
   --planet-dark: #dc6c98;
 }
 
-html[data-theme='space']
-  :is(.timeline-content, .skill-category, .education-card, .courses-section, .contact-link) {
+html[data-theme='space'] :is(.timeline-content, .skill-category, .education-card, .contact-link) {
   background: var(--card);
   backdrop-filter: none;
   border: 2px solid transparent;
@@ -341,25 +340,8 @@ html[data-theme='space'] .timeline::after {
 }
 
 html[data-theme='space']
-  :is(
-    .timeline-company,
-    .edu-school,
-    .view-more,
-    .category-title,
-    .contact-icon,
-    .link-value,
-    .courses-title
-  ) {
+  :is(.timeline-company, .edu-school, .view-more, .category-title, .contact-icon, .link-value) {
   color: var(--teal) !important;
-}
-
-html[data-theme='space'] .course-item {
-  background: var(--tag);
-  border-left-color: var(--teal);
-}
-
-html[data-theme='space'] .course-bullet {
-  color: var(--teal);
 }
 
 html[data-theme='space'] :is(.skill-tag, .tool-tag) {

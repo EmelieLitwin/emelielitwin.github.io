@@ -30,8 +30,8 @@ const LINES = {
         [1010, 800],
       ],
       motion: 'travel',
-      duration: 66,
-      start: 20,
+      duration: 33,
+      start: 10,
     },
     // The right side, down past the tail of the unicorn
     {
@@ -44,8 +44,8 @@ const LINES = {
         [1690, 740],
       ],
       motion: 'retreat',
-      duration: 90,
-      start: 24,
+      duration: 45,
+      start: 12,
     },
     // The bottom left
     {
@@ -60,8 +60,8 @@ const LINES = {
         [775, 1000],
       ],
       motion: 'draw',
-      duration: 110,
-      start: 34,
+      duration: 55,
+      start: 17,
     },
     // The bottom right
     {
@@ -73,8 +73,8 @@ const LINES = {
         [1290, 1040],
       ],
       motion: 'glide',
-      duration: 96,
-      start: 52,
+      duration: 48,
+      start: 26,
     },
   ],
   work: [
@@ -89,8 +89,8 @@ const LINES = {
         [1940, 1210],
       ],
       motion: 'travel',
-      duration: 84,
-      start: 30,
+      duration: 42,
+      start: 15,
     },
     {
       points: [
@@ -103,8 +103,8 @@ const LINES = {
         [-20, 1765],
       ],
       motion: 'draw',
-      duration: 100,
-      start: 36,
+      duration: 50,
+      start: 18,
     },
   ],
   skills: [
@@ -117,8 +117,8 @@ const LINES = {
         [430, 60],
       ],
       motion: 'retreat',
-      duration: 80,
-      start: 30,
+      duration: 40,
+      start: 15,
     },
   ],
   education: [
@@ -131,8 +131,8 @@ const LINES = {
         [1400, 130],
       ],
       motion: 'draw',
-      duration: 90,
-      start: 32,
+      duration: 45,
+      start: 16,
     },
   ],
   contact: [
@@ -146,8 +146,8 @@ const LINES = {
         [-20, 640],
       ],
       motion: 'glide',
-      duration: 96,
-      start: 40,
+      duration: 48,
+      start: 20,
     },
     {
       points: [
@@ -158,8 +158,8 @@ const LINES = {
         [1680, 250],
       ],
       motion: 'retreat',
-      duration: 88,
-      start: 28,
+      duration: 44,
+      start: 14,
     },
   ],
 } satisfies Record<string, Line[]>

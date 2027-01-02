@@ -13,8 +13,7 @@
 
 /* Cards */
 
-html[data-theme='light']
-  :is(.timeline-content, .skill-category, .education-card, .courses-section, .contact-link) {
+html[data-theme='light'] :is(.timeline-content, .skill-category, .education-card, .contact-link) {
   overflow: visible;
   background: var(--surface-white);
   border: 1px solid transparent;
@@ -24,7 +23,7 @@ html[data-theme='light']
 }
 
 html[data-theme='light']
-  :is(.timeline-content, .skill-category, .education-card, .courses-section, .contact-link):is(
+  :is(.timeline-content, .skill-category, .education-card, .contact-link):is(
     :hover,
     :has(:focus-visible),
     :focus-visible

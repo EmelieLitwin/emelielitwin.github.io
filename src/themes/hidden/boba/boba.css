@@ -266,8 +266,7 @@ html[data-theme='boba'] :is(.section-title, .about-heading, h3) {
 }
 
 /* The cards take turns: matcha, taro, strawberry. The ones in the lists have the bottom of the cup too */
-html[data-theme='boba']
-  :is(.timeline-content, .job-dialog, .skill-category, .education-card, .courses-section, .contact-link) {
+html[data-theme='boba'] :is(.timeline-content, .job-dialog, .skill-category, .education-card, .contact-link) {
   --card: var(--matcha-light);
   --base: var(--base-taro);
   background: var(--card);
@@ -282,8 +281,7 @@ html[data-theme='boba']
     .job-dialog-2,
     .skill-category:nth-child(3n + 2),
     .education-card:nth-child(3n + 2),
-    .contact-link:nth-child(3n + 2),
-    .courses-section
+    .contact-link:nth-child(3n + 2)
   ) {
   --card: var(--taro-light);
   --base: var(--base-strawberry);
@@ -401,21 +399,8 @@ html[data-theme='boba'] .timeline-marker {
 }
 
 html[data-theme='boba']
-  :is(
-    .timeline-company,
-    .edu-school,
-    .view-more,
-    .category-title,
-    .contact-icon,
-    .link-value,
-    .courses-title
-  ) {
+  :is(.timeline-company, .edu-school, .view-more, .category-title, .contact-icon, .link-value) {
   color: #56307a !important;
-}
-
-html[data-theme='boba'] .course-item {
-  background: var(--cream);
-  border-left-color: var(--plum);
 }
 
 html[data-theme='boba'] :is(.skill-tag, .tool-tag) {

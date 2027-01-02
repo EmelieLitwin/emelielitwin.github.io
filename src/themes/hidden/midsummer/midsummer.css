@@ -165,7 +165,7 @@ html[data-theme='midsummer'] :is(.section-title, .contact .section-title, .about
 }
 
 html[data-theme='midsummer']
-  :is(.timeline-content, .skill-category, .education-card, .contact-link, .courses-section, .job-dialog) {
+  :is(.timeline-content, .skill-category, .education-card, .contact-link, .job-dialog) {
   background: var(--linen);
   backdrop-filter: none;
   border: 0;
@@ -425,17 +425,6 @@ html[data-theme='midsummer'] .education-card::before {
   pointer-events: none;
 }
 
-/* A ribbon along the top */
-
-html[data-theme='midsummer'] .courses-section::after {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 12px;
-  background: repeating-linear-gradient(115deg, var(--blue) 0 14px, var(--yellow) 0 28px, #fff 0 42px);
-  pointer-events: none;
-}
-
 /* Each way to get in touch has a picture: a letter, two chairs on a jetty and a paper roll */
 html[data-theme='midsummer'] .contact-link,
 html[data-theme='midsummer'] .contact-link:hover {
@@ -516,21 +505,8 @@ html[data-theme='midsummer'] .timeline-marker[data-checkpoint='current'] .flower
 }
 
 html[data-theme='midsummer']
-  :is(
-    .timeline-company,
-    .edu-school,
-    .view-more,
-    .category-title,
-    .contact-icon,
-    .link-value,
-    .courses-title
-  ) {
+  :is(.timeline-company, .edu-school, .view-more, .category-title, .contact-icon, .link-value) {
   color: var(--ink) !important;
-}
-
-html[data-theme='midsummer'] .course-item {
-  background: #e6f1fb;
-  border-left-color: var(--blue);
 }
 
 html[data-theme='midsummer'] :is(.skill-tag, .tool-tag) {

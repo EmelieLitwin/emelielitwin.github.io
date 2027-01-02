@@ -242,8 +242,7 @@ html[data-theme='ski'] :is(.section-title, .contact .section-title, .about-headi
 }
 
 /* The colors take turns: pink, teal, lilac */
-html[data-theme='ski']
-  :is(.timeline-content, .skill-category, .education-card, .contact-link, .courses-section, .job-dialog) {
+html[data-theme='ski'] :is(.timeline-content, .skill-category, .education-card, .contact-link, .job-dialog) {
   --card: var(--pink-light);
   background: var(--card);
   backdrop-filter: none;
@@ -268,27 +267,18 @@ html[data-theme='ski']
     .skill-category:nth-child(3n),
     .education-card:nth-child(3n),
     .contact-link:nth-child(3n),
-    .courses-section,
     .job-dialog-3
   ) {
   --card: var(--lilac-light);
 }
 
 /* It has snowed on everything */
-html[data-theme='ski']
-  :is(.timeline-content, .skill-category, .education-card, .contact-link, .courses-section, .job-dialog) {
+html[data-theme='ski'] :is(.timeline-content, .skill-category, .education-card, .contact-link, .job-dialog) {
   overflow: visible;
 }
 
 html[data-theme='ski']
-  :is(
-    .timeline-content,
-    .skill-category,
-    .education-card,
-    .contact-link,
-    .courses-section,
-    .job-dialog
-  )::after {
+  :is(.timeline-content, .skill-category, .education-card, .contact-link, .job-dialog)::after {
   content: '';
   position: absolute;
   inset: -17px -7px auto;
@@ -390,21 +380,8 @@ html[data-theme='ski'] .timeline-marker {
 }
 
 html[data-theme='ski']
-  :is(
-    .timeline-company,
-    .edu-school,
-    .view-more,
-    .category-title,
-    .contact-icon,
-    .link-value,
-    .courses-title
-  ) {
+  :is(.timeline-company, .edu-school, .view-more, .category-title, .contact-icon, .link-value) {
   color: var(--ink) !important;
-}
-
-html[data-theme='ski'] .course-item {
-  background: #fff;
-  border-left-color: var(--pink);
 }
 
 html[data-theme='ski'] :is(.skill-tag, .tool-tag) {

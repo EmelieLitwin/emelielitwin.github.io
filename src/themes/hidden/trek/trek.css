@@ -629,7 +629,7 @@ html[data-theme='trek'] h3 {
 }
 
 /* A bracket of one color holds each card */
-html[data-theme='trek'] :is(.timeline-content, .skill-category, .education-card, .courses-section) {
+html[data-theme='trek'] :is(.timeline-content, .skill-category, .education-card) {
   background: #000;
   backdrop-filter: none;
   border: solid var(--block, var(--lilac));
@@ -652,13 +652,9 @@ html[data-theme='trek'] :is(.skill-category, .education-card) {
   text-align: left;
 }
 
-html[data-theme='trek'] :is(.category-title, .courses-title) {
+html[data-theme='trek'] :is(.category-title) {
   justify-content: flex-start;
   text-align: left;
-}
-
-html[data-theme='trek'] .courses-title::after {
-  display: none;
 }
 
 html[data-theme='trek'] .skills-tags {
@@ -707,7 +703,7 @@ html[data-theme='trek'] :is(.timeline-open, .education-card h3, .category-title)
   color: var(--orange) !important;
 }
 
-html[data-theme='trek'] :is(.timeline-company, .edu-school, .courses-title) {
+html[data-theme='trek'] :is(.timeline-company, .edu-school) {
   font-family: var(--font-heading);
   font-weight: 400;
   color: var(--blue) !important;
@@ -718,21 +714,6 @@ html[data-theme='trek'] :is(.timeline-period, .edu-period, .view-more) {
   font-family: var(--font-heading);
   color: var(--lilac) !important;
   text-transform: uppercase;
-}
-
-html[data-theme='trek'] .course-item {
-  color: #000;
-  background: var(--peach);
-  border: 0;
-  border-radius: 999px;
-}
-
-html[data-theme='trek'] .course-item:nth-child(even) {
-  background: var(--lilac);
-}
-
-html[data-theme='trek'] .course-bullet {
-  display: none;
 }
 
 html[data-theme='trek'] :is(.skill-tag, .tool-tag) {

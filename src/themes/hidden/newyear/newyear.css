@@ -172,7 +172,7 @@ html[data-theme='newyear'] :is(h3, .timeline-open) {
 }
 
 html[data-theme='newyear']
-  :is(.timeline-content, .skill-category, .education-card, .contact-link, .courses-section, .job-dialog) {
+  :is(.timeline-content, .skill-category, .education-card, .contact-link, .job-dialog) {
   background: var(--card);
   backdrop-filter: none;
   border: 0;
@@ -180,7 +180,7 @@ html[data-theme='newyear']
 }
 
 /* A card with the corners cut out and a thin line of gold inside */
-html[data-theme='newyear'] :is(.timeline-content, .courses-section) {
+html[data-theme='newyear'] :is(.timeline-content) {
   background: none;
   border: 1px solid transparent;
   border-image: url('./pictures/frame.svg') 44 fill / 44px;
@@ -517,26 +517,6 @@ html[data-theme='newyear'] .education-card::after {
   display: none;
 }
 
-html[data-theme='newyear'] .courses-section {
-  padding-top: 4rem;
-  overflow: visible;
-}
-
-/* Streamers along the top */
-html[data-theme='newyear'] .courses-section::after {
-  content: '';
-  position: absolute;
-  inset: -12px 14px auto;
-  height: 46px;
-  background: url('./pictures/streamers.svg') top / 260px 46px round;
-  pointer-events: none;
-}
-
-html[data-theme='newyear'] .course-item {
-  background: #2c1f5a;
-  border-radius: 4px;
-}
-
 /* Contact: a bottle, two glasses and a rocket */
 html[data-theme='newyear'] .contact-link,
 html[data-theme='newyear'] .contact-link:hover {
@@ -566,8 +546,7 @@ html[data-theme='newyear'] :is(.footer-text, .view-more, .link-label) {
   color: var(--cream);
 }
 
-html[data-theme='newyear']
-  :is(.timeline-company, .edu-school, .view-more, .contact-icon, .link-value, .courses-title) {
+html[data-theme='newyear'] :is(.timeline-company, .edu-school, .view-more, .contact-icon, .link-value) {
   color: var(--gold) !important;
 }
 

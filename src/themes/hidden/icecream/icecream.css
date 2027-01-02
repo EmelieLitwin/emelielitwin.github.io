@@ -386,43 +386,8 @@ html[data-theme='icecream'] .skill-category {
   background: var(--glaze) top left / 250px auto repeat-x var(--card);
 }
 
-/* A wafer */
-html[data-theme='icecream'] .courses-section {
-  background:
-    repeating-linear-gradient(45deg, transparent 0 32px, var(--wafer) 32px 36px),
-    repeating-linear-gradient(-45deg, transparent 0 32px, var(--wafer) 32px 36px), var(--wafer-light);
-  border: 0;
-  border-radius: 30px;
-}
-
-html[data-theme='icecream'] .courses-title {
-  display: table;
-  width: auto;
-  margin-inline: auto;
-  padding: 0.1em 0.8em;
-  background: #fff8dc;
-  border-radius: 999px;
-}
-
-html[data-theme='icecream'] .courses-title::after {
-  display: none;
-}
-
-html[data-theme='icecream'] .course-item {
-  background: #fff8dc;
-  border-left-color: var(--strawberry);
-}
-
 html[data-theme='icecream']
-  :is(
-    .timeline-company,
-    .edu-school,
-    .view-more,
-    .category-title,
-    .contact-icon,
-    .link-value,
-    .courses-title
-  ) {
+  :is(.timeline-company, .edu-school, .view-more, .category-title, .contact-icon, .link-value) {
   color: var(--ink) !important;
 }
 

@@ -241,7 +241,7 @@ html[data-theme='easter'] :is(.section-title, .contact .section-title, .about-he
 }
 
 html[data-theme='easter']
-  :is(.timeline-content, .skill-category, .education-card, .contact-link, .courses-section, .job-dialog) {
+  :is(.timeline-content, .skill-category, .education-card, .contact-link, .job-dialog) {
   overflow: hidden;
   background: var(--card);
   backdrop-filter: none;
@@ -374,21 +374,6 @@ html[data-theme='easter'] .education-card::before {
   pointer-events: none;
 }
 
-html[data-theme='easter'] .courses-section {
-  --card: var(--paper);
-  padding-top: 3.75rem;
-}
-
-html[data-theme='easter'] .courses-section::after {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 30px;
-  background: url('./pictures/scallops.svg') top left / 32px 30px;
-  background-repeat: round no-repeat;
-  pointer-events: none;
-}
-
 /* Children in Sweden leave Easter letters at the door. These have a painted egg as a seal */
 html[data-theme='easter'] .contact-link {
   --card: #ffb3d1;
@@ -492,21 +477,8 @@ html[data-theme='easter'] .timeline-marker[data-checkpoint='current'] .flower-ma
 }
 
 html[data-theme='easter']
-  :is(
-    .timeline-company,
-    .edu-school,
-    .view-more,
-    .category-title,
-    .contact-icon,
-    .link-value,
-    .courses-title
-  ) {
+  :is(.timeline-company, .edu-school, .view-more, .category-title, .contact-icon, .link-value) {
   color: var(--ink) !important;
-}
-
-html[data-theme='easter'] .course-item {
-  background: #fff;
-  border-left-color: #ff9cc4;
 }
 
 html[data-theme='easter'] .tool-tag {

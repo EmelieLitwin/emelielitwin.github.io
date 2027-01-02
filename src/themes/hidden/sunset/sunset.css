@@ -199,8 +199,7 @@ html[data-theme='sunset'] :is(.section-title, .about-heading) {
   letter-spacing: -0.03em;
 }
 
-html[data-theme='sunset']
-  :is(.timeline-content, .skill-category, .education-card, .courses-section, .contact-link) {
+html[data-theme='sunset'] :is(.timeline-content, .skill-category, .education-card, .contact-link) {
   background: var(--sunset-glass);
   backdrop-filter: none;
   border: 1px solid transparent;
@@ -302,10 +301,6 @@ html[data-theme='sunset'] .timeline-icon {
 html[data-theme='sunset']
   :is(.timeline-company, .edu-school, .view-more, .category-title, .edu-icon, .contact-icon, .link-value) {
   color: #000 !important;
-}
-
-html[data-theme='sunset'] .course-item {
-  background: rgba(255, 255, 255, 0.35);
 }
 
 html[data-theme='sunset'] :is(.skill-tag, .tool-tag) {

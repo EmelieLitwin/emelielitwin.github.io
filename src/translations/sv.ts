@@ -329,7 +329,6 @@ export const sv: Translation = {
 
   education: {
     title: 'Utbildning',
-    additionalCourses: 'Ytterligare Kurser',
     degrees: [
       {
         degree: 'Frontendutveckling',
@@ -353,7 +352,6 @@ export const sv: Translation = {
           'Kandidatexamen i nutritionsvetenskap med fokus på hälsa, metabolism och evidensbaserad praxis.',
       },
     ],
-    courses: ['Programmering och problemlösning med Python', 'Introduktion till Java'],
   },
 
   about: {

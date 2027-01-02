@@ -277,7 +277,7 @@ html[data-theme='halloween'] :is(h3, .timeline-open) {
 }
 
 html[data-theme='halloween']
-  :is(.timeline-content, .skill-category, .education-card, .contact-link, .courses-section, .job-dialog) {
+  :is(.timeline-content, .skill-category, .education-card, .contact-link, .job-dialog) {
   background: var(--card);
   backdrop-filter: none;
   border: 1px solid var(--line);
@@ -509,21 +509,6 @@ html[data-theme='halloween'] .edu-description {
   border-color: color-mix(in srgb, var(--mist) 45%, transparent);
 }
 
-/* A spider lives in the corner of the courses */
-html[data-theme='halloween'] .courses-section {
-  background:
-    url('./pictures/spider-web.svg') right top / 200px 150px no-repeat,
-    var(--card);
-}
-
-html[data-theme='halloween'] .courses-section::after {
-  display: none;
-}
-
-html[data-theme='halloween'] .course-item {
-  background: var(--plum);
-}
-
 /* Contact: a bat with a letter, two hands that meet and a hand with a CV */
 html[data-theme='halloween'] .contact-link,
 html[data-theme='halloween'] .contact-link:hover {
@@ -549,8 +534,7 @@ html[data-theme='halloween'] .category-title {
   color: var(--brew) !important;
 }
 
-html[data-theme='halloween']
-  :is(.timeline-company, .edu-school, .view-more, .contact-icon, .link-value, .courses-title) {
+html[data-theme='halloween'] :is(.timeline-company, .edu-school, .view-more, .contact-icon, .link-value) {
   color: var(--glow) !important;
 }
 
@@ -665,12 +649,6 @@ html[data-theme='halloween'] .footer {
 
   html[data-theme='halloween'] .education-card::before {
     height: 220px;
-  }
-
-  html[data-theme='halloween'] .courses-section {
-    background-size:
-      130px 98px,
-      auto;
   }
 }
 

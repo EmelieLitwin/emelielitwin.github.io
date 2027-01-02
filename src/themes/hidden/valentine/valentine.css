@@ -227,8 +227,7 @@ html[data-theme='valentine'] :is(.section-title, .about-heading) {
   letter-spacing: 0;
 }
 
-html[data-theme='valentine']
-  :is(.timeline-content, .skill-category, .education-card, .courses-section, .contact-link) {
+html[data-theme='valentine'] :is(.timeline-content, .skill-category, .education-card, .contact-link) {
   background: var(--love-paper);
   backdrop-filter: none;
   border: 2px solid transparent;
@@ -272,15 +271,7 @@ html[data-theme='valentine'] .timeline-item:nth-child(even) .timeline-icon {
 }
 
 html[data-theme='valentine']
-  :is(
-    .timeline-company,
-    .edu-school,
-    .view-more,
-    .category-title,
-    .contact-icon,
-    .link-value,
-    .courses-title
-  ) {
+  :is(.timeline-company, .edu-school, .view-more, .category-title, .contact-icon, .link-value) {
   color: #a3124d !important;
 }
 
@@ -307,15 +298,6 @@ html[data-theme='valentine'] .edu-icon {
 html[data-theme='valentine'] .edu-icon svg {
   width: 52px;
   height: 52px;
-}
-
-html[data-theme='valentine'] .course-item {
-  background: var(--love-blush);
-  border-left-color: var(--love-red);
-}
-
-html[data-theme='valentine'] .courses-mark {
-  display: none;
 }
 
 html[data-theme='valentine'] :is(.skill-tag, .tool-tag) {
