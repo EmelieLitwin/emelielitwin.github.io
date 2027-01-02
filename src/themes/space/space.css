@@ -17,20 +17,19 @@ html[data-theme='space'] {
   --cream: #fff6e4;
 
   --font-heading: 'Unbounded Variable', sans-serif;
-  --font-body: 'Outfit Variable', sans-serif;
 
   --color-primary: var(--sun);
   --color-secondary: var(--coral);
   --color-accent: var(--teal);
-  --color-primary-alpha-10: transparent;
-
   --color-bg: var(--night);
-  --color-bg-elevated: var(--dusk);
   --color-surface: var(--dusk);
   --color-text: var(--cream);
-  --color-text-secondary: var(--cream);
   --color-border: color-mix(in srgb, var(--cream) 22%, transparent);
-  --gradient-primary: linear-gradient(var(--sun), var(--sun));
+  --color-on-button: var(--night);
+  --color-menu: var(--dusk);
+  --color-backdrop: color-mix(in srgb, var(--night) 82%, transparent);
+
+  --radius-menu-button: 999px;
 
   color-scheme: dark;
 }
@@ -43,10 +42,7 @@ html[data-theme='space'] body {
 
 .star-field {
   position: fixed;
-  inset: 0;
   z-index: -1;
-  width: 100%;
-  height: 100%;
   pointer-events: none;
 }
 
@@ -157,10 +153,6 @@ html[data-theme='space'] body {
 
 /* Header and menu -------------------------------------------------------- */
 
-html[data-theme='space'] .header {
-  backdrop-filter: none;
-}
-
 .logo-rocket {
   width: 52px;
   height: 52px;
@@ -172,10 +164,6 @@ html[data-theme='space'] .header {
   :is(.logo, .mobile-unicorn):hover .logo-rocket {
     translate: 5px -5px;
   }
-}
-
-html[data-theme='space'] .mobile-menu {
-  background: var(--dusk);
 }
 
 html[data-theme='space'] .nav-links a:is(:hover, :focus) {
@@ -191,7 +179,6 @@ html[data-theme='space'] .scroll-progress-bar {
 html[data-theme='space'] .scroll-progress-container .scroll-progress-bar::after {
   display: block;
   top: -3px;
-  right: 0;
   width: 12px;
   height: 12px;
   background: var(--cream);
@@ -199,57 +186,17 @@ html[data-theme='space'] .scroll-progress-container .scroll-progress-bar::after 
   animation: none;
 }
 
-html[data-theme='space'] .menu-button {
-  color: var(--cream);
-  background: transparent;
-  border: 2px solid var(--sun);
-  border-radius: 999px;
-}
-
-html[data-theme='space'] .menu-button:hover {
-  color: var(--night);
-  background: var(--sun);
-}
-
 /* Hero ------------------------------------------------------------------- */
-
-html[data-theme='space'] .hero-greeting {
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: 0;
-}
 
 html[data-theme='space'] .hero-title {
   font-size: clamp(1.9rem, 4vw, 3.9rem);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.03em;
-  text-transform: none;
 }
 
 html[data-theme='space'] :is(.hero-title, .typing-text, .section-title, .about-heading, .modal-header h2) {
   color: var(--sun);
-}
-
-html[data-theme='space'] .hero-subtitle {
-  font-size: 1.35rem;
-  font-weight: 500;
-}
-
-html[data-theme='space'] :is(.btn-primary, .btn-secondary) {
-  font-weight: 600;
-  border: 2px solid var(--sun);
-  border-radius: 999px;
-}
-
-html[data-theme='space'] .btn-primary {
-  color: var(--night);
-  background: var(--sun);
-}
-
-html[data-theme='space'] .btn-secondary {
-  color: var(--sun);
-  background: transparent;
 }
 
 @media (hover: hover) {
@@ -267,9 +214,7 @@ html[data-theme='space'] .btn-secondary {
 /* Sections --------------------------------------------------------------- */
 
 html[data-theme='space'] :is(.section-title, .about-heading, h3) {
-  font-family: var(--font-heading);
   font-weight: 600;
-  letter-spacing: -0.02em;
 }
 
 html[data-theme='space'] :is(.section-title, .contact .section-title, .about-heading) {
@@ -335,7 +280,6 @@ html[data-theme='space'] :is(.skill-category, .education-card) {
 html[data-theme='space'] .timeline {
   --marker: 76px;
   --route-x: calc(var(--marker) / 2);
-  padding-left: calc(var(--marker) + 28px);
 }
 
 /* The course, and a rocket on it, see useTimelineRoute */
@@ -358,18 +302,7 @@ html[data-theme='space'] .timeline::after {
   pointer-events: none;
 }
 
-html[data-theme='space'] .timeline-marker {
-  left: calc(-28px - var(--marker));
-  width: var(--marker);
-  height: auto;
-  background: none;
-  border: 0;
-  border-radius: 0;
-  transform: none;
-}
-
 .planet-mark {
-  width: 100%;
   overflow: visible;
   transition: scale 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
@@ -407,11 +340,6 @@ html[data-theme='space'] .timeline-marker {
   stroke: var(--planet-light);
 }
 
-html[data-theme='space'] :is(.footer-text, .view-more, .link-label) {
-  color: var(--cream);
-  opacity: 1;
-}
-
 html[data-theme='space']
   :is(
     .timeline-company,
@@ -441,8 +369,6 @@ html[data-theme='space'] .course-bullet {
 html[data-theme='space'] :is(.skill-tag, .tool-tag) {
   color: var(--cream);
   background: var(--tag);
-  border: 0;
-  font-weight: 600;
 }
 
 html[data-theme='space'] .skill-tag:hover {
@@ -450,19 +376,8 @@ html[data-theme='space'] .skill-tag:hover {
   background: var(--sun);
 }
 
-html[data-theme='space'] .about-image {
-  background: none;
-  border-color: var(--sun);
-}
-
-html[data-theme='space'] .modal-overlay {
-  background: color-mix(in srgb, var(--night) 82%, transparent);
-  backdrop-filter: none;
-}
-
 html[data-theme='space'] .modal-content {
   background: var(--dusk);
-  border: 0;
   border-radius: 28px;
 }
 
@@ -473,19 +388,10 @@ html[data-theme='space'] .job-dialog {
     var(--card);
 }
 
-html[data-theme='space'] .modal-close {
-  color: var(--night);
-  background: var(--sun);
-  border-color: var(--sun);
-}
-
 /* Footer ----------------------------------------------------------------- */
 
 html[data-theme='space'] .footer {
-  position: relative;
   padding-bottom: 260px;
-  overflow: hidden;
-  border-top: 0;
 }
 
 .moon-landing {
@@ -588,16 +494,11 @@ html[data-theme='space'] .footer {
 
   html[data-theme='space'] .timeline {
     --marker: 46px;
-    padding-left: calc(var(--marker) + 12px);
   }
 
   html[data-theme='space'] .timeline::after {
     left: calc(var(--route-x) - 14px);
     width: 28px;
-  }
-
-  html[data-theme='space'] .timeline-marker {
-    left: calc(-12px - var(--marker));
   }
 }
 

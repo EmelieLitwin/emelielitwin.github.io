@@ -15,26 +15,23 @@ html[data-theme='sushi'] {
   --tuna-light: #ffd8dc;
   --avocado: #9cc46a;
   --ginger: #ffb3bd;
-
   --top-salmon: url('./pictures/top-salmon.svg');
   --top-tamago: url('./pictures/top-tamago.svg');
   --top-tuna: url('./pictures/top-tuna.svg');
 
   --font-heading: 'Zen Maru Gothic', sans-serif;
-  --font-body: 'Outfit Variable', sans-serif;
 
   --color-primary: var(--nori);
   --color-secondary: var(--salmon);
-  --color-accent: var(--nori);
-  --color-primary-alpha-10: transparent;
-
   --color-bg: var(--sea);
-  --color-bg-elevated: var(--rice);
   --color-surface: var(--rice);
   --color-text: var(--ink);
-  --color-text-secondary: var(--ink);
   --color-border: color-mix(in srgb, var(--nori) 25%, transparent);
-  --gradient-primary: linear-gradient(var(--nori), var(--nori));
+  --color-on-button: var(--rice);
+  --color-menu: var(--rice);
+
+  --marker-gap: 24px;
+  --radius-menu-button: 14px;
 }
 
 html[data-theme='sushi'] body {
@@ -224,10 +221,6 @@ html[data-theme='sushi'] body {
 
 /* Header and menu -------------------------------------------------------- */
 
-html[data-theme='sushi'] .header {
-  backdrop-filter: none;
-}
-
 .logo-maki {
   width: 62px;
   height: 48px;
@@ -240,10 +233,6 @@ html[data-theme='sushi'] .header {
   }
 }
 
-html[data-theme='sushi'] .mobile-menu {
-  background: var(--rice);
-}
-
 /* A line across the top, with a maki that rolls along as you scroll */
 html[data-theme='sushi'] .scroll-progress-bar {
   height: 6px;
@@ -252,8 +241,6 @@ html[data-theme='sushi'] .scroll-progress-bar {
 
 html[data-theme='sushi'] .scroll-progress-container .scroll-progress-bar::after {
   display: block;
-  top: 0;
-  right: 0;
   width: 24px;
   height: 24px;
   background: url('./pictures/plate.svg') center / contain;
@@ -262,57 +249,17 @@ html[data-theme='sushi'] .scroll-progress-container .scroll-progress-bar::after 
   animation: none;
 }
 
-html[data-theme='sushi'] .menu-button {
-  color: var(--ink);
-  background: transparent;
-  border: 2px solid var(--nori);
-  border-radius: 14px;
-}
-
-html[data-theme='sushi'] .menu-button:hover {
-  color: var(--rice);
-  background: var(--nori);
-}
-
 /* Hero ------------------------------------------------------------------- */
-
-html[data-theme='sushi'] .hero-greeting {
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: 0;
-}
 
 html[data-theme='sushi'] .hero-title {
   font-size: clamp(2.3rem, 5vw, 4.6rem);
   font-weight: 900;
   line-height: 1.05;
   letter-spacing: -0.02em;
-  text-transform: none;
 }
 
 html[data-theme='sushi'] .hero-title-mobile * {
   font-weight: inherit;
-}
-
-html[data-theme='sushi'] .hero-subtitle {
-  font-size: 1.35rem;
-  font-weight: 500;
-}
-
-html[data-theme='sushi'] :is(.btn-primary, .btn-secondary) {
-  font-weight: 600;
-  border: 2px solid var(--nori);
-  border-radius: 999px;
-}
-
-html[data-theme='sushi'] .btn-primary {
-  color: var(--rice);
-  background: var(--nori);
-}
-
-html[data-theme='sushi'] .btn-secondary {
-  color: var(--nori);
-  background: transparent;
 }
 
 @media (hover: hover) {
@@ -329,7 +276,6 @@ html[data-theme='sushi'] .btn-secondary {
 /* Sections --------------------------------------------------------------- */
 
 html[data-theme='sushi'] :is(.section-title, .about-heading, h3, .modal-header h2) {
-  font-family: var(--font-heading);
   font-weight: 900;
   letter-spacing: -0.01em;
 }
@@ -380,7 +326,6 @@ html[data-theme='sushi'] :is(.timeline-content, .education-card, .skill-category
 }
 
 html[data-theme='sushi'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
-  background-color: var(--card);
   outline: 3px solid var(--nori);
 }
 
@@ -390,21 +335,9 @@ html[data-theme='sushi'] .timeline::before {
 
 html[data-theme='sushi'] .timeline {
   --marker: 92px;
-  padding-left: calc(var(--marker) + 24px);
-}
-
-html[data-theme='sushi'] .timeline-marker {
-  left: calc(-24px - var(--marker));
-  width: var(--marker);
-  height: auto;
-  background: none;
-  border: 0;
-  border-radius: 0;
-  transform: none;
 }
 
 .sushi-mark {
-  width: 100%;
   overflow: visible;
 }
 
@@ -419,11 +352,6 @@ html[data-theme='sushi'] .timeline-marker {
   75% {
     transform: translateY(0) rotate(4deg);
   }
-}
-
-html[data-theme='sushi'] :is(.footer-text, .view-more, .link-label) {
-  color: var(--ink);
-  opacity: 1;
 }
 
 html[data-theme='sushi']
@@ -445,7 +373,6 @@ html[data-theme='sushi'] :is(.edu-icon, .courses-mark) {
 
 html[data-theme='sushi'] .course-item {
   background: var(--rice);
-  border-left-color: var(--nori);
 }
 
 /* Rice in nori, like a maki from the side */
@@ -455,7 +382,6 @@ html[data-theme='sushi'] :is(.skill-tag, .tool-tag) {
   border: solid var(--nori);
   border-width: 0 7px;
   border-radius: 12px;
-  font-weight: 600;
 }
 
 html[data-theme='sushi'] .skill-tag:hover {
@@ -463,19 +389,8 @@ html[data-theme='sushi'] .skill-tag:hover {
   background: var(--nori);
 }
 
-html[data-theme='sushi'] .about-image {
-  background: none;
-  border-color: var(--nori);
-}
-
-html[data-theme='sushi'] .modal-overlay {
-  background: color-mix(in srgb, var(--ink) 78%, transparent);
-  backdrop-filter: none;
-}
-
 html[data-theme='sushi'] .modal-content {
   background: var(--rice);
-  border: 0;
   border-radius: 30px;
 }
 
@@ -485,19 +400,10 @@ html[data-theme='sushi'] .job-dialog {
   background: var(--top) top left / 190px auto repeat-x var(--card);
 }
 
-html[data-theme='sushi'] .modal-close {
-  color: var(--rice);
-  background: var(--nori);
-  border-color: var(--nori);
-}
-
 /* Belt in the footer ----------------------------------------------------- */
 
 html[data-theme='sushi'] .footer {
-  position: relative;
   padding-bottom: 210px;
-  overflow: hidden;
-  border-top: 0;
 }
 
 .sushi-belt {
@@ -525,10 +431,7 @@ html[data-theme='sushi'] .footer {
 
 .belt-plates {
   position: absolute;
-  top: 0;
-  left: 0;
   display: flex;
-  width: max-content;
   animation: belt-plates 60s linear infinite;
 }
 
@@ -585,13 +488,12 @@ html[data-theme='sushi'] .footer {
 }
 
 @media (max-width: 768px) {
-  html[data-theme='sushi'] .timeline {
-    --marker: 54px;
-    padding-left: calc(var(--marker) + 12px);
+  html[data-theme='sushi'] {
+    --marker-gap: 12px;
   }
 
-  html[data-theme='sushi'] .timeline-marker {
-    left: calc(-12px - var(--marker));
+  html[data-theme='sushi'] .timeline {
+    --marker: 54px;
   }
 
   html[data-theme='sushi'] :is(.timeline-content, .education-card, .skill-category) {

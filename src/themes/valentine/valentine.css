@@ -12,20 +12,18 @@ html[data-theme='valentine'] {
   --love-paper: rgba(255, 255, 255, 0.82);
 
   --font-heading: 'Yeseva One', serif;
-  --font-body: 'Outfit Variable', sans-serif;
 
-  --color-primary: var(--love-wine);
   --color-secondary: var(--love-red);
   --color-accent: var(--love-red);
-  --color-primary-alpha-10: transparent;
-
   --color-bg: var(--love-blush);
   --color-bg-elevated: var(--love-blush);
   --color-surface: var(--love-paper);
   --color-text: var(--love-wine);
-  --color-text-secondary: var(--love-wine);
   --color-border: rgba(194, 24, 91, 0.25);
   --gradient-primary: linear-gradient(var(--love-red), var(--love-red));
+  --color-button: var(--love-red);
+  --color-menu: var(--love-pink);
+  --color-backdrop: rgba(74, 13, 43, 0.7);
 }
 
 html[data-theme='valentine'] body {
@@ -130,7 +128,6 @@ html[data-theme='valentine'] .logo-part-3 {
 
 .love-unicorn svg {
   position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
@@ -194,59 +191,21 @@ html[data-theme='valentine'] .logo-part-3 {
 
 /* Header and menu -------------------------------------------------------- */
 
-html[data-theme='valentine'] .header {
-  backdrop-filter: none;
-}
-
-html[data-theme='valentine'] .mobile-menu {
-  background: var(--love-pink);
-}
-
 html[data-theme='valentine'] .scroll-progress-bar {
-  background: var(--love-red);
-}
-
-html[data-theme='valentine'] .menu-button {
-  color: var(--love-wine);
-  background: transparent;
-  border-color: var(--love-red);
-}
-
-html[data-theme='valentine'] .menu-button:hover {
-  color: #fff;
   background: var(--love-red);
 }
 
 /* Hero ------------------------------------------------------------------- */
 
-html[data-theme='valentine'] .hero-greeting {
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: 0;
-}
-
 html[data-theme='valentine'] .hero-title {
   font-size: clamp(2.4rem, 5.2vw, 4.75rem);
   font-weight: 400;
   line-height: 1.05;
-  letter-spacing: -0.01em;
-  text-transform: none;
 }
 
 html[data-theme='valentine']
   :is(.hero-title, .typing-text, .section-title, .about-heading, .modal-header h2) {
   color: #a3124d;
-}
-
-html[data-theme='valentine'] .hero-subtitle {
-  font-size: 1.35rem;
-  font-weight: 500;
-}
-
-html[data-theme='valentine'] :is(.btn-primary, .btn-secondary) {
-  border: 2px solid var(--love-red);
-  border-radius: 999px;
-  font-weight: 600;
 }
 
 html[data-theme='valentine'] .btn-primary,
@@ -283,7 +242,6 @@ html[data-theme='valentine'] :is(.timeline-content, .skill-category, .education-
 
 /* The font only comes in one weight */
 html[data-theme='valentine'] :is(h3, .modal-header h2) {
-  font-family: var(--font-heading);
   font-weight: 400;
   letter-spacing: 0;
 }
@@ -311,11 +269,6 @@ html[data-theme='valentine'] .timeline-icon {
 html[data-theme='valentine'] .timeline-item:nth-child(even) .timeline-icon {
   color: var(--love-rose);
   animation-delay: -1.2s;
-}
-
-html[data-theme='valentine'] :is(.footer-text, .view-more, .link-label) {
-  color: var(--love-wine);
-  opacity: 1;
 }
 
 html[data-theme='valentine']
@@ -368,8 +321,6 @@ html[data-theme='valentine'] .courses-mark {
 html[data-theme='valentine'] :is(.skill-tag, .tool-tag) {
   color: var(--love-wine);
   background: #ffdce9;
-  border: 0;
-  font-weight: 600;
 }
 
 html[data-theme='valentine'] .skill-tag:hover {
@@ -377,19 +328,8 @@ html[data-theme='valentine'] .skill-tag:hover {
   background: var(--love-red);
 }
 
-html[data-theme='valentine'] .about-image {
-  background: none;
-  border-color: var(--love-red);
-}
-
-html[data-theme='valentine'] .modal-overlay {
-  background: rgba(74, 13, 43, 0.7);
-  backdrop-filter: none;
-}
-
 html[data-theme='valentine'] .modal-content {
   background: #fff3f7;
-  border: 0;
   border-radius: 28px;
 }
 
@@ -401,12 +341,6 @@ html[data-theme='valentine'] .job-dialog {
 
 html[data-theme='valentine'] .job-dialog .tool-tag {
   background: #fff;
-}
-
-html[data-theme='valentine'] .modal-close {
-  color: #fff;
-  background: var(--love-red);
-  border-color: var(--love-red);
 }
 
 /* Small screens ---------------------------------------------------------- */

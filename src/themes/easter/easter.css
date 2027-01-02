@@ -12,22 +12,19 @@ html[data-theme='easter'] {
   --paper: #fffbe6;
 
   --font-heading: 'Grandstander Variable', sans-serif;
-  --font-body: 'Outfit Variable', sans-serif;
-
-  --color-primary: var(--ink);
-  --color-secondary: var(--ink);
-  --color-accent: var(--ink);
-  --color-primary-alpha-10: transparent;
+  --font-weight-intro: 600;
+  --font-weight-button: 700;
 
   --color-bg: var(--spring);
-  --color-bg-elevated: #fff;
   --color-surface: #fff;
   --color-text: var(--ink);
-  --color-text-secondary: var(--ink);
   --color-border: color-mix(in srgb, var(--ink) 25%, transparent);
-  --gradient-primary: linear-gradient(var(--ink), var(--ink));
-
   --header-bg: var(--sky);
+  --color-menu: var(--sky);
+  --color-backdrop: color-mix(in srgb, var(--ink) 80%, transparent);
+
+  --radius-menu-button: 50%;
+  --marker-gap: 32px;
 }
 
 html[data-theme='easter'] body {
@@ -196,39 +193,11 @@ html[data-theme='easter'] body {
   opacity: 0.75;
 }
 
-html[data-theme='easter'] .hero-greeting {
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
 html[data-theme='easter'] .hero-title {
   font-size: clamp(2.35rem, 5.4vw, 5.1rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0;
-  text-transform: none;
-}
-
-html[data-theme='easter'] .hero-subtitle {
-  font-size: 1.35rem;
-  font-weight: 600;
-}
-
-html[data-theme='easter'] :is(.btn-primary, .btn-secondary) {
-  font-weight: 700;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-}
-
-html[data-theme='easter'] .btn-primary {
-  color: #fff;
-  background: var(--ink);
-}
-
-html[data-theme='easter'] .btn-secondary {
-  color: var(--ink);
-  background: transparent;
 }
 
 @media (hover: hover) {
@@ -239,10 +208,6 @@ html[data-theme='easter'] .btn-secondary {
 }
 
 /* Header and menu -------------------------------------------------------- */
-
-html[data-theme='easter'] .header {
-  backdrop-filter: none;
-}
 
 .logo-chick {
   width: 50px;
@@ -258,32 +223,15 @@ html[data-theme='easter'] .header {
   }
 }
 
-html[data-theme='easter'] .mobile-menu {
-  background: var(--sky);
-}
-
 html[data-theme='easter'] .scroll-progress-bar {
   height: 8px;
   background: repeating-linear-gradient(90deg, #ff9cc4 0 40px, #ffcf3d 0 80px, #b9a2ff 0 120px);
   border-radius: 0 8px 8px 0;
 }
 
-html[data-theme='easter'] .menu-button {
-  color: var(--ink);
-  background: transparent;
-  border: 2px solid var(--ink);
-  border-radius: 50%;
-}
-
-html[data-theme='easter'] .menu-button:hover {
-  color: #fff;
-  background: var(--ink);
-}
-
 /* Sections --------------------------------------------------------------- */
 
 html[data-theme='easter'] :is(.section-title, .about-heading, h3, .modal-header h2) {
-  font-family: var(--font-heading);
   font-weight: 800;
   letter-spacing: 0;
 }
@@ -294,7 +242,6 @@ html[data-theme='easter'] :is(.section-title, .contact .section-title, .about-he
 
 html[data-theme='easter']
   :is(.timeline-content, .skill-category, .education-card, .contact-link, .courses-section, .job-dialog) {
-  position: relative;
   overflow: hidden;
   background: var(--card);
   backdrop-filter: none;
@@ -303,7 +250,6 @@ html[data-theme='easter']
 }
 
 html[data-theme='easter'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
-  border-color: var(--ink);
   outline: 3px solid var(--ink);
 }
 
@@ -323,10 +269,6 @@ html[data-theme='easter'] :is(.timeline-item:nth-child(3n) .timeline-content, .j
   --eggs: url('./pictures/eggs-three.svg') 78% bottom / 130px 70px no-repeat;
 }
 
-html[data-theme='easter'] .timeline-content:hover {
-  background: var(--grass), var(--eggs), var(--paper);
-}
-
 /* Birch twigs with painted eggs and feathers, which Swedes put in a vase at Easter */
 html[data-theme='easter'] .skill-category {
   --card: var(--paper);
@@ -342,20 +284,12 @@ html[data-theme='easter'] .skill-category:nth-child(3n) {
   --tag: #ddd2ff;
 }
 
-html[data-theme='easter'] .skill-category:hover {
-  background: var(--card);
-}
-
 html[data-theme='easter'] .skill-category::after {
   content: '';
   position: absolute;
   inset: 8px 0 auto;
-  display: block;
-  width: auto;
   height: 100px;
   background: url('./pictures/twigs.svg') var(--twig, 0) top / 300px 100px repeat-x;
-  opacity: 1;
-  transform: none;
   pointer-events: none;
 }
 
@@ -412,20 +346,11 @@ html[data-theme='easter'] .education-card:nth-child(3n) {
   --nest: url('./pictures/flowers-yellow.svg');
 }
 
-html[data-theme='easter'] .education-card:hover {
-  background:
-    url('./pictures/wrapping-paper.svg') center / 44px 44px,
-    var(--card);
-}
-
 /* The painted rings: a pattern, a row of motifs and a line, above and below the text */
 html[data-theme='easter'] .education-card::after {
   content: '';
   position: absolute;
   inset: 0;
-  display: block;
-  width: auto;
-  height: auto;
   background:
     var(--edge-image) center 2.4rem / var(--edge-size) repeat-x,
     var(--motif-image) center 4.3rem / var(--motif-size) repeat-x,
@@ -433,14 +358,11 @@ html[data-theme='easter'] .education-card::after {
     linear-gradient(var(--line), var(--line)) center 7.9rem / 100% 6px no-repeat,
     linear-gradient(var(--line), var(--line)) center calc(100% - 8.9rem) / 100% 6px no-repeat;
   border-radius: inherit;
-  opacity: 1;
-  transform: none;
   pointer-events: none;
 }
 
 html[data-theme='easter'] .education-card::before {
   content: '';
-  position: absolute;
   inset: auto -4% -22px;
   z-index: 1;
   display: block;
@@ -461,13 +383,9 @@ html[data-theme='easter'] .courses-section::after {
   content: '';
   position: absolute;
   inset: 0 0 auto;
-  display: block;
-  width: auto;
   height: 30px;
   background: url('./pictures/scallops.svg') top left / 32px 30px;
   background-repeat: round no-repeat;
-  opacity: 1;
-  transform: none;
   pointer-events: none;
 }
 
@@ -486,16 +404,10 @@ html[data-theme='easter'] .contact-link:nth-child(3n) {
   --card: #cfbfff;
 }
 
-html[data-theme='easter'] .contact-link:hover {
-  background: var(--card);
-}
-
 html[data-theme='easter'] .contact-link::before {
   content: '';
   position: absolute;
   inset: 0 0 auto;
-  display: block;
-  width: auto;
   height: 54px;
   background:
     linear-gradient(
@@ -512,8 +424,6 @@ html[data-theme='easter'] .contact-link::before {
         transparent 0
       )
       right / 50% 100% no-repeat;
-  opacity: 1;
-  transform: none;
 }
 
 html[data-theme='easter'] .contact-link::after {
@@ -521,23 +431,18 @@ html[data-theme='easter'] .contact-link::after {
   position: absolute;
   top: 30px;
   left: calc(50% - 21px);
-  display: block;
   width: 42px;
   height: 45px;
   background: url('./pictures/contact-egg.svg') center / contain no-repeat;
-  opacity: 1;
-  transform: none;
 }
 
 /* Tracks in the grass, and a hare who makes a jump for every 84 px, see useTimelineRoute */
 html[data-theme='easter'] .timeline {
   --marker: 64px;
   --hop: abs(sin(var(--route-number, 0) * 2.143deg));
-  padding-left: calc(var(--marker) + 32px);
 }
 
 html[data-theme='easter'] .timeline::before {
-  top: 0;
   left: calc(var(--marker) / 2 - 20px);
   width: 40px;
   background: url('./pictures/paw-prints.svg') top / 40px 84px repeat-y;
@@ -564,13 +469,6 @@ html[data-theme='easter'] .timeline[data-direction='up']::after {
 
 html[data-theme='easter'] .timeline-marker {
   top: 14px;
-  left: calc(-32px - var(--marker));
-  width: var(--marker);
-  height: auto;
-  background: none;
-  border: 0;
-  border-radius: 0;
-  transform: none;
 }
 
 .flower-mark {
@@ -591,11 +489,6 @@ html[data-theme='easter'] .timeline-marker[data-checkpoint='current'] .flower-ma
   70% {
     rotate: 8deg;
   }
-}
-
-html[data-theme='easter'] :is(.footer-text, .view-more, .link-label) {
-  color: var(--ink);
-  opacity: 1;
 }
 
 html[data-theme='easter']
@@ -620,50 +513,20 @@ html[data-theme='easter'] .course-item {
   border-left-color: #ff9cc4;
 }
 
-html[data-theme='easter'] .skill-tag {
-  color: var(--ink);
-  border: 0;
-  font-weight: 600;
-}
-
 html[data-theme='easter'] .tool-tag {
-  color: var(--ink);
-  background: #fff;
-  border: 0;
   border-radius: 999px;
-  font-weight: 600;
-}
-
-html[data-theme='easter'] .about-image {
-  background: none;
-  border-color: var(--ink);
-}
-
-html[data-theme='easter'] .modal-overlay {
-  background: color-mix(in srgb, var(--ink) 80%, transparent);
-  backdrop-filter: none;
 }
 
 html[data-theme='easter'] .theme-picker {
   background: var(--sky);
-  border: 0;
   border-radius: 28px;
-}
-
-html[data-theme='easter'] .modal-close {
-  color: #fff;
-  background: var(--ink);
-  border-color: var(--ink);
 }
 
 /* Footer ----------------------------------------------------------------- */
 
 html[data-theme='easter'] .footer {
-  position: relative;
   /* The meadow grows with the window */
   padding-bottom: max(275px, 21vw);
-  overflow: hidden;
-  border-top: 0;
 }
 
 .meadow-footer {
@@ -715,9 +578,12 @@ html[data-theme='easter'] .footer {
 }
 
 @media (max-width: 768px) {
+  html[data-theme='easter'] {
+    --marker-gap: 14px;
+  }
+
   html[data-theme='easter'] .timeline {
     --marker: 46px;
-    padding-left: calc(var(--marker) + 14px);
   }
 
   html[data-theme='easter'] .timeline::after {
@@ -726,17 +592,12 @@ html[data-theme='easter'] .footer {
     height: 54px;
   }
 
-  html[data-theme='easter'] .timeline-marker {
-    left: calc(-14px - var(--marker));
-  }
-
   .flower-mark {
     width: 38px;
   }
 
   html[data-theme='easter'] .education-card {
     width: min(100%, 300px);
-    margin-inline: auto;
     padding: 9.5rem 2rem 10rem;
   }
 }

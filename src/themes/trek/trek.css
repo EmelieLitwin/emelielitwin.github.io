@@ -9,7 +9,6 @@ html[data-theme='trek'] {
   --lilac: #cc99cc;
   --blue: #9999ff;
   --cream: #ffffdd;
-
   --rail: 176px;
   --bar: 18px;
   --gap: 6px;
@@ -20,21 +19,19 @@ html[data-theme='trek'] {
   --color-primary: var(--orange);
   --color-secondary: var(--lilac);
   --color-accent: var(--blue);
-  --color-primary-alpha-10: transparent;
-
   --color-bg: #000;
-  --color-bg-elevated: #000;
   --color-surface: #000;
   --color-text: #ffe8cc;
-  --color-text-secondary: #ffe8cc;
   --color-border: var(--lilac);
-  --gradient-primary: linear-gradient(var(--orange), var(--orange));
+  --color-on-button: #000;
+  --color-backdrop: rgba(0, 0, 0, 0.82);
+
+  --radius-menu-button: 999px;
 
   color-scheme: dark;
 }
 
 html[data-theme='trek'] body {
-  background: #000;
   font-size: 1.1rem;
 }
 
@@ -59,10 +56,6 @@ html[data-theme='trek'][data-alert='red'] :is(.trek-panel, .header) {
 }
 
 /* Header ----------------------------------------------------------------- */
-
-html[data-theme='trek'] .header {
-  backdrop-filter: none;
-}
 
 html[data-theme='trek'] .header::after {
   height: 8px;
@@ -105,7 +98,6 @@ html[data-theme='trek'] .menu-button {
   color: #000;
   background: var(--blue);
   border: 0;
-  border-radius: 999px;
 }
 
 html[data-theme='trek'] .theme-toggle {
@@ -113,13 +105,11 @@ html[data-theme='trek'] .theme-toggle {
 }
 
 html[data-theme='trek'] .menu-button:hover {
-  color: #000;
   background: var(--cream);
   transform: none;
 }
 
 html[data-theme='trek'] .mobile-menu {
-  background: #000;
   border: 0;
 }
 
@@ -193,7 +183,6 @@ html[data-theme='trek'] .scroll-progress-bar {
     width: var(--rail);
     height: 100vh;
     height: 100dvh;
-    background: #000;
   }
 
   /* The bar along the top */
@@ -257,7 +246,6 @@ html[data-theme='trek'] .scroll-progress-bar {
   }
 
   html[data-theme='trek'] :is(.nav-right, .nav-links) {
-    display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: var(--gap);
@@ -317,7 +305,6 @@ html[data-theme='trek'] .scroll-progress-bar {
   html[data-theme='trek'] .nav-right > .menu-button {
     flex: 0 0 44px;
     justify-content: flex-end;
-    width: 100%;
     min-height: 0;
     padding: 0 14px;
     font-size: 1.15rem;
@@ -353,13 +340,11 @@ html[data-theme='trek'] .hero-greeting {
   font-size: 1.4rem;
   font-weight: 400;
   color: var(--blue);
-  letter-spacing: 0;
   text-transform: uppercase;
 }
 
 html[data-theme='trek'] .hero-title {
   font-size: clamp(2.8rem, 6.4vw, 6.5rem);
-  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.02em;
   text-transform: uppercase;
@@ -384,21 +369,8 @@ html[data-theme='trek'] .hero-description {
 html[data-theme='trek'] :is(.btn-primary, .btn-secondary) {
   font-family: var(--font-heading);
   font-size: 1.15rem;
-  font-weight: 600;
   letter-spacing: 0;
   text-transform: uppercase;
-  border: 2px solid var(--orange);
-  border-radius: 999px;
-}
-
-html[data-theme='trek'] .btn-primary {
-  color: #000;
-  background: var(--orange);
-}
-
-html[data-theme='trek'] .btn-secondary {
-  color: var(--orange);
-  background: transparent;
 }
 
 @media (hover: hover) {
@@ -602,7 +574,6 @@ html[data-theme='trek'] .btn-secondary {
   }
 
   html[data-theme='trek'] .hero-content {
-    grid-template-columns: 1fr 1.1fr;
     gap: 3rem;
     max-width: 1500px;
   }
@@ -644,16 +615,13 @@ html[data-theme='trek'] :is(.section-title, .about-heading)::before {
 
 html[data-theme='trek'] :is(.section-title, .about-heading)::after {
   content: '';
-  position: static;
   flex: 0 0 0.5em;
-  width: auto;
   height: 0.7em;
   background: var(--orange);
   border-radius: 0 1em 1em 0;
 }
 
 html[data-theme='trek'] h3 {
-  font-family: var(--font-heading);
   font-weight: 500;
   letter-spacing: 0;
   text-transform: uppercase;
@@ -675,7 +643,6 @@ html[data-theme='trek'] :is(.timeline-content, .skill-category, .education-card)
 html[data-theme='trek'] :is(.timeline-content, .skill-category, .education-card):hover {
   background: #17120c;
   border-color: var(--cream);
-  transform: none;
 }
 
 html[data-theme='trek'] :is(.skill-category, .education-card) {
@@ -702,11 +669,6 @@ html[data-theme='trek'] .section-intro {
   text-align: right;
 }
 
-html[data-theme='trek'] .education-card > * {
-  margin-right: 0;
-  margin-left: 0;
-}
-
 html[data-theme='trek'] .timeline::before {
   display: none;
 }
@@ -723,22 +685,16 @@ html[data-theme='trek'] .timeline-item {
 }
 
 html[data-theme='trek'] .timeline-marker {
-  top: 0;
   bottom: 0;
   left: calc(-1 * var(--marker) - var(--gap));
   align-items: flex-end;
   justify-content: flex-end;
-  width: var(--marker);
-  height: auto;
   padding: 0 12px 6px;
   font-family: var(--font-heading);
   font-size: 1.15rem;
   font-weight: 600;
   color: #000;
   background: var(--block);
-  border: 0;
-  border-radius: 0;
-  transform: none;
 }
 
 html[data-theme='trek'] .timeline-content {
@@ -761,11 +717,6 @@ html[data-theme='trek'] :is(.timeline-period, .edu-period, .view-more) {
   font-family: var(--font-heading);
   color: var(--lilac) !important;
   text-transform: uppercase;
-}
-
-html[data-theme='trek'] .timeline-period {
-  background: none;
-  border: 0;
 }
 
 html[data-theme='trek'] :is(.edu-icon, .courses-mark) {
@@ -792,12 +743,10 @@ html[data-theme='trek'] :is(.skill-tag, .tool-tag) {
   font-weight: 500;
   color: #000;
   background: var(--block, var(--blue));
-  border: 0;
   border-radius: 999px;
 }
 
 html[data-theme='trek'] .skill-tag:hover {
-  color: #000;
   background: var(--cream);
 }
 
@@ -828,7 +777,6 @@ html[data-theme='trek'] .contact-link {
   padding: 1rem 2rem;
   color: #000;
   background: var(--blue);
-  backdrop-filter: none;
   border: 0;
   border-radius: 999px;
 }
@@ -848,7 +796,6 @@ html[data-theme='trek'] .contact-link:is(:hover, :focus) {
 
 html[data-theme='trek'] .contact-link :is(.contact-icon, .link-label, .link-value) {
   color: #000 !important;
-  opacity: 1;
 }
 
 html[data-theme='trek'] .contact-link .link-label {
@@ -859,22 +806,11 @@ html[data-theme='trek'] .contact-link .link-glow {
   display: none;
 }
 
-html[data-theme='trek'] .modal-overlay {
-  background: rgba(0, 0, 0, 0.82);
-  backdrop-filter: none;
-}
-
 html[data-theme='trek'] .modal-content {
   background: #000;
   border: solid var(--lilac);
   border-width: 14px 0 14px 34px;
   border-radius: 46px 0 0 46px;
-}
-
-html[data-theme='trek'] .modal-close {
-  color: #000;
-  background: var(--orange);
-  border-color: var(--orange);
 }
 
 html[data-theme='trek'] .footer {
@@ -890,11 +826,6 @@ html[data-theme='trek'] .footer {
       var(--orange) 0
     )
     bottom / 100% 18px no-repeat;
-  border-top: 0;
-}
-
-html[data-theme='trek'] .footer-text {
-  opacity: 1;
 }
 
 /* Small screens ---------------------------------------------------------- */

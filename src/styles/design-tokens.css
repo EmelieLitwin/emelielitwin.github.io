@@ -82,6 +82,8 @@
   --color-text: #f1f5f9;
   --color-text-secondary: #94a3b8;
 
+  --color-menu: var(--color-bg-elevated);
+  --color-backdrop: rgba(0, 0, 0, 0.85);
   --color-border: rgba(0, 240, 255, 0.2);
 
   --gradient-primary: linear-gradient(

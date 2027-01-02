@@ -14,21 +14,15 @@ html[data-theme='sunset'] {
   --sunset-paper: linear-gradient(160deg, #fbb5dd, #f7c3cb 50%, #f3d2b6);
 
   --font-heading: 'Outfit Variable', sans-serif;
-  --font-body: 'Outfit Variable', sans-serif;
-
-  --color-primary: #000;
-  --color-secondary: #000;
-  --color-accent: #000;
 
   --color-primary-alpha-10: rgba(0, 0, 0, 0.1);
-
   --color-bg: #fbb5dd;
   --color-bg-elevated: var(--sunset-blue);
   --color-surface: var(--sunset-glass);
   --color-text: #000;
-  --color-text-secondary: #000;
   --color-border: rgba(0, 0, 0, 0.2);
-  --gradient-primary: linear-gradient(#000, #000);
+  --color-menu: var(--sunset-paper);
+  --color-backdrop: rgba(155, 85, 198, 0.75);
 }
 
 /* Blue only sits at the very top, since black text is hard to read on it */
@@ -50,8 +44,6 @@ html[data-theme='sunset'] body {
 /* Same blue as the top of the sky. White text here, black is too hard to read on it */
 html[data-theme='sunset'] .header {
   background: var(--sunset-blue);
-  backdrop-filter: none;
-  border-bottom: 0;
 }
 
 html[data-theme='sunset'] .nav-links a {
@@ -60,10 +52,6 @@ html[data-theme='sunset'] .nav-links a {
 
 html[data-theme='sunset'] .nav-links a::after {
   background: #fff;
-}
-
-html[data-theme='sunset'] .header :focus-visible {
-  outline-color: #fff;
 }
 
 html[data-theme='sunset'] .hamburger:not(.active) .hamburger-line {
@@ -75,26 +63,7 @@ html[data-theme='sunset'] .nav-right > .menu-button:not(:hover) {
   border-color: #fff;
 }
 
-html[data-theme='sunset'] .mobile-menu :focus-visible {
-  outline-color: #000;
-}
-
 html[data-theme='sunset'] .scroll-progress-bar {
-  background: #000;
-}
-
-html[data-theme='sunset'] .mobile-menu {
-  background: var(--sunset-paper);
-}
-
-html[data-theme='sunset'] .menu-button {
-  color: #000;
-  background: transparent;
-  border-color: #000;
-}
-
-html[data-theme='sunset'] .menu-button:hover {
-  color: #fff;
   background: #000;
 }
 
@@ -102,7 +71,6 @@ html[data-theme='sunset'] .menu-button:hover {
 
 .palm {
   overflow: visible;
-  fill: #000;
 }
 
 .palm-frond {
@@ -138,11 +106,6 @@ html[data-theme='sunset'] .menu-button:hover {
 }
 
 /* Flamingo, looks in beside the title of the About section ------------------ */
-
-html[data-theme='sunset'] .about {
-  position: relative;
-  overflow: hidden;
-}
 
 .peeking-flamingo {
   position: absolute;
@@ -210,30 +173,11 @@ html[data-theme='sunset'] .hero {
   }
 }
 
-html[data-theme='sunset'] .hero-greeting {
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: 0;
-}
-
 html[data-theme='sunset'] .hero-title {
-  color: var(--color-text);
   font-size: clamp(2.4rem, 5.2vw, 4.75rem);
   font-weight: 800;
   line-height: 0.98;
   letter-spacing: -0.035em;
-  text-transform: none;
-}
-
-html[data-theme='sunset'] .hero-subtitle {
-  font-size: 1.35rem;
-  font-weight: 500;
-}
-
-html[data-theme='sunset'] :is(.btn-primary, .btn-secondary) {
-  border: 2px solid #000;
-  border-radius: 999px;
-  font-weight: 600;
 }
 
 html[data-theme='sunset'] .btn-primary,
@@ -270,7 +214,6 @@ html[data-theme='sunset'] :is(.timeline-content, .skill-category, .education-car
 html[data-theme='sunset'] .timeline-marker {
   color: #fff;
   background: #000;
-  border-color: #000;
 }
 
 /* The timeline as a route on a map, see useTimelineRoute */
@@ -356,11 +299,6 @@ html[data-theme='sunset'] .timeline-icon {
   color: #fff;
 }
 
-html[data-theme='sunset'] :is(.footer-text, .view-more, .link-label) {
-  color: #000;
-  opacity: 1;
-}
-
 html[data-theme='sunset']
   :is(.timeline-company, .edu-school, .view-more, .category-title, .edu-icon, .contact-icon, .link-value) {
   color: #000 !important;
@@ -371,7 +309,6 @@ html[data-theme='sunset'] .course-item {
 }
 
 html[data-theme='sunset'] :is(.skill-tag, .tool-tag) {
-  color: #000;
   background: transparent;
   border: 1.5px solid #000;
 }
@@ -381,25 +318,8 @@ html[data-theme='sunset'] .skill-tag:hover {
   background: #000;
 }
 
-html[data-theme='sunset'] .about-image {
-  background: none;
-  border-color: #000;
-}
-
-html[data-theme='sunset'] .modal-overlay {
-  background: rgba(155, 85, 198, 0.75);
-  backdrop-filter: none;
-}
-
 html[data-theme='sunset'] .modal-content {
   background: var(--sunset-paper);
-  border: 0;
-}
-
-html[data-theme='sunset'] .modal-close {
-  color: #fff;
-  background: #000;
-  border-color: #000;
 }
 
 /* Corner details --------------------------------------------------------- */
@@ -437,7 +357,6 @@ html[data-theme='sunset'] .modal-close {
 }
 
 .sunset-dot {
-  fill: #000;
   transition: transform 0.6s ease;
 }
 
@@ -502,7 +421,6 @@ html[data-theme='sunset'] .modal-close {
 
 @media (max-width: 768px) {
   .peeking-flamingo {
-    top: 0;
     width: 84px;
   }
 

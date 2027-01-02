@@ -1,8 +1,34 @@
 /* What the hidden themes have in common: one background for the whole page, no glows, and a picture
-   that fills the hero. Loaded before their own styles, see registry.ts. */
+   that fills the hero. Loaded before their own styles, see registry.ts.
+
+   A theme has to set --font-heading, --color-bg, --color-surface, --color-text and --color-border. The
+   rest follows from those, and is set by the theme only when it should be something else. */
 
 html:not([data-theme='dark'], [data-theme='light']) {
+  --font-body: 'Outfit Variable', sans-serif;
+  --font-weight-intro: 500;
+  --font-weight-button: 600;
+
+  --color-bg-elevated: var(--color-surface);
+  --color-text-secondary: var(--color-text);
+  --color-primary: var(--color-text);
+  --color-secondary: var(--color-primary);
+  --color-accent: var(--color-primary);
+  --gradient-primary: linear-gradient(var(--color-primary), var(--color-primary));
+
+  /* Buttons, the menu on phones, and what covers the page behind a window */
+  --color-button: var(--color-primary);
+  --color-on-button: #fff;
+  --radius-button: 999px;
+  --radius-menu-button: var(--radius-md);
+  --color-menu: var(--color-bg);
+  --color-backdrop: color-mix(in srgb, var(--color-text) 78%, transparent);
+
+  /* Between the marks beside the jobs and the cards. The width of a mark is --marker */
+  --marker-gap: 28px;
+
   --color-primary-alpha-05: transparent;
+  --color-primary-alpha-10: transparent;
   --color-primary-alpha-15: transparent;
   --color-primary-alpha-20: transparent;
   --color-primary-alpha-30: transparent;
@@ -83,7 +109,110 @@ html:not([data-theme='dark'], [data-theme='light'])
   animation: none;
 }
 
-/* Small screens */
+/* Hero and buttons ------------------------------------------------------- */
+
+html:not([data-theme='dark'], [data-theme='light']) .hero-greeting {
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-intro);
+  letter-spacing: 0;
+}
+
+html:not([data-theme='dark'], [data-theme='light']) .hero-title {
+  text-transform: none;
+}
+
+html:not([data-theme='dark'], [data-theme='light']) .hero-subtitle {
+  font-size: 1.35rem;
+  font-weight: var(--font-weight-intro);
+}
+
+html:not([data-theme='dark'], [data-theme='light']) :is(.btn-primary, .btn-secondary) {
+  font-weight: var(--font-weight-button);
+  border: 2px solid var(--color-button);
+  border-radius: var(--radius-button);
+}
+
+html:not([data-theme='dark'], [data-theme='light']) .btn-primary {
+  color: var(--color-on-button);
+  background: var(--color-button);
+}
+
+html:not([data-theme='dark'], [data-theme='light']) .btn-secondary {
+  color: var(--color-button);
+  background: transparent;
+}
+
+html:not([data-theme='dark'], [data-theme='light']) .menu-button {
+  color: var(--color-text);
+  background: transparent;
+  border: 2px solid var(--color-button);
+  border-radius: var(--radius-menu-button);
+}
+
+html:not([data-theme='dark'], [data-theme='light']) :is(.menu-button:hover, .modal-close) {
+  color: var(--color-on-button);
+  background: var(--color-button);
+}
+
+html:not([data-theme='dark'], [data-theme='light']) .modal-close {
+  border-color: var(--color-button);
+}
+
+html:not([data-theme='dark'], [data-theme='light']) :is(.header, .modal-overlay) {
+  backdrop-filter: none;
+}
+
+/* Sections --------------------------------------------------------------- */
+
+html:not([data-theme='dark'], [data-theme='light']) :is(.footer-text, .view-more, .link-label) {
+  color: var(--color-text);
+  opacity: 1;
+}
+
+html:not([data-theme='dark'], [data-theme='light']) :is(.skill-tag, .tool-tag) {
+  font-weight: 600;
+  border: 0;
+}
+
+html:not([data-theme='dark'], [data-theme='light']) .modal-content {
+  border: 0;
+}
+
+html:not([data-theme='dark'], [data-theme='light']) .about-image {
+  background: none;
+  border-color: var(--color-button);
+}
+
+/* Room for what the theme draws there */
+html:not([data-theme='dark'], [data-theme='light']) .footer {
+  position: relative;
+  overflow: hidden;
+  border-top: 0;
+}
+
+/* The themes that draw their own marks beside the jobs, instead of a shape in a circle */
+html:not([data-theme='dark'], [data-theme='light']) .timeline:where(:not(:has(.timeline-icon))) {
+  padding-left: calc(var(--marker) + var(--marker-gap));
+}
+
+html:not([data-theme='dark'], [data-theme='light']) .timeline-marker:where(:not(:has(.timeline-icon))) {
+  left: calc(-1 * (var(--marker) + var(--marker-gap)));
+  width: var(--marker);
+  height: auto;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+}
+
+/* Small screens ---------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  html:not([data-theme='dark'], [data-theme='light']) {
+    --marker-gap: 12px;
+  }
+}
+
 @media (max-width: 968px) {
   /* The text takes the height it needs and the picture gets the rest */
   html:not([data-theme='dark'], [data-theme='light']) .hero {

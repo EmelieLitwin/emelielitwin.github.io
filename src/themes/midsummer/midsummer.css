@@ -11,22 +11,17 @@ html[data-theme='midsummer'] {
   --grass: #8cc152;
 
   --font-heading: 'Bree Serif', serif;
-  --font-body: 'Outfit Variable', sans-serif;
-
-  --color-primary: var(--ink);
-  --color-secondary: var(--ink);
-  --color-accent: var(--ink);
-  --color-primary-alpha-10: transparent;
+  --font-weight-intro: 600;
+  --font-weight-button: 700;
 
   --color-bg: var(--sky);
-  --color-bg-elevated: #fff;
   --color-surface: #fff;
   --color-text: var(--ink);
-  --color-text-secondary: var(--ink);
   --color-border: color-mix(in srgb, var(--ink) 22%, transparent);
-  --gradient-primary: linear-gradient(var(--ink), var(--ink));
-
   --header-bg: var(--sky);
+  --color-backdrop: color-mix(in srgb, var(--ink) 80%, transparent);
+
+  --radius-menu-button: 50%;
 }
 
 /* The day turns into evening further down */
@@ -118,44 +113,15 @@ html[data-theme='midsummer'] body {
   }
 }
 
-html[data-theme='midsummer'] .hero-greeting {
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
 html[data-theme='midsummer'] .hero-title {
   font-size: clamp(2.6rem, 6vw, 5.6rem);
   font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.01em;
-  text-transform: none;
 }
 
 /* The font only comes in one weight */
 html[data-theme='midsummer'] .hero-title-mobile * {
   font-weight: inherit;
-}
-
-html[data-theme='midsummer'] .hero-subtitle {
-  font-size: 1.35rem;
-  font-weight: 600;
-}
-
-html[data-theme='midsummer'] :is(.btn-primary, .btn-secondary) {
-  font-weight: 700;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-}
-
-html[data-theme='midsummer'] .btn-primary {
-  color: #fff;
-  background: var(--ink);
-}
-
-html[data-theme='midsummer'] .btn-secondary {
-  color: var(--ink);
-  background: transparent;
 }
 
 @media (hover: hover) {
@@ -166,10 +132,6 @@ html[data-theme='midsummer'] .btn-secondary {
 }
 
 /* Header and menu -------------------------------------------------------- */
-
-html[data-theme='midsummer'] .header {
-  backdrop-filter: none;
-}
 
 .logo-wreath {
   width: 52px;
@@ -184,10 +146,6 @@ html[data-theme='midsummer'] .header {
   }
 }
 
-html[data-theme='midsummer'] .mobile-menu {
-  background: var(--sky);
-}
-
 /* The ribbon that is wound around small poles */
 html[data-theme='midsummer'] .scroll-progress-bar {
   height: 8px;
@@ -195,22 +153,9 @@ html[data-theme='midsummer'] .scroll-progress-bar {
   border-radius: 0 8px 8px 0;
 }
 
-html[data-theme='midsummer'] .menu-button {
-  color: var(--ink);
-  background: transparent;
-  border: 2px solid var(--ink);
-  border-radius: 50%;
-}
-
-html[data-theme='midsummer'] .menu-button:hover {
-  color: #fff;
-  background: var(--ink);
-}
-
 /* Sections --------------------------------------------------------------- */
 
 html[data-theme='midsummer'] :is(.section-title, .about-heading, h3, .modal-header h2) {
-  font-family: var(--font-heading);
   font-weight: 400;
   letter-spacing: 0;
 }
@@ -221,7 +166,6 @@ html[data-theme='midsummer'] :is(.section-title, .contact .section-title, .about
 
 html[data-theme='midsummer']
   :is(.timeline-content, .skill-category, .education-card, .contact-link, .courses-section, .job-dialog) {
-  position: relative;
   background: var(--linen);
   backdrop-filter: none;
   border: 0;
@@ -299,7 +243,6 @@ html[data-theme='midsummer'] .skill-category {
 }
 
 html[data-theme='midsummer'] .skill-category:hover {
-  background: var(--linen);
   outline: 0;
 }
 
@@ -307,14 +250,8 @@ html[data-theme='midsummer'] .skill-category::after {
   content: '';
   position: absolute;
   inset: -20px;
-  display: block;
-  width: auto;
-  height: auto;
-  background: none;
   border: 42px solid transparent;
   border-image: url('./pictures/wreath-frame.svg') 60 / 42px round;
-  opacity: 1;
-  transform: none;
   pointer-events: none;
 }
 
@@ -344,12 +281,9 @@ html[data-theme='midsummer'] .skill-category::before {
   --four: var(--cow-parsley);
   --five: var(--bluebell);
   content: '';
-  position: absolute;
   inset: -20px;
   z-index: 1;
   display: block;
-  width: auto;
-  height: auto;
   background:
     var(--one) left 11px top 11px / 32px 32px no-repeat,
     var(--two) 20% 9px / 26px 26px no-repeat,
@@ -370,7 +304,6 @@ html[data-theme='midsummer'] .skill-category::before {
     var(--two) left 9px top 50% / 26px 26px no-repeat,
     var(--four) left 9px top 27% / 26px 26px no-repeat;
   opacity: 1;
-  transform: none;
   pointer-events: none;
 }
 
@@ -441,15 +374,12 @@ html[data-theme='midsummer'] .education-card:nth-child(3n) {
 }
 
 html[data-theme='midsummer'] .education-grid .education-card:hover {
-  background: var(--plate) center / 100% 100% no-repeat;
   outline: 0;
-  box-shadow: none;
   transform: none;
 }
 
 html[data-theme='midsummer'] .education-card h3 {
   max-width: 9.5em;
-  margin-top: 0;
   font-size: 1.2rem;
   line-height: 1.15;
 }
@@ -482,19 +412,13 @@ html[data-theme='midsummer'] .education-card::after {
   content: '';
   position: absolute;
   inset: auto 19% 14%;
-  display: block;
-  width: auto;
-  height: auto;
   aspect-ratio: 260 / 120;
   background: var(--food) center / contain no-repeat;
-  opacity: 1;
-  transform: none;
   pointer-events: none;
 }
 
 html[data-theme='midsummer'] .education-card::before {
   content: '';
-  position: absolute;
   inset: 24% -32px auto;
   display: block;
   width: auto;
@@ -508,20 +432,13 @@ html[data-theme='midsummer'] .education-card::before {
 }
 
 /* A ribbon along the top */
-html[data-theme='midsummer'] .courses-section {
-  overflow: hidden;
-}
 
 html[data-theme='midsummer'] .courses-section::after {
   content: '';
   position: absolute;
   inset: 0 0 auto;
-  display: block;
-  width: auto;
   height: 12px;
   background: repeating-linear-gradient(115deg, var(--blue) 0 14px, var(--yellow) 0 28px, #fff 0 42px);
-  opacity: 1;
-  transform: none;
   pointer-events: none;
 }
 
@@ -529,7 +446,6 @@ html[data-theme='midsummer'] .courses-section::after {
 html[data-theme='midsummer'] .contact-link,
 html[data-theme='midsummer'] .contact-link:hover {
   padding: 192px 1.25rem 1.25rem;
-  overflow: hidden;
   background:
     var(--picture) top / 100% 170px no-repeat,
     var(--linen);
@@ -555,11 +471,9 @@ html[data-theme='midsummer'] .cv-link {
 html[data-theme='midsummer'] .timeline {
   --marker: 72px;
   --sway: calc(sin(var(--route-number, 0) * 3deg) * 12px);
-  padding-left: calc(var(--marker) + 28px);
 }
 
 html[data-theme='midsummer'] .timeline::before {
-  top: 0;
   left: calc(var(--marker) / 2 - 24px);
   width: 48px;
   background: url('./pictures/flight-path.svg') top / 48px 120px repeat-y;
@@ -585,13 +499,6 @@ html[data-theme='midsummer'] .timeline[data-direction='up']::after {
 
 html[data-theme='midsummer'] .timeline-marker {
   top: 14px;
-  left: calc(-28px - var(--marker));
-  width: var(--marker);
-  height: auto;
-  background: none;
-  border: 0;
-  border-radius: 0;
-  transform: none;
 }
 
 .flower-mark {
@@ -612,11 +519,6 @@ html[data-theme='midsummer'] .timeline-marker[data-checkpoint='current'] .flower
   70% {
     rotate: 6deg;
   }
-}
-
-html[data-theme='midsummer'] :is(.footer-text, .view-more, .link-label) {
-  color: var(--ink);
-  opacity: 1;
 }
 
 html[data-theme='midsummer']
@@ -642,10 +544,7 @@ html[data-theme='midsummer'] .course-item {
 }
 
 html[data-theme='midsummer'] :is(.skill-tag, .tool-tag) {
-  color: var(--ink);
-  border: 0;
   border-radius: 999px;
-  font-weight: 600;
 }
 
 html[data-theme='midsummer'] .tool-tag {
@@ -653,35 +552,18 @@ html[data-theme='midsummer'] .tool-tag {
 }
 
 html[data-theme='midsummer'] .about-image {
-  background: none;
   border-color: var(--linen);
-}
-
-html[data-theme='midsummer'] .modal-overlay {
-  background: color-mix(in srgb, var(--ink) 80%, transparent);
-  backdrop-filter: none;
 }
 
 html[data-theme='midsummer'] .theme-picker {
   background: var(--linen);
-  border: 0;
-  border-radius: 24px;
-}
-
-html[data-theme='midsummer'] .modal-close {
-  color: #fff;
-  background: var(--ink);
-  border-color: var(--ink);
 }
 
 /* Footer ----------------------------------------------------------------- */
 
 html[data-theme='midsummer'] .footer {
-  position: relative;
   /* The meadow grows with the window */
   padding-bottom: max(390px, 31vw);
-  overflow: hidden;
-  border-top: 0;
 }
 
 .evening-meadow {
@@ -719,17 +601,12 @@ html[data-theme='midsummer'] .footer {
 @media (max-width: 768px) {
   html[data-theme='midsummer'] .timeline {
     --marker: 48px;
-    padding-left: calc(var(--marker) + 12px);
   }
 
   html[data-theme='midsummer'] .timeline::after {
     left: calc(var(--marker) / 2 - 20px + var(--sway) * 0.6);
     width: 40px;
     height: 47px;
-  }
-
-  html[data-theme='midsummer'] .timeline-marker {
-    left: calc(-12px - var(--marker));
   }
 
   .flower-mark {

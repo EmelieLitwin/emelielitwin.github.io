@@ -23,22 +23,19 @@ html[data-theme='halloween'] {
   --bone: #ecebdc;
 
   --font-heading: 'Grenze X', 'Grenze Gotisch Variable', serif;
-  --font-body: 'Outfit Variable', sans-serif;
+  --font-weight-intro: 600;
+  --font-weight-button: 700;
 
   --color-primary: var(--orange);
-  --color-secondary: var(--orange);
-  --color-accent: var(--orange);
-  --color-primary-alpha-10: transparent;
-
   --color-bg: var(--night);
-  --color-bg-elevated: var(--card);
   --color-surface: var(--card);
   --color-text: var(--bone);
-  --color-text-secondary: var(--bone);
   --color-border: color-mix(in srgb, var(--bone) 22%, transparent);
-  --gradient-primary: linear-gradient(var(--orange), var(--orange));
-
   --header-bg: transparent;
+  --color-on-button: var(--ink);
+  --color-backdrop: color-mix(in srgb, var(--ink) 84%, transparent);
+
+  --radius-menu-button: 50%;
 
   color-scheme: dark;
 }
@@ -72,7 +69,6 @@ html[data-theme='halloween'] body {
 .bat {
   position: absolute;
   top: var(--top);
-  left: 0;
   width: var(--size);
   animation: fly var(--time) linear var(--delay) infinite;
 }
@@ -211,19 +207,12 @@ html[data-theme='halloween'] .hero-visual {
   }
 }
 
-html[data-theme='halloween'] .hero-greeting {
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
 html[data-theme='halloween'] .hero-title {
   font-size: clamp(3rem, 6.6vw, 6.2rem);
   font-weight: 700;
   margin-bottom: 1.25rem;
   line-height: 0.95;
   letter-spacing: 0;
-  text-transform: none;
 }
 
 html[data-theme='halloween']
@@ -231,29 +220,8 @@ html[data-theme='halloween']
   color: var(--orange);
 }
 
-html[data-theme='halloween'] .hero-subtitle {
-  font-size: 1.35rem;
-  font-weight: 600;
-}
-
 html[data-theme='halloween'] .hero-description {
   max-width: 30rem;
-}
-
-html[data-theme='halloween'] :is(.btn-primary, .btn-secondary) {
-  font-weight: 700;
-  border: 2px solid var(--orange);
-  border-radius: 999px;
-}
-
-html[data-theme='halloween'] .btn-primary {
-  color: var(--ink);
-  background: var(--orange);
-}
-
-html[data-theme='halloween'] .btn-secondary {
-  color: var(--orange);
-  background: transparent;
 }
 
 @media (hover: hover) {
@@ -270,10 +238,6 @@ html[data-theme='halloween'][data-below-sky] {
   --header-bg: #0b303a;
 }
 
-html[data-theme='halloween'] .header {
-  backdrop-filter: none;
-}
-
 .logo-pumpkin {
   width: 54px;
   height: 50px;
@@ -287,10 +251,6 @@ html[data-theme='halloween'] .header {
   }
 }
 
-html[data-theme='halloween'] .mobile-menu {
-  background: var(--night);
-}
-
 html[data-theme='halloween'] .nav-links a:is(:hover, :focus) {
   color: var(--orange);
 }
@@ -301,22 +261,9 @@ html[data-theme='halloween'] .scroll-progress-bar {
   border-radius: 0 7px 7px 0;
 }
 
-html[data-theme='halloween'] .menu-button {
-  color: var(--bone);
-  background: transparent;
-  border: 2px solid var(--orange);
-  border-radius: 50%;
-}
-
-html[data-theme='halloween'] .menu-button:hover {
-  color: var(--ink);
-  background: var(--orange);
-}
-
 /* Sections --------------------------------------------------------------- */
 
 html[data-theme='halloween'] :is(.section-title, .about-heading, h3, .modal-header h2) {
-  font-family: var(--font-heading);
   font-weight: 600;
   letter-spacing: 0;
 }
@@ -331,7 +278,6 @@ html[data-theme='halloween'] :is(h3, .timeline-open) {
 
 html[data-theme='halloween']
   :is(.timeline-content, .skill-category, .education-card, .contact-link, .courses-section, .job-dialog) {
-  position: relative;
   background: var(--card);
   backdrop-filter: none;
   border: 1px solid var(--line);
@@ -339,14 +285,10 @@ html[data-theme='halloween']
 }
 
 html[data-theme='halloween'] :is(.timeline-content, .contact-link):hover {
-  background: var(--card);
   outline: 3px solid var(--orange);
 }
 
 /* Work: something waits on every card, and a bat lights the lanterns, see useTimelineRoute */
-html[data-theme='halloween'] .timeline-content {
-  overflow: visible;
-}
 
 html[data-theme='halloween'] .timeline-item + .timeline-item {
   margin-top: 9rem;
@@ -356,12 +298,9 @@ html[data-theme='halloween'] .timeline-content::before {
   content: '';
   position: absolute;
   inset: auto 32px 100% auto;
-  display: block;
   width: 152px;
   height: 114px;
   background: var(--visitor) bottom / contain no-repeat;
-  opacity: 1;
-  transform: none;
   pointer-events: none;
 }
 
@@ -392,7 +331,6 @@ html[data-theme='halloween'] .timeline-item:nth-child(6n + 6) {
 html[data-theme='halloween'] .timeline {
   --marker: 92px;
   --sway: calc(sin(var(--route-number, 0) * 2.4deg) * 12px);
-  padding-left: calc(var(--marker) + 28px);
 }
 
 html[data-theme='halloween'] .timeline::before {
@@ -423,17 +361,9 @@ html[data-theme='halloween'] .timeline::after {
 
 html[data-theme='halloween'] .timeline-marker {
   top: 8px;
-  left: calc(-28px - var(--marker));
-  width: var(--marker);
-  height: auto;
-  background: none;
-  border: 0;
-  border-radius: 0;
-  transform: none;
 }
 
 .pumpkin-mark {
-  width: 100%;
   overflow: visible;
 }
 
@@ -476,15 +406,12 @@ html[data-theme='halloween'] .skill-category {
 /* The rim */
 html[data-theme='halloween'] .skill-category::before {
   content: '';
-  position: absolute;
   inset: 0 -14px auto;
   display: block;
-  width: auto;
   height: 24px;
   background: #0c2a32;
   border-radius: 12px;
   opacity: 1;
-  transform: none;
 }
 
 /* What boils over and runs down the sides, and the fire below */
@@ -494,14 +421,9 @@ html[data-theme='halloween'] .skill-category::after {
   inset: 12px 0 -42px;
   /* As far up as the surface is in the picture */
   margin-top: -28.5%;
-  display: block;
-  width: auto;
-  height: auto;
   background:
     url('./pictures/brew-orange.svg') top / 100% auto no-repeat,
     url('./pictures/fire.svg') bottom / 66% 92px no-repeat;
-  opacity: 1;
-  transform: none;
   pointer-events: none;
 }
 
@@ -526,7 +448,6 @@ html[data-theme='halloween'] :is(.skill-tag, .tool-tag) {
   background: color-mix(in srgb, var(--brew, var(--mist)) 13%, var(--ink));
   border: 1.5px solid color-mix(in srgb, var(--brew, var(--mist)) 60%, var(--ink));
   border-radius: 6px;
-  font-weight: 600;
 }
 
 /* Education: haunted portraits. One of them has started to climb out */
@@ -552,7 +473,6 @@ html[data-theme='halloween'] .education-card {
 
 html[data-theme='halloween'] .education-card::before {
   content: '';
-  position: absolute;
   inset: 0 0 auto;
   display: block;
   width: auto;
@@ -591,7 +511,6 @@ html[data-theme='halloween'] .edu-description {
 
 /* A spider lives in the corner of the courses */
 html[data-theme='halloween'] .courses-section {
-  overflow: hidden;
   background:
     url('./pictures/spider-web.svg') right top / 200px 150px no-repeat,
     var(--card);
@@ -603,23 +522,12 @@ html[data-theme='halloween'] .courses-section::after {
 
 html[data-theme='halloween'] .course-item {
   background: var(--plum);
-  border-left-color: var(--orange);
-}
-
-html[data-theme='halloween'] .course-bullet {
-  color: var(--orange);
-}
-
-html[data-theme='halloween'] .about-image {
-  background: none;
-  border-color: var(--orange);
 }
 
 /* Contact: a bat with a letter, two hands that meet and a hand with a CV */
 html[data-theme='halloween'] .contact-link,
 html[data-theme='halloween'] .contact-link:hover {
   padding: 192px 1.25rem 1.25rem;
-  overflow: hidden;
   background:
     var(--picture) top / 100% 170px no-repeat,
     var(--card);
@@ -637,11 +545,6 @@ html[data-theme='halloween'] .cv-link {
   --picture: url('./pictures/contact-cv.svg');
 }
 
-html[data-theme='halloween'] :is(.footer-text, .view-more, .link-label) {
-  color: var(--bone);
-  opacity: 1;
-}
-
 html[data-theme='halloween'] .category-title {
   color: var(--brew) !important;
 }
@@ -655,30 +558,16 @@ html[data-theme='halloween'] :is(.edu-icon, .courses-mark) {
   display: none;
 }
 
-html[data-theme='halloween'] .modal-overlay {
-  background: color-mix(in srgb, var(--ink) 84%, transparent);
-  backdrop-filter: none;
-}
-
 html[data-theme='halloween'] .theme-picker {
   background: var(--card);
   border-radius: 10px;
 }
 
-html[data-theme='halloween'] .modal-close {
-  color: var(--ink);
-  background: var(--orange);
-  border-color: var(--orange);
-}
-
 /* Footer ----------------------------------------------------------------- */
 
 html[data-theme='halloween'] .footer {
-  position: relative;
   /* The picture grows with the window */
   padding-bottom: max(400px, 29vw);
-  overflow: hidden;
-  border-top: 0;
 }
 
 .graveyard {
@@ -738,17 +627,12 @@ html[data-theme='halloween'] .footer {
   html[data-theme='halloween'] .timeline {
     --marker: 58px;
     margin-top: 6.5rem;
-    padding-left: calc(var(--marker) + 12px);
   }
 
   html[data-theme='halloween'] .timeline::after {
     left: calc(var(--marker) / 2 - 42px + var(--sway) * 0.5);
     width: 84px;
     height: 53px;
-  }
-
-  html[data-theme='halloween'] .timeline-marker {
-    left: calc(-12px - var(--marker));
   }
 
   html[data-theme='halloween'] .timeline-item + .timeline-item {

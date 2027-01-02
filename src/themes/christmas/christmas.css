@@ -12,23 +12,20 @@ html[data-theme='christmas'] {
   --ink: #14264f;
 
   --font-heading: 'Berkshire Swash', serif;
-  --font-body: 'Outfit Variable', sans-serif;
+  --font-weight-intro: 600;
+  --font-weight-button: 700;
 
   --color-primary: var(--gold);
-  --color-secondary: var(--gold);
-  --color-accent: var(--gold);
-  --color-primary-alpha-10: transparent;
-
   --color-bg: var(--night);
-  --color-bg-elevated: var(--card);
   --color-surface: var(--card);
   --color-text: var(--snow);
-  --color-text-secondary: var(--snow);
   --color-border: color-mix(in srgb, var(--snow) 26%, transparent);
-  --gradient-primary: linear-gradient(var(--gold), var(--gold));
-
   /* The sky continues behind the menu, see useSkyBehindHeader */
   --header-bg: transparent;
+  --color-on-button: var(--ink);
+  --color-backdrop: color-mix(in srgb, #0b1633 82%, transparent);
+
+  --radius-menu-button: 50%;
 
   color-scheme: dark;
 }
@@ -127,7 +124,6 @@ html[data-theme='christmas'] .hero-visual {
 .evening-layer {
   position: absolute;
   inset: 0;
-  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -152,19 +148,12 @@ html[data-theme='christmas'] .hero-visual {
   }
 }
 
-html[data-theme='christmas'] .hero-greeting {
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
 html[data-theme='christmas'] .hero-title {
   margin-bottom: 1.25rem;
   font-size: clamp(2.6rem, 5.8vw, 5.4rem);
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: 0;
-  text-transform: none;
 }
 
 /* The font only comes in one weight */
@@ -172,29 +161,8 @@ html[data-theme='christmas'] .hero-title-mobile * {
   font-weight: inherit;
 }
 
-html[data-theme='christmas'] .hero-subtitle {
-  font-size: 1.35rem;
-  font-weight: 600;
-}
-
 html[data-theme='christmas'] .hero-description {
   max-width: 30rem;
-}
-
-html[data-theme='christmas'] :is(.btn-primary, .btn-secondary) {
-  font-weight: 700;
-  border: 2px solid var(--gold);
-  border-radius: 999px;
-}
-
-html[data-theme='christmas'] .btn-primary {
-  color: var(--ink);
-  background: var(--gold);
-}
-
-html[data-theme='christmas'] .btn-secondary {
-  color: var(--gold);
-  background: transparent;
 }
 
 @media (hover: hover) {
@@ -206,10 +174,6 @@ html[data-theme='christmas'] .btn-secondary {
 }
 
 /* Header and menu -------------------------------------------------------- */
-
-html[data-theme='christmas'] .header {
-  backdrop-filter: none;
-}
 
 .logo-star {
   width: 54px;
@@ -224,10 +188,6 @@ html[data-theme='christmas'] .header {
   }
 }
 
-html[data-theme='christmas'] .mobile-menu {
-  background: var(--night);
-}
-
 html[data-theme='christmas'] .nav-links a:is(:hover, :focus) {
   color: var(--gold);
 }
@@ -239,22 +199,9 @@ html[data-theme='christmas'] .scroll-progress-bar {
   border-radius: 0 8px 8px 0;
 }
 
-html[data-theme='christmas'] .menu-button {
-  color: var(--snow);
-  background: transparent;
-  border: 2px solid var(--gold);
-  border-radius: 50%;
-}
-
-html[data-theme='christmas'] .menu-button:hover {
-  color: var(--ink);
-  background: var(--gold);
-}
-
 /* Sections --------------------------------------------------------------- */
 
 html[data-theme='christmas'] :is(.section-title, .about-heading, h3, .modal-header h2) {
-  font-family: var(--font-heading);
   font-weight: 400;
   letter-spacing: 0;
 }
@@ -269,7 +216,6 @@ html[data-theme='christmas'] :is(h3, .timeline-open) {
 
 html[data-theme='christmas']
   :is(.timeline-content, .skill-category, .education-card, .contact-link, .courses-section, .job-dialog) {
-  position: relative;
   background: var(--card);
   backdrop-filter: none;
   border: 0;
@@ -277,34 +223,27 @@ html[data-theme='christmas']
 }
 
 html[data-theme='christmas'] :is(.timeline-content, .contact-link):hover {
-  background: var(--card);
   outline: 3px solid var(--gold);
 }
 
 /* Snow lies on top of the cards */
 html[data-theme='christmas'] .timeline-content {
   padding-top: 2.75rem;
-  overflow: visible;
 }
 
 html[data-theme='christmas'] .timeline-content::before {
   content: '';
   position: absolute;
   inset: -14px -7px auto;
-  display: block;
-  width: auto;
   height: 42px;
   background: url('./pictures/snow-cap.svg') left top / 168px 42px round;
   border-radius: 22px 22px 14px 14px;
-  opacity: 1;
-  transform: none;
   pointer-events: none;
 }
 
 /* Work: the balls hang on a string of lights, which turns on as you scroll, see useTimelineRoute */
 html[data-theme='christmas'] .timeline {
   --marker: 84px;
-  padding-left: calc(var(--marker) + 28px);
 }
 
 html[data-theme='christmas'] .timeline::before,
@@ -336,17 +275,9 @@ html[data-theme='christmas'] .timeline-item {
 
 html[data-theme='christmas'] .timeline-marker {
   top: -4px;
-  left: calc(-28px - var(--marker));
-  width: var(--marker);
-  height: auto;
-  background: none;
-  border: 0;
-  border-radius: 0;
-  transform: none;
 }
 
 .bauble-mark {
-  width: 100%;
   overflow: visible;
   transform-origin: 50% 0;
 }
@@ -376,7 +307,6 @@ html[data-theme='christmas'] .skill-category {
   /* How far down the twine goes around */
   --knot: 118px;
   padding: calc(var(--knot) + 4rem) 1.5rem 2.25rem;
-  overflow: hidden;
   color: var(--paper-ink);
   background: linear-gradient(100deg, transparent 78%, rgba(0, 0, 0, 0.07)), var(--paper-color);
   border-radius: 6px;
@@ -385,14 +315,11 @@ html[data-theme='christmas'] .skill-category {
 
 html[data-theme='christmas'] .skill-category::before {
   content: '';
-  position: absolute;
   inset: calc(var(--knot) - 4px) 0 auto;
   display: block;
-  width: auto;
   height: 8px;
   background: var(--twine) center / 18px 8px repeat-x;
   opacity: 1;
-  transform: none;
 }
 
 /* The bow is tied around the twine, so its knot has to be in the same place */
@@ -400,13 +327,9 @@ html[data-theme='christmas'] .skill-category::after {
   content: '';
   position: absolute;
   top: calc(var(--knot) - 106px);
-  left: calc(50% - 100px);
-  display: block;
   width: 200px;
   height: 156px;
   background: var(--twig) center / contain no-repeat;
-  opacity: 1;
-  transform: none;
   pointer-events: none;
 }
 
@@ -425,27 +348,21 @@ html[data-theme='christmas'] .skills-tags {
   flex-direction: column;
   flex-wrap: nowrap;
   gap: 0.25rem;
-  align-items: center;
 }
 
 /* Written straight on the paper */
 html[data-theme='christmas'] .skill-tag {
   padding: 0.35rem 0.5rem;
   font-size: 1.05rem;
-  font-weight: 600;
   color: inherit;
-  text-align: center;
   white-space: normal;
   background: none;
-  border: 0;
 }
 
 html[data-theme='christmas'] .tool-tag {
   color: var(--ink);
   background: #fffaf0;
-  border: 0;
   border-radius: 999px;
-  font-weight: 600;
 }
 
 /* Education: windows in the wall of a red cottage */
@@ -471,7 +388,6 @@ html[data-theme='christmas'] .education-card {
 
 html[data-theme='christmas'] .education-card::before {
   content: '';
-  position: absolute;
   inset: 0 0 auto;
   display: block;
   width: auto;
@@ -506,34 +422,19 @@ html[data-theme='christmas'] .courses-section::after {
   content: '';
   position: absolute;
   inset: -16px 0 auto;
-  display: block;
-  width: auto;
   height: 40px;
   background: url('./pictures/spruce-garland.svg') top / 240px 40px round;
-  opacity: 1;
-  transform: none;
   pointer-events: none;
 }
 
 html[data-theme='christmas'] .course-item {
   background: var(--dusk);
-  border-left-color: var(--gold);
-}
-
-html[data-theme='christmas'] .course-bullet {
-  color: var(--gold);
-}
-
-html[data-theme='christmas'] .about-image {
-  background: none;
-  border-color: var(--gold);
 }
 
 /* Contact: a letter box, two mugs of mulled wine and a CV on a string of lights */
 html[data-theme='christmas'] .contact-link,
 html[data-theme='christmas'] .contact-link:hover {
   padding: 192px 1.25rem 1.25rem;
-  overflow: hidden;
   background:
     var(--picture) top / 100% 170px no-repeat,
     var(--card);
@@ -551,11 +452,6 @@ html[data-theme='christmas'] .cv-link {
   --picture: url('./pictures/contact-cv.svg');
 }
 
-html[data-theme='christmas'] :is(.footer-text, .view-more, .link-label) {
-  color: var(--snow);
-  opacity: 1;
-}
-
 html[data-theme='christmas'] .category-title {
   color: inherit !important;
 }
@@ -569,31 +465,16 @@ html[data-theme='christmas'] :is(.edu-icon, .courses-mark) {
   display: none;
 }
 
-html[data-theme='christmas'] .modal-overlay {
-  background: color-mix(in srgb, #0b1633 82%, transparent);
-  backdrop-filter: none;
-}
-
 html[data-theme='christmas'] .theme-picker {
   background: var(--card);
-  border: 0;
   border-radius: 20px;
-}
-
-html[data-theme='christmas'] .modal-close {
-  color: var(--ink);
-  background: var(--gold);
-  border-color: var(--gold);
 }
 
 /* Footer ----------------------------------------------------------------- */
 
 html[data-theme='christmas'] .footer {
-  position: relative;
   /* The picture grows with the window */
   padding-bottom: max(400px, 29vw);
-  overflow: hidden;
-  border-top: 0;
 }
 
 .christmas-field {
@@ -612,10 +493,6 @@ html[data-theme='christmas'] .footer {
 .straw-goat {
   cursor: pointer;
   pointer-events: auto;
-}
-
-.goat-flames {
-  transform-origin: 0 0;
 }
 
 /* Small screens ---------------------------------------------------------- */
@@ -643,11 +520,6 @@ html[data-theme='christmas'] .footer {
 @media (max-width: 768px) {
   html[data-theme='christmas'] .timeline {
     --marker: 56px;
-    padding-left: calc(var(--marker) + 12px);
-  }
-
-  html[data-theme='christmas'] .timeline-marker {
-    left: calc(-12px - var(--marker));
   }
 
   html[data-theme='christmas'] .skills-grid {

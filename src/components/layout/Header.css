@@ -224,7 +224,7 @@
   left: -100%;
   width: 280px;
   height: 100dvh;
-  background: var(--color-bg-elevated);
+  background: var(--color-menu);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);

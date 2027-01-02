@@ -13,22 +13,19 @@ html[data-theme='bricks'] {
   --studs: url('./pictures/studs.svg');
 
   --font-heading: 'Lilita One', sans-serif;
-  --font-body: 'Outfit Variable', sans-serif;
-
-  --color-primary: var(--ink);
-  --color-secondary: var(--ink);
-  --color-accent: var(--ink);
-  --color-primary-alpha-10: transparent;
+  --font-weight-intro: 600;
+  --font-weight-button: 700;
 
   --color-bg: var(--plate);
-  --color-bg-elevated: #fff;
   --color-surface: #fff;
   --color-text: var(--ink);
-  --color-text-secondary: var(--ink);
   --color-border: color-mix(in srgb, var(--ink) 30%, transparent);
-  --gradient-primary: linear-gradient(var(--ink), var(--ink));
-
   --header-bg: var(--plate);
+  --color-backdrop: color-mix(in srgb, var(--ink) 82%, transparent);
+
+  --radius-button: 10px;
+  --radius-menu-button: 10px;
+  --marker-gap: 34px;
 }
 
 html[data-theme='bricks'] body {
@@ -162,18 +159,11 @@ html[data-theme='bricks'] body {
   }
 }
 
-html[data-theme='bricks'] .hero-greeting {
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
 html[data-theme='bricks'] .hero-title {
   font-size: clamp(2.7rem, 6vw, 5.6rem);
   font-weight: 400;
   line-height: 0.95;
   letter-spacing: 0;
-  text-transform: none;
 }
 
 /* The font only comes in one weight */
@@ -181,28 +171,11 @@ html[data-theme='bricks'] .hero-title-mobile * {
   font-weight: inherit;
 }
 
-html[data-theme='bricks'] .hero-subtitle {
-  font-size: 1.35rem;
-  font-weight: 600;
-}
-
 html[data-theme='bricks'] .hero-description {
   font-weight: 500;
 }
 
-html[data-theme='bricks'] :is(.btn-primary, .btn-secondary) {
-  font-weight: 700;
-  border: 2px solid var(--ink);
-  border-radius: 10px;
-}
-
-html[data-theme='bricks'] .btn-primary {
-  color: #fff;
-  background: var(--ink);
-}
-
 html[data-theme='bricks'] .btn-secondary {
-  color: var(--ink);
   background: var(--plate);
 }
 
@@ -214,10 +187,6 @@ html[data-theme='bricks'] .btn-secondary {
 }
 
 /* Header and menu -------------------------------------------------------- */
-
-html[data-theme='bricks'] .header {
-  backdrop-filter: none;
-}
 
 .logo-brick {
   width: 52px;
@@ -232,32 +201,15 @@ html[data-theme='bricks'] .header {
   }
 }
 
-html[data-theme='bricks'] .mobile-menu {
-  background: var(--plate);
-}
-
 html[data-theme='bricks'] .scroll-progress-bar {
   height: 8px;
   background: repeating-linear-gradient(90deg, var(--yellow) 0 56px, var(--red) 0 112px, var(--blue) 0 168px);
   border-radius: 0 3px 3px 0;
 }
 
-html[data-theme='bricks'] .menu-button {
-  color: var(--ink);
-  background: transparent;
-  border: 2px solid var(--ink);
-  border-radius: 10px;
-}
-
-html[data-theme='bricks'] .menu-button:hover {
-  color: #fff;
-  background: var(--ink);
-}
-
 /* Sections --------------------------------------------------------------- */
 
 html[data-theme='bricks'] :is(.section-title, .about-heading, h3, .modal-header h2) {
-  font-family: var(--font-heading);
   font-weight: 400;
   letter-spacing: 0.01em;
 }
@@ -283,7 +235,6 @@ html[data-theme='bricks']
   --color-secondary: var(--on);
   --color-accent: var(--on);
   color: var(--on);
-  position: relative;
   overflow: visible;
   background: var(--card);
   backdrop-filter: none;
@@ -332,13 +283,8 @@ html[data-theme='bricks']
   content: '';
   position: absolute;
   inset: -13px 6px auto;
-  display: block;
-  width: auto;
   height: 14px;
   background: color-mix(in srgb, var(--card), var(--card-shade) 60%);
-  border-radius: 0;
-  opacity: 1;
-  transform: none;
   mask: var(--studs) left / 52px 14px round no-repeat;
   pointer-events: none;
 }
@@ -412,7 +358,6 @@ html[data-theme='bricks'] .skill-tag {
   padding: 0.6rem 1rem 0.6rem 0.75rem;
   text-align: left;
   white-space: normal;
-  border-radius: 10px;
 }
 
 html[data-theme='bricks'] .skill-tag::before {
@@ -452,7 +397,6 @@ html[data-theme='bricks'] .contact-methods {
 }
 
 html[data-theme='bricks'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
-  background: var(--card);
   border-color: var(--card-shade);
   outline: 3px solid var(--ink);
 }
@@ -461,11 +405,9 @@ html[data-theme='bricks'] :is(.timeline-content, .skill-category, .education-car
 html[data-theme='bricks'] .timeline {
   --marker: 48px;
   --train: 168px;
-  padding-left: calc(var(--marker) + 34px);
 }
 
 html[data-theme='bricks'] .timeline::before {
-  top: 0;
   left: 0;
   width: var(--marker);
   background: url('./pictures/track.svg') top / var(--marker) auto repeat-y;
@@ -486,18 +428,10 @@ html[data-theme='bricks'] .timeline::after {
 
 html[data-theme='bricks'] .timeline-marker {
   top: 22px;
-  left: calc(-34px - var(--marker));
-  width: var(--marker);
-  height: auto;
-  background: none;
-  border: 0;
-  border-radius: 0;
-  transform: none;
 }
 
 .stop {
   --stop: var(--yellow);
-  display: block;
   width: 30px;
   height: 30px;
   margin-inline: auto;
@@ -512,11 +446,6 @@ html[data-theme='bricks'] .timeline-marker {
 
 .stop-3 {
   --stop: var(--blue);
-}
-
-html[data-theme='bricks'] :is(.footer-text, .view-more, .link-label) {
-  color: var(--on, var(--ink));
-  opacity: 1;
 }
 
 html[data-theme='bricks']
@@ -539,7 +468,6 @@ html[data-theme='bricks'] :is(.edu-icon, .courses-mark) {
 html[data-theme='bricks'] .course-item {
   --color-text: var(--ink);
   --color-text-secondary: var(--ink);
-  color: var(--ink);
   background: #fff;
   border-left-color: var(--blue);
   border-radius: 6px;
@@ -548,9 +476,7 @@ html[data-theme='bricks'] .course-item {
 html[data-theme='bricks'] :is(.skill-tag, .tool-tag) {
   color: var(--ink);
   background: #fff;
-  border: 0;
   border-radius: 6px;
-  font-weight: 600;
 }
 
 html[data-theme='bricks'] .project-link {
@@ -563,34 +489,18 @@ html[data-theme='bricks'] .skill-tag:hover {
 }
 
 html[data-theme='bricks'] .about-image {
-  background: none;
   border-color: var(--yellow);
-}
-
-html[data-theme='bricks'] .modal-overlay {
-  background: color-mix(in srgb, var(--ink) 82%, transparent);
-  backdrop-filter: none;
 }
 
 html[data-theme='bricks'] .theme-picker {
   background: var(--plate);
-  border: 0;
   border-radius: 14px;
-}
-
-html[data-theme='bricks'] .modal-close {
-  color: #fff;
-  background: var(--ink);
-  border-color: var(--ink);
 }
 
 /* Footer ----------------------------------------------------------------- */
 
 html[data-theme='bricks'] .footer {
-  position: relative;
   padding-bottom: 200px;
-  overflow: hidden;
-  border-top: 0;
 }
 
 .brick-wall {
@@ -629,10 +539,13 @@ html[data-theme='bricks'] .footer {
 }
 
 @media (max-width: 768px) {
+  html[data-theme='bricks'] {
+    --marker-gap: 18px;
+  }
+
   html[data-theme='bricks'] .timeline {
     --marker: 34px;
     --train: 119px;
-    padding-left: calc(var(--marker) + 18px);
   }
 
   html[data-theme='bricks'] .timeline {
@@ -652,10 +565,6 @@ html[data-theme='bricks'] .footer {
   html[data-theme='bricks'] .skill-tag::before {
     width: 11px;
     height: 11px;
-  }
-
-  html[data-theme='bricks'] .timeline-marker {
-    left: calc(-18px - var(--marker));
   }
 }
 

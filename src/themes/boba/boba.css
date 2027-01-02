@@ -14,33 +14,31 @@ html[data-theme='boba'] {
   --ink: #2a1838;
   --strawberry: #f490b6;
   --strawberry-light: #fcd3e1;
-
   /* The bottom of the cup: a wavy edge and pearls */
   --base-taro: url('./pictures/bottom-taro.svg');
   --base-matcha: url('./pictures/bottom-matcha.svg');
   --base-strawberry: url('./pictures/bottom-strawberry.svg');
 
   --font-heading: 'Fredoka Variable', sans-serif;
-  --font-body: 'Outfit Variable', sans-serif;
 
-  --color-primary: var(--ink);
   --color-secondary: var(--plum);
   --color-accent: var(--plum);
-  --color-primary-alpha-10: transparent;
-
   --color-bg: var(--cream);
-  --color-bg-elevated: var(--cream);
   --color-surface: var(--cream);
   --color-text: var(--ink);
-  --color-text-secondary: var(--ink);
   --color-border: color-mix(in srgb, var(--plum) 25%, transparent);
   --gradient-primary: linear-gradient(var(--plum), var(--plum));
+  --color-button: var(--plum);
+  --color-on-button: var(--cream);
+  --color-menu: var(--taro-light);
+  --color-backdrop: color-mix(in srgb, var(--ink) 72%, transparent);
+
+  --marker-gap: 24px;
 }
 
 html[data-theme='boba'] body {
   /* Keeps the bubbles in front of this background */
   isolation: isolate;
-  background: var(--cream);
 }
 
 /* Bubbles ---------------------------------------------------------------- */
@@ -163,12 +161,7 @@ html[data-theme='boba'] .logo-part-3 {
 }
 
 .cup-drink {
-  transform: translateY(260px);
   transition: transform 1.3s cubic-bezier(0.3, 1.25, 0.5, 1);
-}
-
-.is-full .cup-drink {
-  transform: none;
 }
 
 .cup-lid {
@@ -226,14 +219,6 @@ html[data-theme='boba'] .logo-part-3 {
 
 /* Header and menu -------------------------------------------------------- */
 
-html[data-theme='boba'] .header {
-  backdrop-filter: none;
-}
-
-html[data-theme='boba'] .mobile-menu {
-  background: var(--taro-light);
-}
-
 /* A straw across the top, with a pearl that rolls along as you scroll */
 html[data-theme='boba'] .scroll-progress-bar {
   height: 6px;
@@ -242,8 +227,6 @@ html[data-theme='boba'] .scroll-progress-bar {
 
 html[data-theme='boba'] .scroll-progress-container .scroll-progress-bar::after {
   display: block;
-  top: 0;
-  right: 0;
   width: 20px;
   height: 20px;
   background: url('./pictures/pearl.svg') center / contain;
@@ -252,56 +235,15 @@ html[data-theme='boba'] .scroll-progress-container .scroll-progress-bar::after {
   animation: none;
 }
 
-html[data-theme='boba'] .menu-button {
-  color: var(--ink);
-  background: transparent;
-  border-color: var(--plum);
-}
-
-html[data-theme='boba'] .menu-button:hover {
-  color: var(--cream);
-  background: var(--plum);
-}
-
 /* Hero ------------------------------------------------------------------- */
-
-html[data-theme='boba'] .hero-greeting {
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: 0;
-}
 
 html[data-theme='boba'] .hero-title {
   font-size: clamp(2.4rem, 5.2vw, 4.75rem);
-  font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.01em;
-  text-transform: none;
 }
 
 html[data-theme='boba'] :is(.hero-title, .typing-text, .section-title, .about-heading, .modal-header h2) {
   color: var(--plum);
-}
-
-html[data-theme='boba'] .hero-subtitle {
-  font-size: 1.35rem;
-  font-weight: 500;
-}
-
-html[data-theme='boba'] :is(.btn-primary, .btn-secondary) {
-  border: 2px solid var(--plum);
-  border-radius: 999px;
-  font-weight: 600;
-}
-
-html[data-theme='boba'] .btn-primary {
-  color: var(--cream);
-  background: var(--plum);
-}
-
-html[data-theme='boba'] :is(.btn-secondary, .btn-secondary:hover) {
-  color: var(--plum);
-  background: transparent;
 }
 
 /* Not on touch screens, where a button stays hovered after a tap */
@@ -319,7 +261,6 @@ html[data-theme='boba'] :is(.btn-secondary, .btn-secondary:hover) {
 /* Sections --------------------------------------------------------------- */
 
 html[data-theme='boba'] :is(.section-title, .about-heading, h3) {
-  font-family: var(--font-heading);
   font-weight: 600;
   letter-spacing: 0;
 }
@@ -366,7 +307,6 @@ html[data-theme='boba'] :is(.timeline-content, .education-card) {
 }
 
 html[data-theme='boba'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
-  background-color: var(--card);
   outline: 3px solid var(--plum);
 }
 
@@ -377,22 +317,13 @@ html[data-theme='boba'] .timeline::before {
 
 html[data-theme='boba'] .timeline {
   --marker: 64px;
-  padding-left: calc(var(--marker) + 24px);
 }
 
 html[data-theme='boba'] .timeline-marker {
-  left: calc(-24px - var(--marker));
-  width: var(--marker);
-  height: auto;
-  background: none;
-  border: 0;
-  border-radius: 0;
-  transform: none;
   animation: none;
 }
 
 .ingredient {
-  width: 100%;
   overflow: visible;
 }
 
@@ -441,7 +372,6 @@ html[data-theme='boba'] .timeline-marker {
 
 /* Soft corners */
 .in-round {
-  stroke: var(--matcha);
   stroke-width: 5;
   stroke-linejoin: round;
 }
@@ -451,7 +381,6 @@ html[data-theme='boba'] .timeline-marker {
 }
 
 .in-matcha-dark.in-round {
-  stroke: #8fb342;
   stroke-width: 2;
 }
 
@@ -469,11 +398,6 @@ html[data-theme='boba'] .timeline-marker {
   75% {
     rotate: -5deg;
   }
-}
-
-html[data-theme='boba'] :is(.footer-text, .view-more, .link-label) {
-  color: var(--ink);
-  opacity: 1;
 }
 
 html[data-theme='boba']
@@ -501,12 +425,6 @@ html[data-theme='boba'] .course-item {
 html[data-theme='boba'] :is(.skill-tag, .tool-tag) {
   color: var(--ink);
   background: var(--cream);
-  border: 0;
-  font-weight: 600;
-}
-
-html[data-theme='boba'] .tool-tag {
-  background: var(--matcha-light);
 }
 
 html[data-theme='boba'] .skill-tag:hover {
@@ -515,18 +433,11 @@ html[data-theme='boba'] .skill-tag:hover {
 }
 
 html[data-theme='boba'] .about-image {
-  background: none;
   border-color: var(--taro);
-}
-
-html[data-theme='boba'] .modal-overlay {
-  background: color-mix(in srgb, var(--ink) 72%, transparent);
-  backdrop-filter: none;
 }
 
 html[data-theme='boba'] .modal-content {
   background: var(--cream);
-  border: 0;
   border-radius: 28px;
 }
 
@@ -536,23 +447,9 @@ html[data-theme='boba'] .job-dialog {
   background: var(--base) bottom left / 190px auto repeat-x var(--card);
 }
 
-html[data-theme='boba'] .job-dialog .tool-tag {
-  background: var(--cream);
-}
-
-html[data-theme='boba'] .modal-close {
-  color: var(--cream);
-  background: var(--plum);
-  border-color: var(--plum);
-}
-
 /* The bottom of the cup */
 html[data-theme='boba'] .footer {
-  position: relative;
   padding-bottom: 220px;
-  overflow: hidden;
-  background: none;
-  border-top: 0;
 }
 
 .footer-tea {
@@ -612,13 +509,12 @@ html[data-theme='boba'] .footer {
 }
 
 @media (max-width: 768px) {
-  html[data-theme='boba'] .timeline {
-    --marker: 44px;
-    padding-left: calc(var(--marker) + 12px);
+  html[data-theme='boba'] {
+    --marker-gap: 12px;
   }
 
-  html[data-theme='boba'] .timeline-marker {
-    left: calc(-12px - var(--marker));
+  html[data-theme='boba'] .timeline {
+    --marker: 44px;
   }
 
   html[data-theme='boba'] :is(.timeline-content, .education-card) {
