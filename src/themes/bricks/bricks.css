@@ -461,10 +461,6 @@ html[data-theme='bricks']
   color: var(--on, var(--ink)) !important;
 }
 
-html[data-theme='bricks'] :is(.edu-icon, .courses-mark) {
-  display: none;
-}
-
 html[data-theme='bricks'] .course-item {
   --color-text: var(--ink);
   --color-text-secondary: var(--ink);

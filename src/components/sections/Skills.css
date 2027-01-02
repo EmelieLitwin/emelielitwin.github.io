@@ -1,5 +1,5 @@
 .skills {
-  padding: 8rem var(--spacing-xl);
+  padding: var(--spacing-section) var(--spacing-xl);
   background: var(--color-bg);
   position: relative;
   overflow: hidden;
@@ -16,25 +16,6 @@
   pointer-events: none;
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-}
-
-.section-title {
-  font-size: 3rem;
-  text-align: center;
-  margin-bottom: var(--spacing-2xl);
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  font-weight: var(--font-weight-black);
-  font-family: var(--font-heading);
-}
-
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -43,11 +24,11 @@
 }
 
 .skill-category {
-  background: linear-gradient(135deg, rgba(10, 14, 26, 0.6) 0%, rgba(17, 24, 39, 0.8) 100%);
+  background: var(--surface-card);
   backdrop-filter: blur(10px);
   padding: var(--spacing-2xl) var(--spacing-xl);
   border-radius: var(--radius-2xl);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-card);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   border: 2px solid var(--color-border);
   position: relative;
@@ -56,25 +37,6 @@
   align-items: center;
   overflow: hidden;
   cursor: default;
-}
-
-.skill-category.animate-in {
-  animation: cardSlideUp 0.6s ease-out forwards;
-}
-
-.skill-category:nth-child(2).animate-in {
-  animation-delay: 0.1s;
-}
-
-.skill-category:nth-child(3).animate-in {
-  animation-delay: 0.2s;
-}
-
-@keyframes cardSlideUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .card-shine {
@@ -97,7 +59,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at top right, var(--color-primary-alpha) 0%, transparent 60%);
+  background: radial-gradient(circle at top right, var(--color-primary-alpha-20) 0%, transparent 60%);
   opacity: 0;
   transition: opacity 0.4s ease;
   z-index: 0;
@@ -108,32 +70,18 @@
 }
 
 .skill-category:hover {
-  transform: translateY(-12px) scale(1.02);
   box-shadow:
-    0 20px 60px var(--color-primary-alpha),
-    0 0 80px var(--color-primary-alpha) inset;
+    0 20px 60px var(--color-primary-alpha-20),
+    0 0 80px var(--color-primary-alpha-20) inset;
   border-color: var(--color-primary);
   background:
-    radial-gradient(circle at top right, var(--color-primary-alpha), transparent 70%),
-    linear-gradient(135deg, rgba(17, 24, 39, 0.9) 0%, rgba(30, 41, 59, 0.95) 100%);
-}
-
-.skill-category:focus-visible {
-  transform: translateY(-12px) scale(1.02);
-  box-shadow:
-    0 20px 60px var(--color-primary-alpha),
-    0 0 80px var(--color-primary-alpha) inset;
-  border-color: var(--color-primary);
-  background:
-    radial-gradient(circle at top right, var(--color-primary-alpha), transparent 70%),
-    linear-gradient(135deg, rgba(17, 24, 39, 0.9) 0%, rgba(30, 41, 59, 0.95) 100%);
-  outline: 3px solid var(--color-primary);
-  outline-offset: 3px;
+    radial-gradient(circle at top right, var(--color-primary-alpha-20), transparent 70%),
+    var(--surface-card-hover);
 }
 
 .category-title {
   font-size: 1.5rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--spacing-lg);
   font-weight: 800;
   font-family: var(--font-heading);
   position: relative;
@@ -142,7 +90,7 @@
   line-height: 1.2;
   user-select: none;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all var(--transition-normal);
 }
 
 .category-title:hover {
@@ -187,46 +135,18 @@
 }
 
 .skill-tag {
-  padding: 0.75rem 1.5rem;
-  border-radius: 20px;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-tag);
   font-size: 0.9rem;
-  font-weight: 600;
-  background: rgba(10, 14, 26, 0.5);
+  font-weight: var(--font-weight-semibold);
+  background: var(--surface-tag);
   backdrop-filter: blur(5px);
-  transition: all 0.3s ease;
+  transition: all var(--transition-normal);
   border: 2px solid;
   text-align: center;
   white-space: nowrap;
   cursor: default;
   user-select: none;
-  animation: tagFadeIn 0.4s ease-out backwards;
-}
-
-.skill-category.animate-in .skill-tag:nth-child(1) {
-  animation-delay: 0.3s;
-}
-.skill-category.animate-in .skill-tag:nth-child(2) {
-  animation-delay: 0.35s;
-}
-.skill-category.animate-in .skill-tag:nth-child(3) {
-  animation-delay: 0.4s;
-}
-.skill-category.animate-in .skill-tag:nth-child(4) {
-  animation-delay: 0.45s;
-}
-.skill-category.animate-in .skill-tag:nth-child(5) {
-  animation-delay: 0.5s;
-}
-
-@keyframes tagFadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
 }
 
 .skill-tag.cyan {
@@ -250,7 +170,7 @@
 }
 
 .skill-tag.cyan:hover {
-  background: var(--color-primary-alpha);
+  background: var(--color-primary-alpha-20);
   box-shadow: 0 6px 20px var(--color-primary);
 }
 
@@ -260,38 +180,33 @@
 }
 
 .skill-tag.magenta:hover {
-  background: var(--color-secondary-alpha);
+  background: var(--color-secondary-alpha-20);
   box-shadow: 0 6px 20px var(--color-secondary);
 }
 
 @media (max-width: 768px) {
   .skills {
-    padding: 3rem 1rem;
-  }
-
-  .section-title {
-    font-size: 2rem;
-    margin-bottom: 2rem;
+    padding: var(--spacing-2xl) var(--spacing-md);
   }
 
   .skills-grid {
     grid-template-columns: 1fr;
-    gap: 1rem;
-    margin-top: 1.5rem;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
   }
 
   .skill-category {
-    padding: 1.5rem 1.25rem;
-    border-radius: 16px;
+    padding: var(--spacing-lg) 1.25rem;
+    border-radius: var(--radius-lg);
   }
 
   .category-title {
     font-size: 1.1rem;
-    margin-bottom: 0.75rem;
+    margin-bottom: var(--spacing-sm);
   }
 
   .skills-tags {
-    gap: 0.5rem;
+    gap: var(--spacing-xs);
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;

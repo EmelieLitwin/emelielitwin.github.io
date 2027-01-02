@@ -571,10 +571,6 @@ html[data-theme='newyear']
   color: var(--gold) !important;
 }
 
-html[data-theme='newyear'] :is(.edu-icon, .courses-mark) {
-  display: none;
-}
-
 html[data-theme='newyear'] .theme-picker {
   background: var(--card);
   border-radius: 4px;

@@ -4,7 +4,7 @@
   top: 0;
   z-index: 1;
   pointer-events: none;
-  color: var(--hud-ink-2, #71717a);
+  color: var(--hud-ink-2);
   overflow: hidden;
 }
 
@@ -21,6 +21,18 @@
 .hud-scanline {
   position: relative;
   z-index: 1;
+}
+
+.hud-reticle,
+.hud-circuits-back,
+.hud-circuits-front {
+  stroke: var(--hud-line);
+}
+
+.hud-reticle-dot,
+.hud-scanline {
+  fill: var(--hud-line);
+  stroke: none;
 }
 
 .hud-reticle {
@@ -156,16 +168,16 @@
 
 .hud-panel {
   position: fixed;
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(102, 102, 102, 0.3);
+  background: var(--hud-paper);
+  border: 1px solid var(--hud-edge);
   border-radius: 3px;
   padding: 8px 12px;
   font-family: 'Courier New', monospace;
   font-size: 11px;
   line-height: 1.4;
-  color: var(--hud-ink-1, #3f3f46);
+  color: var(--hud-ink-1);
   opacity: 0.7;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
   z-index: 1001;
 }
 
@@ -173,18 +185,18 @@
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-size: 9px;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   opacity: 1;
   margin-bottom: 3px;
-  color: var(--hud-ink-1, #1a1a1a);
+  color: var(--hud-ink-1);
 }
 
 .panel-value {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   font-size: 12px;
   letter-spacing: 0.3px;
   opacity: 0.95;
-  color: var(--hud-ink-1, #2a2a2a);
+  color: var(--hud-ink-1);
 }
 
 .hud-panel-tl {
@@ -223,9 +235,9 @@
 }
 
 .panel-coords span {
-  color: var(--hud-ink-1, #3f3f46);
+  color: var(--hud-ink-1);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   opacity: 0.85;
   font-family: 'Courier New', monospace;
 }
@@ -245,39 +257,22 @@
 }
 
 .telemetry-label {
-  color: var(--hud-ink-1, #3f3f46);
+  color: var(--hud-ink-1);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   opacity: 0.85;
   font-family: 'Courier New', monospace;
 }
 
 .telemetry-value {
-  color: var(--hud-ink-1, #2a2a2a);
+  color: var(--hud-ink-1);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   letter-spacing: 0.3px;
   opacity: 0.95;
   font-family: 'Courier New', monospace;
   text-align: right;
   min-width: 45px;
-}
-
-@keyframes target-pulse {
-  0%,
-  100% {
-    opacity: 0.85;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.02);
-  }
-}
-
-.hud-panel-tl:has(.panel-target::after:not([content*='SCANNING'])) {
-  animation: target-pulse 1.5s ease-in-out infinite;
-  border-color: currentColor;
 }
 
 @media (max-width: 1500px) {

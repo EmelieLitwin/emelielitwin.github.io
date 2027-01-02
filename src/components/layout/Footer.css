@@ -1,6 +1,6 @@
 .footer {
   background: var(--color-bg);
-  padding: 2rem 1.5rem;
+  padding: var(--spacing-xl) var(--spacing-lg);
   margin-top: auto;
 }
 
@@ -37,12 +37,12 @@
 .footer-sparkles:focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: -4px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 @media (max-width: 768px) {
   .footer {
-    padding: 1.5rem 1rem;
+    padding: var(--spacing-lg) var(--spacing-md);
   }
 
   .footer-text {

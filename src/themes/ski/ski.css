@@ -402,10 +402,6 @@ html[data-theme='ski']
   color: var(--ink) !important;
 }
 
-html[data-theme='ski'] :is(.edu-icon, .courses-mark) {
-  display: none;
-}
-
 html[data-theme='ski'] .course-item {
   background: #fff;
   border-left-color: var(--pink);

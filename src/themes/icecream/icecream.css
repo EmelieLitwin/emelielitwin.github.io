@@ -426,10 +426,6 @@ html[data-theme='icecream']
   color: var(--ink) !important;
 }
 
-html[data-theme='icecream'] :is(.edu-icon, .courses-mark) {
-  display: none;
-}
-
 /* Skills are large sprinkles */
 html[data-theme='icecream'] :is(.skill-tag, .tool-tag) {
   color: var(--ink);

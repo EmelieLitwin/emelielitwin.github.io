@@ -14,6 +14,7 @@ html:not([data-theme='dark'], [data-theme='light']) {
   --color-primary: var(--color-text);
   --color-secondary: var(--color-primary);
   --color-accent: var(--color-primary);
+  --color-accent-text: var(--color-accent);
   --gradient-primary: linear-gradient(var(--color-primary), var(--color-primary));
 
   /* Buttons, the menu on phones, and what covers the page behind a window */

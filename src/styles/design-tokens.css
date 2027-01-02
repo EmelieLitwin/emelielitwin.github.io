@@ -1,53 +1,83 @@
-@import './light.css';
+/* The tokens of the site: the sizes, and the colors of the dark theme. The light theme changes some of them
+   in light.css, and the hidden ones in themes/shared.css and their own files. */
 
 :root {
-  --spacing-xs: 0.5rem; /* 8px */ /* 12px */
-  --spacing-md: 1rem; /* 16px */
-  --spacing-lg: 1.5rem; /* 24px */
-  --spacing-xl: 2rem; /* 32px */
-  --spacing-2xl: 3rem; /* 48px */
-  --spacing-3xl: 4rem; /* 64px */ /* 128px - section padding */ /* 40px - hero specific spacing */ /* 40px - card padding */ /* 14px - button vertical padding */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 0.75rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+  --spacing-section: 8rem;
 
-  --radius-sm: 0.5rem; /* 8px */
-  --radius-md: 0.75rem; /* 12px */ /* 16px */ /* 16px - card border radius */ /* 20px */
-  --radius-2xl: 1.875rem; /* 30px */ /* 50px - pills/buttons */ /* 32px - button pill shape */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 30px;
+  --radius-tag: 20px;
 
-  --shadow-xs: 0 2px 4px rgba(0, 0, 0, 0.1);
-  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.2);
-  --shadow-xl: 0 10px 40px rgba(0, 0, 0, 0.4);
+  --font-heading: 'Space Grotesk Variable', sans-serif;
+  --font-body: 'Inter Variable', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', monospace;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+
+  --line-height-tight: 1.3;
+  --line-height-base: 1.6;
+  --letter-spacing-tight: -0.02em;
+
   --transition-normal: 300ms ease;
   --transition-slow: 500ms ease;
 
   --z-header: 1000;
-}
 
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --transition-normal: 0ms;
-    --transition-slow: 0ms;
-  }
-}
+  /* Colors */
+  --color-primary: #00f0ff;
+  --color-secondary: #ff00ff;
+  --color-accent: #3b82f6;
+  /* The accent is too dark for text */
+  --color-accent-text: #60a5fa;
 
-:root,
-[data-theme='dark'],
-[data-theme='cyberpunk'] {
-  --font-heading: 'Space Grotesk Variable', sans-serif; /* Rounded, soft geometric */
-  --font-body: 'Inter Variable', sans-serif; /* Humanist, readable */
-  --font-mono: 'JetBrains Mono Variable', monospace;
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
-  --font-weight-black: 900; /* 48px - section headings */ /* 40px - sub headings */ /* 29px - large text */ /* 19px - large body text */
+  --color-bg: #0a0e1a;
+  --color-bg-elevated: rgba(30, 41, 59, 0.9);
+  --color-bg-secondary: #111827;
+  --color-surface: #1e293b;
 
-  --line-height-tight: 1.3; /* More breathing room */
-  --line-height-base: 1.6;
+  --color-text: #f1f5f9;
+  --color-text-secondary: #94a3b8;
 
-  --letter-spacing-tight: -0.02em; /* Tight for organic feel */
-  --letter-spacing-wide: 0.03em; /* Subtle wide spacing */
+  --color-border: rgba(0, 240, 255, 0.2);
 
-  --color-primary: #00f0ff; /* Cyan */
-  --color-secondary: #ff00ff; /* Magenta */
-  --color-accent: #3b82f6; /* Blue */
+  /* What a button in the menu turns into when you point at it */
+  --color-bg-hover: transparent;
+  --color-border-hover: currentColor;
 
+  --color-menu: var(--color-bg-elevated);
+  --color-backdrop: rgba(0, 0, 0, 0.85);
+  --color-scrollbar-track: rgba(0, 0, 0, 0.2);
+
+  --gradient-primary: linear-gradient(135deg, #00f0ff, #ff00ff);
+  --gradient-text: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-accent) 50%,
+    var(--color-secondary) 100%
+  );
+
+  --surface-card: linear-gradient(135deg, rgba(10, 14, 26, 0.6) 0%, rgba(17, 24, 39, 0.8) 100%);
+  --surface-card-hover: linear-gradient(135deg, rgba(17, 24, 39, 0.9) 0%, rgba(30, 41, 59, 0.95) 100%);
+  --surface-dialog: linear-gradient(135deg, rgba(17, 24, 39, 0.95) 0%, rgba(30, 41, 59, 0.95) 100%);
+  --surface-tag: rgba(10, 14, 26, 0.5);
+
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 10px 40px rgba(0, 0, 0, 0.4);
+  --shadow-menu: 4px 0 20px rgba(0, 0, 0, 0.2);
+
+  /* Glows, which the other themes turn off */
   --color-primary-alpha-05: rgba(0, 240, 255, 0.05);
   --color-primary-alpha-10: rgba(0, 240, 255, 0.1);
   --color-primary-alpha-15: rgba(0, 240, 255, 0.15);
@@ -69,35 +99,11 @@
   --color-accent-alpha-10: rgba(59, 130, 246, 0.1);
   --color-accent-alpha-15: rgba(59, 130, 246, 0.15);
   --color-accent-alpha-20: rgba(59, 130, 246, 0.2);
+}
 
-  --color-primary-alpha: var(--color-primary-alpha-20);
-  --color-secondary-alpha: var(--color-secondary-alpha-20);
-  --color-accent-alpha: var(--color-accent-alpha-20);
-
-  --color-bg: #0a0e1a;
-  --color-bg-elevated: rgba(30, 41, 59, 0.9);
-  --color-bg-secondary: #111827;
-  --color-surface: #1e293b;
-
-  --color-text: #f1f5f9;
-  --color-text-secondary: #94a3b8;
-
-  --color-menu: var(--color-bg-elevated);
-  --color-backdrop: rgba(0, 0, 0, 0.85);
-  --color-border: rgba(0, 240, 255, 0.2);
-
-  --gradient-primary: linear-gradient(
-    135deg,
-    #00f0ff,
-    #ff00ff
-  ); /* Standard content width */ /* Narrow content width */ /* Timeline width */
-
-  --drop-shadow-glow-sm: drop-shadow(0 0 10px var(--color-primary-alpha-30));
-
-  --gradient-radial-primary-glow: radial-gradient(
-    circle at 50% 50%,
-    var(--color-primary-alpha-20) 0%,
-    var(--color-primary-alpha-10) 30%,
-    transparent 70%
-  );
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-normal: 0ms;
+    --transition-slow: 0ms;
+  }
 }

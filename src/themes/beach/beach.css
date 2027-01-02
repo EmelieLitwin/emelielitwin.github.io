@@ -359,10 +359,6 @@ html[data-theme='beach']
   color: var(--ink) !important;
 }
 
-html[data-theme='beach'] :is(.edu-icon, .courses-mark) {
-  display: none;
-}
-
 html[data-theme='beach'] .course-item {
   background: var(--aqua-light);
   border-left-color: var(--aqua);

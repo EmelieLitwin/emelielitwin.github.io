@@ -554,10 +554,6 @@ html[data-theme='halloween']
   color: var(--glow) !important;
 }
 
-html[data-theme='halloween'] :is(.edu-icon, .courses-mark) {
-  display: none;
-}
-
 html[data-theme='halloween'] .theme-picker {
   background: var(--card);
   border-radius: 10px;

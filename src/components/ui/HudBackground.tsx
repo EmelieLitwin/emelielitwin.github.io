@@ -143,29 +143,29 @@ export default function HudBackground() {
         <rect width="100%" height="100%" fill="url(#hudDotGrid)" />
 
         <g className="hud-reticle" transform="translate(1344, 432)">
-          <circle cx="0" cy="0" r="200" fill="none" stroke="#999" strokeWidth="2" opacity="0.35" />
+          <circle cx="0" cy="0" r="200" fill="none" strokeWidth="2" opacity="0.35" />
           <circle
             cx="0"
             cy="0"
             r="160"
             fill="none"
-            stroke="#999"
+
             strokeWidth="1.5"
             opacity="0.3"
             strokeDasharray="8 8"
           />
-          <circle cx="0" cy="0" r="140" fill="none" stroke="#999" strokeWidth="1.2" opacity="0.28" />
-          <circle cx="0" cy="0" r="120" fill="none" stroke="#999" strokeWidth="1" opacity="0.25" />
+          <circle cx="0" cy="0" r="140" fill="none" strokeWidth="1.2" opacity="0.28" />
+          <circle cx="0" cy="0" r="120" fill="none" strokeWidth="1" opacity="0.25" />
 
-          <line x1="-240" y1="0" x2="-200" y2="0" stroke="#999" strokeWidth="1.5" opacity="0.35" />
-          <line x1="200" y1="0" x2="240" y2="0" stroke="#999" strokeWidth="1.5" opacity="0.35" />
-          <line x1="0" y1="-240" x2="0" y2="-200" stroke="#999" strokeWidth="1.5" opacity="0.35" />
-          <line x1="0" y1="200" x2="0" y2="240" stroke="#999" strokeWidth="1.5" opacity="0.35" />
+          <line x1="-240" y1="0" x2="-200" y2="0" strokeWidth="1.5" opacity="0.35" />
+          <line x1="200" y1="0" x2="240" y2="0" strokeWidth="1.5" opacity="0.35" />
+          <line x1="0" y1="-240" x2="0" y2="-200" strokeWidth="1.5" opacity="0.35" />
+          <line x1="0" y1="200" x2="0" y2="240" strokeWidth="1.5" opacity="0.35" />
 
-          <circle cx="0" cy="0" r="5" fill="#999" opacity="0.4" />
+          <circle cx="0" cy="0" r="5" className="hud-reticle-dot" opacity="0.4" />
         </g>
 
-        <g className="hud-circuits-back" stroke="#999" strokeWidth="0.5" fill="none" strokeLinejoin="round">
+        <g className="hud-circuits-back" strokeWidth="0.5" fill="none" strokeLinejoin="round">
           <path
             d="M 1840,600 L 1700,600 L 1700,800 L 1500,800"
             className="circuit-trace circuit-delay-4"
@@ -217,7 +217,7 @@ export default function HudBackground() {
           />
         </g>
 
-        <g className="hud-circuits-front" stroke="#999" strokeWidth="0.5" fill="none" strokeLinejoin="round">
+        <g className="hud-circuits-front" strokeWidth="0.5" fill="none" strokeLinejoin="round">
           <path d="M 100,100 L 100,300 L 400,300 L 400,500" className="circuit-trace" opacity="0.15" />
 
           <path
@@ -251,9 +251,9 @@ export default function HudBackground() {
           />
         </g>
 
-        <rect className="hud-scanline" x="0" y="0" width="100%" height="60" fill="#999" opacity="0.02" />
+        <rect className="hud-scanline" x="0" y="0" width="100%" height="60" opacity="0.02" />
 
-        <g opacity="0.1" stroke="#999" strokeWidth="0.5">
+        <g opacity="0.1" strokeWidth="0.5">
           {Array.from({ length: 40 }).map((_, i) => (
             <line key={i} x1={80 + i * 45} y1="60" x2={80 + i * 45} y2={i % 5 === 0 ? '75' : '68'} />
           ))}

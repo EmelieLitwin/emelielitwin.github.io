@@ -353,10 +353,6 @@ html[data-theme='space']
   color: var(--teal) !important;
 }
 
-html[data-theme='space'] :is(.edu-icon, .courses-mark) {
-  display: none;
-}
-
 html[data-theme='space'] .course-item {
   background: var(--tag);
   border-left-color: var(--teal);

@@ -534,10 +534,6 @@ html[data-theme='midsummer']
   color: var(--ink) !important;
 }
 
-html[data-theme='midsummer'] :is(.edu-icon, .courses-mark) {
-  display: none;
-}
-
 html[data-theme='midsummer'] .course-item {
   background: #e6f1fb;
   border-left-color: var(--blue);

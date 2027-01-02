@@ -367,10 +367,6 @@ html[data-theme='sushi']
   color: var(--nori) !important;
 }
 
-html[data-theme='sushi'] :is(.edu-icon, .courses-mark) {
-  display: none;
-}
-
 html[data-theme='sushi'] .course-item {
   background: var(--rice);
 }

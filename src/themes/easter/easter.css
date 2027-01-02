@@ -504,10 +504,6 @@ html[data-theme='easter']
   color: var(--ink) !important;
 }
 
-html[data-theme='easter'] :is(.edu-icon, .courses-mark) {
-  display: none;
-}
-
 html[data-theme='easter'] .course-item {
   background: #fff;
   border-left-color: #ff9cc4;

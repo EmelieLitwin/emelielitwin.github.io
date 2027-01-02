@@ -461,10 +461,6 @@ html[data-theme='christmas']
   color: var(--gold) !important;
 }
 
-html[data-theme='christmas'] :is(.edu-icon, .courses-mark) {
-  display: none;
-}
-
 html[data-theme='christmas'] .theme-picker {
   background: var(--card);
   border-radius: 20px;

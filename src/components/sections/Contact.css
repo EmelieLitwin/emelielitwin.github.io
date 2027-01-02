@@ -1,5 +1,5 @@
 .contact {
-  padding: 8rem var(--spacing-xl);
+  padding: var(--spacing-section) var(--spacing-xl);
   background: var(--color-bg);
   color: var(--color-text);
   position: relative;
@@ -13,7 +13,7 @@
   left: 50%;
   width: 800px;
   height: 800px;
-  background: radial-gradient(circle, var(--color-primary-alpha) 0%, transparent 70%);
+  background: radial-gradient(circle, var(--color-primary-alpha-20) 0%, transparent 70%);
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
@@ -23,7 +23,7 @@
   color: var(--color-text);
   text-align: center;
   margin-bottom: var(--spacing-md);
-  font-weight: 900;
+  font-weight: var(--font-weight-black);
   background: var(--gradient-primary);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -44,7 +44,7 @@
   line-height: 1.8;
   margin-bottom: var(--spacing-3xl);
   color: var(--color-text-secondary);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .contact-intro-mobile {
@@ -73,8 +73,8 @@
   background: var(--color-surface);
   color: var(--color-text);
   text-decoration: none;
-  border-radius: 16px;
-  font-weight: 600;
+  border-radius: var(--radius-lg);
+  font-weight: var(--font-weight-semibold);
   transition: all 0.4s ease;
   display: flex;
   align-items: center;
@@ -97,15 +97,15 @@
 }
 
 .email-link .link-glow {
-  background: radial-gradient(circle at center, var(--color-primary-alpha), transparent 70%);
+  background: radial-gradient(circle at center, var(--color-primary-alpha-20), transparent 70%);
 }
 
 .linkedin-link .link-glow {
-  background: radial-gradient(circle at center, var(--color-secondary-alpha), transparent 70%);
+  background: radial-gradient(circle at center, var(--color-secondary-alpha-20), transparent 70%);
 }
 
 .cv-link .link-glow {
-  background: radial-gradient(circle at center, var(--color-accent-alpha), transparent 70%);
+  background: radial-gradient(circle at center, var(--color-accent-alpha-20), transparent 70%);
 }
 
 .contact-icon {
@@ -142,13 +142,13 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 1px;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   opacity: 0.7;
 }
 
 .link-value {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   word-break: break-all;
 }
 
@@ -160,9 +160,8 @@
   color: var(--color-secondary);
 }
 
-/* A lighter blue than the accent, which is too dark for text */
 .cv-link .link-value {
-  color: #60a5fa;
+  color: var(--color-accent-text);
 }
 
 .contact-link:hover .link-glow,
@@ -178,13 +177,13 @@
 .email-link:hover,
 .email-link:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 10px 40px var(--color-primary-alpha);
+  box-shadow: 0 10px 40px var(--color-primary-alpha-20);
 }
 
 .linkedin-link:hover,
 .linkedin-link:focus {
   border-color: var(--color-secondary);
-  box-shadow: 0 10px 40px var(--color-secondary-alpha);
+  box-shadow: 0 10px 40px var(--color-secondary-alpha-20);
 }
 
 .contact-link:hover .contact-icon {
@@ -247,7 +246,7 @@
 
 @media (max-width: 768px) {
   .contact {
-    padding: 5rem 1rem;
+    padding: 5rem var(--spacing-md);
   }
 
   .contact .section-title {
@@ -269,12 +268,12 @@
 
   .contact-methods {
     grid-template-columns: 1fr;
-    gap: 1rem !important;
+    gap: var(--spacing-md) !important;
   }
 
   .contact-link {
-    padding: 1.5rem 1.25rem;
-    gap: 1rem;
+    padding: var(--spacing-lg) 1.25rem;
+    gap: var(--spacing-md);
   }
 
   .contact-icon {

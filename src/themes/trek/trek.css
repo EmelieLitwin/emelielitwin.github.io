@@ -719,10 +719,6 @@ html[data-theme='trek'] :is(.timeline-period, .edu-period, .view-more) {
   text-transform: uppercase;
 }
 
-html[data-theme='trek'] :is(.edu-icon, .courses-mark) {
-  display: none;
-}
-
 html[data-theme='trek'] .course-item {
   color: #000;
   background: var(--peach);

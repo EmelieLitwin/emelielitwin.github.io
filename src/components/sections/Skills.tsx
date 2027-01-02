@@ -1,29 +1,8 @@
-import { useEffect, useRef } from 'react'
 import { useTranslation } from '../../hooks/useTranslation'
 import './Skills.css'
 
 export default function Skills() {
   const { t } = useTranslation()
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([])
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animate-in')
-          }
-        })
-      },
-      { threshold: 0.1 },
-    )
-
-    cardRefs.current.forEach((card) => {
-      if (card) observer.observe(card)
-    })
-
-    return () => observer.disconnect()
-  }, [])
 
   const skillCategories = [
     {
@@ -50,14 +29,8 @@ export default function Skills() {
           {t.skills.title}
         </h2>
         <div className="skills-grid">
-          {skillCategories.map((category, index) => (
-            <div
-              key={category.title}
-              className="skill-category"
-              ref={(el) => {
-                cardRefs.current[index] = el
-              }}
-            >
+          {skillCategories.map((category) => (
+            <div key={category.title} className="skill-category">
               <div className="card-shine"></div>
               <h3 className={`category-title ${category.color}`}>{category.title}</h3>
               <ul className="skills-tags" role="list">
