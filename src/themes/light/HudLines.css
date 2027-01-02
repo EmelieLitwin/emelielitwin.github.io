@@ -12,7 +12,7 @@
     height: 100%;
     pointer-events: none;
     /* On the whole drawing, so that the lines do not get darker where they cross */
-    opacity: 0.24;
+    opacity: 0.14;
   }
 
   /* Keeps the lines above the background of the section, and below everything else in it */
