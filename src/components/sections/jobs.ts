@@ -2,7 +2,7 @@ import arbetsformedlingenImage from '../../assets/arbetsformedlingen.webp'
 import frisqImage from '../../assets/frisq.webp'
 import scaniaImage from '../../assets/scania.webp'
 import type { Translation } from '../../translations'
-import type { FoldedIconName } from '../ui/foldedIcons'
+import type { IconName } from '../ui/icons'
 
 export type JobId = keyof Translation['work']['jobs']
 
@@ -22,11 +22,11 @@ export interface Job {
 }
 
 /** The jobs in the order they are shown, newest first. */
-export const JOBS: { id: JobId; icon: FoldedIconName; image?: string }[] = [
+export const JOBS: { id: JobId; icon: IconName; image?: string }[] = [
   { id: 'svea', icon: 'component' },
   { id: 'scania', icon: 'truck', image: scaniaImage },
   { id: 'arbetsformedlingen', icon: 'briefcase', image: arbetsformedlingenImage },
   { id: 'frisq', icon: 'care', image: frisqImage },
-  { id: 'bluemedia', icon: 'letterB' },
+  { id: 'bluemedia', icon: 'book' },
   { id: 'knitwear', icon: 'yarn' },
 ]

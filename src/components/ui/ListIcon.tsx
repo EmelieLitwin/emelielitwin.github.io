@@ -1,8 +1,8 @@
 import { useTheme } from '../../hooks/useTheme'
-import { FOLDED_ICONS, type FoldedIconName } from './foldedIcons'
+import { FOLDED_ICONS, NEON_ICONS, type IconName } from './icons'
 
 interface ListIconProps {
-  name: FoldedIconName
+  name: IconName
   /** Where in the list it is, for the hidden themes. */
   index: number
   className?: string
@@ -10,7 +10,7 @@ interface ListIconProps {
 
 /** The icon of a job or a degree. The hidden themes can have shapes of their own instead. */
 export default function ListIcon({ name, index, className = '' }: ListIconProps) {
-  const { hidden } = useTheme()
+  const { theme, hidden } = useTheme()
 
   if (hidden?.shape) {
     return (
@@ -20,9 +20,23 @@ export default function ListIcon({ name, index, className = '' }: ListIconProps)
     )
   }
 
+  if (theme === 'dark') {
+    return (
+      <svg className={`${className} list-icon`} viewBox="0 0 24 24" fill="none">
+        <path
+          d={NEON_ICONS[name]}
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    )
+  }
+
   // The folds are lines in the color of the card
   return (
-    <svg className={`${className} folded-icon`} viewBox="0 0 24 24" fill="currentColor" strokeWidth="0.7">
+    <svg className={`${className} list-icon`} viewBox="0 0 24 24" fill="currentColor" strokeWidth="0.7">
       {FOLDED_ICONS[name].map((points) => (
         <polygon key={points} points={points} stroke="var(--color-surface)" strokeLinejoin="round" />
       ))}
