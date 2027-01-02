@@ -269,7 +269,7 @@ html[data-theme='dark'] .timeline-marker:is([data-checkpoint='passed'], [data-ch
 
 [data-theme='dark'] .skill-category {
   --lamp: var(--neon-cyan);
-  padding-top: 4rem;
+  padding-top: 3rem;
   overflow: visible;
 }
 
@@ -401,7 +401,7 @@ html[data-theme='dark'] .contact-link :is(.contact-icon, .link-value) {
 
 @media (--mobile) {
   [data-theme='dark'] .skill-category {
-    padding-top: 3.25rem;
+    padding-top: 2.5rem;
   }
 
   html[data-theme='dark'] .hero-subtitle {
