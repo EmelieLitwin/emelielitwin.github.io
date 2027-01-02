@@ -54,6 +54,27 @@ html[data-theme='beach'] body {
   fill: #4fb6d8;
 }
 
+.ball-shade {
+  fill: var(--ink);
+  opacity: 0.18;
+}
+
+.ball-shine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 7.5;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.ball-glint {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
 /* Water where you click */
 .splash-water {
   position: fixed;
@@ -246,8 +267,7 @@ html[data-theme='beach'] .job-dialog-3 {
   --towel: var(--sun-light);
 }
 
-/* Jobs: towels, lilos and surfboards in turn, in an order that gives all six their own look.
-   A towel has stripes near the ends, and fringes outside them. */
+/* Jobs: towels, with stripes near the ends and fringes outside them */
 html[data-theme='beach'] :is(.timeline-content, .job-dialog) {
   --fringe: color-mix(in srgb, var(--stripe) 45%, var(--towel));
   --stripes:
@@ -282,83 +302,72 @@ html[data-theme='beach'] .job-dialog::after {
     repeating-linear-gradient(90deg, var(--fringe) 0 3px, transparent 3px 7px) bottom / 100% 14px no-repeat;
 }
 
-/* Lilo: tubes of air, and a pillow at one end */
-html[data-theme='beach'] .timeline-item:is(:nth-child(2), :nth-child(6)) .timeline-content {
-  --tube: color-mix(in srgb, var(--stripe) 18%, var(--towel));
-  padding: 2.5rem 2.5rem 2.5rem 8rem;
-  background:
-    linear-gradient(90deg, var(--stripe) 84px, #fff 0 92px, transparent 0),
-    repeating-linear-gradient(var(--tube) 0 3px, var(--towel) 16px 46px, var(--tube) 59px 62px);
-  border: 7px solid var(--stripe);
-  border-radius: 34px;
+/* The second time around, the towels have thin stripes instead */
+html[data-theme='beach'] .timeline-item:nth-child(n + 4) .timeline-content {
+  --stripes:
+    transparent 0 10px, var(--stripe) 0 15px, transparent 0 21px, var(--stripe) 0 26px, transparent 0 32px,
+    var(--stripe) 0 46px, transparent 0 calc(100% - 46px), var(--stripe) 0 calc(100% - 32px),
+    transparent 0 calc(100% - 26px), var(--stripe) 0 calc(100% - 21px), transparent 0 calc(100% - 15px),
+    var(--stripe) 0 calc(100% - 10px), transparent 0;
 }
 
-/* Surfboard: a round tail, and stripes before the nose */
-html[data-theme='beach'] .timeline-item:is(:nth-child(3), :nth-child(4)) .timeline-content {
-  padding: 2.75rem 13rem 2.75rem 4rem;
-  background:
-    linear-gradient(
-      100deg,
-      transparent calc(100% - 190px),
-      var(--stripe) 0 calc(100% - 158px),
-      #fff 0 calc(100% - 146px),
-      var(--stripe) 0 calc(100% - 134px),
-      transparent 0
-    ),
-    var(--towel);
-  border: 7px solid #fff;
-  border-radius: 70px 240px 240px 70px / 50%;
-}
-
-html[data-theme='beach']
-  .timeline-item:is(:nth-child(2), :nth-child(3), :nth-child(4), :nth-child(6))
-  .timeline-content::after {
-  display: none;
-}
-
-/* Skills: bathing huts in a row, with planks, a roof and a round window */
-html[data-theme='beach'] .skills-grid {
-  margin-top: 10rem;
-}
-
+/* Skills: lilos with a pillow. They stand up on a desktop and lie down on a phone.
+   Each tube is round at the end, and darker where it meets the next one. */
 html[data-theme='beach'] .skill-category {
-  --roof: 104px;
-  --plank: color-mix(in srgb, var(--stripe) 32%, var(--towel));
-  padding: 1.5rem 1.25rem 3rem;
+  --seam: color-mix(in srgb, var(--stripe) 92%, var(--ink));
+  --dark: color-mix(in srgb, var(--stripe) 48%, var(--towel));
+  --pillow: 104px;
+  --tubes: 6;
+  isolation: isolate;
+  padding: calc(var(--pillow) + 1.75rem) 1.25rem 4rem;
   overflow: visible;
-  background:
-    linear-gradient(#c99763, #c99763) bottom / 100% 14px no-repeat,
-    repeating-linear-gradient(90deg, var(--towel) 0 30px, var(--plank) 0 60px) center;
+  background: none;
   backdrop-filter: none;
   border: 0;
-  border-radius: 0 0 6px 6px;
+  border-radius: 0;
+  filter: drop-shadow(0 7px 0 rgb(12 61 99 / 0.12));
 }
 
-html[data-theme='beach'] .skill-category::before,
 html[data-theme='beach'] .skill-category::after {
+  --tube: calc(100% / var(--tubes));
   content: '';
   position: absolute;
-  inset: auto -12px calc(100% - 2px);
-  display: block;
-  height: var(--roof);
-  background: #fff;
-  clip-path: polygon(50% 0, 100% 84%, 100% 100%, 0 100%, 0 84%);
-  opacity: 1;
-  transform: none;
+  inset: calc(var(--pillow) - 30px) 0 0;
+  z-index: -2;
+  background:
+    linear-gradient(
+        90deg,
+        var(--seam) 0 2px,
+        transparent 11%,
+        rgb(255 255 255 / 0.5) 26% 34%,
+        transparent 46% 89%,
+        var(--seam) calc(100% - 2px)
+      )
+      0 0 / var(--tube) 100%,
+    repeating-linear-gradient(90deg, var(--towel) 0 var(--tube), var(--dark) 0 calc(var(--tube) * 2));
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 27px) no-repeat,
+    radial-gradient(50% 100% at 50% 0, #000 98%, transparent) bottom left / var(--tube) 28px repeat-x;
 }
 
-html[data-theme='beach'] .skill-category::after {
-  inset-inline: 0;
-  height: calc(var(--roof) - 18px);
-  background:
-    radial-gradient(circle at 50% 62%, var(--ink) 0 12px, #fff 13px 17px, transparent 18px), var(--stripe);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+html[data-theme='beach'] .skill-category::before {
+  content: '';
+  position: absolute;
+  inset: 0 -8px auto;
+  z-index: -1;
+  display: block;
+  height: var(--pillow);
+  background: url('./pictures/pillow.svg') center / 100% 100% var(--stripe);
+  border: 5px solid #fff;
+  border-radius: 42px 42px 34px 34px / 46px 46px 40px 40px;
+  opacity: 1;
+  transform: none;
 }
 
 html[data-theme='beach'] .category-title {
   padding: 0.4rem 1.25rem;
   background: #fffaf1;
-  border-radius: 10px;
+  border-radius: 22px;
 }
 
 /* Education: buckets full of sand */
@@ -367,7 +376,7 @@ html[data-theme='beach'] .education-grid {
 }
 
 html[data-theme='beach'] .education-card {
-  padding: 5rem 3.25rem 3.25rem;
+  padding: 7rem 3.25rem 3.25rem;
   overflow: visible;
   isolation: isolate;
   background: none;
@@ -379,7 +388,7 @@ html[data-theme='beach'] .education-card::after {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: -2;
   background:
     linear-gradient(var(--stripe) 0 46px, #fff 0 54px, transparent 0 calc(100% - 26px), var(--stripe) 0),
     linear-gradient(90deg, transparent 12%, rgb(255 255 255 / 0.55) 0 15%, transparent 0), var(--towel);
@@ -387,18 +396,16 @@ html[data-theme='beach'] .education-card::after {
   clip-path: polygon(0 0, 100% 0, 100% 46px, 97% 46px, 90% 100%, 10% 100%, 3% 46px, 0 46px);
 }
 
-/* The handle, and the sand on top */
+/* Sand with a spade on top, and the handle that hangs down in front */
 html[data-theme='beach'] .education-card::before {
   content: '';
   position: absolute;
-  inset: auto 7% calc(100% - 4px);
+  inset: -71px -8px auto;
+  z-index: -1;
   display: block;
   width: auto;
-  height: 96px;
-  background: radial-gradient(50% 46px at 50% 100%, #edc48e 99%, transparent);
-  border: 8px solid #fff;
-  border-bottom: 0;
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  height: 180px;
+  background: url('./pictures/bucket-top.svg') center / 100% 100% no-repeat;
   opacity: 1;
   transform: none;
 }
@@ -665,30 +672,54 @@ html[data-theme='beach'] .footer {
     background-size: 520px 100%;
   }
 
-  html[data-theme='beach'] :is(.skills-grid, .education-grid) {
-    row-gap: 9rem;
-    margin-top: 7.5rem;
+  html[data-theme='beach'] .skills-grid {
+    row-gap: 2rem;
   }
 
   html[data-theme='beach'] .skill-category {
-    --roof: 84px;
-    justify-self: center;
-    width: min(100% - 28px, 440px);
-    padding: 1rem 0.75rem 2.25rem;
+    --pillow: 76px;
+    min-height: 170px;
+    justify-content: center;
+    padding: 1.75rem 2.25rem 1.75rem calc(var(--pillow) + 0.75rem);
+  }
+
+  html[data-theme='beach'] .skill-category::after {
+    --tubes: 5;
+    inset: 0 0 0 calc(var(--pillow) - 30px);
+    background:
+      linear-gradient(
+          var(--seam) 0 2px,
+          transparent 11%,
+          rgb(255 255 255 / 0.5) 26% 34%,
+          transparent 46% 89%,
+          var(--seam) calc(100% - 2px)
+        )
+        0 0 / 100% var(--tube),
+      repeating-linear-gradient(var(--towel) 0 var(--tube), var(--dark) 0 calc(var(--tube) * 2));
+    mask:
+      linear-gradient(#000 0 0) left / calc(100% - 21px) 100% no-repeat,
+      radial-gradient(100% 50% at 0 50%, #000 98%, transparent) top right / 22px var(--tube) repeat-y;
   }
 
   html[data-theme='beach'] .skill-category::before {
-    inset-inline: -14px;
+    inset: -6px auto -6px 0;
+    width: var(--pillow);
+    height: auto;
+    background-image: url('./pictures/pillow-standing.svg');
+    border-radius: 34px 26px 26px 34px / 38px 32px 32px 38px;
+  }
+
+  html[data-theme='beach'] .education-grid {
+    row-gap: 7rem;
+    margin-top: 6.5rem;
   }
 
   html[data-theme='beach'] .education-card {
     justify-self: center;
     width: min(100% - 20px, 400px);
-    padding: 4.5rem 2rem 3rem;
+    padding: 6.75rem 2rem 3rem;
   }
-}
 
-@media (--mobile) {
   html[data-theme='beach'] {
     --marker-gap: 18px;
   }
@@ -722,26 +753,12 @@ html[data-theme='beach'] .footer {
 
 /* Phones only: a tablet has room for the lying ones */
 @media (--mobile) and (max-width: 699px) {
-  html[data-theme='beach'] .timeline-item:is(:nth-child(2), :nth-child(6)) .timeline-content {
-    padding: 5.25rem 1.25rem 2rem;
-    background:
-      linear-gradient(var(--stripe) 50px, #fff 0 57px, transparent 0),
-      repeating-linear-gradient(90deg, var(--tube) 0 3px, var(--towel) 16px 46px, var(--tube) 59px 62px);
+  .crab-path {
+    height: 90px;
   }
 
-  /* Standing on its tail */
-  html[data-theme='beach'] .timeline-item:is(:nth-child(3), :nth-child(4)) .timeline-content {
-    padding: 7rem 1.5rem 3rem;
-    background:
-      linear-gradient(
-        transparent 62px,
-        var(--stripe) 0 76px,
-        #fff 0 82px,
-        var(--stripe) 0 88px,
-        transparent 0
-      ),
-      var(--towel);
-    border-radius: 50% 50% 60px 60px / 130px 130px 50px 50px;
+  .crab {
+    width: 130px;
   }
 }
 

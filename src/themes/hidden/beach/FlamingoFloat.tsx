@@ -1,5 +1,6 @@
 import type { MouseEvent } from 'react'
 import { prefersReducedMotion } from '../../../hooks/useReducedMotion'
+import BallFace from './BallFace'
 
 /** Somebody made a wave. */
 function rock({ currentTarget }: MouseEvent<SVGSVGElement>) {
@@ -77,13 +78,9 @@ export default function FlamingoFloat() {
           <path d="M304 462C324 448 350 446 370 456" className="float-shine" />
         </g>
 
-        <g className="ball" transform="translate(592 548)">
+        <g className="ball" transform="translate(592 540) scale(1.25)">
           <ellipse cx="0" cy="38" rx="60" ry="12" className="ball-water" />
-          <circle r="44" fill="#fff" />
-          <path d="M0-44A44 44 0 0 1 38-22L0-4Z" className="float-pink" />
-          <path d="M38 22A44 44 0 0 1 0 44V-4Z" className="ball-yellow" />
-          <path d="M-38 22A44 44 0 0 1-38-22L0-4Z" className="ball-blue" />
-          <circle cy="-4" r="7" fill="#fff" />
+          <BallFace />
         </g>
       </g>
     </svg>
