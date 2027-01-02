@@ -4,10 +4,14 @@ import { useTranslation } from '../../hooks/useTranslation'
 import profileImage from '../../assets/profile-cyberpunk.webp'
 import profileImageLight from '../../assets/profile-cyberpunk-light.webp'
 
+/** Cut out, so that they can step out of their frames in dark.css and light-frames.css. 800 wide. */
+const DARK = { src: profileImage, height: 830 }
+const LIGHT = { src: profileImageLight, height: 705 }
+
 export default function About() {
   const { t } = useTranslation()
   const { theme, hidden } = useTheme()
-  const image = hidden?.portrait ?? (theme === 'light' ? profileImageLight : profileImage)
+  const portrait = hidden ? { src: hidden.portrait, height: 800 } : theme === 'light' ? LIGHT : DARK
 
   return (
     <section className="about" id="about-me" aria-labelledby="about-title">
@@ -21,10 +25,10 @@ export default function About() {
           <div className="about-image-wrapper">
             <div className="about-image-glow"></div>
             <img
-              src={image}
+              src={portrait.src}
               alt={t.about.imageAlt}
               width={800}
-              height={theme === 'light' ? 705 : 800}
+              height={portrait.height}
               loading="lazy"
               className="about-image"
             />

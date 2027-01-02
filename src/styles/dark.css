@@ -100,10 +100,6 @@ html[data-theme='dark'] :is(.typing-animation, .typing-text) {
   display: none;
 }
 
-[data-theme='dark'] .wave-icon {
-  filter: none;
-}
-
 /* A smaller sign under the big one. Comes on a moment later. */
 html[data-theme='dark'] .hero-subtitle {
   --tube: var(--neon-cyan);
@@ -313,14 +309,21 @@ html[data-theme='dark'] .edu-icon {
   filter: drop-shadow(0 0 5px currentColor) drop-shadow(0 0 14px currentColor);
 }
 
-[data-theme='dark'] .about-image {
-  background: var(--color-bg);
-  border: 3px solid #fff;
-  box-shadow:
-    0 0 8px var(--neon-pink),
-    0 0 30px var(--neon-pink),
-    inset 0 0 12px var(--neon-pink);
+/* The portrait steps out of a neon ring */
+html[data-theme='dark'] .about-image {
+  aspect-ratio: auto;
+  padding: 0;
+  background: url('../assets/portrait-frame-dark.svg') center / 100% 100% no-repeat;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
   transform: none;
+}
+
+@media (max-width: 640px) {
+  [data-theme='dark'] .about-image-wrapper {
+    max-width: 240px;
+  }
 }
 
 [data-theme='dark'] .about-image-glow {
