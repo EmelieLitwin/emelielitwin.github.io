@@ -1,5 +1,5 @@
 /* Hidden sunset theme: one long sunset down the whole page, a black palm and black text.
-   The sections are things from the game: places on a map, wheels to choose from, postcards and a phone.
+   The sections are things from the game: places on a map, wheels to choose from and postcards.
    This file is only loaded when somebody finds it.
 
    The sections load their own CSS at any time, before or after this file. Selectors start
@@ -498,43 +498,19 @@ html[data-theme='sunset'] .edu-icon {
     radial-gradient(circle, #000 2.6px, transparent 3px) center / 7px 7px round;
 }
 
-/* Contact: the phone in the game ------------------------------------------ */
-
-html[data-theme='sunset'] .contact-methods {
-  position: relative;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: 14px !important;
-  width: min(100%, 350px);
-  height: 610px;
-  padding: 74px 16px 16px;
-  background: #000 url('./pictures/wallpaper.svg') center / cover;
-  border: 12px solid #000;
-  border-radius: 50px;
-}
-
-/* The camera */
-html[data-theme='sunset'] .contact-methods::before {
-  content: '';
-  position: absolute;
-  top: 12px;
-  left: calc(50% - 46px);
-  width: 92px;
-  height: 26px;
-  background: #000;
-  border-radius: 99px;
-}
+/* Contact: glass like the jobs, with an icon in a color of its own --------- */
 
 html[data-theme='sunset'] .contact-link {
   gap: 14px;
-  padding: 12px;
-  background: rgb(255 255 255 / 0.82);
-  border: 0;
+  padding: 14px;
+  background: var(--sunset-glass);
+  border: 1px solid transparent;
   border-radius: 22px;
 }
 
 html[data-theme='sunset'] .contact-link:hover {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.55);
+  border-color: #000;
 }
 
 html[data-theme='sunset'] .contact-link .contact-icon {
