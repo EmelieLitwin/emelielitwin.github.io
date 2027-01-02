@@ -25,9 +25,16 @@
   stroke-width: 2;
 }
 
-.hud-pointer :is(circle, .hud-heart) {
-  fill: #fff;
+.hud-pointer circle {
   stroke: none;
+}
+
+/* As black as the unicorn, with a thin outline. Filled in while it explains itself. */
+.hud-pointer .hud-heart {
+  fill: #000;
+  stroke: #999;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
 }
 
 /* Sits on the end of its line. --x and --y are where that is in the square. */
@@ -106,10 +113,14 @@
 }
 
 [data-theme='light'] .hud-heart {
-  transition: scale 0.25s ease-out;
+  transition:
+    scale 0.25s ease-out,
+    fill 0.2s ease;
 }
 
 [data-theme='light'] .hud-callouts:has(.hud-callout-accessibility button:is(:hover, :focus)) .hud-heart {
+  fill: #fff;
+  stroke: none;
   scale: 1.4;
 }
 
@@ -118,7 +129,8 @@
     max-width: 250px;
   }
 
-  .hud-pointer path {
+  .hud-pointer path,
+  .hud-pointer .hud-heart {
     stroke-width: 4;
   }
 
