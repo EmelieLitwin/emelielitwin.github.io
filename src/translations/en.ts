@@ -77,6 +77,11 @@ export const en = {
     },
     titlePrefix: 'A',
     animatedTitles: ['developer', 'designer', 'design technologist'],
+    callouts: {
+      design: { label: 'Design', explanation: 'The head is full of ideas' },
+      code: { label: 'Code', explanation: 'The body carries it all' },
+      accessibility: { label: 'Accessibility', explanation: 'The legs hold it all up' },
+    },
     cta: {
       work: 'View My Work',
       contact: "Let's Talk",

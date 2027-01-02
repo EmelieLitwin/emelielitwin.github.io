@@ -4,191 +4,29 @@
   top: 0;
   z-index: 1;
   pointer-events: none;
-  color: var(--hud-ink-2);
   overflow: hidden;
-}
-
-.hud-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.hud-circuits-back,
-.hud-circuits-front,
-.hud-reticle,
-.hud-scanline {
-  position: relative;
-  z-index: 1;
-}
-
-.hud-reticle,
-.hud-circuits-back,
-.hud-circuits-front {
-  stroke: var(--hud-line);
-}
-
-.hud-reticle-dot,
-.hud-scanline {
-  fill: var(--hud-line);
-  stroke: none;
-}
-
-.hud-reticle {
-  animation:
-    hud-drift 8s ease-in-out infinite,
-    hud-rotate 90s linear infinite;
-  transform-origin: center;
-}
-
-@keyframes hud-drift {
-  0%,
-  100% {
-    transform: translate(0, 0) rotate(0deg);
-  }
-  25% {
-    transform: translate(1px, -0.5px) rotate(0deg);
-  }
-  50% {
-    transform: translate(-0.5px, 1px) rotate(0deg);
-  }
-  75% {
-    transform: translate(0.5px, 0.5px) rotate(0deg);
-  }
-}
-
-@keyframes hud-rotate {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.circuit-trace {
-  stroke-dasharray: 400;
-  stroke-dashoffset: 400;
-  animation: circuit-signal 8s linear infinite;
-}
-
-.circuit-delay-1 {
-  animation-delay: 1.6s;
-}
-.circuit-delay-2 {
-  animation-delay: 3.2s;
-}
-.circuit-delay-3 {
-  animation-delay: 4.8s;
-}
-.circuit-delay-4 {
-  animation-delay: 6.4s;
-}
-
-@keyframes circuit-signal {
-  0% {
-    stroke-dashoffset: 400;
-    opacity: 0.5;
-  }
-  50% {
-    opacity: 0.6;
-  }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0.5;
-  }
-}
-
-.hud-scanline {
-  animation:
-    hud-scan 6s linear infinite,
-    scanline-glitch 3s ease-in-out infinite;
-}
-
-@keyframes hud-scan {
-  from {
-    transform: translateY(-60px);
-  }
-  to {
-    transform: translateY(1140px);
-  }
-}
-
-@keyframes scanline-glitch {
-  0%,
-  100% {
-    opacity: 0.04;
-    transform: translateY(0) scaleX(1);
-  }
-  10% {
-    opacity: 0.08;
-    transform: translateY(0) scaleX(1.02);
-  }
-  11% {
-    opacity: 0.04;
-    transform: translateY(2px) scaleX(0.98);
-  }
-  12% {
-    opacity: 0.06;
-    transform: translateY(-2px) scaleX(1.01);
-  }
-  13% {
-    opacity: 0.04;
-    transform: translateY(0) scaleX(1);
-  }
-  45% {
-    opacity: 0.04;
-  }
-  46% {
-    opacity: 0.1;
-    transform: translateY(0) scaleX(1.05);
-  }
-  47% {
-    opacity: 0.02;
-    transform: translateY(-3px) scaleX(0.95);
-  }
-  48% {
-    opacity: 0.06;
-    transform: translateY(1px) scaleX(1.02);
-  }
-  49% {
-    opacity: 0.04;
-    transform: translateY(0) scaleX(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hud-reticle,
-  .circuit-trace,
-  .hud-scanline {
-    animation: none !important;
-  }
 }
 
 .hud-panel {
   position: fixed;
-  background: var(--hud-paper);
-  border: 1px solid var(--hud-edge);
-  border-radius: 3px;
+  background: var(--surface-white);
+  border-left: 1px solid var(--surface-line);
   padding: 8px 12px;
-  font-family: 'Courier New', monospace;
-  font-size: 11px;
+  font-family: var(--font-data);
+  font-size: 12px;
   line-height: 1.4;
-  color: var(--hud-ink-1);
-  opacity: 0.7;
-  box-shadow: var(--shadow-card);
+  color: var(--text-secondary);
   z-index: 1001;
 }
 
 .panel-label {
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: var(--font-weight-bold);
   opacity: 1;
   margin-bottom: 3px;
-  color: var(--hud-ink-1);
+  color: var(--text-secondary);
 }
 
 .panel-value {
@@ -196,7 +34,7 @@
   font-size: 12px;
   letter-spacing: 0.3px;
   opacity: 0.95;
-  color: var(--hud-ink-1);
+  color: var(--text-secondary);
 }
 
 .hud-panel-tl {
@@ -216,7 +54,7 @@
   bottom: 40px;
   left: 20px;
   min-width: 100px;
-  max-width: 120px;
+  max-width: 160px;
   padding: 6px 10px;
 }
 
@@ -235,11 +73,11 @@
 }
 
 .panel-coords span {
-  color: var(--hud-ink-1);
+  color: var(--text-secondary);
   font-size: 11px;
   font-weight: var(--font-weight-bold);
   opacity: 0.85;
-  font-family: 'Courier New', monospace;
+  font-family: var(--font-data);
 }
 
 .panel-telemetry {
@@ -256,21 +94,21 @@
   gap: 8px;
 }
 
-.telemetry-label {
-  color: var(--hud-ink-1);
+.telemetry-row .telemetry-label {
+  color: var(--text-secondary);
   font-size: 11px;
   font-weight: var(--font-weight-bold);
   opacity: 0.85;
-  font-family: 'Courier New', monospace;
+  font-family: var(--font-data);
 }
 
-.telemetry-value {
-  color: var(--hud-ink-1);
+.telemetry-row .telemetry-value {
+  color: var(--text-secondary);
   font-size: 12px;
   font-weight: var(--font-weight-semibold);
   letter-spacing: 0.3px;
   opacity: 0.95;
-  font-family: 'Courier New', monospace;
+  font-family: var(--font-data);
   text-align: right;
   min-width: 45px;
 }
@@ -279,20 +117,4 @@
   .hud-panel {
     display: none;
   }
-}
-
-@media (max-width: 968px) {
-  .hud-reticle {
-    opacity: 0.5;
-  }
-}
-
-@media (max-width: 640px) {
-  .hud {
-    display: none;
-  }
-}
-
-[data-theme='dark'] .hud {
-  display: none;
 }

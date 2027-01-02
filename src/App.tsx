@@ -22,7 +22,7 @@ function App() {
 
   return (
     <TranslationProvider>
-      <HudBackground />
+      {theme === 'light' && <HudBackground />}
       {hidden && isHiddenTheme(theme) && <HiddenThemeEffects key={theme} name={theme} parts={hidden} />}
       <ScrollProgress />
       <Header />

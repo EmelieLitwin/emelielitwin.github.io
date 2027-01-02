@@ -1,5 +1,6 @@
 import { useTranslation } from '../../hooks/useTranslation'
 import './Skills.css'
+import HudLines from '../ui/HudLines'
 
 export default function Skills() {
   const { t } = useTranslation()
@@ -24,6 +25,7 @@ export default function Skills() {
 
   return (
     <section className="skills" id="skills" aria-labelledby="skills-title">
+      <HudLines section="skills" />
       <div className="container">
         <h2 className="section-title" id="skills-title">
           {t.skills.title}

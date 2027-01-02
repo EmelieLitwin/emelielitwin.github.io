@@ -1,14 +1,19 @@
 import './Hero.css'
+import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
 import Mascot from '../ui/Mascot'
 import TypingAnimation from '../ui/TypingAnimation'
 import WaveIcon from '../ui/WaveIcon'
+import HudCallouts from '../ui/HudCallouts'
+import HudLines from '../ui/HudLines'
 
 export default function Hero() {
   const { t } = useTranslation()
+  const { theme } = useTheme()
 
   return (
     <section className="hero" id="hero" aria-labelledby="hero-title">
+      <HudLines section="hero" />
       <div className="hero-content">
         <div className="hero-text">
           <p className="hero-greeting">
@@ -46,10 +51,12 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero-visual" aria-hidden="true">
-          <div className="unicorn-glow"></div>
-
-          <Mascot size="hero" unicornClass="origami-svg" />
+        <div className="hero-visual">
+          <div className="hero-mascot" aria-hidden="true">
+            <div className="unicorn-glow"></div>
+            <Mascot size="hero" unicornClass="origami-svg" />
+          </div>
+          {theme === 'light' && <HudCallouts />}
         </div>
       </div>
     </section>

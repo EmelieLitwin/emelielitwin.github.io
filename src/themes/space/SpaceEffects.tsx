@@ -1,4 +1,4 @@
-import { useTimelineRoute } from '../useTimelineRoute'
+import { useTimelineRoute } from '../../hooks/useTimelineRoute'
 import StarField from './StarField'
 
 /** The stars. Also starts the rocket that travels along the jobs. */

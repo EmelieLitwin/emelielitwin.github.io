@@ -79,6 +79,11 @@ export const sv: Translation = {
     },
     titlePrefix: 'En',
     animatedTitles: ['utvecklare', 'designer', 'designteknolog'],
+    callouts: {
+      design: { label: 'Design', explanation: 'Huvudet är fullt av idéer' },
+      code: { label: 'Kod', explanation: 'Kroppen bär allt' },
+      accessibility: { label: 'Tillgänglighet', explanation: 'Benen håller allt uppe' },
+    },
     cta: {
       work: 'Se Projekt',
       contact: 'Kontakta Mig',

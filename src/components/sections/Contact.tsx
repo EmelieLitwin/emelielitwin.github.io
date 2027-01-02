@@ -1,12 +1,14 @@
 import './Contact.css'
 import { useTranslation } from '../../hooks/useTranslation'
 import resumePdf from '../../assets/emelie-litwin-resume.pdf'
+import HudLines from '../ui/HudLines'
 
 export default function Contact() {
   const { t } = useTranslation()
 
   return (
     <section className="contact" id="contact" aria-labelledby="contact-title">
+      <HudLines section="contact" />
       <div className="container">
         <h2 className="section-title" id="contact-title">
           {t.contact.title}

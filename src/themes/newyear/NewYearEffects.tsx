@@ -1,5 +1,5 @@
 import { useSplash } from '../useSplash'
-import { useTimelineRoute } from '../useTimelineRoute'
+import { useTimelineRoute } from '../../hooks/useTimelineRoute'
 
 /** Confetti from where you click. Also burns down the sparkler beside the jobs. */
 export default function NewYearEffects() {

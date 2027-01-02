@@ -1,5 +1,6 @@
 @import './styles/design-tokens.css';
 @import './styles/light.css';
+@import './styles/light-frames.css';
 
 :root {
   font-family: var(--font-body);

@@ -1,0 +1,97 @@
+.hud-lines {
+  display: none;
+}
+
+@media (min-width: 1281px) {
+  [data-theme='light'] .hud-lines {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    /* On the whole drawing, so that the lines do not get darker where they cross */
+    opacity: 0.13;
+  }
+
+  /* Keeps the lines above the background of the section, and below everything else in it */
+  [data-theme='light'] section:has(> .hud-lines) {
+    position: relative;
+    isolation: isolate;
+  }
+}
+
+.hud-line {
+  fill: none;
+  stroke: var(--text-black);
+  stroke-width: 1;
+  stroke-dasharray: 0 200;
+  animation: 60s linear infinite;
+}
+
+/* Grows on its way, and shrinks as it leaves */
+.hud-travel {
+  animation-name: hud-travel;
+}
+
+@keyframes hud-travel {
+  50% {
+    stroke-dasharray: 50 200;
+    stroke-dashoffset: -15;
+  }
+  100% {
+    stroke-dasharray: 0 200;
+    stroke-dashoffset: -100;
+  }
+}
+
+/* Draws the whole way, and is then erased from where it began */
+.hud-draw {
+  animation-name: hud-draw;
+}
+
+@keyframes hud-draw {
+  50% {
+    stroke-dasharray: 100 200;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dasharray: 100 200;
+    stroke-dashoffset: -100;
+  }
+}
+
+/* Keeps its length all the way */
+.hud-glide {
+  stroke-dasharray: 45 200;
+  animation-name: hud-glide;
+}
+
+@keyframes hud-glide {
+  from {
+    stroke-dashoffset: 45;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+/* Reaches out, and goes back the same way */
+.hud-retreat {
+  animation-name: hud-retreat;
+}
+
+@keyframes hud-retreat {
+  50% {
+    stroke-dasharray: 85 200;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-line {
+    stroke-dasharray: 40 200;
+    stroke-dashoffset: -5;
+    animation: none;
+  }
+}

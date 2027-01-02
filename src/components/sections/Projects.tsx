@@ -5,6 +5,7 @@ import ThemeShape from '../ui/ThemeShape'
 import JobDialog from './JobDialog'
 import { JOBS, type Job, type JobIcon, type JobId } from './jobs'
 import './Projects.css'
+import HudLines from '../ui/HudLines'
 
 const ICONS: Record<JobIcon, string> = {
   diamond: 'M10 4.35L15.65 10L10 15.65L4.35 10Z',
@@ -22,6 +23,7 @@ export default function Projects() {
 
   return (
     <section className="projects" id="work" aria-labelledby="work-title">
+      <HudLines section="work" />
       <div className="container">
         <h2 className="section-title" id="work-title">
           {t.work.title}

@@ -32,6 +32,11 @@
   z-index: 2;
 }
 
+/* Only there to hide the picture from screen readers */
+.hero-mascot {
+  display: contents;
+}
+
 .unicorn-glow {
   position: absolute;
   inset: -20%;

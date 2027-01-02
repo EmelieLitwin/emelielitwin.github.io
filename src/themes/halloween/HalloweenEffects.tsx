@@ -1,5 +1,5 @@
 import { useSplash } from '../useSplash'
-import { useTimelineRoute } from '../useTimelineRoute'
+import { useTimelineRoute } from '../../hooks/useTimelineRoute'
 import Bats from './Bats'
 
 /**

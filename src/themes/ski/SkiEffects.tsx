@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { useSplash } from '../useSplash'
-import { useTimelineRoute } from '../useTimelineRoute'
+import { useTimelineRoute } from '../../hooks/useTimelineRoute'
 
 const COUNT = 34
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { useTheme } from '../../hooks/useTheme'
+import { useTimelineRoute } from '../../hooks/useTimelineRoute'
 import { useTranslation } from '../../hooks/useTranslation'
 import type { Translation } from '../../translations'
 import './HudBackground.css'
@@ -52,10 +52,10 @@ function formatTime(ms: number) {
   return [Math.floor(seconds / 60), seconds % 60].map((part) => String(part).padStart(2, '0')).join(':')
 }
 
-/** Sci-fi lines and data panels behind the light theme. Decoration only, hidden from screen readers. */
+/** The data panels of the light theme. Decoration only, hidden from screen readers. */
 export default function HudBackground() {
   const { t } = useTranslation()
-  const { theme } = useTheme()
+  useTimelineRoute()
   const targetRef = useRef<HTMLDivElement>(null)
   const mouseXRef = useRef<HTMLSpanElement>(null)
   const mouseYRef = useRef<HTMLSpanElement>(null)
@@ -65,8 +65,8 @@ export default function HudBackground() {
   const sectionRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    // The data panels are only visible in the light theme on wide screens (see HudBackground.css)
-    if (theme !== 'light' || !window.matchMedia('(min-width: 1501px)').matches) {
+    // The data panels are only visible on wide screens (see HudBackground.css)
+    if (!window.matchMedia('(min-width: 1501px)').matches) {
       return
     }
 
@@ -118,148 +118,10 @@ export default function HudBackground() {
       window.removeEventListener('click', handleClick)
       window.clearInterval(timer)
     }
-  }, [t, theme])
+  }, [t])
 
   return (
     <div className="hud" aria-hidden="true">
-      <svg
-        className="hud-svg"
-        viewBox="0 0 1920 1080"
-        preserveAspectRatio="xMidYMid slice"
-        aria-hidden="true"
-      >
-        <defs>
-          <pattern id="hudDotGrid" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-            <circle cx="1" cy="1" r="0.8" fill="currentColor" opacity="0.15" />
-          </pattern>
-
-          <linearGradient id="circuitGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="currentColor" stopOpacity="0" />
-            <stop offset="50%" stopColor="currentColor" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-
-        <rect width="100%" height="100%" fill="url(#hudDotGrid)" />
-
-        <g className="hud-reticle" transform="translate(1344, 432)">
-          <circle cx="0" cy="0" r="200" fill="none" strokeWidth="2" opacity="0.35" />
-          <circle
-            cx="0"
-            cy="0"
-            r="160"
-            fill="none"
-
-            strokeWidth="1.5"
-            opacity="0.3"
-            strokeDasharray="8 8"
-          />
-          <circle cx="0" cy="0" r="140" fill="none" strokeWidth="1.2" opacity="0.28" />
-          <circle cx="0" cy="0" r="120" fill="none" strokeWidth="1" opacity="0.25" />
-
-          <line x1="-240" y1="0" x2="-200" y2="0" strokeWidth="1.5" opacity="0.35" />
-          <line x1="200" y1="0" x2="240" y2="0" strokeWidth="1.5" opacity="0.35" />
-          <line x1="0" y1="-240" x2="0" y2="-200" strokeWidth="1.5" opacity="0.35" />
-          <line x1="0" y1="200" x2="0" y2="240" strokeWidth="1.5" opacity="0.35" />
-
-          <circle cx="0" cy="0" r="5" className="hud-reticle-dot" opacity="0.4" />
-        </g>
-
-        <g className="hud-circuits-back" strokeWidth="0.5" fill="none" strokeLinejoin="round">
-          <path
-            d="M 1840,600 L 1700,600 L 1700,800 L 1500,800"
-            className="circuit-trace circuit-delay-4"
-            opacity="0.15"
-          />
-
-          <path
-            d="M 1850,300 L 1750,300 L 1750,550 L 1650,550"
-            className="circuit-trace circuit-delay-1"
-            opacity="0.15"
-          />
-
-          <path
-            d="M 1900,450 L 1800,450 L 1800,650 L 1700,650"
-            className="circuit-trace circuit-delay-3"
-            opacity="0.15"
-          />
-
-          <path d="M 0,150 L 400,150 L 400,180 L 1920,180" className="circuit-trace" opacity="0.15" />
-
-          <path
-            d="M 0,540 L 600,540 L 600,570 L 1920,570"
-            className="circuit-trace circuit-delay-2"
-            opacity="0.15"
-          />
-
-          <path
-            d="M 0,820 L 500,820 L 500,850 L 1920,850"
-            className="circuit-trace circuit-delay-4"
-            opacity="0.15"
-          />
-
-          <path
-            d="M 220,0 L 220,400 L 250,400 L 250,1080"
-            className="circuit-trace circuit-delay-1"
-            opacity="0.15"
-          />
-
-          <path
-            d="M 960,0 L 960,350 L 990,350 L 990,1080"
-            className="circuit-trace circuit-delay-3"
-            opacity="0.15"
-          />
-
-          <path
-            d="M 1620,0 L 1620,450 L 1650,450 L 1650,1080"
-            className="circuit-trace circuit-delay-2"
-            opacity="0.15"
-          />
-        </g>
-
-        <g className="hud-circuits-front" strokeWidth="0.5" fill="none" strokeLinejoin="round">
-          <path d="M 100,100 L 100,300 L 400,300 L 400,500" className="circuit-trace" opacity="0.15" />
-
-          <path
-            d="M 1820,100 L 1820,200 L 1600,200 L 1600,400"
-            className="circuit-trace circuit-delay-1"
-            opacity="0.15"
-          />
-
-          <path
-            d="M 80,400 L 200,400 L 200,700 L 350,700"
-            className="circuit-trace circuit-delay-2"
-            opacity="0.15"
-          />
-
-          <path
-            d="M 600,1000 L 600,900 L 900,900 L 900,1000"
-            className="circuit-trace circuit-delay-3"
-            opacity="0.15"
-          />
-
-          <path
-            d="M 1820,900 L 1700,900 L 1700,750 L 1600,750"
-            className="circuit-trace circuit-delay-2"
-            opacity="0.15"
-          />
-
-          <path
-            d="M 1880,200 L 1880,500 L 1780,500 L 1780,700"
-            className="circuit-trace circuit-delay-4"
-            opacity="0.15"
-          />
-        </g>
-
-        <rect className="hud-scanline" x="0" y="0" width="100%" height="60" opacity="0.02" />
-
-        <g opacity="0.1" strokeWidth="0.5">
-          {Array.from({ length: 40 }).map((_, i) => (
-            <line key={i} x1={80 + i * 45} y1="60" x2={80 + i * 45} y2={i % 5 === 0 ? '75' : '68'} />
-          ))}
-        </g>
-      </svg>
-
       <div className="hud-panel hud-panel-tl">
         <div className="panel-label">{t.hud.targetLock}</div>
         <div className="panel-value panel-target" ref={targetRef}>

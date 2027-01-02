@@ -2,6 +2,7 @@ import './Education.css'
 import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
 import ThemeShape from '../ui/ThemeShape'
+import HudLines from '../ui/HudLines'
 
 export default function Education() {
   const { t } = useTranslation()
@@ -11,6 +12,7 @@ export default function Education() {
 
   return (
     <section className="education" id="education" aria-labelledby="education-title">
+      <HudLines section="education" />
       <div className="container">
         <h2 className="section-title" id="education-title">
           {t.education.title}
