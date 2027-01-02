@@ -11,7 +11,7 @@
 }
 
 .footer-text {
-  font-size: 0.85rem;
+  font-size: var(--font-size-85);
   margin: 0;
   font-weight: 400;
   opacity: 0.6;
@@ -35,7 +35,7 @@
 }
 
 .footer-sparkles:focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: var(--focus-ring) solid var(--color-primary);
   outline-offset: -4px;
   border-radius: var(--radius-sm);
 }
@@ -46,6 +46,6 @@
   }
 
   .footer-text {
-    font-size: 0.85rem;
+    font-size: var(--font-size-85);
   }
 }

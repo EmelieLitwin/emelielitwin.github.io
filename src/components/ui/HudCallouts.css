@@ -64,7 +64,7 @@ html .hud-callout button {
   bottom: 0;
   padding: 6px 12px 4px 0;
   color: var(--color-text);
-  font: 500 15px/1.2 var(--font-heading);
+  font: 500 var(--font-size-94) / 1.2 var(--font-heading);
   letter-spacing: 0;
   text-transform: none;
   background: none;
@@ -81,7 +81,7 @@ html .hud-callout button::before {
 }
 
 html .hud-callout button:focus-visible {
-  outline: 2px solid var(--color-text);
+  outline: var(--focus-ring-thin) solid var(--color-text);
   outline-offset: 2px;
 }
 
@@ -93,7 +93,7 @@ html .hud-callout p {
   pointer-events: auto;
   visibility: hidden;
   text-wrap: balance;
-  font-size: 14px;
+  font-size: var(--font-size-88);
   line-height: 1.35;
   opacity: 0;
   transition: opacity 0.2s ease;
@@ -144,7 +144,7 @@ html
   }
 
   html .hud-callout button {
-    font-size: 13px;
+    font-size: var(--font-size-88);
   }
 
   /* No room beside the unicorn, so they all explain themselves below it */
@@ -161,6 +161,7 @@ html
     top: 90%;
     left: 50%;
     width: max-content;
+    font-size: var(--font-size-94);
     transform: translateX(-50%);
   }
 }
@@ -179,10 +180,10 @@ html
   }
 
   html .hud-callout button {
-    font-size: 16px;
+    font-size: var(--font-size-100);
   }
 
   html .hud-callout p {
-    font-size: 16px;
+    font-size: var(--font-size-100);
   }
 }

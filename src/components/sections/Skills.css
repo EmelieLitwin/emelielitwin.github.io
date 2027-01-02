@@ -45,7 +45,7 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+  background: linear-gradient(45deg, transparent 30%, var(--shine-10) 50%, transparent 70%);
   transform: translateX(-100%) translateY(-100%) rotate(45deg);
   transition: transform 0.8s ease;
   pointer-events: none;
@@ -80,7 +80,7 @@
 }
 
 .category-title {
-  font-size: 1.5rem;
+  font-size: var(--font-size-150);
   margin-bottom: var(--spacing-lg);
   font-weight: 800;
   font-family: var(--font-heading);
@@ -137,7 +137,7 @@
 .skill-tag {
   padding: var(--spacing-sm) var(--spacing-lg);
   border-radius: var(--radius-tag);
-  font-size: 0.9rem;
+  font-size: var(--font-size-90);
   font-weight: var(--font-weight-semibold);
   background: var(--surface-tag);
   backdrop-filter: blur(5px);
@@ -201,7 +201,7 @@
   }
 
   .category-title {
-    font-size: 1.1rem;
+    font-size: var(--font-size-110);
     margin-bottom: var(--spacing-sm);
   }
 
@@ -214,7 +214,7 @@
 
   .skill-tag {
     padding: 0.4rem 0.9rem;
-    font-size: 0.8rem;
+    font-size: var(--font-size-80);
     white-space: normal;
   }
 }

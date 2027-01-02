@@ -2,8 +2,9 @@ import './Header.css'
 import ThemeToggle from '../ui/ThemeToggle'
 import RandomThemeButton from '../ui/RandomThemeButton'
 import LanguageToggle from '../ui/LanguageToggle'
-import Mascot from '../ui/Mascot'
+import Mascot from '../pictures/Mascot'
 import { useEffect, useRef, useState } from 'react'
+import { useCurrentSection } from '../../hooks/useCurrentSection'
 import { useScrolledDown } from '../../hooks/useScrolledDown'
 import { useTranslation } from '../../hooks/useTranslation'
 
@@ -15,10 +16,14 @@ const LINKS = [
   ['#contact', 'contact'],
 ] as const
 
+/** For screen readers: marks the link to the section that is on the screen. */
+const isCurrent = (href: string, section: string) => (href === `#${section}` ? 'location' : undefined)
+
 /** Navigation with the logo, the links and the language and theme buttons. A slide-in menu on phones. */
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { t } = useTranslation()
+  const currentSection = useCurrentSection()
   const scrolledDown = useScrolledDown(60)
   const hamburgerRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLElement>(null)
@@ -50,6 +55,8 @@ export default function Header() {
   }
 
   return (
+    // Only listens for Escape on its way up from the buttons and links inside
+    // eslint-disable-next-line jsx-a11y/no-static-element-interactions
     <header
       className={`header ${scrolledDown && !mobileMenuOpen ? 'header-away' : ''}`}
       onKeyDown={handleKeyDown}
@@ -87,7 +94,9 @@ export default function Header() {
           <ul className="nav-links nav-links-desktop">
             {LINKS.map(([href, name]) => (
               <li key={href}>
-                <a href={href}>{t.nav[name]}</a>
+                <a href={href} aria-current={isCurrent(href, currentSection)}>
+                  {t.nav[name]}
+                </a>
               </li>
             ))}
           </ul>
@@ -112,13 +121,13 @@ export default function Header() {
       >
         <ul className="mobile-menu-links">
           <li>
-            <a href="#hero" onClick={closeMobileMenu}>
+            <a href="#hero" aria-current={isCurrent('#hero', currentSection)} onClick={closeMobileMenu}>
               {t.nav.home}
             </a>
           </li>
           {LINKS.map(([href, name]) => (
             <li key={href}>
-              <a href={href} onClick={closeMobileMenu}>
+              <a href={href} aria-current={isCurrent(href, currentSection)} onClick={closeMobileMenu}>
                 {t.nav[name]}
               </a>
             </li>

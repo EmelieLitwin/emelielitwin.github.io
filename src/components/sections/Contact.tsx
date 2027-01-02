@@ -1,7 +1,7 @@
 import './Contact.css'
 import { useTranslation } from '../../hooks/useTranslation'
 import resumePdf from '../../assets/emelie-litwin-resume.pdf'
-import HudLines from '../ui/HudLines'
+import HudLines from '../../themes/light/HudLines'
 
 export default function Contact() {
   const { t } = useTranslation()

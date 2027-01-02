@@ -26,6 +26,33 @@
   --font-weight-bold: 700;
   --font-weight-black: 900;
 
+  /* In percent of the text size that the visitor has chosen in the browser. Never in px, so that they follow. */
+  --font-size-69: 0.6875rem;
+  --font-size-75: 0.75rem;
+  --font-size-80: 0.8rem;
+  --font-size-81: 0.8125rem;
+  --font-size-85: 0.85rem;
+  --font-size-88: 0.875rem;
+  --font-size-90: 0.9rem;
+  --font-size-94: 0.9375rem;
+  --font-size-95: 0.95rem;
+  --font-size-100: 1rem;
+  --font-size-110: 1.1rem;
+  --font-size-120: 1.2rem;
+  --font-size-125: 1.25rem;
+  --font-size-130: 1.3rem;
+  --font-size-138: 1.375rem;
+  --font-size-140: 1.4rem;
+  --font-size-150: 1.5rem;
+  --font-size-160: 1.6rem;
+  --font-size-175: 1.75rem;
+  --font-size-180: 1.8rem;
+  --font-size-200: 2rem;
+  --font-size-240: 2.4rem;
+  --font-size-250: 2.5rem;
+  --font-size-300: 3rem;
+  --font-size-350: 3.5rem;
+
   --line-height-tight: 1.3;
   --line-height-base: 1.6;
   --letter-spacing-tight: -0.02em;
@@ -33,7 +60,31 @@
   --transition-normal: 300ms ease;
   --transition-slow: 500ms ease;
 
+  /* The cross on the close button, which has to be in the font to look right */
+  --font-cross: Arial, sans-serif;
+
+  /* What lies on top of what, over the whole page */
+  --z-bar: 100;
   --z-header: 1000;
+  --z-dialog: 1000;
+  --z-progress: 1001;
+  /* And inside the header */
+  --z-skip-link: 100;
+  --z-menu-backdrop: 1000;
+  --z-menu: 1001;
+  --z-menu-button: 1002;
+
+  /* Width of the ring around what has focus. The color comes from the theme. */
+  --focus-ring: 3px;
+  --focus-ring-thin: 2px;
+  /* The smallest thing to hit with a finger */
+  --target-size: 44px;
+
+  /* Any solid color: a mask only looks at how see-through it is */
+  --mask-shown: #000;
+
+  --shine-10: rgba(255, 255, 255, 0.1);
+  --shine-30: rgba(255, 255, 255, 0.3);
 
   /* Colors */
   --color-primary: #00f0ff;

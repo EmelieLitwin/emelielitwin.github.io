@@ -12,7 +12,7 @@
 }
 
 .about-heading {
-  font-size: 3rem;
+  font-size: var(--font-size-300);
   font-weight: var(--font-weight-black);
   margin-bottom: var(--spacing-3xl);
   text-align: center;
@@ -85,14 +85,14 @@
 }
 
 .about-text p {
-  font-size: 1.1rem;
+  font-size: var(--font-size-110);
   line-height: 1.8;
   color: var(--color-text-secondary);
   margin: 0;
 }
 
 .about-intro {
-  font-size: 1.2rem;
+  font-size: var(--font-size-120);
   color: var(--color-text);
   font-weight: var(--font-weight-medium);
   position: relative;
@@ -133,17 +133,17 @@
   }
 
   .about-heading {
-    font-size: 2.5rem;
+    font-size: var(--font-size-250);
     margin-bottom: var(--spacing-2xl);
   }
 
   .about-text p {
-    font-size: 1rem;
+    font-size: var(--font-size-100);
     line-height: 1.5;
   }
 
   .about-intro {
-    font-size: 1.1rem;
+    font-size: var(--font-size-110);
   }
 }
 
@@ -161,7 +161,7 @@
   }
 
   .about-heading {
-    font-size: 2rem;
+    font-size: var(--font-size-200);
     margin-bottom: var(--spacing-xl);
   }
 
@@ -176,6 +176,6 @@
   }
 
   .about-text p {
-    font-size: 1rem;
+    font-size: var(--font-size-100);
   }
 }

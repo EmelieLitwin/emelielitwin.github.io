@@ -17,12 +17,15 @@ npm install
 npm run dev      # http://localhost:1337
 ```
 
-| Command           | What it does                |
-| ----------------- | --------------------------- |
-| `npm run lint`    | Checks the code with ESLint |
-| `npm run format`  | Formats it with Prettier    |
-| `npm run build`   | Checks the types and builds |
-| `npm run preview` | Serves the finished build   |
+| Command           | What it does                                                       |
+| ----------------- | ------------------------------------------------------------------ |
+| `npm run lint`    | Checks the code, its accessibility and that styles use tokens      |
+| `npm run format`  | Formats it with Prettier                                           |
+| `npm run build`   | Checks the types and builds                                        |
+| `npm test`        | Tests the finished build in a browser, see [below](#accessibility) |
+| `npm run preview` | Serves the finished build                                          |
+
+The tests need a browser the first time: `npx playwright install chromium`.
 
 ## Structure
 
@@ -32,27 +35,56 @@ src/
 ├── components/
 │   ├── layout/      Header, Footer
 │   ├── sections/    Hero, Projects, Skills, Education, About, Contact
-│   └── ui/          Buttons, unicorn, scroll progress, typing animation
+│   ├── pictures/    The unicorn and the icons. Screen readers skip them
+│   └── ui/          Everything else: buttons, dialog, theme picker, announcements
 ├── contexts/        Language provider
 ├── hooks/           Theme, language, motion, scrolling, ways in to the hidden themes
-├── styles/          Design tokens (also the dark theme) and the light theme
-├── themes/          The hidden themes, one folder each. Loaded when somebody finds them
-│   ├── shared.css   Their own tokens, and what they have in common
-│   └── */pictures/  Drawings that the styles use
+├── styles/          Design tokens and the breakpoint
+├── themes/
+│   ├── dark/        Neon and rain
+│   ├── light/       A black and white interface
+│   └── hidden/      One folder each. Loaded when somebody finds them
 ├── translations/    All text, one file per language
 └── utils/           Safe localStorage access
 
+tests/               WCAG, screen reader, keyboard and tokens
 public/bikemap/      A separate app at emelielitwin.com/bikemap
 ```
 
 - **Change a text:** `src/translations/en.ts` and `sv.ts`. The build fails if one of them misses a key.
 - **Add a job:** the text in both translation files, and a line in `src/components/sections/jobs.ts`.
-- **Change a color, font or size:** the tokens in `src/styles/design-tokens.css`. The light theme changes them in `light.css`.
-  A hidden theme sets a few of its own at the top of its CSS file, and the rest follow from those in `src/themes/shared.css`.
-- **Add a hidden theme:** a folder in `src/themes` whose `index.ts` exports a `HiddenTheme` (see `types.ts`),
+- **Change a color, font or size:** the tokens in `src/styles/design-tokens.css`. The dark and the
+  light theme change them at the top of `dark.css` and `light.css`.
+  A hidden theme sets a few of its own at the top of its CSS file, and the rest follow from those in `src/themes/hidden/shared.css`.
+- **Add a hidden theme:** a folder in `src/themes/hidden` whose `index.ts` exports a `HiddenTheme` (see `types.ts`),
   a line in `registry.ts` and `icons.ts`, and its texts under `themePicker` in both translation files. The rest follows from that.
   A theme for a holiday also gets a `holiday` in `registry.ts` (see `season.ts`), so that the random button only picks it around that day.
 
+## Design tokens
+
+Colors, text sizes, layers and focus rings are only written out once, as tokens. The rules use them by name, and
+`npm run lint` stops a rule that makes up a value of its own.
+
+- **Base:** `src/styles/design-tokens.css` has the sizes and the values that the themes start from.
+- **Theme:** `dark.css` and `light.css` give the same names other values, so a component never asks which theme is on.
+- **Text sizes** are named in percent of what the visitor has chosen in the browser: `--font-size-150` is 1.5 times as big.
+
+## Accessibility
+
+The goal is WCAG 2.2 AA in every theme. Each push is tested in Chromium before it goes live:
+
+| Test                    | What it makes sure of                                                                  |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| `wcag.spec.ts`          | No errors from axe in any theme, both languages, phone and desktop. Fits at 400 % zoom |
+| `screen-reader.spec.ts` | Headings in order, pictures skipped, changes of theme and language read out            |
+| `keyboard.spec.ts`      | Everything can be reached, focus can be seen, dialogs keep it and give it back         |
+| `tokens.spec.ts`        | Every token that is used exists                                                        |
+
+Tools find far from everything, so a new part also needs a try with a real screen reader.
+
+**Known gap:** the lines in the light theme and the rain in the dark one go on for more than five seconds without a way to
+stop them on the page (WCAG 2.2.2). They do stop when the device asks for less motion.
+
 ## Deploy
 
-Pushing to `main` checks, builds and deploys the site to GitHub Pages.
+Pushing to `main` checks, builds, tests and deploys the site to GitHub Pages.

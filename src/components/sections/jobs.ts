@@ -2,7 +2,7 @@ import arbetsformedlingenImage from '../../assets/arbetsformedlingen.webp'
 import frisqImage from '../../assets/frisq.webp'
 import scaniaImage from '../../assets/scania.webp'
 import type { Translation } from '../../translations'
-import type { IconName } from '../ui/icons'
+import type { IconName } from '../pictures/icons'
 
 export type JobId = keyof Translation['work']['jobs']
 

@@ -1,12 +1,12 @@
 import './Hero.css'
 import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
-import Mascot from '../ui/Mascot'
-import NeonRain from '../ui/NeonRain'
+import Mascot from '../pictures/Mascot'
+import NeonRain from '../../themes/dark/NeonRain'
 import TypingAnimation from '../ui/TypingAnimation'
-import WaveIcon from '../ui/WaveIcon'
+import WaveIcon from '../pictures/WaveIcon'
 import HudCallouts from '../ui/HudCallouts'
-import HudLines from '../ui/HudLines'
+import HudLines from '../../themes/light/HudLines'
 
 /**
  * Set to true to type out "A developer", "A designer" and "A design technologist" on phones and tablets.

@@ -1,6 +1,6 @@
 import { switchToRandomTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
-import DiceIcon from './DiceIcon'
+import DiceIcon from '../pictures/DiceIcon'
 import './MenuButton.css'
 
 /** Puts on one of the hidden themes, never the one that is on already. */

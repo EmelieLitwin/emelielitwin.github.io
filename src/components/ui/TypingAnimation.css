@@ -65,7 +65,7 @@
   }
 }
 
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .typing-text {
     background: currentColor;
     background-clip: unset;

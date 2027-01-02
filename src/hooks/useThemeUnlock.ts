@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { prefersReducedMotion } from './useReducedMotion'
 import { switchTheme } from './useTheme'
-import { HIDDEN_THEME_NAMES as NAMES, HIDDEN_THEMES, type HiddenThemeName } from '../themes/registry'
+import { HIDDEN_THEME_NAMES as NAMES, HIDDEN_THEMES, type HiddenThemeName } from '../themes/hidden/registry'
 
 const LONGEST_WORD = Math.max(
   ...NAMES.flatMap((name) => HIDDEN_THEMES[name].words.map((word) => word.length)),

@@ -19,7 +19,7 @@
 }
 
 .contact .section-title {
-  font-size: 3.5rem;
+  font-size: var(--font-size-350);
   color: var(--color-text);
   text-align: center;
   margin-bottom: var(--spacing-md);
@@ -40,7 +40,7 @@
 }
 
 .contact-intro {
-  font-size: 1.6rem;
+  font-size: var(--font-size-160);
   line-height: 1.8;
   margin-bottom: var(--spacing-3xl);
   color: var(--color-text-secondary);
@@ -105,7 +105,7 @@
 }
 
 .contact-icon {
-  font-size: 2rem;
+  font-size: var(--font-size-200);
   transition: all 0.4s ease;
   z-index: 1;
 }
@@ -135,7 +135,7 @@
 }
 
 .link-label {
-  font-size: 0.75rem;
+  font-size: var(--font-size-75);
   text-transform: uppercase;
   letter-spacing: 1px;
   font-weight: var(--font-weight-bold);
@@ -143,7 +143,7 @@
 }
 
 .link-value {
-  font-size: 1rem;
+  font-size: var(--font-size-100);
   font-weight: var(--font-weight-semibold);
   word-break: break-all;
 }
@@ -236,7 +236,7 @@
 }
 
 .contact-link:focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: var(--focus-ring) solid var(--color-primary);
   outline-offset: 3px;
 }
 
@@ -246,11 +246,11 @@
   }
 
   .contact .section-title {
-    font-size: 2.5rem;
+    font-size: var(--font-size-250);
   }
 
   .contact-intro {
-    font-size: 1.1rem;
+    font-size: var(--font-size-110);
     margin-bottom: 2.5rem !important;
   }
 
@@ -265,15 +265,15 @@
   }
 
   .contact-icon {
-    font-size: 1.8rem !important;
+    font-size: var(--font-size-180) !important;
   }
 
   .link-label {
-    font-size: 0.75rem !important;
+    font-size: var(--font-size-75) !important;
   }
 
   .link-value {
-    font-size: 0.95rem !important;
+    font-size: var(--font-size-95) !important;
   }
 }
 
@@ -296,6 +296,6 @@
   }
 
   .link-value {
-    font-size: 0.9rem;
+    font-size: var(--font-size-90);
   }
 }

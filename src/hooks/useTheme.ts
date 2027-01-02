@@ -5,7 +5,7 @@ import {
   isHiddenTheme,
   loadHiddenTheme,
   type HiddenThemeName,
-} from '../themes/registry'
+} from '../themes/hidden/registry'
 import { writeStorage } from '../utils/storage'
 
 export type Theme = 'dark' | 'light' | HiddenThemeName
@@ -25,13 +25,7 @@ function subscribe(onChange: () => void) {
   return () => observer.disconnect()
 }
 
-let changed = false
-
-/** False until the visitor changes the theme. */
-export const hasChangedTheme = () => changed
-
 function setTheme(next: Theme) {
-  changed = true
   document.documentElement.setAttribute('data-theme', next)
   writeStorage('theme', next)
 }

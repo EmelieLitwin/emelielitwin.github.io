@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
-import ListIcon from '../ui/ListIcon'
+import Period from '../ui/Period'
+import ListIcon from '../pictures/ListIcon'
 import JobDialog from './JobDialog'
 import { JOBS, type Job, type JobId } from './jobs'
 import './Projects.css'
-import HudLines from '../ui/HudLines'
+import HudLines from '../../themes/light/HudLines'
 
 export default function Projects() {
   const { t } = useTranslation()
@@ -56,7 +57,9 @@ export default function Projects() {
                         {job.company}
                       </p>
                     </div>
-                    <span className="timeline-period">{job.period}</span>
+                    <span className="timeline-period">
+                      <Period>{job.period}</Period>
+                    </span>
                   </div>
                   <p className="timeline-description">{job.description}</p>
                   <span className="view-more" aria-hidden="true">

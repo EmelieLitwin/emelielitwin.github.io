@@ -1,6 +1,6 @@
 import { useTranslation } from '../../hooks/useTranslation'
 import './Skills.css'
-import HudLines from '../ui/HudLines'
+import HudLines from '../../themes/light/HudLines'
 
 export default function Skills() {
   const { t } = useTranslation()

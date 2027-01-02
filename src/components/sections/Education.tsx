@@ -1,8 +1,9 @@
 import './Education.css'
 import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
-import ListIcon from '../ui/ListIcon'
-import HudLines from '../ui/HudLines'
+import Period from '../ui/Period'
+import ListIcon from '../pictures/ListIcon'
+import HudLines from '../../themes/light/HudLines'
 
 /** In the same order as the degrees in src/translations. */
 const ICONS = ['code', 'pointer', 'apple'] as const
@@ -31,7 +32,9 @@ export default function Education() {
               )}
               <h3>{edu.degree}</h3>
               <p className="edu-school">{edu.school}</p>
-              <p className="edu-period">{edu.period}</p>
+              <p className="edu-period">
+                <Period>{edu.period}</Period>
+              </p>
               <p className="edu-description">{edu.description}</p>
             </li>
           ))}

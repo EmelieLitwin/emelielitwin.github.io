@@ -1,8 +1,8 @@
 import { switchTheme, switchToRandomTheme, useTheme, type Theme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
-import { THEME_ICONS } from '../../themes/icons'
+import { THEME_ICONS } from '../../themes/hidden/icons'
 import Dialog from './Dialog'
-import DiceIcon from './DiceIcon'
+import DiceIcon from '../pictures/DiceIcon'
 import './ThemePicker.css'
 
 const THEMES = Object.keys(THEME_ICONS) as Theme[]

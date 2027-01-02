@@ -5,7 +5,7 @@
 
 .section-intro {
   text-align: center;
-  font-size: 1.2rem;
+  font-size: var(--font-size-120);
   color: var(--color-text-secondary);
   max-width: 600px;
   margin: 0 auto var(--spacing-3xl);
@@ -133,7 +133,7 @@
   border-color: var(--color-primary);
   box-shadow: var(--shadow-card-hover);
   background: var(--color-surface);
-  outline: 3px solid var(--color-primary);
+  outline: var(--focus-ring) solid var(--color-primary);
   outline-offset: 2px;
 }
 
@@ -142,7 +142,7 @@
   margin-top: var(--spacing-md);
   color: var(--color-primary);
   font-weight: var(--font-weight-bold);
-  font-size: 0.95rem;
+  font-size: var(--font-size-95);
   opacity: 0.8;
   transition: opacity var(--transition-normal);
 }
@@ -165,7 +165,7 @@
 }
 
 .timeline-content h3 {
-  font-size: 1.5rem;
+  font-size: var(--font-size-150);
   color: var(--color-text);
   margin: 0 0 0.3rem 0;
   font-family: var(--font-heading);
@@ -175,13 +175,13 @@
 .timeline-company {
   color: var(--color-secondary);
   font-weight: var(--font-weight-bold);
-  font-size: 1rem;
+  font-size: var(--font-size-100);
   margin: 0;
 }
 
 .timeline-period {
   color: var(--color-text-secondary);
-  font-size: 0.9rem;
+  font-size: var(--font-size-90);
   font-weight: var(--font-weight-semibold);
   white-space: nowrap;
 }
@@ -190,11 +190,11 @@
   color: var(--color-text-secondary);
   line-height: 1.7;
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--font-size-100);
 }
 
 .modal-section h3 {
-  font-size: 1.5rem;
+  font-size: var(--font-size-150);
   color: var(--color-text);
   margin: 0 0 var(--spacing-md) 0;
   font-family: var(--font-heading);
@@ -205,7 +205,7 @@
   color: var(--color-text-secondary);
   line-height: 1.8;
   margin: 0;
-  font-size: 1.1rem;
+  font-size: var(--font-size-110);
 }
 
 .modal-section ul:where(:not(.modal-tools)) {
@@ -226,6 +226,8 @@
 
 .modal-section li:where(:not(.tool-tag))::before {
   content: '▹';
+  /* Silent for screen readers, in the browsers that know how */
+  content: '▹' / '';
   position: absolute;
   left: 0;
   color: var(--color-primary);
@@ -244,7 +246,7 @@
   border: 2px solid var(--color-border);
   border-radius: var(--radius-tag);
   color: var(--color-primary);
-  font-size: 0.9rem;
+  font-size: var(--font-size-90);
   font-weight: var(--font-weight-semibold);
 }
 
@@ -280,7 +282,7 @@
   transform: translateY(-5px);
   box-shadow: var(--shadow-card-hover);
   border-color: var(--color-primary);
-  outline: 3px solid var(--color-primary);
+  outline: var(--focus-ring) solid var(--color-primary);
   outline-offset: 2px;
 }
 
@@ -298,7 +300,7 @@
 .modal-image-item figcaption {
   padding: var(--spacing-md);
   color: var(--color-text-secondary);
-  font-size: 0.9rem;
+  font-size: var(--font-size-90);
   line-height: 1.5;
   background: var(--color-surface);
   border-top: 1px solid var(--color-border);
@@ -336,7 +338,7 @@
   background: var(--color-primary);
   color: var(--color-bg);
   border-color: var(--color-primary);
-  outline: 3px solid var(--color-primary);
+  outline: var(--focus-ring) solid var(--color-primary);
   outline-offset: 3px;
 }
 
@@ -368,7 +370,7 @@
   }
 
   .timeline-icon {
-    font-size: 1rem;
+    font-size: var(--font-size-100);
   }
 
   .timeline-content {
@@ -395,22 +397,22 @@
   }
 
   .view-more {
-    font-size: 0.75rem;
+    font-size: var(--font-size-75);
     margin-top: 0;
   }
 
   .modal-section h3 {
-    font-size: 1.1rem;
+    font-size: var(--font-size-110);
     margin-bottom: 0.6rem;
   }
 
   .modal-section p {
-    font-size: 0.9rem;
+    font-size: var(--font-size-90);
     line-height: 1.6;
   }
 
   .modal-section li:where(:not(.tool-tag)) {
-    font-size: 0.9rem;
+    font-size: var(--font-size-90);
     line-height: 1.5;
     padding-left: 1.2rem;
   }
@@ -421,7 +423,7 @@
 
   .tool-tag {
     padding: 0.4rem 0.8rem;
-    font-size: 0.75rem;
+    font-size: var(--font-size-75);
     border-radius: var(--radius-md);
   }
 
@@ -436,12 +438,12 @@
 
   .modal-image-item figcaption {
     padding: var(--spacing-sm);
-    font-size: 0.8rem;
+    font-size: var(--font-size-80);
   }
 
   .project-link {
     padding: 0.6rem 0.9rem;
-    font-size: 0.85rem;
+    font-size: var(--font-size-85);
   }
 
   .modal-links {

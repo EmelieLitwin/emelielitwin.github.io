@@ -28,14 +28,16 @@ export default function Dialog({ labelledBy, className = '', onClose, children }
   }, [opener])
 
   return (
+    // A click beside the window is an extra way out. The keyboard has Escape and the cross.
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
     <dialog
       ref={dialogRef}
       className="modal-overlay"
-      onClick={onClose}
+      onClick={(e) => e.target === e.currentTarget && onClose()}
       onClose={onClose}
       aria-labelledby={labelledBy}
     >
-      <div className={`modal-content ${className}`} onClick={(e) => e.stopPropagation()}>
+      <div className={`modal-content ${className}`}>
         <button
           type="button"
           className="modal-close"

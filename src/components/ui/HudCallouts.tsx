@@ -33,7 +33,7 @@ export default function HudCallouts() {
   }, [])
 
   return (
-    <div className="hud-callouts">
+    <div className="hud-callouts" role="group" aria-label={t.a11y.unicorn}>
       <svg viewBox="0 0 1000 1000" aria-hidden="true">
         {CALLOUTS.map(({ key, heart, at: [x, y], path }) => (
           <g key={key} className={`hud-pointer hud-pointer-${key}`}>

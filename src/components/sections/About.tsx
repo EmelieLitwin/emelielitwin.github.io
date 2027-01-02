@@ -26,7 +26,7 @@ export default function About() {
             <div className="about-image-glow"></div>
             <img
               src={portrait.src}
-              alt={t.about.imageAlt}
+              alt=""
               width={800}
               height={portrait.height}
               loading="lazy"

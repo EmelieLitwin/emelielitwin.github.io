@@ -54,6 +54,10 @@ export const sv: Translation = {
     backToTop: 'Till toppen',
     lightMode: 'Byt till ljust läge',
     darkMode: 'Byt till mörkt läge',
+    to: 'till',
+    unicorn: 'Vad en enhörning består av',
+    languageOn: 'Sidan är nu på svenska.',
+    themeOn: { dark: 'Mörkt läge på.', light: 'Ljust läge på.' },
     newTab: '(öppnas i ny flik)',
     pageTitle: 'Emelie Litwin - Designteknolog | Designsystem & tillgänglighet',
   },
@@ -133,7 +137,6 @@ export const sv: Translation = {
       scania: {
         role: 'Designteknolog',
         company: 'Scania',
-        imageAlt: 'Scanias designsystem Tegel',
         imageCaption: 'Arbete med designsystemet Tegel på Scania',
         period: '2022 - 2026',
         description:
@@ -165,7 +168,6 @@ export const sv: Translation = {
       arbetsformedlingen: {
         role: 'Designteknolog',
         company: 'Arbetsförmedlingen',
-        imageAlt: 'Arbetsförmedlingens designsystem',
         imageCaption: 'Arbetsförmedlingens designsystem',
         period: '2021 - 2022',
         description:
@@ -195,7 +197,6 @@ export const sv: Translation = {
       frisq: {
         role: 'UX-designer',
         company: 'FRISQ',
-        imageAlt: 'Patientportal från FRISQ',
         imageCaption: 'Design av patientportal inom vården',
         period: '2020',
         description:
@@ -353,7 +354,6 @@ export const sv: Translation = {
 
   about: {
     title: 'Om Mig',
-    imageAlt: 'Illustrerat porträtt av Emelie Litwin',
     introFull:
       'Jag är designteknolog och arbetar i skärningspunkten mellan design och utveckling. Med erfarenhet inom både UX-design och frontendutveckling bygger jag skalbara system och robusta gränssnitt som fungerar i praktiken.',
     introMobile:

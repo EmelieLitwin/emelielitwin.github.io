@@ -4,7 +4,7 @@
   left: 0;
   right: 0;
   height: 4px;
-  z-index: 1001;
+  z-index: var(--z-progress);
 }
 
 .scroll-progress-bar {
@@ -23,7 +23,7 @@
   top: 0;
   bottom: 0;
   width: 100px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3));
+  background: linear-gradient(90deg, transparent, var(--shine-30));
   animation: shimmer 2s infinite;
 }
 

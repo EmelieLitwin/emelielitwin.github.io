@@ -21,7 +21,7 @@
   height: 100%;
   padding: var(--spacing-sm) var(--spacing-xs);
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: var(--font-size-100);
   font-weight: var(--font-weight-semibold);
   line-height: 1.2;
   color: inherit;
@@ -40,7 +40,7 @@
 }
 
 .theme-option:focus-visible {
-  outline: 3px solid currentColor;
+  outline: var(--focus-ring) solid currentColor;
   outline-offset: 1px;
 }
 
@@ -72,7 +72,7 @@
   .theme-option {
     gap: 0.4rem;
     padding: 0.6rem 0.25rem;
-    font-size: 0.875rem;
+    font-size: var(--font-size-88);
   }
 
   .theme-option :is(img, .theme-option-dice) {

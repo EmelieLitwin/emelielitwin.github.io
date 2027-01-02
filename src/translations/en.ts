@@ -52,6 +52,10 @@ export const en = {
     backToTop: 'Back to top',
     lightMode: 'Switch to light mode',
     darkMode: 'Switch to dark mode',
+    to: 'to',
+    unicorn: 'What a unicorn is made of',
+    languageOn: 'The page is now in English.',
+    themeOn: { dark: 'Dark mode on.', light: 'Light mode on.' },
     newTab: '(opens in a new tab)',
     pageTitle: 'Emelie Litwin - Design Technologist | Design Systems & Accessibility',
   },
@@ -131,7 +135,6 @@ export const en = {
       scania: {
         role: 'Design Technologist',
         company: 'Scania Group',
-        imageAlt: 'Scania Tegel Design System',
         imageCaption: 'Working with the Tegel Design System at Scania',
         period: '2022 - 2026',
         description:
@@ -163,7 +166,6 @@ export const en = {
       arbetsformedlingen: {
         role: 'Design Technologist',
         company: 'Arbetsförmedlingen',
-        imageAlt: 'Arbetsförmedlingen Design System',
         imageCaption: 'The design system at Arbetsförmedlingen',
         period: '2021 - 2022',
         description:
@@ -193,7 +195,6 @@ export const en = {
       frisq: {
         role: 'UX Designer',
         company: 'FRISQ',
-        imageAlt: 'FRISQ Healthcare Patient Portal',
         imageCaption: 'Patient portal design for healthcare application',
         period: '2020',
         description:
@@ -342,7 +343,6 @@ export const en = {
 
   about: {
     title: 'About Me',
-    imageAlt: 'Illustrated portrait of Emelie Litwin',
     introFull:
       "I'm a design technologist who bridges the gap between design and development. With expertise in both UX/UI design and frontend development, I create beautiful, functional experiences that solve real problems.",
     introMobile:

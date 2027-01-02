@@ -3,12 +3,12 @@ import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 import Hero from './components/sections/Hero'
 import ScrollProgress from './components/ui/ScrollProgress'
-import HudBackground from './components/ui/HudBackground'
-import NeonLights from './components/ui/NeonLights'
-import HiddenThemeEffects from './components/ui/HiddenThemeEffects'
+import Announcer from './components/ui/Announcer'
+import HudBackground from './themes/light/HudBackground'
+import NeonLights from './themes/dark/NeonLights'
+import HiddenThemeEffects from './themes/hidden/HiddenThemeEffects'
 import { useTheme } from './hooks/useTheme'
 import { useThemeUnlock } from './hooks/useThemeUnlock'
-import { isHiddenTheme } from './themes/registry'
 import { TranslationProvider } from './contexts/TranslationContext'
 
 const About = lazy(() => import('./components/sections/About'))
@@ -23,9 +23,10 @@ function App() {
 
   return (
     <TranslationProvider>
+      <Announcer />
       {theme === 'light' && <HudBackground />}
       {theme === 'dark' && <NeonLights />}
-      {hidden && isHiddenTheme(theme) && <HiddenThemeEffects key={theme} name={theme} parts={hidden} />}
+      {hidden && <HiddenThemeEffects key={theme} parts={hidden} />}
       <ScrollProgress />
       <Header />
       <main id="main" tabIndex={-1}>

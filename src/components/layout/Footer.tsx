@@ -15,11 +15,8 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer-content">
         <p className="footer-text">
-          {t.footer.madeWith}{' '}
-          <span role="img" aria-label={t.footer.coffee}>
-            ☕
-          </span>{' '}
-          {t.footer.and}{' '}
+          {t.footer.madeWith} <span aria-hidden="true">☕</span>
+          <span className="visually-hidden">{t.footer.coffee}</span> {t.footer.and}{' '}
           <button
             type="button"
             className="footer-sparkles"

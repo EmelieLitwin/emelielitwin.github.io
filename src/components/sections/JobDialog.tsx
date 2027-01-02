@@ -1,4 +1,5 @@
 import { useTranslation } from '../../hooks/useTranslation'
+import Period from '../ui/Period'
 import Dialog from '../ui/Dialog'
 import type { Job } from './jobs'
 
@@ -19,7 +20,9 @@ export default function JobDialog({ job, image, color, onClose }: JobDialogProps
       <div className="modal-header">
         <h2 id="modal-title">{job.role}</h2>
         <p className="modal-company">{job.company}</p>
-        <span className="modal-period">{job.period}</span>
+        <span className="modal-period">
+          <Period>{job.period}</Period>
+        </span>
       </div>
 
       <div className="modal-body" tabIndex={0} role="group" aria-labelledby="modal-title">
@@ -27,7 +30,7 @@ export default function JobDialog({ job, image, color, onClose }: JobDialogProps
           <section className="modal-section modal-images">
             <div className="modal-image-grid">
               <figure className="modal-image-item">
-                <img src={image} alt={job.imageAlt} loading="lazy" />
+                <img src={image} alt="" loading="lazy" />
                 <figcaption>{job.imageCaption}</figcaption>
               </figure>
             </div>
