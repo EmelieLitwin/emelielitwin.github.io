@@ -151,8 +151,19 @@ html[data-theme='ski'] .hero {
   fill: #dff2ff;
 }
 
-.window-mountain {
-  fill: #a9a3ec;
+.window-horizon {
+  fill: #ffe3f0;
+}
+
+.cabin-rail,
+.cabin-strap {
+  fill: none;
+  stroke: #4b4690;
+  stroke-width: 4;
+}
+
+.cabin-rail {
+  stroke-width: 5;
 }
 
 .cabin-frame {

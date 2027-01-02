@@ -4,6 +4,7 @@ import { prefersReducedMotion } from '../../../hooks/useReducedMotion'
 const WINDOW = 'M150 262H410Q430 262 430 282V382H130V282Q130 262 150 262Z'
 const BODY = 'M104 246Q104 206 144 206H416Q456 206 456 246V430Q456 486 400 486H160Q104 486 104 430Z'
 const RIVETS = [122, 158, 194, 230, 266, 302, 338, 374, 410, 440]
+const STRAPS = [168, 204, 240, 320, 356, 392]
 
 /** Hold on tight. */
 function swing({ currentTarget }: MouseEvent<SVGSVGElement>) {
@@ -53,10 +54,17 @@ export default function Gondola() {
 
         <path d={WINDOW} className="cabin-window" />
         <g clipPath={`url(#${clip})`}>
-          <path d="M100 400L200 304L246 346L330 276L470 400Z" className="window-mountain" />
-          <path d="M330 276L470 400H372L344 340L352 312Z" className="cabin-shade" />
-          <path d="M300 301L330 276L362 304L344 312L330 300L316 314Z" fill="#fff" />
-          <path d="M176 327L200 304L222 324L208 330L199 322L190 332Z" fill="#fff" />
+          {/* Only sky, as the mountains are further down */}
+          <path d="M130 340H430V384H130Z" className="window-horizon" />
+          <path d="M130 310H430V340H130Z" className="window-horizon" opacity="0.5" />
+          {/* The rail to hold on to */}
+          <path d="M130 280H430" className="cabin-rail" />
+          {STRAPS.map((x) => (
+            <g key={x} transform={`translate(${x} 280)`}>
+              <path d="M0 0V14" className="cabin-strap" />
+              <circle cy="22" r="8" className="cabin-strap" />
+            </g>
+          ))}
           {/* The seats inside */}
           <path
             d="M146 384V362Q146 350 158 350H246Q258 350 258 362V384ZM302 384V362Q302 350 314 350H402Q414 350 414 362V384Z"
