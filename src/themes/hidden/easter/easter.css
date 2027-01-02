@@ -130,26 +130,6 @@ html[data-theme='easter'] body {
   fill: var(--grass);
 }
 
-.splash-feather {
-  position: fixed;
-  z-index: 10000;
-  width: 11px;
-  height: 26px;
-  margin: -13px -6px;
-  background: linear-gradient(90deg, transparent 45%, rgba(255, 255, 255, 0.8) 45% 55%, transparent 55%)
-    var(--pink);
-  border-radius: 100% 100% 60% 60%;
-  pointer-events: none;
-}
-
-.splash-feather:nth-of-type(3n) {
-  background-color: #ffc21c;
-}
-
-.splash-feather:nth-of-type(3n + 1) {
-  background-color: #b9a2ff;
-}
-
 /* Hero ------------------------------------------------------------------- */
 
 .egg-scene {
