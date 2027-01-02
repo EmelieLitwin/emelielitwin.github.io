@@ -15,7 +15,7 @@ const CALLOUTS = [
 const HEART = 'M0,24 L-26,-4 L-26,-15 L-15,-26 L-7,-26 L0,-17 L7,-26 L15,-26 L26,-15 L26,-4 Z'
 
 /**
- * Points out what the unicorn of the light theme is made of. Each label is a button, so that the
+ * Points out what the unicorn is made of, in the light and the dark theme. Each label is a button, so that the
  * explanation can be reached with a mouse, a finger and a keyboard alike.
  */
 export default function HudCallouts() {

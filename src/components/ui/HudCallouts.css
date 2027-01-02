@@ -11,13 +11,12 @@
   position: absolute;
   inset: 0;
   overflow: visible;
-  /* Dark on the page and light on the unicorn */
-  mix-blend-mode: difference;
+  mix-blend-mode: var(--callout-blend, normal);
 }
 
 .hud-pointer {
-  fill: #fff;
-  stroke: #999;
+  fill: var(--callout-dot);
+  stroke: var(--callout-line);
 }
 
 .hud-pointer path {
@@ -31,7 +30,7 @@
 
 /* Grows out of its dot while the label explains itself */
 .hud-pointer .hud-heart {
-  fill: #fff;
+  fill: var(--callout-heart);
   stroke: none;
 }
 
@@ -60,11 +59,11 @@
   --y: 82%;
 }
 
-[data-theme='light'] .hud-callout button {
+html .hud-callout button {
   position: absolute;
   bottom: 0;
   padding: 6px 12px 4px 0;
-  color: var(--text-black);
+  color: var(--color-text);
   font: 500 15px/1.2 var(--font-heading);
   letter-spacing: 0;
   text-transform: none;
@@ -74,12 +73,12 @@
   pointer-events: auto;
 }
 
-[data-theme='light'] .hud-callout button:focus-visible {
-  outline: 2px solid var(--text-black);
+html .hud-callout button:focus-visible {
+  outline: 2px solid var(--color-text);
   outline-offset: 2px;
 }
 
-[data-theme='light'] .hud-callout p {
+html .hud-callout p {
   position: absolute;
   top: 6px;
   width: var(--room, 112px);
@@ -90,32 +89,28 @@
   transition: opacity 0.2s ease;
 }
 
-[data-theme='light'] .hud-callout button:is(:hover, :focus) + p {
+html .hud-callout button:is(:hover, :focus) + p {
   opacity: 1;
 }
 
-/* While a label explains itself, the other parts of the unicorn step back */
-[data-theme='light'] .unicorn-part {
-  transition: fill 0.2s ease;
+/* While a label explains itself, the other parts of the unicorn step back. The heart is no part of its own,
+   so then they all do. */
+html
+  :is(
+    .hero-visual:has(.hud-callout-design button:is(:hover, :focus)) .unicorn-part:not(.unicorn-head),
+    .hero-visual:has(.hud-callout-accessibility button:is(:hover, :focus)) .unicorn-part,
+    .hero-visual:has(.hud-callout-code button:is(:hover, :focus)) .unicorn-part:not(.unicorn-legs)
+  ) {
+  fill: var(--part-dimmed-fill, none);
+  opacity: var(--part-dimmed-opacity, 1);
 }
 
-/* The heart is no part of its own, so then they all do */
-[data-theme='light']
-  .hero-visual:has(.hud-callout-design button:is(:hover, :focus))
-  .unicorn-part:nth-child(-n + 11),
-[data-theme='light'] .hero-visual:has(.hud-callout-accessibility button:is(:hover, :focus)) .unicorn-part,
-[data-theme='light']
-  .hero-visual:has(.hud-callout-code button:is(:hover, :focus))
-  .unicorn-part:not(:nth-child(-n + 2), :nth-child(11)) {
-  fill: #d4d4d4;
-}
-
-[data-theme='light'] .hud-heart {
+html .hud-heart {
   scale: 0;
   transition: scale 0.25s ease-out;
 }
 
-[data-theme='light'] .hud-callouts:has(.hud-callout-accessibility button:is(:hover, :focus)) .hud-heart {
+html .hud-callouts:has(.hud-callout-accessibility button:is(:hover, :focus)) .hud-heart {
   scale: 1.4;
 }
 
@@ -132,7 +127,7 @@
     r: 12px;
   }
 
-  [data-theme='light'] .hud-callout button {
+  html .hud-callout button {
     font-size: 13px;
   }
 
@@ -141,12 +136,12 @@
     position: static;
   }
 
-  [data-theme='light'] .hud-callout button {
+  html .hud-callout button {
     left: var(--x);
     bottom: calc(100% - var(--y));
   }
 
-  [data-theme='light'] .hud-callout p {
+  html .hud-callout p {
     top: 90%;
     left: 50%;
     width: max-content;
@@ -167,11 +162,11 @@
     r: 9px;
   }
 
-  [data-theme='light'] .hud-callout button {
+  html .hud-callout button {
     font-size: 16px;
   }
 
-  [data-theme='light'] .hud-callout p {
+  html .hud-callout p {
     font-size: 16px;
   }
 }

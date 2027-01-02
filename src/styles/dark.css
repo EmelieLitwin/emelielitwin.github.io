@@ -1,0 +1,375 @@
+/* The dark theme: a street at night where almost everything is off, so that what is lit means something.
+   Cyan is what you can click, and pink is there for company. */
+
+[data-theme='dark'] {
+  --neon-cyan: #22e6f5;
+  --neon-pink: #ff4fd8;
+  --neon-blue: #7b93ff;
+  --font-sign: 'Tilt Neon Variable', var(--font-heading);
+
+  --color-primary: var(--neon-cyan);
+  --color-secondary: var(--neon-pink);
+  --color-accent: var(--neon-blue);
+  --color-accent-text: var(--neon-blue);
+
+  --color-bg: #070a14;
+  --color-bg-secondary: #070a14;
+  --color-bg-elevated: #0e1424;
+  --color-surface: #0e1424;
+  --color-text: #f4f7ff;
+  --color-text-secondary: #a3afcc;
+  --color-border: #232d49;
+  --color-border-hover: var(--neon-cyan);
+  --color-unlit: #38456a;
+
+  --surface-card: #0e1424;
+  --surface-card-hover: #0e1424;
+  --surface-dialog: #0e1424;
+  --surface-tag: transparent;
+
+  --shadow-card: none;
+  --shadow-card-hover: 0 0 24px rgba(34, 230, 245, 0.14);
+
+  --callout-dot: #fff;
+  --callout-heart: var(--neon-pink);
+  --callout-line: #5d6c96;
+  --part-dimmed-opacity: 0.2;
+}
+
+/* The signs */
+
+html[data-theme='dark'] :is(.hero-title, .section-title, .about-heading, .modal-header h2) {
+  --tube: var(--neon-cyan);
+  font-family: var(--font-sign);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: #fff;
+  text-transform: none;
+  text-shadow:
+    0 0 3px var(--tube),
+    0 0 14px var(--tube),
+    0 0 42px var(--tube);
+  background: none;
+  animation: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+html[data-theme='dark'] :is(.hero-title, .skills .section-title, .about-heading) {
+  --tube: var(--neon-pink);
+}
+
+html[data-theme='dark'] .hero-title {
+  font-size: 3.5rem;
+  line-height: 1.05;
+}
+
+html[data-theme='dark'] :is(.section-title, .about-heading) {
+  font-size: 3.5rem;
+}
+
+html[data-theme='dark'] [data-sign='off'] {
+  color: var(--color-unlit);
+  text-shadow: none;
+}
+
+html[data-theme='dark'] [data-sign='on'],
+html[data-theme='dark'] .hero-title {
+  animation: neon-on 0.9s linear;
+}
+
+html[data-theme='dark'] :is(.typing-animation, .typing-text) {
+  font-weight: 400;
+  color: inherit;
+  background: none;
+  animation: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+[data-theme='dark'] .typing-cursor {
+  background: #fff;
+  box-shadow: 0 0 10px var(--tube);
+}
+
+/* The start */
+
+[data-theme='dark'] .hero::before {
+  display: none;
+}
+
+[data-theme='dark'] .unicorn-glow {
+  display: none;
+}
+
+[data-theme='dark'] .wave-icon {
+  filter: none;
+}
+
+[data-theme='dark'] .hero-subtitle {
+  color: var(--neon-cyan);
+}
+
+[data-theme='dark'] .hero-description strong {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  text-transform: none;
+  background: none;
+  animation: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+html[data-theme='dark'] :is(.btn-primary, .btn-secondary) {
+  border-radius: var(--radius-sm);
+  transform: none;
+}
+
+html[data-theme='dark'] .btn-primary {
+  background: var(--neon-cyan);
+  border: 2px solid var(--neon-cyan);
+  box-shadow: 0 0 22px rgba(34, 230, 245, 0.35);
+}
+
+html[data-theme='dark'] .btn-primary:hover {
+  box-shadow: 0 0 34px rgba(34, 230, 245, 0.6);
+}
+
+html[data-theme='dark'] .btn-secondary {
+  color: var(--color-text);
+  background: none;
+  border-color: #3f4c72;
+}
+
+html[data-theme='dark'] .btn-secondary:hover {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 18px rgba(34, 230, 245, 0.25);
+}
+
+[data-theme='dark'] .hud-heart {
+  filter: drop-shadow(0 0 8px var(--neon-pink)) drop-shadow(0 0 20px var(--neon-pink));
+}
+
+/* Cards */
+
+html[data-theme='dark']
+  :is(.timeline-content, .skill-category, .education-card, .courses-section, .contact-link) {
+  background: var(--surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+  transition:
+    border-color var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+html[data-theme='dark']
+  :is(.timeline-content, .skill-category, .education-card, .courses-section, .contact-link):is(
+    :hover,
+    :has(:focus-visible),
+    :focus-visible
+  ) {
+  background: var(--surface-card);
+  border-color: var(--neon-cyan);
+  box-shadow: var(--shadow-card-hover);
+  transform: none;
+}
+
+[data-theme='dark'] :is(.skill-category, .education-card, .courses-section)::before,
+[data-theme='dark'] :is(.skills, .education, .contact)::before,
+[data-theme='dark'] .education::after,
+[data-theme='dark'] :is(.card-shine, .link-glow) {
+  display: none;
+}
+
+[data-theme='dark'] :is(.timeline-company, .edu-school, .modal-company) {
+  color: var(--color-text-secondary);
+}
+
+/* The tube beside the jobs is lit down to --route, see useTimelineRoute */
+
+[data-theme='dark'] .timeline {
+  --tube-middle: 20px;
+}
+
+[data-theme='dark'] .timeline::before,
+[data-theme='dark'] .timeline::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--tube-middle);
+  width: 4px;
+  border-radius: 4px;
+  opacity: 1;
+  translate: -50%;
+}
+
+[data-theme='dark'] .timeline::before {
+  background: var(--color-border);
+}
+
+[data-theme='dark'] .timeline::after {
+  height: var(--route, 0);
+  background: #e4feff;
+  box-shadow:
+    0 0 6px var(--neon-cyan),
+    0 0 18px var(--neon-cyan);
+}
+
+html[data-theme='dark'] .timeline-marker {
+  border: 2px solid var(--color-unlit);
+  box-shadow: none;
+  animation: none;
+  transition:
+    border-color var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+[data-theme='dark'] .timeline-icon {
+  color: #7f8db6;
+  filter: none;
+  transition: color var(--transition-normal);
+}
+
+html[data-theme='dark'] .timeline-marker:is([data-checkpoint='passed'], [data-checkpoint='current']) {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 16px rgba(34, 230, 245, 0.5);
+}
+
+[data-theme='dark']
+  .timeline-marker:is([data-checkpoint='passed'], [data-checkpoint='current'])
+  .timeline-icon {
+  color: #e4feff;
+  filter: drop-shadow(0 0 4px var(--neon-cyan));
+}
+
+/* A lamp in its own color over each group of skills */
+
+[data-theme='dark'] .category-title {
+  --lamp: var(--neon-cyan);
+  padding-top: 1.5rem;
+  background: none;
+}
+
+[data-theme='dark'] .category-title.blue {
+  --lamp: var(--neon-blue);
+}
+
+[data-theme='dark'] .category-title.magenta {
+  --lamp: var(--neon-pink);
+}
+
+html[data-theme='dark'] .category-title:is(.cyan, .blue, .magenta) {
+  color: var(--color-text);
+  text-shadow: none;
+  transform: none;
+  animation: none;
+}
+
+[data-theme='dark'] .category-title::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 72px;
+  height: 4px;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow:
+    0 0 6px var(--lamp),
+    0 0 20px var(--lamp);
+  translate: -50%;
+}
+
+html[data-theme='dark'] :is(.skill-tag, .tool-tag) {
+  color: #dfe6fb;
+  background: none;
+  border: 1px solid #303c60;
+  border-radius: var(--radius-sm);
+}
+
+html[data-theme='dark'] .skill-tag:is(.cyan, .blue, .magenta):hover {
+  background: none;
+  border-color: #6474a3;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Education and about */
+
+html[data-theme='dark'] .edu-icon {
+  text-shadow: none;
+  animation: none;
+}
+
+[data-theme='dark'] .edu-icon svg {
+  filter: drop-shadow(0 0 5px currentColor) drop-shadow(0 0 14px currentColor);
+}
+
+[data-theme='dark'] .about-image {
+  background: var(--color-bg);
+  border: 3px solid #fff;
+  box-shadow:
+    0 0 8px var(--neon-pink),
+    0 0 30px var(--neon-pink),
+    inset 0 0 12px var(--neon-pink);
+  transform: none;
+}
+
+[data-theme='dark'] .about-image-glow {
+  display: none;
+}
+
+[data-theme='dark'] .about-intro::before {
+  background: #fff;
+  box-shadow:
+    0 0 5px var(--neon-pink),
+    0 0 14px var(--neon-pink);
+}
+
+@media (--desktop) {
+  [data-theme='dark'] .about {
+    padding-top: var(--spacing-section);
+  }
+}
+
+/* Contact: all three can be clicked, so all three are cyan */
+
+html[data-theme='dark'] .contact-link :is(.contact-icon, .link-value) {
+  color: var(--neon-cyan);
+  text-shadow: none;
+}
+
+[data-theme='dark'] .contact-intro {
+  font-size: 1.3rem;
+}
+
+/* The line at the top, and the dialogs */
+
+[data-theme='dark'] .scroll-progress-bar {
+  background: var(--neon-cyan);
+  box-shadow: 0 0 12px var(--neon-cyan);
+}
+
+[data-theme='dark'] .scroll-progress-bar::after {
+  display: none;
+}
+
+[data-theme='dark'] .modal-content {
+  border: 1px solid var(--neon-cyan);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 40px rgba(34, 230, 245, 0.18);
+}
+
+@media (--mobile) {
+  [data-theme='dark'] .timeline {
+    --tube-middle: 12px;
+  }
+
+  html[data-theme='dark'] :is(.hero-title, .section-title, .about-heading) {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='dark'] :is(.hero-title, [data-sign]) {
+    animation: none;
+  }
+}

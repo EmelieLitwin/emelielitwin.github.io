@@ -9,7 +9,7 @@ import HudLines from '../ui/HudLines'
 
 export default function Hero() {
   const { t } = useTranslation()
-  const { theme } = useTheme()
+  const { hidden } = useTheme()
 
   return (
     <section className="hero" id="hero" aria-labelledby="hero-title">
@@ -56,7 +56,7 @@ export default function Hero() {
             <div className="unicorn-glow"></div>
             <Mascot size="hero" unicornClass="origami-svg" />
           </div>
-          {theme === 'light' && <HudCallouts />}
+          {!hidden && <HudCallouts />}
         </div>
       </div>
     </section>

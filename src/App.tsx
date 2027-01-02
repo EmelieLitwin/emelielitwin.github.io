@@ -4,6 +4,7 @@ import Footer from './components/layout/Footer'
 import Hero from './components/sections/Hero'
 import ScrollProgress from './components/ui/ScrollProgress'
 import HudBackground from './components/ui/HudBackground'
+import NeonLights from './components/ui/NeonLights'
 import HiddenThemeEffects from './components/ui/HiddenThemeEffects'
 import { useTheme } from './hooks/useTheme'
 import { useThemeUnlock } from './hooks/useThemeUnlock'
@@ -23,6 +24,7 @@ function App() {
   return (
     <TranslationProvider>
       {theme === 'light' && <HudBackground />}
+      {theme === 'dark' && <NeonLights />}
       {hidden && isHiddenTheme(theme) && <HiddenThemeEffects key={theme} name={theme} parts={hidden} />}
       <ScrollProgress />
       <Header />
