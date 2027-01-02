@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useTranslation } from '../../hooks/useTranslation'
 import './HudCallouts.css'
 
@@ -20,6 +21,16 @@ const HEART = 'M0,24 L-26,-4 L-26,-15 L-15,-26 L-7,-26 L0,-17 L7,-26 L15,-26 L26
  */
 export default function HudCallouts() {
   const { t } = useTranslation()
+  const [dismissed, setDismissed] = useState(false)
+
+  // Escape hides an explanation without having to move the pointer or the focus
+  useEffect(() => {
+    const dismiss = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setDismissed(true)
+    }
+    window.addEventListener('keydown', dismiss)
+    return () => window.removeEventListener('keydown', dismiss)
+  }, [])
 
   return (
     <div className="hud-callouts">
@@ -38,7 +49,13 @@ export default function HudCallouts() {
       </svg>
 
       {CALLOUTS.map(({ key }) => (
-        <div key={key} className={`hud-callout hud-callout-${key}`}>
+        <div
+          key={key}
+          className={`hud-callout hud-callout-${key}`}
+          data-dismissed={dismissed || undefined}
+          onPointerEnter={() => setDismissed(false)}
+          onFocus={() => setDismissed(false)}
+        >
           <button type="button" aria-describedby={`callout-${key}`}>
             {t.hero.callouts[key].label}
           </button>

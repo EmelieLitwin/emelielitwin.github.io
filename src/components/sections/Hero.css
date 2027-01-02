@@ -146,7 +146,8 @@
 .wave-icon {
   display: inline-block;
   margin-right: var(--spacing-xs);
-  animation: wave 2.5s infinite;
+  /* Twice, and then it rests */
+  animation: wave 2.5s 2;
   transform-origin: 70% 70%;
   filter: drop-shadow(0 0 8px var(--color-primary-alpha-60))
     drop-shadow(0 0 12px var(--color-secondary-alpha-40));

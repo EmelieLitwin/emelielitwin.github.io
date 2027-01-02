@@ -73,6 +73,13 @@ html .hud-callout button {
   pointer-events: auto;
 }
 
+/* Makes the labels easier to hit than they look */
+html .hud-callout button::before {
+  content: '';
+  position: absolute;
+  inset: -10px -8px -8px;
+}
+
 html .hud-callout button:focus-visible {
   outline: 2px solid var(--color-text);
   outline-offset: 2px;
@@ -80,8 +87,11 @@ html .hud-callout button:focus-visible {
 
 html .hud-callout p {
   position: absolute;
-  top: 6px;
+  top: 0;
+  padding-top: 6px;
   width: var(--room, 112px);
+  pointer-events: auto;
+  visibility: hidden;
   text-wrap: balance;
   font-size: 14px;
   line-height: 1.35;
@@ -89,7 +99,8 @@ html .hud-callout p {
   transition: opacity 0.2s ease;
 }
 
-html .hud-callout button:is(:hover, :focus) + p {
+html .hud-callout:not([data-dismissed]):is(:hover, :focus-within) p {
+  visibility: visible;
   opacity: 1;
 }
 
@@ -97,9 +108,12 @@ html .hud-callout button:is(:hover, :focus) + p {
    so then they all do. */
 html
   :is(
-    .hero-visual:has(.hud-callout-design button:is(:hover, :focus)) .unicorn-part:not(.unicorn-head),
-    .hero-visual:has(.hud-callout-accessibility button:is(:hover, :focus)) .unicorn-part,
-    .hero-visual:has(.hud-callout-code button:is(:hover, :focus)) .unicorn-part:not(.unicorn-legs)
+    .hero-visual:has(.hud-callout-design:not([data-dismissed]):is(:hover, :focus-within))
+      .unicorn-part:not(.unicorn-head),
+    .hero-visual:has(.hud-callout-accessibility:not([data-dismissed]):is(:hover, :focus-within))
+      .unicorn-part,
+    .hero-visual:has(.hud-callout-code:not([data-dismissed]):is(:hover, :focus-within))
+      .unicorn-part:not(.unicorn-legs)
   ) {
   fill: var(--part-dimmed-fill, none);
   opacity: var(--part-dimmed-opacity, 1);
@@ -110,7 +124,9 @@ html .hud-heart {
   transition: scale 0.25s ease-out;
 }
 
-html .hud-callouts:has(.hud-callout-accessibility button:is(:hover, :focus)) .hud-heart {
+html
+  .hud-callouts:has(.hud-callout-accessibility:not([data-dismissed]):is(:hover, :focus-within))
+  .hud-heart {
   scale: 1.4;
 }
 

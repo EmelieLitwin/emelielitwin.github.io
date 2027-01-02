@@ -223,11 +223,56 @@ main:focus {
 }
 
 /* High contrast mode removes backgrounds, so the buttons need an edge */
+/* What has focus must not end up under the menu, or under the bar at the bottom of the light theme */
+main :is(a, button) {
+  scroll-margin-block: 110px 60px;
+}
+
+main .timeline-open {
+  scroll-margin-block: 130px 220px;
+}
+
+/* High contrast in Windows: ordinary borders, and drawings in the color of the text */
 @media (forced-colors: active) {
-  .btn-primary,
-  .timeline-content,
-  .modal-content {
-    border: 2px solid !important;
+  html[data-theme]
+    :is(
+      .btn-primary,
+      .btn-secondary,
+      .menu-button,
+      .modal-close,
+      .timeline-content,
+      .skill-category,
+      .skill-tag,
+      .tool-tag,
+      .education-card,
+      .courses-section,
+      .contact-link,
+      .modal-content
+    ) {
+    border: 1px solid;
+    border-image: none !important;
+    clip-path: none;
+  }
+
+  html[data-theme='light'] {
+    --callout-blend: normal;
+    --callout-dot: LinkText;
+    --callout-heart: LinkText;
+    --callout-line: LinkText;
+    --part-dimmed-fill: GrayText;
+  }
+
+  html[data-theme='light']
+    :is(.unicorn-part, .logo-svg polygon, .mobile-unicorn-svg polygon, .wave-icon path) {
+    fill: CanvasText;
+  }
+
+  html[data-theme='light'] .list-icon {
+    color: CanvasText;
+  }
+
+  html[data-theme='light'] .list-icon polygon {
+    stroke: Canvas;
   }
 }
 

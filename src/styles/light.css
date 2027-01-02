@@ -265,6 +265,7 @@
 }
 
 [data-theme='light'] .unicorn-part {
+  animation: none;
   transition: fill 0.2s ease;
   stroke: none;
   fill: var(--text-black);

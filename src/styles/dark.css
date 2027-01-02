@@ -20,7 +20,7 @@
   --color-text-secondary: #a3afcc;
   --color-border: #232d49;
   --color-border-hover: var(--neon-cyan);
-  --color-unlit: #38456a;
+  --color-unlit: #4f5f93;
 
   --surface-card: #0e1424;
   --surface-card-hover: #0e1424;
@@ -145,7 +145,7 @@ html[data-theme='dark'] .btn-primary:hover {
 html[data-theme='dark'] .btn-secondary {
   color: var(--color-text);
   background: none;
-  border-color: #3f4c72;
+  border-color: #64739f;
 }
 
 html[data-theme='dark'] .btn-secondary:hover {
@@ -197,7 +197,7 @@ html[data-theme='dark']
   transform: none;
 }
 
-[data-theme='dark'] :is(.skill-category, .education-card, .courses-section)::before,
+[data-theme='dark'] :is(.education-card, .courses-section)::before,
 [data-theme='dark'] :is(.skills, .education, .contact)::before,
 [data-theme='dark'] .education::after,
 [data-theme='dark'] :is(.card-shine, .link-glow) {
@@ -265,20 +265,43 @@ html[data-theme='dark'] .timeline-marker:is([data-checkpoint='passed'], [data-ch
   filter: drop-shadow(0 0 4px var(--neon-cyan));
 }
 
-/* A lamp in its own color over each group of skills */
+/* A strip light in the ceiling of each group of skills, which shines down on the card */
 
-[data-theme='dark'] .category-title {
+[data-theme='dark'] .skill-category {
   --lamp: var(--neon-cyan);
-  padding-top: 1.5rem;
-  background: none;
+  overflow: visible;
 }
 
-[data-theme='dark'] .category-title.blue {
+[data-theme='dark'] .skill-category:nth-child(2) {
   --lamp: var(--neon-blue);
 }
 
-[data-theme='dark'] .category-title.magenta {
+[data-theme='dark'] .skill-category:nth-child(3) {
   --lamp: var(--neon-pink);
+}
+
+html[data-theme='dark'] .skill-category:is(:not(:hover), :hover) {
+  background:
+    radial-gradient(
+      ellipse 62% 85% at 50% 0,
+      color-mix(in srgb, var(--lamp) 26%, transparent),
+      color-mix(in srgb, var(--lamp) 7%, transparent) 55%,
+      transparent
+    ),
+    var(--surface-card);
+}
+
+html[data-theme='dark'] .skill-category::before {
+  display: block;
+  inset: 12px 14% auto;
+  height: 6px;
+  background: #fff;
+  border-radius: 6px;
+  opacity: 1;
+  box-shadow:
+    0 0 6px var(--lamp),
+    0 0 18px var(--lamp),
+    0 6px 46px var(--lamp);
 }
 
 html[data-theme='dark'] .category-title:is(.cyan, .blue, .magenta) {
@@ -286,21 +309,6 @@ html[data-theme='dark'] .category-title:is(.cyan, .blue, .magenta) {
   text-shadow: none;
   transform: none;
   animation: none;
-}
-
-[data-theme='dark'] .category-title::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 72px;
-  height: 4px;
-  background: #fff;
-  border-radius: 4px;
-  box-shadow:
-    0 0 6px var(--lamp),
-    0 0 20px var(--lamp);
-  translate: -50%;
 }
 
 html[data-theme='dark'] :is(.skill-tag, .tool-tag) {
@@ -391,6 +399,10 @@ html[data-theme='dark'] .contact-link :is(.contact-icon, .link-value) {
 }
 
 @media (--mobile) {
+  [data-theme='dark'] .skill-category {
+    padding-top: 2.5rem;
+  }
+
   html[data-theme='dark'] .hero-subtitle {
     font-size: 1.4rem;
   }
