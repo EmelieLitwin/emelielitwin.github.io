@@ -104,8 +104,18 @@ html[data-theme='dark'] :is(.typing-animation, .typing-text) {
   filter: none;
 }
 
-[data-theme='dark'] .hero-subtitle {
-  color: var(--neon-cyan);
+/* A smaller sign under the big one. Comes on a moment later. */
+html[data-theme='dark'] .hero-subtitle {
+  --tube: var(--neon-cyan);
+  font-family: var(--font-sign);
+  font-size: 1.75rem;
+  line-height: 1.25;
+  color: #f2feff;
+  text-shadow:
+    0 0 2px var(--tube),
+    0 0 9px var(--tube),
+    0 0 26px var(--tube);
+  animation: neon-on 0.9s 0.35s linear backwards;
 }
 
 [data-theme='dark'] .hero-description strong {
@@ -359,6 +369,10 @@ html[data-theme='dark'] .contact-link :is(.contact-icon, .link-value) {
 }
 
 @media (--mobile) {
+  html[data-theme='dark'] .hero-subtitle {
+    font-size: 1.4rem;
+  }
+
   [data-theme='dark'] .timeline {
     --tube-middle: 12px;
   }
@@ -369,7 +383,7 @@ html[data-theme='dark'] .contact-link :is(.contact-icon, .link-value) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme='dark'] :is(.hero-title, [data-sign]) {
+  html[data-theme='dark'] :is(.hero-title, .hero-subtitle, [data-sign]) {
     animation: none;
   }
 }
