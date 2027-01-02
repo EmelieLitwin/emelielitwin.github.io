@@ -1,3 +1,6 @@
+/* The light theme: its own tokens, and the few rules that tokens cannot handle. Loaded after
+   design-tokens.css, so that these values win. */
+
 [data-theme='light'] {
   --font-display-light: 'Chakra Petch', sans-serif;
   --font-body-light: 'Roboto Mono Variable', monospace;
@@ -153,9 +156,11 @@
   outline-offset: 4px;
   font-weight: var(--font-weight-emphasis);
 }
+
 [data-theme='light'] .hero {
   background: var(--surface-white);
 }
+
 [data-theme='light'] .hero-greeting {
   font-weight: 600;
 }

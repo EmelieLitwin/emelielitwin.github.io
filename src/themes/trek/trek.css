@@ -574,6 +574,7 @@ html[data-theme='trek'] :is(.btn-primary, .btn-secondary) {
   }
 
   html[data-theme='trek'] .hero-content {
+    grid-template-columns: 1fr 1.1fr;
     gap: 3rem;
     max-width: 1500px;
   }
