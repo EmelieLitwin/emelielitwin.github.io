@@ -208,6 +208,18 @@ html:not([data-theme='dark'], [data-theme='light']) .timeline-marker:where(:not(
 
 /* Small screens ---------------------------------------------------------- */
 
+/* What rolls along the top would cover the menu button and the logo, so it waits until the menu is away */
+@media (--mobile) {
+  html:not([data-theme='dark'], [data-theme='light']) .scroll-progress-bar::after {
+    transition: opacity 0.2s ease;
+  }
+
+  html:not([data-theme='dark'], [data-theme='light']):has(.header:not(.header-away))
+    .scroll-progress-bar::after {
+    opacity: 0;
+  }
+}
+
 @media (--mobile) {
   html:not([data-theme='dark'], [data-theme='light']) {
     --marker-gap: 12px;

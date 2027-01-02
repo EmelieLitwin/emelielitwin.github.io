@@ -4,11 +4,11 @@ import './HudCallouts.css'
 /** A "unicorn" is a designer who also codes. Drawn in the same square as the unicorn, so that it fits. */
 const CALLOUTS = [
   // The head, where the ideas are
-  { key: 'design', mark: 'dot', at: [205, 265], path: 'M205,265 L115,175 H-70' },
-  // The heart
-  { key: 'accessibility', mark: 'heart', at: [354, 548], path: 'M374,528 L632,270 H1020' },
+  { key: 'design', heart: false, at: [205, 265], path: 'M205,265 L115,175 H-70' },
+  // The heart, which only shows while the label explains itself
+  { key: 'accessibility', heart: true, at: [354, 548], path: 'M354,548 L632,270 H1020' },
   // The legs, which it all stands on
-  { key: 'code', mark: 'dot', at: [305, 700], path: 'M305,700 L185,820 H0' },
+  { key: 'code', heart: false, at: [305, 700], path: 'M305,700 L185,820 H0' },
 ] as const
 
 /** Folded like the rest of the unicorn, around its own middle. */
@@ -24,15 +24,14 @@ export default function HudCallouts() {
   return (
     <div className="hud-callouts">
       <svg viewBox="0 0 1000 1000" aria-hidden="true">
-        {CALLOUTS.map(({ key, mark, at: [x, y], path }) => (
+        {CALLOUTS.map(({ key, heart, at: [x, y], path }) => (
           <g key={key} className={`hud-pointer hud-pointer-${key}`}>
             <path d={path} />
-            {mark === 'heart' ? (
+            <circle cx={x} cy={y} r="8" />
+            {heart && (
               <g transform={`translate(${x}, ${y})`}>
                 <path className="hud-heart" d={HEART} />
               </g>
-            ) : (
-              <circle cx={x} cy={y} r="8" />
             )}
           </g>
         ))}
