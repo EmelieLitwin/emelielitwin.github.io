@@ -175,8 +175,86 @@ html[data-theme='ski'] .hero {
   stroke: var(--sun);
 }
 
+.cabin-skis .ski-binding {
+  stroke: var(--ink);
+  stroke-linecap: butt;
+}
+
+.cabin-skis .ski-shine {
+  stroke: #fff;
+  stroke-width: 3;
+  opacity: 0.7;
+}
+
 .cabin-skis .cabin-holder {
   stroke: var(--ink);
+}
+
+.cabin-hub {
+  fill: var(--sky);
+}
+
+.cabin-arm-shine,
+.cabin-shine,
+.cabin-seam,
+.cabin-handle,
+.cabin-seat-seam,
+.snow-line {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.cabin-arm-shine {
+  stroke: #6a66a8;
+  stroke-width: 4;
+}
+
+.cabin-shade {
+  fill: var(--ink);
+  opacity: 0.15;
+}
+
+.cabin-shine {
+  stroke: #ffb3d3;
+  stroke-width: 7;
+}
+
+.cabin-seam {
+  stroke: var(--ink);
+  stroke-width: 3;
+  opacity: 0.35;
+}
+
+.cabin-handle {
+  stroke: #ffe1ee;
+  stroke-width: 7;
+}
+
+.cabin-rivet {
+  fill: #ffb3d3;
+}
+
+.cabin-seat {
+  fill: #4b4690;
+}
+
+.cabin-seat-seam {
+  stroke: var(--ink);
+  stroke-width: 3;
+  opacity: 0.4;
+}
+
+.icicle {
+  fill: #d8f1ff;
+}
+
+.snow-shade {
+  fill: #d9dcff;
+}
+
+.snow-line {
+  stroke: #d9dcff;
+  stroke-width: 5;
 }
 
 html[data-theme='ski'] .hero-title {
