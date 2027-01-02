@@ -61,6 +61,8 @@ export function brickPaths({ x, y, w, d, height = 1 }: Brick, z: number) {
     left: face(point(x, y + d, top), point(x + w, y + d, top), point(x + w, y + d, z), point(x, y + d, z)),
     right: face(point(x + w, y, top), point(x + w, y + d, top), point(x + w, y + d, z), point(x + w, y, z)),
     top: face(point(x, y, top), point(x + w, y, top), point(x + w, y + d, top), point(x, y + d, top)),
+    /** The light catches the edges along the top */
+    shine: `M${point(x, y + d, top)}L${point(x + w, y + d, top)}L${point(x + w, y, top)}`,
     studSides: centers
       .map((c) => `M${c}m${-RX} ${-STUD}v${STUD}a${RX} ${RY} 0 0 0 ${2 * RX} 0v${-STUD}Z`)
       .join(''),

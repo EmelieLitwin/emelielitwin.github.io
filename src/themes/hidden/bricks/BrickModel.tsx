@@ -1,25 +1,13 @@
 import { useRef, useState, type CSSProperties } from 'react'
 import { prefersReducedMotion } from '../../../hooks/useReducedMotion'
-import { brickPaths, project, type Brick } from './bricks'
+import { project, type Brick } from './bricks'
+import BrickShape from './BrickShape'
 import Flowers from './Flowers'
 import { HOUSE } from './house'
 import { UNICORN } from './unicorn'
 import UnicornFace from './UnicornFace'
 
-const GROUND: Brick = { x: -2, y: -1, w: 12, d: 12, color: 'blue', height: 0.4 }
-
-function BrickShape({ brick, layer }: { brick: Brick; layer: number }) {
-  const { left, right, top, studSides, studTops } = brickPaths(brick, layer)
-  return (
-    <g className={`brick brick-${brick.color}`}>
-      <path d={left} className="brick-left" />
-      <path d={right} className="brick-right" />
-      <path d={top} className="brick-top" />
-      <path d={studSides} className="brick-left" />
-      <path d={studTops} className="brick-stud" />
-    </g>
-  )
-}
+const GROUND: Brick = { x: -2, y: -1, w: 12, d: 12, color: 'mint', height: 0.4 }
 
 /** Lifts the layers off one by one, from the top down. */
 function takeApart(model: SVGSVGElement) {

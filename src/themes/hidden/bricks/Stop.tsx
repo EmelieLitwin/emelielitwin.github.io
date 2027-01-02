@@ -1,11 +1,11 @@
-import JobToy from './JobToy'
+import JobBuilding from './JobBuilding'
 
-/** Marks a job with a stop on the railway, in the color of its card, and a toy on top of the card. */
+/** Marks a job with a stop on the railway, in the color of its card, and a building beside it. */
 export default function Stop({ index }: { index: number }) {
   return (
     <>
       <span className={`stop stop-${(index % 3) + 1}`} />
-      <JobToy index={index} />
+      <JobBuilding index={index} />
     </>
   )
 }

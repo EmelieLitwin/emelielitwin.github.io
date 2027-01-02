@@ -1,15 +1,19 @@
-/* Brick theme: everything is built on a white baseplate, in the classic yellow, red, blue, white and a little black.
+/* Brick theme: a town of bricks under a blue sky, in coral, sun, sky, mint, lavender and white.
    Loaded when the theme is on. See sunset.css for why selectors start with "html". */
 
 html[data-theme='bricks'] {
-  --plate: #f6f8fc;
-  --ink: #10275c;
-  --yellow: #ffcf0a;
-  --yellow-shade: #f2a900;
-  --red: #d91f1f;
-  --red-shade: #ab1115;
-  --blue: #0f57c8;
-  --blue-shade: #0a3f99;
+  --plate: #e9f5ff;
+  --ink: #223263;
+  --yellow: #ffd35f;
+  --yellow-shade: #f0ae37;
+  --red: #ff8573;
+  --red-shade: #e2604f;
+  --blue: #6db4f2;
+  --blue-shade: #458fd6;
+  --mint: #93dbae;
+  --mint-shade: #5fbb86;
+  --lavender: #b9a9f2;
+  --lavender-shade: #917fd6;
   --studs: url('./pictures/studs.svg');
 
   --font-heading: 'Lilita One', sans-serif;
@@ -20,7 +24,7 @@ html[data-theme='bricks'] {
   --color-surface: #fff;
   --color-text: var(--ink);
   --color-border: color-mix(in srgb, var(--ink) 30%, transparent);
-  --header-bg: var(--plate);
+  --header-bg: #c3e4ff;
   --color-backdrop: color-mix(in srgb, var(--ink) 82%, transparent);
 
   --radius-button: 10px;
@@ -29,7 +33,7 @@ html[data-theme='bricks'] {
 }
 
 html[data-theme='bricks'] body {
-  background: var(--plate) url('./pictures/baseplate.svg') top center / 48px;
+  background: linear-gradient(#c3e4ff, #e3f3ff 900px, #f2f8ff 60%, #e6f6ea);
 }
 
 /* A brick has one color, and a shade for the sides that face away from the light */
@@ -42,11 +46,18 @@ html[data-theme='bricks'] body {
 }
 
 .brick-left {
-  fill: color-mix(in srgb, var(--brick), var(--shade) 55%);
+  fill: var(--shade);
 }
 
 .brick-right {
-  fill: var(--shade);
+  fill: color-mix(in srgb, var(--brick), var(--shade) 28%);
+}
+
+.brick-shine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.3;
+  opacity: 0.55;
 }
 
 .brick-yellow {
@@ -64,14 +75,35 @@ html[data-theme='bricks'] body {
   --shade: var(--blue-shade);
 }
 
+/* name: color, and the shade of the sides that face away from the light */
+.brick-mint {
+  --brick: var(--mint);
+  --shade: var(--mint-shade);
+}
+
+.brick-lavender {
+  --brick: var(--lavender);
+  --shade: var(--lavender-shade);
+}
+
+.brick-sand {
+  --brick: #f6e1bd;
+  --shade: #dcbd8d;
+}
+
+.brick-door {
+  --brick: #b9785a;
+  --shade: #8f5740;
+}
+
 .brick-white {
   --brick: #fff;
-  --shade: #bdd2f2;
+  --shade: #c9d8f0;
 }
 
 .brick-glass {
-  --brick: #d8f1ff;
-  --shade: #a5d6f7;
+  --brick: #d9f2ff;
+  --shade: #a3d3f3;
 }
 
 .brick-sky {
@@ -80,23 +112,23 @@ html[data-theme='bricks'] body {
 }
 
 .brick-leaf {
-  --brick: #1f9a57;
-  --shade: #147342;
+  --brick: #4cae78;
+  --shade: #318a5a;
 }
 
 .brick-black {
-  --brick: #33343a;
-  --shade: #141519;
+  --brick: #4d5578;
+  --shade: #343b5c;
 }
 
 .brick-blush {
-  --brick: #ff9a94;
-  --shade: #ee6a66;
+  --brick: #ffb0c4;
+  --shade: #ef839f;
 }
 
 .flower-stems {
   fill: none;
-  stroke: #147342;
+  stroke: #318a5a;
   stroke-width: 4;
   stroke-linecap: round;
 }
@@ -137,7 +169,7 @@ html[data-theme='bricks'] body {
   translate: 0 -47%;
 }
 
-.brick-model .brick path {
+:is(.brick-model, .job-building) .brick path:not(.brick-shine) {
   stroke: var(--shade);
   stroke-width: 0.6;
   stroke-linejoin: round;
@@ -222,88 +254,95 @@ html[data-theme='bricks'] :is(.section-subtitle, .about-text p, .contact p) {
   font-weight: 500;
 }
 
-/* The cards are bricks that take turns: yellow, red, blue. --on is the text on them */
-html[data-theme='bricks']
-  :is(.timeline-content, .skill-category, .education-card, .contact-link, .job-dialog) {
+/* The colors take turns */
+html[data-theme='bricks'] :is(.timeline, .skills-grid, .education-grid, .contact-methods) > *,
+html[data-theme='bricks'] .job-dialog {
   --card: var(--yellow);
   --card-shade: var(--yellow-shade);
-  --on: var(--ink);
-  --color-text: var(--on);
-  --color-text-secondary: var(--on);
-  --color-border: color-mix(in srgb, var(--on) 35%, transparent);
-  --color-primary: var(--on);
-  --color-secondary: var(--on);
-  --color-accent: var(--on);
-  color: var(--on);
-  overflow: visible;
-  background: var(--card);
-  backdrop-filter: none;
-  border: 0;
-  border-bottom: 12px solid var(--card-shade);
-  border-radius: 8px;
 }
 
 html[data-theme='bricks']
-  :is(
-    .timeline-item:nth-child(3n + 2) .timeline-content,
-    .skill-category:nth-child(3n + 2),
-    .education-card:nth-child(3n + 2),
-    .contact-link:nth-child(3n + 2),
-    .job-dialog-2
-  ) {
+  :is(.timeline, .skills-grid, .education-grid, .contact-methods)
+  > :nth-child(3n + 2),
+html[data-theme='bricks'] .job-dialog-2 {
   --card: var(--red);
   --card-shade: var(--red-shade);
-  --on: #fff;
 }
 
-html[data-theme='bricks']
-  :is(
-    .timeline-item:nth-child(3n) .timeline-content,
-    .skill-category:nth-child(3n),
-    .education-card:nth-child(3n),
-    .contact-link:nth-child(3n),
-    .job-dialog-3
-  ) {
+html[data-theme='bricks'] :is(.timeline, .skills-grid, .education-grid, .contact-methods) > :nth-child(3n),
+html[data-theme='bricks'] .job-dialog-3 {
   --card: var(--blue);
   --card-shade: var(--blue-shade);
-  --on: #fff;
 }
 
-/* A row of studs, always a whole number of them */
-html[data-theme='bricks']
-  :is(.timeline-content, .skill-category, .education-card, .contact-link, .job-dialog)::after {
+/* White signs with a row of studs in the color along the top, always a whole number of them */
+html[data-theme='bricks'] :is(.timeline-content, .contact-link, .job-dialog) {
+  overflow: visible;
+  background: #fff;
+  backdrop-filter: none;
+  border: 0;
+  border-top: 16px solid var(--card);
+  border-radius: 10px 10px 16px 16px;
+}
+
+html[data-theme='bricks'] :is(.timeline-content, .contact-link, .job-dialog)::after {
   content: '';
   position: absolute;
-  inset: -13px 6px auto;
+  inset: -29px 6px auto;
   height: 14px;
-  background: color-mix(in srgb, var(--card), var(--card-shade) 60%);
+  background:
+    linear-gradient(90deg, rgb(255 255 255 / 0.45) 0 9px, transparent 0) 10px 0 / 52px 100%,
+    var(--card);
   mask: var(--studs) left / 52px 14px round no-repeat;
   pointer-events: none;
 }
 
-/* A toy stands on top of each job, see JobToy. The card starts 22px above the marker */
+html[data-theme='bricks'] :is(.timeline-content, .contact-link):hover {
+  outline: 3px solid var(--ink);
+}
+
+/* Each job has a building beside its sign, see JobBuilding */
 html[data-theme='bricks'] .timeline {
-  --toy: 72px;
-  padding-top: calc(var(--toy) - 1rem);
+  --building: 290px;
+  --marker-gap: calc(var(--building) + 24px);
 }
 
-html[data-theme='bricks'] .timeline-item:not(:last-child) {
-  margin-bottom: calc(var(--toy) + 2.5rem);
+html[data-theme='bricks'] .timeline-item {
+  min-height: 292px;
 }
 
-.job-toy {
+.job-building {
   position: absolute;
-  bottom: calc(100% + 34px);
-  left: calc(var(--marker) + 56px);
-  height: var(--toy);
+  top: -46px;
+  left: calc(var(--marker) + 4px);
+  width: var(--building);
   overflow: visible;
+  transition: translate 0.3s ease;
 }
 
-html[data-theme='bricks'] .timeline-marker[data-checkpoint='current'] .job-toy {
-  animation: toy-hop 0.5s ease-out;
+.timeline-item:hover .job-building {
+  translate: 0 -6px;
 }
 
-@keyframes toy-hop {
+.wheel {
+  fill: #343b5c;
+}
+
+.wheel-hub {
+  fill: #dfe9fa;
+}
+
+.needles path {
+  stroke: var(--yellow-shade);
+  stroke-width: 0.5;
+  stroke-linecap: round;
+}
+
+html[data-theme='bricks'] .timeline-marker[data-checkpoint='current'] .job-building {
+  animation: building-hop 0.5s ease-out;
+}
+
+@keyframes building-hop {
   40% {
     translate: 0 -14px;
   }
@@ -312,32 +351,59 @@ html[data-theme='bricks'] .timeline-marker[data-checkpoint='current'] .job-toy {
   }
 }
 
-/* The skills are toy boxes, full of bricks */
+/* Skills: boxes you can see through, with a lid and a heap of bricks at the bottom */
+html[data-theme='bricks'] .skills-grid {
+  margin-top: 5rem;
+}
+
 html[data-theme='bricks'] .skill-category {
-  border-top: 12px solid var(--card-shade);
-  border-radius: 6px 6px 18px 18px;
+  margin-inline: 10px;
+  padding: 3.5rem 1.25rem 10rem;
+  overflow: visible;
+  background:
+    linear-gradient(
+      100deg,
+      transparent 8%,
+      rgb(255 255 255 / 0.75) 0 13%,
+      transparent 0 16%,
+      rgb(255 255 255 / 0.6) 0 18%,
+      transparent 0
+    ),
+    url('./pictures/heap.svg') 50% calc(100% - 6px) / min(94%, 350px) auto no-repeat,
+    linear-gradient(rgb(255 255 255 / 0.55), rgb(214 236 252 / 0.75));
+  backdrop-filter: none;
+  border: 5px solid #fff;
+  border-top: 0;
+  border-radius: 4px 4px 26px 26px;
+}
+
+/* The lid, with a clip on it */
+html[data-theme='bricks'] .skill-category::before {
+  content: '';
+  position: absolute;
+  inset: -34px -15px auto;
+  display: block;
+  width: auto;
+  height: 46px;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.5) 0 6px, transparent 0 34px, var(--card-shade) 0), var(--card);
+  border-radius: 14px 14px 6px 6px;
+  opacity: 1;
+  transform: none;
 }
 
 html[data-theme='bricks'] .skill-category::after {
-  inset: -56px 0 auto;
-  height: 44px;
-  background: url('./pictures/loose-bricks.svg') var(--heap, 50%) bottom / 260px 44px no-repeat;
-  mask: none;
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(50% - 34px);
+  width: 68px;
+  height: 28px;
+  background: linear-gradient(#fff 20px, #c9d8f0 0);
+  border-radius: 4px 4px 10px 10px;
 }
 
-html[data-theme='bricks'] .skill-category:nth-child(2) {
-  --heap: 20%;
-}
-
-html[data-theme='bricks'] .skill-category:nth-child(3) {
-  --heap: 85%;
-}
-
-html[data-theme='bricks'] .skills-grid {
-  padding-top: 2.5rem;
-}
-
-/* Each skill is a smooth tile with a round stud in the color of the box */
+/* Smooth tiles, each with a stud in the color of the lid */
 html[data-theme='bricks'] .skills-tags {
   gap: 0.6rem;
 }
@@ -350,47 +416,68 @@ html[data-theme='bricks'] .skill-tag {
   padding: 0.6rem 1rem 0.6rem 0.75rem;
   text-align: left;
   white-space: normal;
+  border-bottom: 4px solid #c9d8f0;
 }
 
 html[data-theme='bricks'] .skill-tag::before {
   content: '';
   flex: none;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   background: var(--card);
-  border: 2px solid var(--card-shade);
   border-radius: 50%;
+  outline: 2px solid var(--card-shade);
+  outline-offset: -2px;
 }
 
-/* The education is a tower that gets taller with each school */
+/* Education: the steps of building instructions, where the house grows with each school */
 html[data-theme='bricks'] .education-card {
-  padding-top: 9.5rem;
-  border-radius: 18px;
+  padding: 0 1.5rem 2rem;
+  overflow: visible;
+  background: #fff;
+  border: 0;
+  border-left: 16px solid var(--card);
+  border-radius: 4px 14px 14px 4px;
 }
 
 html[data-theme='bricks'] .education-card::after {
-  inset: 14px 14px auto;
-  height: 118px;
-  background: #e4f4ff url('./pictures/bricks-3.svg') center / auto 104px no-repeat;
-  border-radius: 8px;
-  mask: none;
+  content: '';
+  position: absolute;
+  inset: 12px 12px auto;
+  height: 236px;
+  background: #dff1ff url('./pictures/step-3.svg') center / contain no-repeat;
+  border-radius: 10px;
+}
+
+html[data-theme='bricks'] .education-card h3 {
+  padding-top: 270px;
 }
 
 html[data-theme='bricks'] .education-card:nth-child(2)::after {
-  background-image: url('./pictures/bricks-2.svg');
+  background-image: url('./pictures/step-2.svg');
 }
 
 html[data-theme='bricks'] .education-card:nth-child(3)::after {
-  background-image: url('./pictures/bricks-1.svg');
+  background-image: url('./pictures/step-1.svg');
 }
 
-html[data-theme='bricks'] .contact-methods {
-  row-gap: 2.25rem;
+/* The pages behind it */
+html[data-theme='bricks'] .education-card::before {
+  content: '';
+  position: absolute;
+  inset: 7px -9px -9px 0;
+  z-index: -1;
+  display: block;
+  width: auto;
+  height: auto;
+  background: linear-gradient(90deg, #d5e3f6, #e6effb);
+  border-radius: 4px 16px 16px 4px;
+  opacity: 1;
+  transform: none;
 }
 
-html[data-theme='bricks'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
-  border-color: var(--card-shade);
-  outline: 3px solid var(--ink);
+html[data-theme='bricks'] .education-grid {
+  isolation: isolate;
 }
 
 /* A railway with a toy train that passes the jobs, see useTimelineRoute */
@@ -442,7 +529,7 @@ html[data-theme='bricks'] .timeline-marker {
 
 html[data-theme='bricks']
   :is(.timeline-company, .edu-school, .view-more, .category-title, .contact-icon, .link-value) {
-  color: var(--on, var(--ink)) !important;
+  color: var(--ink) !important;
 }
 
 html[data-theme='bricks'] :is(.skill-tag, .tool-tag) {
@@ -501,8 +588,21 @@ html[data-theme='bricks'] .footer {
     translate: none;
   }
 
-  html[data-theme='bricks'] :is(.skills-grid, .education-grid) {
+  html[data-theme='bricks'] .education-grid {
     row-gap: 2.5rem;
+  }
+
+  html[data-theme='bricks'] .education-card {
+    justify-self: center;
+    width: min(100%, 440px);
+  }
+
+  html[data-theme='bricks'] .skill-category {
+    padding: 2.25rem 0.75rem 9rem;
+    background-size:
+      auto,
+      min(94%, 330px) auto,
+      auto;
   }
 
   html[data-theme='bricks'] .skills-grid {
@@ -520,12 +620,25 @@ html[data-theme='bricks'] .footer {
     --train: 119px;
   }
 
+  /* The building stands on top of its sign */
   html[data-theme='bricks'] .timeline {
-    --toy: 60px;
+    --building: 210px;
+    --marker-gap: 18px;
+    padding-top: 190px;
   }
 
-  .job-toy {
-    left: calc(var(--marker) + 36px);
+  html[data-theme='bricks'] .timeline-item {
+    min-height: 0;
+  }
+
+  html[data-theme='bricks'] .timeline-item:not(:last-child) {
+    margin-bottom: 236px;
+  }
+
+  .job-building {
+    top: auto;
+    bottom: calc(100% + 8px);
+    left: calc(var(--marker) + 32px);
   }
 
   html[data-theme='bricks'] .skill-tag {
@@ -550,7 +663,7 @@ html[data-theme='bricks'] .footer {
     display: none;
   }
 
-  html[data-theme='bricks'] .timeline-marker .job-toy {
+  html[data-theme='bricks'] .timeline-marker .job-building {
     animation: none;
   }
 }
