@@ -1,14 +1,19 @@
-/* Valentine theme: pink, the unicorn with hearts, and love letters.
+/* Valentine theme: pink with red, coral and cream, and the unicorn with hearts. The jobs are love
+   letters, the skills are boxes of chocolates and the degrees are bouquets.
    This file is only loaded when the theme is on. See sunset.css for why selectors start with "html". */
 
 html[data-theme='valentine'] {
-  /* One hue, from almost white to almost black. The portrait uses the same tones */
+  /* From almost white to almost black. The portrait uses the same tones */
   --love-blush: #ffeaf2;
   --love-pink: #ffcfe0;
   --love-candy: #ffb8d2;
   --love-rose: #f4659a;
   --love-red: #c2185b;
   --love-wine: #4a0d2b;
+  --love-bright: #d3214f;
+  --love-coral: #ff7d6e;
+  --love-peach: #ffd9cd;
+  --love-cream: #fff6ea;
   --love-paper: rgba(255, 255, 255, 0.82);
 
   --font-heading: 'Yeseva One', serif;
@@ -32,8 +37,8 @@ html[data-theme='valentine'] body {
   background: linear-gradient(
     var(--love-blush) 70px,
     var(--love-pink) 100lvh,
-    var(--love-candy) 40%,
-    var(--love-blush) 65%,
+    var(--love-peach) 40%,
+    var(--love-cream) 62%,
     var(--love-candy)
   );
 }
@@ -227,14 +232,14 @@ html[data-theme='valentine'] :is(.section-title, .about-heading) {
   letter-spacing: 0;
 }
 
-html[data-theme='valentine'] :is(.timeline-content, .skill-category, .education-card, .contact-link) {
+html[data-theme='valentine'] .contact-link {
   background: var(--love-paper);
   backdrop-filter: none;
   border: 2px solid transparent;
   border-radius: 28px;
 }
 
-html[data-theme='valentine'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
+html[data-theme='valentine'] .contact-link:hover {
   background: #fff;
   border-color: var(--love-red);
 }
@@ -275,39 +280,243 @@ html[data-theme='valentine']
   color: #a3124d !important;
 }
 
-/* Each education is a love letter: an envelope with a heart as the seal */
-html[data-theme='valentine'] .education-card {
-  padding: 0 1.75rem 1.75rem;
+/* Jobs: letters with the striped edge of airmail, and a stamp of their own */
+html[data-theme='valentine'] .timeline-content {
   background:
-    url('./pictures/envelope-flap.svg') top / 100% 76px no-repeat,
-    #fff;
-  border: 0;
+    linear-gradient(var(--love-cream), var(--love-cream)) padding-box,
+    repeating-linear-gradient(
+        -45deg,
+        var(--love-bright) 0 14px,
+        #fff 14px 24px,
+        var(--love-candy) 24px 38px,
+        #fff 38px 48px
+      )
+      border-box;
+  backdrop-filter: none;
+  border: 11px solid transparent;
+  border-radius: 10px;
+}
+
+html[data-theme='valentine'] .timeline-content::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 150px;
+  height: 110px;
+  background: url('./pictures/stamp-bank.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+
+html[data-theme='valentine'] .timeline-item:nth-child(2) .timeline-content::after {
+  background-image: url('./pictures/stamp-truck.svg');
+}
+
+html[data-theme='valentine'] .timeline-item:nth-child(3) .timeline-content::after {
+  background-image: url('./pictures/stamp-briefcase.svg');
+}
+
+html[data-theme='valentine'] .timeline-item:nth-child(4) .timeline-content::after {
+  background-image: url('./pictures/stamp-care.svg');
+}
+
+html[data-theme='valentine'] .timeline-item:nth-child(5) .timeline-content::after {
+  background-image: url('./pictures/stamp-book.svg');
+}
+
+html[data-theme='valentine'] .timeline-item:nth-child(6) .timeline-content::after {
+  background-image: url('./pictures/stamp-yarn.svg');
+}
+
+/* The date goes under the company, and leaves the corner to the stamp */
+html[data-theme='valentine'] .timeline-header {
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-right: 150px;
+}
+
+html[data-theme='valentine'] .timeline-description {
+  max-width: calc(100% - 110px);
+}
+
+/* Skills: boxes of chocolates, with the lid behind ------------------------- */
+
+html[data-theme='valentine'] .skills-grid {
+  /* Room for the lids */
+  margin-top: 19rem;
+}
+
+html[data-theme='valentine'] .skill-category {
+  --box: var(--love-bright);
+  isolation: isolate;
+  width: 100%;
+  max-width: 380px;
+  margin-inline: auto;
+  padding: 1.5rem 1rem 1.75rem;
+  overflow: visible;
+  /* Cream paper with a quilted pattern */
+  background:
+    repeating-linear-gradient(45deg, rgb(244 101 154 / 0.16) 0 1.5px, transparent 1.5px 20px),
+    repeating-linear-gradient(-45deg, rgb(244 101 154 / 0.16) 0 1.5px, transparent 1.5px 20px),
+    var(--love-cream);
+  backdrop-filter: none;
+  border: 12px solid var(--box);
+  border-radius: 26px;
+  outline: 2px dashed rgb(255 255 255 / 0.75);
+  outline-offset: -7px;
+}
+
+html[data-theme='valentine'] .skill-category::before {
+  content: '';
+  position: absolute;
+  inset: auto -4px calc(100% - 64px);
+  z-index: -1;
+  display: block;
+  width: auto;
+  height: auto;
+  aspect-ratio: 400 / 364;
+  background: url('./pictures/lid-red.svg') center / contain no-repeat;
+  opacity: 1;
+  transform: none;
+}
+
+/* The bottom of the box covers the tip of the heart */
+html[data-theme='valentine'] .skill-category::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--love-cream);
   border-radius: 14px;
 }
 
-html[data-theme='valentine'] .education-card:hover {
-  background-color: #fff3f7;
+html[data-theme='valentine'] .skill-category:nth-child(2) {
+  --box: #f986ae;
 }
 
-html[data-theme='valentine'] .edu-icon {
-  height: 52px;
-  margin: 46px auto 1rem;
-  color: var(--love-red) !important;
+html[data-theme='valentine'] .skill-category:nth-child(2)::before {
+  background-image: url('./pictures/lid-pink.svg');
 }
 
-html[data-theme='valentine'] .edu-icon svg {
-  width: 52px;
-  height: 52px;
+html[data-theme='valentine'] .skill-category:nth-child(3) {
+  --box: var(--love-coral);
 }
 
-html[data-theme='valentine'] :is(.skill-tag, .tool-tag) {
+html[data-theme='valentine'] .skill-category:nth-child(3)::before {
+  background-image: url('./pictures/lid-coral.svg');
+}
+
+html[data-theme='valentine'] .skills-tags {
+  gap: 1.1rem 1rem;
+}
+
+/* Each skill is a chocolate in a pleated paper cup */
+html[data-theme='valentine'] .skill-tag {
+  position: relative;
   color: var(--love-wine);
-  background: #ffdce9;
+  background: linear-gradient(rgb(255 255 255 / 0.65), transparent 45%), var(--love-candy);
+  backdrop-filter: none;
+  border-radius: 999px;
+}
+
+html[data-theme='valentine'] .skill-tag::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  z-index: -1;
+  background: repeating-linear-gradient(90deg, #e59ab4 0 3px, #ffdbe7 3px 8px);
+  border-radius: 999px;
+}
+
+html[data-theme='valentine'] .skill-tag:nth-child(3n + 2) {
+  color: #fff;
+  background: linear-gradient(rgb(255 255 255 / 0.18), transparent 45%), var(--love-red);
+}
+
+html[data-theme='valentine'] .skill-tag:nth-child(3n) {
+  background: linear-gradient(rgb(255 255 255 / 0.8), transparent 45%), #ffe0c2;
 }
 
 html[data-theme='valentine'] .skill-tag:hover {
-  color: #fff;
-  background: var(--love-red);
+  transform: none;
+}
+
+/* Education: bouquets with a label ----------------------------------------- */
+
+html[data-theme='valentine'] .education-grid {
+  margin-top: 16rem;
+}
+
+html[data-theme='valentine'] .education-card {
+  isolation: isolate;
+  padding: 6.25rem 1.75rem 1.75rem;
+  overflow: visible;
+  background: #fff;
+  border: 0;
+  border-radius: 18px;
+  outline: 2px dashed var(--love-candy);
+  outline-offset: -10px;
+}
+
+html[data-theme='valentine'] .education-card::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 calc(100% - 80px);
+  width: min(100%, 330px);
+  margin-inline: auto;
+  aspect-ratio: 400 / 384;
+  background: url('./pictures/bouquet-roses.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* The bouquet takes the place of the heart */
+html[data-theme='valentine'] .edu-icon {
+  display: none;
+}
+
+html[data-theme='valentine'] .education-card:nth-child(2)::after {
+  background-image: url('./pictures/bouquet-tulips.svg');
+}
+
+html[data-theme='valentine'] .education-card:nth-child(3)::after {
+  background-image: url('./pictures/bouquet-peonies.svg');
+}
+
+/* Contact: the icons are in hearts ------------------------------------------ */
+
+html[data-theme='valentine'] .contact-link {
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+html[data-theme='valentine'] .contact-link .contact-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 68px;
+  height: 64px;
+  padding-bottom: 8px;
+  color: #fff !important;
+  background: url('./pictures/heart-red.svg') center / 100% no-repeat;
+}
+
+html[data-theme='valentine'] .linkedin-link .contact-icon {
+  background-image: url('./pictures/heart-rose.svg');
+}
+
+html[data-theme='valentine'] .cv-link .contact-icon {
+  background-image: url('./pictures/heart-coral.svg');
+}
+
+html[data-theme='valentine'] .contact-icon svg {
+  display: block;
+  width: 23px;
+  height: 23px;
+}
+
+html[data-theme='valentine'] .tool-tag {
+  color: var(--love-wine);
+  background: #ffdce9;
 }
 
 html[data-theme='valentine'] .modal-content {
@@ -343,6 +552,47 @@ html[data-theme='valentine'] .job-dialog .tool-tag {
   html[data-theme='valentine'] .timeline-icon {
     width: 34px;
     height: 34px;
+  }
+
+  html[data-theme='valentine'] .timeline-content {
+    border-width: 9px;
+  }
+
+  html[data-theme='valentine'] .timeline-content h3 {
+    font-size: min(1.5rem, 6.4vw);
+  }
+
+  /* In the lower corner, so that long titles get the whole row */
+  html[data-theme='valentine'] .timeline-content::after {
+    top: auto;
+    right: 8px;
+    bottom: 8px;
+    width: 104px;
+    height: 76px;
+  }
+
+  html[data-theme='valentine'] .timeline-header {
+    padding-right: 0;
+  }
+
+  html[data-theme='valentine'] .skills-grid {
+    row-gap: 19.5rem;
+    margin-top: 18rem;
+  }
+
+  html[data-theme='valentine'] .skill-category {
+    width: 94%;
+  }
+
+  html[data-theme='valentine'] .education-grid {
+    row-gap: 17.5rem;
+    margin-top: 15rem;
+  }
+
+  html[data-theme='valentine'] .education-card {
+    justify-self: center;
+    width: min(94%, 380px);
+    padding-top: 6.25rem;
   }
 }
 
