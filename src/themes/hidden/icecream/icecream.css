@@ -43,8 +43,7 @@ html[data-theme='icecream'] body {
 
 /* Sprinkles -------------------------------------------------------------- */
 
-.sprinkle,
-.splash-sprinkle {
+.sprinkle {
   width: 20px;
   height: 7px;
   background: var(--strawberry);
@@ -88,16 +87,6 @@ html[data-theme='icecream'] body {
     translate: 0 calc(100vh + 60px);
     rotate: calc(var(--i) * 47deg + 540deg);
   }
-}
-
-/* A handful where you click */
-.splash-sprinkle {
-  position: fixed;
-  z-index: 10000;
-  margin: -3px -10px;
-  rotate: calc(var(--i) * 53deg);
-  background: hsl(calc(var(--i) * 62deg + 330deg) 85% 70%);
-  pointer-events: none;
 }
 
 /* Cone ------------------------------------------------------------------- */

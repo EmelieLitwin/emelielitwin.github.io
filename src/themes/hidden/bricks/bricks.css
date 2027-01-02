@@ -133,30 +133,6 @@ html[data-theme='bricks'] body {
   stroke-linecap: round;
 }
 
-.splash-brick {
-  position: fixed;
-  z-index: 10000;
-  width: 20px;
-  height: 13px;
-  margin: -6px -10px;
-  background: var(--yellow);
-  border-bottom: 3px solid rgba(16, 39, 92, 0.3);
-  border-radius: 2px;
-  pointer-events: none;
-}
-
-.splash-brick::before {
-  content: '';
-  position: absolute;
-  inset: -4px 3px auto;
-  height: 4px;
-  background: linear-gradient(90deg, var(--yellow) 5px, transparent 0 9px, var(--yellow) 0);
-}
-
-.splash-brick:nth-of-type(3n) {
-  background-color: var(--red);
-}
-
 /* Hero ------------------------------------------------------------------- */
 
 .brick-model {

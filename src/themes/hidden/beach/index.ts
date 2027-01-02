@@ -3,7 +3,6 @@ import '@fontsource-variable/outfit'
 import './beach.css'
 import type { HiddenTheme } from '../types'
 import BeachBall from './BeachBall'
-import BeachEffects from './BeachEffects'
 import Crab from './Crab'
 import FlamingoFloat from './FlamingoFloat'
 import FooterSea from './FooterSea'
@@ -15,7 +14,6 @@ import portrait from './portrait.webp'
 export default {
   Hero: FlamingoFloat,
   Logo: BeachBall,
-  Effects: BeachEffects,
   JobMark: Parasol,
   AboutExtra: Crab,
   FooterExtra: FooterSea,

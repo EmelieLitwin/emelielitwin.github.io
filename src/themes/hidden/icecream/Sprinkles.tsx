@@ -1,6 +1,5 @@
 import type { CSSProperties, PointerEvent } from 'react'
 import { prefersReducedMotion } from '../../../hooks/useReducedMotion'
-import { useSplash } from '../useSplash'
 
 /** Looks random, but is the same every time. Between 0 and 1. */
 const scatter = (i: number, seed: number) => Math.abs(Math.sin(i * 127.1 + seed * 311.7) * 43758.5) % 1
@@ -18,10 +17,8 @@ const FALLING = Array.from({ length: FALLING_COUNT }, (_, i) => {
   } as CSSProperties
 })
 
-/** Sprinkles that fall slowly behind the page, and a handful more where you click. */
+/** Sprinkles that fall slowly behind the page. */
 export function SprinkleRain() {
-  useSplash('splash-sprinkle')
-
   return (
     <div className="sprinkle-rain" aria-hidden="true">
       {FALLING.map((style, i) => (

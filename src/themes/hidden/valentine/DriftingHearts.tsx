@@ -1,5 +1,3 @@
-import { useEffect } from 'react'
-import { prefersReducedMotion } from '../../../hooks/useReducedMotion'
 import { HEART } from './heartShape'
 
 /** The hearts that drift up behind the page: where, how large, how long it takes, and when it started. */
@@ -16,39 +14,8 @@ const DRIFTING = [
   { left: 94, size: 20, seconds: 18, start: 6, tilt: -18 },
 ]
 
-const BURST = 7
-
-/** A few hearts fly out from where you click. */
-function useHeartBurst() {
-  useEffect(() => {
-    const onClick = ({ clientX, clientY, detail }: MouseEvent) => {
-      // detail is 0 when a key or a screen reader did the click
-      if (!detail || prefersReducedMotion()) return
-      for (let i = 0; i < BURST; i++) {
-        const heart = document.createElement('span')
-        heart.className = 'burst-heart'
-        heart.setAttribute('aria-hidden', 'true')
-        const angle = (i / BURST) * Math.PI * 2 + Math.random()
-        const distance = 40 + Math.random() * 50
-        heart.style.left = `${clientX}px`
-        heart.style.top = `${clientY}px`
-        heart.style.setProperty('--x', `${Math.cos(angle) * distance}px`)
-        heart.style.setProperty('--y', `${Math.sin(angle) * distance - 40}px`)
-        heart.addEventListener('animationend', () => heart.remove())
-        // Inside an open dialog, which is on top of everything else
-        const parent = document.querySelector('dialog[open]') ?? document.body
-        parent.append(heart)
-      }
-    }
-    window.addEventListener('click', onClick)
-    return () => window.removeEventListener('click', onClick)
-  }, [])
-}
-
-/** Hearts behind the page, and a few more where you click. */
+/** Hearts behind the page. */
 export default function DriftingHearts() {
-  useHeartBurst()
-
   return (
     <div className="drifting-hearts" aria-hidden="true">
       {DRIFTING.map(({ left, size, seconds, start, tilt }) => (

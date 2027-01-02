@@ -82,32 +82,6 @@ html[data-theme='valentine'] body {
   }
 }
 
-.burst-heart {
-  position: fixed;
-  z-index: 2000;
-  width: 18px;
-  height: 18px;
-  margin: -9px;
-  background: url('./pictures/heart.svg') center / contain no-repeat;
-  pointer-events: none;
-  animation: heart-burst 0.9s ease-out forwards;
-}
-
-@keyframes heart-burst {
-  from {
-    scale: 0.3;
-  }
-  40% {
-    scale: 1.1;
-    opacity: 1;
-  }
-  to {
-    translate: var(--x) var(--y);
-    scale: 0.6;
-    opacity: 0;
-  }
-}
-
 /* Unicorn ---------------------------------------------------------------- */
 
 html[data-theme='valentine'] .logo-part-1 {

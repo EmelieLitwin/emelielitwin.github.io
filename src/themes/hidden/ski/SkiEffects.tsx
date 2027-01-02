@@ -1,5 +1,4 @@
 import type { CSSProperties } from 'react'
-import { useSplash } from '../useSplash'
 import { useTimelineRoute } from '../../../hooks/useTimelineRoute'
 
 const COUNT = 34
@@ -18,9 +17,8 @@ const FLAKES = Array.from({ length: COUNT }, (_, i) => {
   } as CSSProperties
 })
 
-/** Snow falls behind the page, and flies up where you click. Also starts the skier beside the jobs. */
+/** Snow falls behind the page. Also starts the skier beside the jobs. */
 export default function SkiEffects() {
-  useSplash('splash-snow')
   useTimelineRoute()
 
   return (

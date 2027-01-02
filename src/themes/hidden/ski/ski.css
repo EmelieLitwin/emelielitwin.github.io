@@ -74,18 +74,6 @@ html[data-theme='ski'] body {
   }
 }
 
-.splash-snow {
-  position: fixed;
-  z-index: 10000;
-  width: calc(10px + var(--i) * 2px);
-  height: calc(10px + var(--i) * 2px);
-  margin: -8px;
-  background: #fff;
-  border: 1.5px solid var(--lilac-light);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
 /* Hero ------------------------------------------------------------------- */
 
 html[data-theme='ski'] .hero {

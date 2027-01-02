@@ -75,18 +75,6 @@ html[data-theme='beach'] body {
   opacity: 0.6;
 }
 
-/* Water where you click */
-.splash-water {
-  position: fixed;
-  z-index: 10000;
-  width: 14px;
-  height: 18px;
-  margin: -9px -7px;
-  background: linear-gradient(#fff, var(--aqua));
-  border-radius: 50% 50% 50% 50% / 64% 64% 40% 40%;
-  pointer-events: none;
-}
-
 /* Hero ------------------------------------------------------------------- */
 
 html[data-theme='beach'] .hero {

@@ -82,21 +82,6 @@ html[data-theme='christmas'] body {
   opacity: 0.55;
 }
 
-.splash-flake {
-  position: fixed;
-  z-index: 10000;
-  width: 24px;
-  height: 24px;
-  margin: -12px;
-  background: url('./pictures/flake.svg') center / contain no-repeat;
-  rotate: calc(var(--i) * 25deg);
-  pointer-events: none;
-}
-
-.splash-flake:nth-of-type(2n) {
-  scale: 0.6;
-}
-
 /* Hero ------------------------------------------------------------------- */
 
 /* Behind the text, as it covers the whole hero */
