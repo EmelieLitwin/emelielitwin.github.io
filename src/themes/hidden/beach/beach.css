@@ -311,15 +311,15 @@ html[data-theme='beach'] .timeline-item:nth-child(n + 4) .timeline-content {
     var(--stripe) 0 calc(100% - 10px), transparent 0;
 }
 
-/* Skills: lilos with a pillow. They stand up on a desktop and lie down on a phone.
-   Each tube is round at the end, and darker where it meets the next one. */
+/* Skills: lilos, which stand up on a desktop and lie down on a phone. The corners are sharp, and the tubes
+   go up around a pillow with two rooms of air. */
 html[data-theme='beach'] .skill-category {
   --seam: color-mix(in srgb, var(--stripe) 92%, var(--ink));
   --dark: color-mix(in srgb, var(--stripe) 48%, var(--towel));
-  --pillow: 104px;
+  --pillow: 138px;
   --tubes: 6;
   isolation: isolate;
-  padding: calc(var(--pillow) + 1.75rem) 1.25rem 4rem;
+  padding: calc(var(--pillow) + 2.25rem) 1.25rem 4rem;
   overflow: visible;
   background: none;
   backdrop-filter: none;
@@ -332,7 +332,7 @@ html[data-theme='beach'] .skill-category::after {
   --tube: calc(100% / var(--tubes));
   content: '';
   position: absolute;
-  inset: calc(var(--pillow) - 30px) 0 0;
+  inset: 0 -12px;
   z-index: -2;
   background:
     linear-gradient(
@@ -346,20 +346,32 @@ html[data-theme='beach'] .skill-category::after {
       0 0 / var(--tube) 100%,
     repeating-linear-gradient(90deg, var(--towel) 0 var(--tube), var(--dark) 0 calc(var(--tube) * 2));
   mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - 27px) no-repeat,
-    radial-gradient(50% 100% at 50% 0, #000 98%, transparent) bottom left / var(--tube) 28px repeat-x;
+    linear-gradient(#000 0 0) top / 100% calc(100% - 13px) no-repeat,
+    radial-gradient(50% 100% at 50% 0, #000 98%, transparent) bottom left / var(--tube) 14px repeat-x;
+  clip-path: polygon(
+    0 0,
+    50% 7px,
+    100% 0,
+    calc(100% - 12px) 110px,
+    calc(100% - 12px) calc(100% - 60px),
+    100% 100%,
+    0 100%,
+    12px calc(100% - 60px),
+    12px 110px
+  );
 }
 
 html[data-theme='beach'] .skill-category::before {
   content: '';
   position: absolute;
-  inset: 0 -8px auto;
+  inset: 9px 2% auto;
   z-index: -1;
   display: block;
+  width: auto;
   height: var(--pillow);
-  background: url('./pictures/pillow.svg') center / 100% 100% var(--stripe);
-  border: 5px solid #fff;
-  border-radius: 42px 42px 34px 34px / 46px 46px 40px 40px;
+  background: url('./pictures/pillow.svg') center / 100% 100%
+    color-mix(in srgb, var(--stripe) 72%, var(--towel));
+  mask: url('./pictures/pillow-shape.svg') center / 100% 100%;
   opacity: 1;
   transform: none;
 }
@@ -677,15 +689,15 @@ html[data-theme='beach'] .footer {
   }
 
   html[data-theme='beach'] .skill-category {
-    --pillow: 76px;
+    --pillow: 92px;
     min-height: 170px;
     justify-content: center;
-    padding: 1.75rem 2.25rem 1.75rem calc(var(--pillow) + 0.75rem);
+    padding: 1.75rem 1.5rem 1.75rem calc(var(--pillow) + 1rem);
   }
 
   html[data-theme='beach'] .skill-category::after {
     --tubes: 5;
-    inset: 0 0 0 calc(var(--pillow) - 30px);
+    inset: -10px 0;
     background:
       linear-gradient(
           var(--seam) 0 2px,
@@ -697,16 +709,27 @@ html[data-theme='beach'] .footer {
         0 0 / 100% var(--tube),
       repeating-linear-gradient(var(--towel) 0 var(--tube), var(--dark) 0 calc(var(--tube) * 2));
     mask:
-      linear-gradient(#000 0 0) left / calc(100% - 21px) 100% no-repeat,
-      radial-gradient(100% 50% at 0 50%, #000 98%, transparent) top right / 22px var(--tube) repeat-y;
+      linear-gradient(#000 0 0) left / calc(100% - 11px) 100% no-repeat,
+      radial-gradient(100% 50% at 0 50%, #000 98%, transparent) top right / 12px var(--tube) repeat-y;
+    clip-path: polygon(
+      0 0,
+      7px 50%,
+      0 100%,
+      80px calc(100% - 10px),
+      calc(100% - 50px) calc(100% - 10px),
+      100% 100%,
+      100% 0,
+      calc(100% - 50px) 10px,
+      80px 10px
+    );
   }
 
   html[data-theme='beach'] .skill-category::before {
-    inset: -6px auto -6px 0;
+    inset: 1px auto 1px 9px;
     width: var(--pillow);
     height: auto;
     background-image: url('./pictures/pillow-standing.svg');
-    border-radius: 34px 26px 26px 34px / 38px 32px 32px 38px;
+    mask-image: url('./pictures/pillow-shape-standing.svg');
   }
 
   html[data-theme='beach'] .education-grid {
