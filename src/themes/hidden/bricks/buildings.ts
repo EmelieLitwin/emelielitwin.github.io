@@ -43,10 +43,17 @@ function toLayers({ rows, depth, from = 0 }: Front): Brick[][] {
     .reverse()
 }
 
-/** Puts fronts on top of each other, the first one at the bottom. */
-const pile = (...fronts: Front[]) => stack(fronts.flatMap(toLayers))
+/** Fronts of the same height side by side, where one may stick out more than the other. */
+function beside(fronts: Front[]): Brick[][] {
+  const [first, ...others] = fronts.map(toLayers)
+  return first.map((bricks, layer) => [...bricks, ...others.flatMap((other) => other[layer])])
+}
 
-/** Where the jobs are, in the same order as the jobs. Each front is twelve studs wide. */
+/** Puts fronts on top of each other, the first one at the bottom. */
+const pile = (...fronts: (Front | Front[])[]) =>
+  stack(fronts.flatMap((front) => (Array.isArray(front) ? beside(front) : toLayers(front))))
+
+/** What the jobs are about, in the same order as the jobs. Each front is twelve studs wide. */
 export const BUILDINGS: Brick[][][] = [
   // A bank, with a gold coin in the gable
   pile(
@@ -63,43 +70,53 @@ export const BUILDINGS: Brick[][][] = [
       from: 1,
     },
   ),
-  // An office, with a briefcase on the roof
+  // A briefcase
   pile(
     {
-      rows: [
-        '.LLLLLLLLLL.',
-        '.LGGLGGLGGL.',
-        '.LGGLGGLGGL.',
-        '.LLLLLLLLLL.',
-        '.LGGLDDLGGL.',
-        '.LGGLDDLGGL.',
-        '.LLLLDDLLLL.',
-      ],
+      rows: ['DDDDDDDDDDDD', 'SSSSSYYSSSSS', 'DDDDDYYDDDDD', 'DDDDDDDDDDDD', 'DDDDDDDDDDDD', 'DDDDDDDDDDDD'],
       depth: 4,
-    },
-    { rows: ['.....NN.....', '...NNNNNN...', '...NNYYNN...', '...NNNNNN...'], depth: 2, from: 1 },
-  ),
-  // A clinic with a heart
-  pile(
-    { rows: ['.WWWWWWWWWW.', '.WGGWDDWGGW.', '.WGGWDDWGGW.', '.MMMMDDMMMM.'], depth: 4 },
-    { rows: ['.MMMMMMMMMM.'], depth: 5 },
-    {
-      rows: ['...RR..RR...', '..RRRRRRRR..', '...RRRRRR...', '....RRRR....', '.....RR.....'],
-      depth: 2,
       from: 1,
     },
+    { rows: ['...NNNNNN...', '...N....N...', '...N....N...'], depth: 1, from: 3 },
   ),
+  // A heart
+  pile({
+    rows: [
+      '..RRR..RRR..',
+      '.RPPRRRRRRR.',
+      'RRPRRRRRRRRR',
+      'RRRRRRRRRRRR',
+      'RRRRRRRRRRRR',
+      '.RRRRRRRRRR.',
+      '..RRRRRRRR..',
+      '...RRRRRR...',
+      '....RRRR....',
+      '.....RR.....',
+    ],
+    depth: 3,
+    from: 2,
+  }),
   // A pile of books
   pile(
     { rows: ['RRRRRRRRRRRR', 'RWWWWWWWWWWW', 'RRRRRRRRRRRR'], depth: 5 },
     { rows: ['.BBBBBBBBBB.', '.BWWWWWWWWW.', '.BBBBBBBBBB.'], depth: 5 },
     { rows: ['..YYYYYYYY..', '..YWWWWWWW..', '..YYYYYYYY..'], depth: 4 },
   ),
-  // A yarn shop. The needles are in JobBuilding
+  // A ball of yarn, round on all sides. The needles are in JobBuilding
   pile(
-    { rows: ['MGGGGMMDDMMM', 'MGGGGMMDDMMM', 'MMMMMMMDDMMM'], depth: 4 },
-    { rows: ['RWRWRWRWRWRW'], depth: 5 },
-    { rows: ['MMMMMMMMMMMM'], depth: 4 },
-    { rows: ['....PPPP....', '...PPLPPL...', '...PLPPLP...', '...LPPLPP...', '....PPPP....'], depth: 3 },
+    { rows: ['...PPLPPP...'], depth: 4, from: 1 },
+    [
+      { rows: ['...LPPPLP...'], depth: 6 },
+      { rows: ['..P......P..'], depth: 4, from: 1 },
+    ],
+    [
+      { rows: ['...PPLPPP...', '...PLPPPL...', '...LPPPLP...', '...PPPLPP...'], depth: 6 },
+      { rows: ['.PL......LP.', '.LP......PP.', '.PP......PL.', '.PP......LP.'], depth: 4, from: 1 },
+    ],
+    [
+      { rows: ['...PPLPPP...'], depth: 6 },
+      { rows: ['..P......L..'], depth: 4, from: 1 },
+    ],
+    { rows: ['...PLPPPL...'], depth: 4, from: 1 },
   ),
 ]

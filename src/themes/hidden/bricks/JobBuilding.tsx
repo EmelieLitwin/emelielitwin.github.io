@@ -6,13 +6,13 @@ import { project, side, type Brick } from './bricks'
 const LAWN: Brick = { x: -1, y: -1, w: 9, d: 14, color: 'mint', height: 0.35 }
 const WHEELS = [1.6, 5.2, 9.8]
 const TRUCK = 1
-const YARN_SHOP = 5
+const YARN = 5
 
 /** True if no brick in the layer above hides the studs. */
 const isOpen = (layers: Brick[][], { x, y, w, d }: Brick, layer: number) =>
   !layers[layer + 1]?.some((b) => b.x <= x && b.y <= y && b.x + b.w >= x + w && b.y + b.d >= y + d)
 
-/** Where the job is, built of bricks on a lawn of its own. */
+/** What the job is about, built of bricks on a lawn of its own. */
 export default function JobBuilding({ index }: { index: number }) {
   const kind = index % BUILDINGS.length
   const layers = BUILDINGS[kind]
@@ -20,9 +20,9 @@ export default function JobBuilding({ index }: { index: number }) {
   return (
     <svg className="job-building" viewBox="-358 -262 462 448" focusable="false">
       <BrickShape brick={LAWN} layer={-0.35} />
-      {kind === YARN_SHOP && (
+      {kind === YARN && (
         <g className="needles">
-          <path d="M-5-3.600L5 4.400M5-3.600L-5 4.400" transform={side(1, 6, 9)} />
+          <path d="M0-2L5.500 4.500M0-2L-5.500 4.500" transform={side(3, 6, 7)} />
         </g>
       )}
       {layers.map((bricks, layer) =>
