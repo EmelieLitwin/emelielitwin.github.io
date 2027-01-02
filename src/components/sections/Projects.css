@@ -77,14 +77,9 @@
   filter: drop-shadow(0 0 10px var(--color-primary));
 }
 
-.timeline-icon path {
-  fill: currentColor;
-}
-
-.timeline-shape-cross {
-  stroke: currentColor;
-  stroke-width: 2.5;
-  stroke-linecap: round;
+.timeline-icon.folded-icon {
+  width: 24px;
+  height: 24px;
 }
 
 .timeline-content {

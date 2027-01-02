@@ -1,8 +1,11 @@
 import './Education.css'
 import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
-import ThemeShape from '../ui/ThemeShape'
+import ListIcon from '../ui/ListIcon'
 import HudLines from '../ui/HudLines'
+
+/** In the same order as the degrees in src/translations. */
+const ICONS = ['code', 'pointer', 'apple'] as const
 
 export default function Education() {
   const { t } = useTranslation()
@@ -23,13 +26,7 @@ export default function Education() {
             <li key={edu.degree} className="education-card">
               {hasShapes && (
                 <div className="edu-icon" aria-hidden="true">
-                  <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                    <ThemeShape index={index} size={48}>
-                      {index === 0 && <rect x="12" y="12" width="24" height="24" fill="currentColor" />}
-                      {index === 1 && <polygon points="24,12 36,36 12,36" fill="currentColor" />}
-                      {index === 2 && <circle cx="24" cy="24" r="12" fill="currentColor" />}
-                    </ThemeShape>
-                  </svg>
+                  <ListIcon name={ICONS[index]} index={index} />
                 </div>
               )}
               <h3>{edu.degree}</h3>

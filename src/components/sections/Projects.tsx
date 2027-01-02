@@ -1,18 +1,11 @@
 import { useState } from 'react'
 import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
-import ThemeShape from '../ui/ThemeShape'
+import ListIcon from '../ui/ListIcon'
 import JobDialog from './JobDialog'
-import { JOBS, type Job, type JobIcon, type JobId } from './jobs'
+import { JOBS, type Job, type JobId } from './jobs'
 import './Projects.css'
 import HudLines from '../ui/HudLines'
-
-const ICONS: Record<JobIcon, string> = {
-  diamond: 'M10 4.35L15.65 10L10 15.65L4.35 10Z',
-  circle: 'M4 10A6 6 0 1 0 16 10A6 6 0 1 0 4 10Z',
-  cross: 'M4 4L16 16M16 4L4 16',
-  triangle: 'M10 4L16 16H4Z',
-}
 
 export default function Projects() {
   const { t } = useTranslation()
@@ -39,11 +32,7 @@ export default function Projects() {
                   {hidden?.JobMark ? (
                     <hidden.JobMark index={index} />
                   ) : (
-                    <svg className="timeline-icon" viewBox="0 0 20 20">
-                      <ThemeShape index={index} size={20}>
-                        <path d={ICONS[icon]} className={`timeline-shape-${icon}`} />
-                      </ThemeShape>
-                    </svg>
+                    <ListIcon name={icon} index={index} className="timeline-icon" />
                   )}
                 </div>
                 {/* The button covers the whole card, but only holds the title. That way the heading
