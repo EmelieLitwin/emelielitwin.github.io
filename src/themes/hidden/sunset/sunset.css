@@ -1,4 +1,5 @@
 /* Hidden sunset theme: one long sunset down the whole page, a black palm and black text.
+   The sections are things from the game: missions, wheels to choose from, postcards and a phone.
    This file is only loaded when somebody finds it.
 
    The sections load their own CSS at any time, before or after this file. Selectors start
@@ -199,13 +200,13 @@ html[data-theme='sunset'] :is(.section-title, .about-heading) {
   letter-spacing: -0.03em;
 }
 
-html[data-theme='sunset'] :is(.timeline-content, .skill-category, .education-card, .contact-link) {
+html[data-theme='sunset'] .timeline-content {
   background: var(--sunset-glass);
   backdrop-filter: none;
   border: 1px solid transparent;
 }
 
-html[data-theme='sunset'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
+html[data-theme='sunset'] .timeline-content:hover {
   background: rgba(255, 255, 255, 0.55);
   border-color: #000;
 }
@@ -292,10 +293,52 @@ html[data-theme='sunset'] .timeline-marker[data-checkpoint='current']::before {
   }
 }
 
-html[data-theme='sunset'] .timeline-icon {
-  width: 26px;
-  height: 26px;
-  color: #fff;
+/* The pieces of an icon have a line between them in the color of the marker */
+.timeline-marker .map-icon {
+  width: 25px;
+  height: 25px;
+  fill: #fff;
+  stroke: #000;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  transition: stroke 0.3s ease;
+}
+
+.timeline-marker:is([data-checkpoint='passed'], [data-checkpoint='current']) .map-icon {
+  stroke: var(--sunset-blue);
+}
+
+/* The route has gone past this job. Silent for screen readers, in the browsers that know how */
+html[data-theme='sunset'] .timeline-content::after {
+  content: 'Mission passed!\A Respect +';
+  content: 'Mission passed!\A Respect +' / '';
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  padding: 0.45rem 0.8rem;
+  color: #ffd84d;
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  white-space: pre;
+  background: #000;
+  border-radius: 8px;
+  opacity: 0;
+  transform: scale(1.3) rotate(-3deg);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.3, 1.5, 0.6, 1);
+  pointer-events: none;
+}
+
+html[data-theme='sunset'] .timeline-marker[data-checkpoint='passed'] + .timeline-content::after {
+  opacity: 1;
+  transform: rotate(-3deg);
+}
+
+html[data-theme='sunset'] .timeline-description {
+  padding-right: 1rem;
 }
 
 html[data-theme='sunset']
@@ -303,18 +346,260 @@ html[data-theme='sunset']
   color: #000 !important;
 }
 
-html[data-theme='sunset'] :is(.skill-tag, .tool-tag) {
+html[data-theme='sunset'] .tool-tag {
   background: transparent;
   border: 1.5px solid #000;
 }
 
-html[data-theme='sunset'] .skill-tag:hover {
-  color: #fff;
-  background: #000;
-}
-
 html[data-theme='sunset'] .modal-content {
   background: var(--sunset-paper);
+}
+
+/* Skills: wheels to choose from, with one slice for each skill -------------- */
+
+html[data-theme='sunset'] .skill-category {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 400px;
+  margin-inline: auto;
+  padding: 0;
+  overflow: visible;
+  background: none;
+  backdrop-filter: none;
+  border: 0;
+}
+
+html[data-theme='sunset'] .skill-category .category-title {
+  /* On top of the wheel, in the middle */
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34%;
+  aspect-ratio: 1;
+  margin: auto;
+  color: #fff !important;
+  font-size: 1.25rem;
+  font-weight: 800;
+  background: #000;
+  border-radius: 50%;
+}
+
+html[data-theme='sunset'] .skills-tags {
+  --slices: 5;
+  display: block;
+  aspect-ratio: 1;
+}
+
+html[data-theme='sunset'] .skills-tags:has(:nth-child(6)) {
+  --slices: 6;
+}
+
+html[data-theme='sunset'] .skill-tag {
+  --slice: calc(360deg / var(--slices));
+  --angle: calc(var(--slice) * var(--nth));
+  --x: calc(34.5cqw * sin(var(--angle)));
+  --y: calc(-34.5cqw * cos(var(--angle)));
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 30cqw;
+  height: 22cqw;
+  margin: auto;
+  padding: 0;
+  color: #fff;
+  font-size: clamp(0.78rem, 3.6cqw, 0.9rem);
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  background: none;
+  backdrop-filter: none;
+  border-radius: 0;
+  translate: var(--x) var(--y);
+}
+
+/* The slice is as large as the wheel, and all but its own part is cut away */
+html[data-theme='sunset'] .skill-tag::before {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 50cqw);
+  z-index: -1;
+  background: rgb(0 0 0 / 0.84);
+  border-radius: 50%;
+  mask:
+    conic-gradient(
+      from calc(var(--angle) - var(--slice) / 2 + 0.7deg),
+      transparent,
+      #000 0.5deg calc(var(--slice) - 1.9deg),
+      transparent calc(var(--slice) - 1.4deg)
+    ),
+    radial-gradient(closest-side, transparent 38%, #000 38.5%);
+  mask-composite: intersect;
+  translate: calc(-1 * var(--x)) calc(-1 * var(--y));
+  transition: background-color 0.2s ease;
+  pointer-events: none;
+}
+
+html[data-theme='sunset'] .skill-tag:hover {
+  color: #000;
+  background: none;
+  transform: none;
+}
+
+html[data-theme='sunset'] .skill-tag:hover::before {
+  background: #fff;
+}
+
+html[data-theme='sunset'] .skill-tag:nth-child(1) {
+  --nth: 0;
+  /* There is more room at the top, and long words need it */
+  width: 42cqw;
+}
+
+html[data-theme='sunset'] .skill-tag:nth-child(2) {
+  --nth: 1;
+}
+
+html[data-theme='sunset'] .skill-tag:nth-child(3) {
+  --nth: 2;
+}
+
+html[data-theme='sunset'] .skill-tag:nth-child(4) {
+  --nth: 3;
+}
+
+html[data-theme='sunset'] .skill-tag:nth-child(5) {
+  --nth: 4;
+}
+
+html[data-theme='sunset'] .skill-tag:nth-child(6) {
+  --nth: 5;
+}
+
+/* Education: postcards, with a stamp on each ------------------------------- */
+
+html[data-theme='sunset'] .education-card {
+  padding: 14px 14px 1.75rem;
+  overflow: visible;
+  background: #fff6ea;
+  border: 0;
+  border-radius: 4px;
+  rotate: -1.5deg;
+}
+
+html[data-theme='sunset'] .education-card::after {
+  content: '';
+  display: block;
+  order: -1;
+  aspect-ratio: 400 / 220;
+  background: url('./pictures/postcard-palms.svg') center / cover;
+}
+
+html[data-theme='sunset'] .education-card:nth-child(2) {
+  rotate: 1deg;
+}
+
+html[data-theme='sunset'] .education-card:nth-child(2)::after {
+  background-image: url('./pictures/postcard-flamingo.svg');
+}
+
+html[data-theme='sunset'] .education-card:nth-child(3) {
+  rotate: -0.5deg;
+}
+
+html[data-theme='sunset'] .education-card:nth-child(3)::after {
+  background-image: url('./pictures/postcard-sea.svg');
+}
+
+html[data-theme='sunset'] .education-card {
+  display: flex;
+  flex-direction: column;
+}
+
+html[data-theme='sunset'] .education-card h3 {
+  margin-top: 1.25rem;
+}
+
+html[data-theme='sunset'] .edu-description {
+  margin-inline: 0.75rem;
+}
+
+/* The teeth of a stamp are half circles that are cut out along the edges */
+html[data-theme='sunset'] .edu-icon {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 52px;
+  height: 60px;
+  margin: 0;
+  padding: 8px;
+  background: linear-gradient(var(--sunset-pink), var(--sunset-orange)) center / calc(100% - 14px)
+    calc(100% - 14px) no-repeat #fff6ea;
+  mask:
+    linear-gradient(#000, #000) center / calc(100% - 6px) calc(100% - 6px) no-repeat,
+    radial-gradient(circle, #000 2.6px, transparent 3px) center / 7px 7px round;
+}
+
+/* Contact: the phone in the game ------------------------------------------ */
+
+html[data-theme='sunset'] .contact-methods {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 14px !important;
+  width: min(100%, 350px);
+  height: 610px;
+  padding: 74px 16px 16px;
+  background: #000 url('./pictures/wallpaper.svg') center / cover;
+  border: 12px solid #000;
+  border-radius: 50px;
+}
+
+/* The camera */
+html[data-theme='sunset'] .contact-methods::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: calc(50% - 46px);
+  width: 92px;
+  height: 26px;
+  background: #000;
+  border-radius: 99px;
+}
+
+html[data-theme='sunset'] .contact-link {
+  gap: 14px;
+  padding: 12px;
+  background: rgb(255 255 255 / 0.82);
+  border: 0;
+  border-radius: 22px;
+}
+
+html[data-theme='sunset'] .contact-link:hover {
+  background: #fff;
+}
+
+html[data-theme='sunset'] .contact-link .contact-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  color: #fff !important;
+  font-size: 1.9rem !important;
+  line-height: 1;
+  background: var(--sunset-blue);
+  border-radius: 16px;
+}
+
+html[data-theme='sunset'] .linkedin-link .contact-icon {
+  background: #b81f7a;
+}
+
+html[data-theme='sunset'] .cv-link .contact-icon {
+  background: #000;
 }
 
 /* Corner details --------------------------------------------------------- */
@@ -421,6 +706,25 @@ html[data-theme='sunset'] .modal-content {
 
   html[data-theme='sunset'] .timeline {
     --route-x: 11px;
+  }
+
+  html[data-theme='sunset'] .skills-grid {
+    row-gap: 2.5rem;
+  }
+
+  html[data-theme='sunset'] .education-grid {
+    row-gap: 2.25rem;
+  }
+
+  html[data-theme='sunset'] .education-card {
+    justify-self: center;
+    width: min(100%, 420px);
+  }
+
+  html[data-theme='sunset'] .timeline-content::after {
+    right: 14px;
+    bottom: 14px;
+    font-size: 0.72rem;
   }
 
   .palm-logo {
