@@ -1,5 +1,3 @@
-import { useSplash } from '../useSplash'
-
 /** Bubbles that rise through the drink behind the page: where, how large, how long it takes, when it started. */
 const BUBBLES = [
   { left: 5, size: 34, seconds: 24, start: 3 },
@@ -13,10 +11,8 @@ const BUBBLES = [
   { left: 95, size: 38, seconds: 27, start: 17 },
 ]
 
-/** Bubbles behind the page, and pearls where you click. */
+/** Bubbles behind the page. */
 export default function TeaBubbles() {
-  useSplash('splash-pearl')
-
   return (
     <div className="tea-bubbles" aria-hidden="true">
       {BUBBLES.map(({ left, size, seconds, start }) => (
