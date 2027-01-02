@@ -359,9 +359,8 @@ export const en = {
 
   contact: {
     title: "Let's Connect",
-    introFull:
-      'Want to bridge design and development? Whether it is building design systems, crafting web components, or exploring innovative solutions, let us create something amazing together.',
-    introMobile: "Let's create something amazing together.",
+    intro:
+      'I am happy to talk about design systems, accessibility and AI. Send me an email or find me on LinkedIn.',
     email: 'Email',
     linkedin: 'LinkedIn',
     resume: 'Resume',

@@ -113,8 +113,90 @@
   min-width: 45px;
 }
 
+/* Laptops have no room beside the content, so the panels line up in a bar along the bottom */
 @media (max-width: 1500px) {
-  .hud-panel {
+  .hud {
+    top: auto;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xl);
+    height: var(--hud-bar-height);
+    padding: 0 var(--spacing-xl);
+    background: var(--surface-white);
+    border-top: 1px solid var(--surface-line-light);
+  }
+
+  .hud-panel,
+  .panel-telemetry,
+  .panel-coords {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--spacing-sm);
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .panel-label {
+    margin: 0;
+  }
+
+  .panel-telemetry {
+    gap: var(--spacing-md);
+  }
+
+  .telemetry-row {
+    gap: 6px;
+  }
+
+  .telemetry-row .telemetry-value {
+    min-width: 0;
+  }
+
+  /* Target and section to the left, the rest to the right */
+  .hud-panel-tl {
+    order: 1;
+    min-width: 230px;
+  }
+
+  .hud-panel-bl {
+    order: 2;
+    margin-right: auto;
+  }
+
+  .hud-panel-tr {
+    order: 3;
+  }
+
+  .hud-panel-br {
+    order: 4;
+  }
+
+  /* Keeps the bar still while the numbers change */
+  .panel-coords span {
+    min-width: 9ch;
+  }
+
+  /* "User" goes without saying here */
+  .hud-panel-tr .panel-label {
+    display: none;
+  }
+}
+
+/* The end of the page must not hide behind the bar */
+@media (min-width: 969px) and (max-width: 1500px) {
+  [data-theme='light'] .footer {
+    padding-bottom: calc(var(--spacing-xl) + var(--hud-bar-height));
+  }
+}
+
+@media (max-width: 968px) {
+  .hud {
     display: none;
   }
 }

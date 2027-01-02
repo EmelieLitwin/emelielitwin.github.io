@@ -2,6 +2,8 @@
    design-tokens.css, so that these values win. */
 
 [data-theme='light'] {
+  --hud-bar-height: 36px;
+
   --font-heading: 'Chakra Petch', sans-serif;
   --font-data: 'Roboto Mono Variable', monospace;
 

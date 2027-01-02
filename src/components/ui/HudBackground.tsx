@@ -65,12 +65,12 @@ export default function HudBackground() {
   const sectionRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    // The data panels are only visible on wide screens (see HudBackground.css)
-    if (!window.matchMedia('(min-width: 1501px)').matches) {
+    // The data panels are not shown on small screens (see HudBackground.css)
+    if (!window.matchMedia('(min-width: 969px)').matches) {
       return
     }
 
-    let hoverTarget = ''
+    let pointer: { x: number; y: number } | null = null
 
     const sessionStart = Date.now()
     let clickCount = 0
@@ -87,7 +87,11 @@ export default function HudBackground() {
       visitedSections.add(currentSection)
 
       if (sectionRef.current) sectionRef.current.textContent = t.hud[currentSection]
-      if (targetRef.current) targetRef.current.textContent = hoverTarget || t.hud.scanning
+      // Looked up every time, since scrolling also puts new things under the pointer
+      const target = pointer && document.elementFromPoint(pointer.x, pointer.y)
+      if (targetRef.current) {
+        targetRef.current.textContent = (target && getTargetLabel(target, t.hud)) || t.hud.scanning
+      }
 
       if (clicksRef.current) clicksRef.current.textContent = String(clickCount)
       if (sessionRef.current) sessionRef.current.textContent = formatTime(Date.now() - sessionStart)
@@ -100,7 +104,7 @@ export default function HudBackground() {
       if (mouseXRef.current) mouseXRef.current.textContent = `X: ${mouseX}%`
       if (mouseYRef.current) mouseYRef.current.textContent = `Y: ${mouseY}%`
 
-      hoverTarget = e.target instanceof Element ? getTargetLabel(e.target, t.hud) : ''
+      pointer = { x: e.clientX, y: e.clientY }
     }
 
     const handleClick = () => {

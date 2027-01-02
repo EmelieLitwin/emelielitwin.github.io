@@ -370,9 +370,7 @@ export const sv: Translation = {
 
   contact: {
     title: 'Kontakta mig',
-    introFull:
-      'Söker du en designteknolog som kan bygga skalbara system och robust frontend i praktiken? Jag är öppen för nya möjligheter och samarbeten. Hör gärna av dig så tar vi nästa steg tillsammans.',
-    introMobile: 'Låt oss ta idéer hela vägen till färdig produkt.',
+    intro: 'Jag pratar gärna om designsystem, tillgänglighet och AI. Mejla mig eller hitta mig på LinkedIn.',
     email: 'E-post',
     linkedin: 'LinkedIn',
     resume: 'CV',

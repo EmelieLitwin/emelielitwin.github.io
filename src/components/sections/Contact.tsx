@@ -14,8 +14,7 @@ export default function Contact() {
           {t.contact.title}
         </h2>
         <div className="contact-content">
-          <p className="contact-intro contact-intro-full">{t.contact.introFull}</p>
-          <p className="contact-intro contact-intro-mobile">{t.contact.introMobile}</p>
+          <p className="contact-intro">{t.contact.intro}</p>
           <div className="contact-methods">
             <a href="mailto:emelielitwin@gmail.com" className="contact-link email-link">
               <div className="link-glow"></div>
