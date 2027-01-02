@@ -246,9 +246,9 @@ html[data-theme='beach'] .job-dialog-3 {
   --towel: var(--sun-light);
 }
 
-/* Towels: stripes near the ends, and fringes outside them */
-html[data-theme='beach']
-  :is(.timeline-content, .skill-category, .education-card, .contact-link, .job-dialog) {
+/* Jobs: towels, lilos and surfboards in turn, in an order that gives all six their own look.
+   A towel has stripes near the ends, and fringes outside them. */
+html[data-theme='beach'] :is(.timeline-content, .job-dialog) {
   --fringe: color-mix(in srgb, var(--stripe) 45%, var(--towel));
   --stripes:
     transparent 0 14px, var(--stripe) 0 30px, #fff 0 38px, var(--stripe) 0 46px,
@@ -261,8 +261,7 @@ html[data-theme='beach']
   border-radius: 5px;
 }
 
-html[data-theme='beach']
-  :is(.timeline-content, .skill-category, .education-card, .contact-link, .job-dialog)::after {
+html[data-theme='beach'] :is(.timeline-content, .job-dialog)::after {
   content: '';
   position: absolute;
   inset: 3px -11px;
@@ -276,25 +275,143 @@ html[data-theme='beach'] .timeline-content {
   padding-inline: 4.25rem;
 }
 
-/* Standing ones have them at the top and the bottom instead */
-html[data-theme='beach'] :is(.skill-category, .education-card) {
-  padding-block: 4.5rem;
-  background: linear-gradient(var(--stripes)) var(--towel);
-}
-
-html[data-theme='beach'] :is(.skill-category, .education-card, .job-dialog)::after {
+html[data-theme='beach'] .job-dialog::after {
   inset: -11px 3px;
   background:
     repeating-linear-gradient(90deg, var(--fringe) 0 3px, transparent 3px 7px) top / 100% 14px no-repeat,
     repeating-linear-gradient(90deg, var(--fringe) 0 3px, transparent 3px 7px) bottom / 100% 14px no-repeat;
 }
 
-html[data-theme='beach'] :is(.contact-link) {
-  padding: 1.5rem 1.5rem;
-  background: linear-gradient(90deg, var(--stripe) 0 8px, #fff 0 12px, transparent 0) var(--towel);
+/* Lilo: tubes of air, and a pillow at one end */
+html[data-theme='beach'] .timeline-item:is(:nth-child(2), :nth-child(6)) .timeline-content {
+  --tube: color-mix(in srgb, var(--stripe) 18%, var(--towel));
+  padding: 2.5rem 2.5rem 2.5rem 8rem;
+  background:
+    linear-gradient(90deg, var(--stripe) 84px, #fff 0 92px, transparent 0),
+    repeating-linear-gradient(var(--tube) 0 3px, var(--towel) 16px 46px, var(--tube) 59px 62px);
+  border: 7px solid var(--stripe);
+  border-radius: 34px;
 }
 
-html[data-theme='beach'] :is(.timeline-content, .skill-category, .education-card, .contact-link):hover {
+/* Surfboard: a round tail, and stripes before the nose */
+html[data-theme='beach'] .timeline-item:is(:nth-child(3), :nth-child(4)) .timeline-content {
+  padding: 2.75rem 13rem 2.75rem 4rem;
+  background:
+    linear-gradient(
+      100deg,
+      transparent calc(100% - 190px),
+      var(--stripe) 0 calc(100% - 158px),
+      #fff 0 calc(100% - 146px),
+      var(--stripe) 0 calc(100% - 134px),
+      transparent 0
+    ),
+    var(--towel);
+  border: 7px solid #fff;
+  border-radius: 70px 240px 240px 70px / 50%;
+}
+
+html[data-theme='beach']
+  .timeline-item:is(:nth-child(2), :nth-child(3), :nth-child(4), :nth-child(6))
+  .timeline-content::after {
+  display: none;
+}
+
+/* Skills: bathing huts in a row, with planks, a roof and a round window */
+html[data-theme='beach'] .skills-grid {
+  margin-top: 10rem;
+}
+
+html[data-theme='beach'] .skill-category {
+  --roof: 104px;
+  --plank: color-mix(in srgb, var(--stripe) 32%, var(--towel));
+  padding: 1.5rem 1.25rem 3rem;
+  overflow: visible;
+  background:
+    linear-gradient(#c99763, #c99763) bottom / 100% 14px no-repeat,
+    repeating-linear-gradient(90deg, var(--towel) 0 30px, var(--plank) 0 60px) center;
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 0 0 6px 6px;
+}
+
+html[data-theme='beach'] .skill-category::before,
+html[data-theme='beach'] .skill-category::after {
+  content: '';
+  position: absolute;
+  inset: auto -12px calc(100% - 2px);
+  display: block;
+  height: var(--roof);
+  background: #fff;
+  clip-path: polygon(50% 0, 100% 84%, 100% 100%, 0 100%, 0 84%);
+  opacity: 1;
+  transform: none;
+}
+
+html[data-theme='beach'] .skill-category::after {
+  inset-inline: 0;
+  height: calc(var(--roof) - 18px);
+  background:
+    radial-gradient(circle at 50% 62%, var(--ink) 0 12px, #fff 13px 17px, transparent 18px), var(--stripe);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+html[data-theme='beach'] .category-title {
+  padding: 0.4rem 1.25rem;
+  background: #fffaf1;
+  border-radius: 10px;
+}
+
+/* Education: buckets full of sand */
+html[data-theme='beach'] .education-grid {
+  margin-top: 10rem;
+}
+
+html[data-theme='beach'] .education-card {
+  padding: 5rem 3.25rem 3.25rem;
+  overflow: visible;
+  isolation: isolate;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+html[data-theme='beach'] .education-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--stripe) 0 46px, #fff 0 54px, transparent 0 calc(100% - 26px), var(--stripe) 0),
+    linear-gradient(90deg, transparent 12%, rgb(255 255 255 / 0.55) 0 15%, transparent 0), var(--towel);
+  border-radius: 14px;
+  clip-path: polygon(0 0, 100% 0, 100% 46px, 97% 46px, 90% 100%, 10% 100%, 3% 46px, 0 46px);
+}
+
+/* The handle, and the sand on top */
+html[data-theme='beach'] .education-card::before {
+  content: '';
+  position: absolute;
+  inset: auto 7% calc(100% - 4px);
+  display: block;
+  width: auto;
+  height: 96px;
+  background: radial-gradient(50% 46px at 50% 100%, #edc48e 99%, transparent);
+  border: 8px solid #fff;
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  opacity: 1;
+  transform: none;
+}
+
+html[data-theme='beach'] .contact-link {
+  padding: 1.5rem;
+  background: linear-gradient(90deg, var(--stripe) 0 8px, #fff 0 12px, transparent 0) var(--towel);
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 20px;
+}
+
+html[data-theme='beach'] :is(.timeline-content, .contact-link):hover {
   outline: 3px solid var(--ink);
 }
 
@@ -380,16 +497,17 @@ html[data-theme='beach'] .about {
 
 .crab-path {
   position: absolute;
-  inset: auto 0 20px;
-  height: 84px;
+  inset: auto 0 10px;
+  height: 120px;
   pointer-events: none;
 }
 
 .crab {
   position: absolute;
   bottom: 0;
-  left: -130px;
-  width: 112px;
+  left: -190px;
+  width: 176px;
+  overflow: visible;
   cursor: pointer;
   pointer-events: auto;
   transition: left 1s ease-in;
@@ -401,33 +519,79 @@ html[data-theme='beach'] .about {
 }
 
 .crab-body {
-  fill: var(--coral);
+  fill: #ff7d6b;
+}
+
+.crab-belly {
+  fill: #e85f55;
+}
+
+.crab-white {
+  fill: #fff;
+}
+
+.crab-cheek {
+  fill: #ffb9a8;
+}
+
+.crab-shadow {
+  fill: var(--ink);
+  opacity: 0.12;
 }
 
 .crab-arm,
 .crab-legs,
+.crab-shine,
 .crab-smile {
   fill: none;
-  stroke: var(--coral);
-  stroke-width: 7;
+  stroke: #e85f55;
+  stroke-width: 9;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.crab-legs {
-  stroke-width: 5;
-  animation: crab-walk 0.22s linear infinite alternate;
-}
-
-@keyframes crab-walk {
-  to {
-    transform: translateY(-4px);
-  }
+.crab-shine {
+  stroke: #ffc2b4;
+  stroke-width: 6;
 }
 
 .crab-smile {
   stroke: var(--ink);
-  stroke-width: 3.5;
+  stroke-width: 4.5;
+}
+
+.crab-legs {
+  animation: crab-walk 0.22s linear infinite alternate;
+}
+
+.crab-legs-right {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes crab-walk {
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+/* Waves with its claws */
+.crab-claw {
+  transform-origin: 62px 88px;
+  animation: crab-wave 1.4s ease-in-out infinite alternate;
+}
+
+.crab-claw-right {
+  transform-origin: 158px 88px;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes crab-wave {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
 }
 
 /* Footer ----------------------------------------------------------------- */
@@ -502,7 +666,25 @@ html[data-theme='beach'] .footer {
   }
 
   html[data-theme='beach'] :is(.skills-grid, .education-grid) {
-    row-gap: 3rem;
+    row-gap: 9rem;
+    margin-top: 7.5rem;
+  }
+
+  html[data-theme='beach'] .skill-category {
+    --roof: 84px;
+    justify-self: center;
+    width: min(100% - 28px, 440px);
+    padding: 1rem 0.75rem 2.25rem;
+  }
+
+  html[data-theme='beach'] .skill-category::before {
+    inset-inline: -14px;
+  }
+
+  html[data-theme='beach'] .education-card {
+    justify-self: center;
+    width: min(100% - 20px, 400px);
+    padding: 4.5rem 2rem 3rem;
   }
 }
 
@@ -529,18 +711,43 @@ html[data-theme='beach'] .footer {
       repeating-linear-gradient(90deg, var(--fringe) 0 3px, transparent 3px 7px) bottom / 100% 14px no-repeat;
   }
 
-  html[data-theme='beach'] :is(.skill-category, .education-card) {
-    padding-block: 4rem;
+  .crab-path {
+    height: 90px;
   }
 
   .crab {
-    width: 84px;
+    width: 130px;
+  }
+}
+
+/* Phones only: a tablet has room for the lying ones */
+@media (--mobile) and (max-width: 699px) {
+  html[data-theme='beach'] .timeline-item:is(:nth-child(2), :nth-child(6)) .timeline-content {
+    padding: 5.25rem 1.25rem 2rem;
+    background:
+      linear-gradient(var(--stripe) 50px, #fff 0 57px, transparent 0),
+      repeating-linear-gradient(90deg, var(--tube) 0 3px, var(--towel) 16px 46px, var(--tube) 59px 62px);
+  }
+
+  /* Standing on its tail */
+  html[data-theme='beach'] .timeline-item:is(:nth-child(3), :nth-child(4)) .timeline-content {
+    padding: 7rem 1.5rem 3rem;
+    background:
+      linear-gradient(
+        transparent 62px,
+        var(--stripe) 0 76px,
+        #fff 0 82px,
+        var(--stripe) 0 88px,
+        transparent 0
+      ),
+      var(--towel);
+    border-radius: 50% 50% 60px 60px / 130px 130px 50px 50px;
   }
 }
 
 /* With less motion everything stands still where it is */
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme='beach'] :is(.float, .ball, .crab-legs, .sea-wave),
+  html[data-theme='beach'] :is(.float, .ball, .crab-legs, .crab-claw, .sea-wave),
   html[data-theme='beach'] .hero::before,
   html[data-theme='beach'] .hero::after {
     animation: none;

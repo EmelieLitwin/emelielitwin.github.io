@@ -18,26 +18,62 @@ export default function Crab() {
     <div ref={ref} className="crab-path" aria-hidden="true">
       <svg
         className={`crab ${out ? 'is-out' : ''}`}
-        viewBox="0 0 120 84"
+        viewBox="0 0 220 150"
         focusable="false"
         onPointerDown={() => setOut(false)}
       >
+        <ellipse cx="110" cy="142" rx="78" ry="7" className="crab-shadow" />
         <g className="crab-legs">
-          <path d="M34 58L18 62L12 74M38 64L26 72L24 82" />
-          <path d="M86 58L102 62L108 74M82 64L94 72L96 82" />
+          <path d="M62 104Q38 100 26 126M70 114Q50 112 42 136M82 121Q66 122 62 140" />
         </g>
-        <path d="M34 48C20 46 14 34 18 24M86 48C100 46 106 34 102 24" className="crab-arm" />
+        <g className="crab-legs crab-legs-right">
+          <path d="M158 104Q182 100 194 126M150 114Q170 112 178 136M138 121Q154 122 158 140" />
+        </g>
+
+        <g className="crab-claw">
+          <path d="M62 88C42 86 32 74 34 58" className="crab-arm" />
+          <path
+            d="M34 62C12 62 4 42 12 26C17 16 27 9 36 8C33 16 32 24 35 32C40 25 47 20 56 19C62 32 58 58 34 62Z"
+            className="crab-body"
+          />
+          <path d="M15 40C14 32 18 24 24 19" className="crab-shine" />
+        </g>
+        <g className="crab-claw crab-claw-right">
+          <path d="M158 88C178 86 188 74 186 58" className="crab-arm" />
+          <path
+            d="M186 62C208 62 216 42 208 26C203 16 193 9 184 8C187 16 188 24 185 32C180 25 173 20 164 19C158 32 162 58 186 62Z"
+            className="crab-body"
+          />
+          <path d="M205 40C206 32 202 24 196 19" className="crab-shine" />
+        </g>
+
+        <path d="M92 66V46M128 66V46" className="crab-arm" />
         <path
-          d="M18 28C6 26 2 12 10 4C12 12 18 12 20 4C30 10 30 24 18 28ZM102 28C114 26 118 12 110 4C108 12 102 12 100 4C90 10 90 24 102 28Z"
+          d="M110 56C146 56 168 74 168 94C168 114 142 128 110 128S52 114 52 94C52 74 74 56 110 56Z"
           className="crab-body"
         />
-        <path d="M48 34V22M72 34V22" className="crab-arm" />
-        <ellipse cx="60" cy="52" rx="32" ry="22" className="crab-body" />
-        <circle cx="48" cy="19" r="7" fill="#fff" />
-        <circle cx="72" cy="19" r="7" fill="#fff" />
-        <circle cx="49" cy="19" r="3.500" className="float-ink" />
-        <circle cx="73" cy="19" r="3.500" className="float-ink" />
-        <path d="M52 56Q60 63 68 56" className="crab-smile" />
+        <path
+          d="M53 99C58 116 82 128 110 128S162 116 167 99C156 110 134 116 110 116S64 110 53 99Z"
+          className="crab-belly"
+        />
+        <path d="M68 76C76 69 86 65 96 64" className="crab-shine" />
+        <g className="crab-belly">
+          <circle cx="106" cy="68" r="3.500" />
+          <circle cx="120" cy="66" r="2.500" />
+          <circle cx="132" cy="71" r="3.500" />
+        </g>
+
+        <g className="crab-eyes">
+          <circle cx="92" cy="38" r="15" className="crab-white" />
+          <circle cx="128" cy="38" r="15" className="crab-white" />
+          <circle cx="94" cy="40" r="9" className="float-ink" />
+          <circle cx="126" cy="40" r="9" className="float-ink" />
+          <circle cx="97" cy="36.500" r="3.200" className="crab-white" />
+          <circle cx="129" cy="36.500" r="3.200" className="crab-white" />
+        </g>
+        <path d="M100 92Q110 103 120 92" className="crab-smile" />
+        <ellipse cx="82" cy="94" rx="9" ry="6" className="crab-cheek" />
+        <ellipse cx="138" cy="94" rx="9" ry="6" className="crab-cheek" />
       </svg>
     </div>
   )
