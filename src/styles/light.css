@@ -300,22 +300,6 @@
   display: none;
 }
 
-[data-theme='light'] .about-image {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  border: 2px solid var(--text-primary);
-  background: var(--surface-white) padding-box;
-  transform: scale(1);
-}
-
-[data-theme='light'] .about-image:hover {
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
-  transform: scale(1.09);
-}
-
-[data-theme='light'] .about-image-wrapper {
-  border-radius: 50%;
-}
-
 /* Still, so that the callouts point at the right thing */
 [data-theme='light'] .origami-svg {
   filter: none;

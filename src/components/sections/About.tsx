@@ -24,7 +24,7 @@ export default function About() {
               src={image}
               alt={t.about.imageAlt}
               width={800}
-              height={800}
+              height={theme === 'light' ? 705 : 800}
               loading="lazy"
               className="about-image"
             />

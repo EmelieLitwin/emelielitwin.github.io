@@ -182,6 +182,31 @@ html[data-theme='light'] :is(.btn-primary, .btn-secondary, .menu-button, .modal-
   }
 }
 
+/* The portrait is cut out, and steps out of its frame */
+
+html[data-theme='light'] .about-image {
+  aspect-ratio: auto;
+  padding: 0;
+  background: url('../assets/portrait-frame-light.svg') center / 100% 100% no-repeat;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  [data-theme='light'] .about-image-wrapper {
+    max-width: 240px;
+  }
+}
+
+/* As much air above the title as in the other sections */
+@media (--desktop) {
+  [data-theme='light'] .about {
+    padding-top: var(--spacing-section);
+  }
+}
+
 /* The job dialog */
 
 [data-theme='light'] .modal-content {
