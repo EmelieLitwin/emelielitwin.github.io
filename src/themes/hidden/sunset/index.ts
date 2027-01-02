@@ -9,7 +9,7 @@ import { LETTERS } from './letterShapes'
 import icon from './icon'
 import portrait from './portrait.webp'
 
-/** A palm in the sunset. The jobs are missions on a drive through life. */
+/** A palm in the sunset. The jobs are places on a drive through life. */
 export default {
   Hero: HeroPalm,
   Logo: LogoPalm,

@@ -1,5 +1,5 @@
 /* Hidden sunset theme: one long sunset down the whole page, a black palm and black text.
-   The sections are things from the game: missions, wheels to choose from, postcards and a phone.
+   The sections are things from the game: places on a map, wheels to choose from, postcards and a phone.
    This file is only loaded when somebody finds it.
 
    The sections load their own CSS at any time, before or after this file. Selectors start
@@ -308,39 +308,6 @@ html[data-theme='sunset'] .timeline-marker[data-checkpoint='current']::before {
   stroke: var(--sunset-blue);
 }
 
-/* The route has gone past this job. Silent for screen readers, in the browsers that know how */
-html[data-theme='sunset'] .timeline-content::after {
-  content: 'Mission passed!\A Respect +';
-  content: 'Mission passed!\A Respect +' / '';
-  position: absolute;
-  right: 20px;
-  bottom: 18px;
-  padding: 0.45rem 0.8rem;
-  color: #ffd84d;
-  font-size: 0.85rem;
-  font-weight: 800;
-  line-height: 1.3;
-  text-align: center;
-  white-space: pre;
-  background: #000;
-  border-radius: 8px;
-  opacity: 0;
-  transform: scale(1.3) rotate(-3deg);
-  transition:
-    opacity 0.25s ease,
-    transform 0.35s cubic-bezier(0.3, 1.5, 0.6, 1);
-  pointer-events: none;
-}
-
-html[data-theme='sunset'] .timeline-marker[data-checkpoint='passed'] + .timeline-content::after {
-  opacity: 1;
-  transform: rotate(-3deg);
-}
-
-html[data-theme='sunset'] .timeline-description {
-  padding-right: 1rem;
-}
-
 html[data-theme='sunset']
   :is(.timeline-company, .edu-school, .view-more, .category-title, .edu-icon, .contact-icon, .link-value) {
   color: #000 !important;
@@ -482,7 +449,7 @@ html[data-theme='sunset'] .education-card::after {
   content: '';
   display: block;
   order: -1;
-  aspect-ratio: 400 / 220;
+  aspect-ratio: 400 / 260;
   background: url('./pictures/postcard-palms.svg') center / cover;
 }
 
@@ -713,12 +680,6 @@ html[data-theme='sunset'] .cv-link .contact-icon {
   html[data-theme='sunset'] .education-card {
     justify-self: center;
     width: min(100%, 420px);
-  }
-
-  html[data-theme='sunset'] .timeline-content::after {
-    right: 14px;
-    bottom: 14px;
-    font-size: 0.72rem;
   }
 
   .palm-logo {
