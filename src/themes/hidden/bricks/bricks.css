@@ -351,83 +351,157 @@ html[data-theme='bricks'] .timeline-marker[data-checkpoint='current'] .job-build
   }
 }
 
-/* Skills: boxes you can see through, with a lid and a heap of bricks at the bottom */
+/* Skills: towers of bricks on a lawn. Each skill is printed on a brick of its own.
+   They are seen from the front, and a brick is as wide as its studs: --stud is the width of one */
 html[data-theme='bricks'] .skills-grid {
-  margin-top: 5rem;
+  align-items: end;
 }
 
 html[data-theme='bricks'] .skill-category {
-  margin-inline: 10px;
-  padding: 3.5rem 1.25rem 10rem;
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 400px;
+  margin-inline: auto;
+  padding: 0 20px 26px;
   overflow: visible;
-  background:
-    linear-gradient(
-      100deg,
-      transparent 8%,
-      rgb(255 255 255 / 0.75) 0 13%,
-      transparent 0 16%,
-      rgb(255 255 255 / 0.6) 0 18%,
-      transparent 0
-    ),
-    url('./pictures/heap.svg') 50% calc(100% - 6px) / min(94%, 350px) auto no-repeat,
-    linear-gradient(rgb(255 255 255 / 0.55), rgb(214 236 252 / 0.75));
+  background: none;
   backdrop-filter: none;
-  border: 5px solid #fff;
-  border-top: 0;
-  border-radius: 4px 4px 26px 26px;
+  border: 0;
+  border-radius: 0;
 }
 
-/* The lid, with a clip on it */
-html[data-theme='bricks'] .skill-category::before {
+html[data-theme='bricks'] .skill-category :is(.category-title, .skill-tag) {
+  --stud: calc(100cqw / 12);
+  --studs-wide: 10;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--studs-wide) * var(--stud));
+  min-height: 58px;
+  margin: 0;
+  padding: 0.5rem;
+  font-size: 1.05rem;
+  text-align: center;
+  white-space: normal;
+  background: linear-gradient(rgb(255 255 255 / 0.45) 3px, transparent 0 calc(100% - 6px), var(--shade) 0)
+    var(--brick);
+  border: 0;
+  border-radius: 3px;
+}
+
+/* The studs. The brick on top hides the ones that it stands on */
+html[data-theme='bricks'] .skill-category :is(.category-title, .skill-tag)::before {
   content: '';
   position: absolute;
-  inset: -34px -15px auto;
-  display: block;
-  width: auto;
-  height: 46px;
-  background:
-    linear-gradient(rgb(255 255 255 / 0.5) 0 6px, transparent 0 34px, var(--card-shade) 0), var(--card);
-  border-radius: 14px 14px 6px 6px;
-  opacity: 1;
-  transform: none;
+  inset: -10px 0 auto;
+  z-index: -1;
+  height: 10px;
+  background: linear-gradient(color-mix(in srgb, var(--brick), #fff 45%) 3px, var(--brick) 0);
+  mask: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(var(--stud) * 0.2),
+    #000 0 calc(var(--stud) * 0.8),
+    transparent 0 var(--stud)
+  );
 }
 
+html[data-theme='bricks'] .skill-category .category-title {
+  --brick: var(--ink);
+  --shade: color-mix(in srgb, var(--ink), #000 35%);
+  --studs-wide: 8;
+  z-index: 2;
+  min-height: 72px;
+  margin-inline: calc(var(--stud) * 2);
+  color: #fff !important;
+  font-size: 1.6rem;
+}
+
+html[data-theme='bricks'] .skills-tags {
+  display: grid;
+  gap: 0;
+}
+
+/* Without layers of their own, so that the studs end up behind all the bricks */
+html[data-theme='bricks'] .skill-tag {
+  left: 0;
+  justify-self: center;
+  backdrop-filter: none;
+}
+
+html[data-theme='bricks'] .skill-tag:hover {
+  left: 8px;
+  transform: none;
+  box-shadow: none;
+}
+
+html[data-theme='bricks'] .skill-tag:nth-child(5n + 2) {
+  --studs-wide: 11;
+  justify-self: start;
+}
+
+html[data-theme='bricks'] .skill-tag:nth-child(5n + 3) {
+  justify-self: end;
+}
+
+html[data-theme='bricks'] .skill-tag:nth-child(5n + 4) {
+  justify-self: start;
+}
+
+html[data-theme='bricks'] .skills-tags .skill-tag:last-child {
+  --studs-wide: 12;
+}
+
+/* The same colors in every tower, but each one starts with its own */
+html[data-theme='bricks'] .skill-category:nth-child(1) .skill-tag:nth-child(5n + 1),
+html[data-theme='bricks'] .skill-category:nth-child(2) .skill-tag:nth-child(5n + 4),
+html[data-theme='bricks'] .skill-category:nth-child(3) .skill-tag:nth-child(5n + 2) {
+  --brick: var(--yellow);
+  --shade: var(--yellow-shade);
+}
+
+html[data-theme='bricks'] .skill-category:nth-child(1) .skill-tag:nth-child(5n + 2),
+html[data-theme='bricks'] .skill-category:nth-child(2) .skill-tag:nth-child(5n),
+html[data-theme='bricks'] .skill-category:nth-child(3) .skill-tag:nth-child(5n + 3) {
+  --brick: var(--red);
+  --shade: var(--red-shade);
+}
+
+html[data-theme='bricks'] .skill-category:nth-child(1) .skill-tag:nth-child(5n + 3),
+html[data-theme='bricks'] .skill-category:nth-child(2) .skill-tag:nth-child(5n + 1),
+html[data-theme='bricks'] .skill-category:nth-child(3) .skill-tag:nth-child(5n + 4) {
+  --brick: var(--blue);
+  --shade: var(--blue-shade);
+}
+
+html[data-theme='bricks'] .skill-category:nth-child(1) .skill-tag:nth-child(5n + 4),
+html[data-theme='bricks'] .skill-category:nth-child(2) .skill-tag:nth-child(5n + 2),
+html[data-theme='bricks'] .skill-category:nth-child(3) .skill-tag:nth-child(5n) {
+  --brick: var(--mint);
+  --shade: var(--mint-shade);
+}
+
+html[data-theme='bricks'] .skill-category:nth-child(1) .skill-tag:nth-child(5n),
+html[data-theme='bricks'] .skill-category:nth-child(2) .skill-tag:nth-child(5n + 3),
+html[data-theme='bricks'] .skill-category:nth-child(3) .skill-tag:nth-child(5n + 1) {
+  --brick: var(--lavender);
+  --shade: var(--lavender-shade);
+}
+
+/* The lawn */
 html[data-theme='bricks'] .skill-category::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: calc(50% - 34px);
-  width: 68px;
-  height: 28px;
-  background: linear-gradient(#fff 20px, #c9d8f0 0);
-  border-radius: 4px 4px 10px 10px;
-}
-
-/* Smooth tiles, each with a stud in the color of the lid */
-html[data-theme='bricks'] .skills-tags {
-  gap: 0.6rem;
-}
-
-html[data-theme='bricks'] .skill-tag {
-  display: flex;
-  gap: 0.7rem;
-  align-items: center;
-  width: min(100%, 290px);
-  padding: 0.6rem 1rem 0.6rem 0.75rem;
-  text-align: left;
-  white-space: normal;
-  border-bottom: 4px solid #c9d8f0;
-}
-
-html[data-theme='bricks'] .skill-tag::before {
-  content: '';
-  flex: none;
-  width: 16px;
-  height: 16px;
-  background: var(--card);
-  border-radius: 50%;
-  outline: 2px solid var(--card-shade);
-  outline-offset: -2px;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 36px;
+  background:
+    linear-gradient(90deg, transparent 20%, var(--mint) 0 80%, transparent 0) 0 0 / 30px 10px round no-repeat,
+    linear-gradient(var(--mint) 20px, var(--mint-shade) 0) 0 10px / 100% 26px no-repeat;
+  background-repeat:
+    round no-repeat,
+    no-repeat;
+  border-radius: 0 0 4px 4px;
 }
 
 /* Education: the steps of building instructions, where the house grows with each school */
@@ -532,7 +606,11 @@ html[data-theme='bricks']
   color: var(--ink) !important;
 }
 
-html[data-theme='bricks'] :is(.skill-tag, .tool-tag) {
+html[data-theme='bricks'] .skill-tag {
+  color: var(--ink);
+}
+
+html[data-theme='bricks'] .tool-tag {
   color: var(--ink);
   background: #fff;
   border-radius: 6px;
@@ -540,11 +618,6 @@ html[data-theme='bricks'] :is(.skill-tag, .tool-tag) {
 
 html[data-theme='bricks'] .project-link {
   color: var(--ink);
-}
-
-html[data-theme='bricks'] .skill-tag:hover {
-  color: #fff;
-  background: var(--ink);
 }
 
 html[data-theme='bricks'] .about-image {
@@ -597,16 +670,8 @@ html[data-theme='bricks'] .footer {
     width: min(100%, 440px);
   }
 
-  html[data-theme='bricks'] .skill-category {
-    padding: 2.25rem 0.75rem 9rem;
-    background-size:
-      auto,
-      min(94%, 330px) auto,
-      auto;
-  }
-
   html[data-theme='bricks'] .skills-grid {
-    row-gap: 4.5rem;
+    row-gap: 4rem;
   }
 }
 
@@ -639,17 +704,6 @@ html[data-theme='bricks'] .footer {
     top: auto;
     bottom: calc(100% + 8px);
     left: calc(var(--marker) + 32px);
-  }
-
-  html[data-theme='bricks'] .skill-tag {
-    gap: 0.5rem;
-    width: auto;
-    padding: 0.45rem 0.8rem 0.45rem 0.6rem;
-  }
-
-  html[data-theme='bricks'] .skill-tag::before {
-    width: 11px;
-    height: 11px;
   }
 }
 
