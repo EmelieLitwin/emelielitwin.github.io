@@ -1,5 +1,6 @@
 import type { Theme } from '../../hooks/useTheme'
 import { UNICORN_PARTS } from '../../components/pictures/unicornShape'
+import arcade from './arcade/icon'
 import beach from './beach/icon'
 import boba from './boba/icon'
 import christmas from './christmas/icon'
@@ -36,6 +37,7 @@ export const THEME_ICONS: Record<Theme, string> = {
   bricks,
   sunset,
   boba,
+  arcade,
   trek,
   valentine,
   easter,

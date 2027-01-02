@@ -33,6 +33,10 @@ const THEMES = {
   ski: { words: ['skidor', 'skiing', 'slalom', 'snow', 'snö'], load: () => import('./ski') },
   sunset: { words: ['gta', 'palm', 'sunset', 'miami'], load: () => import('./sunset') },
   boba: { words: ['boba', 'bubble', 'bubbel'], load: () => import('./boba') },
+  arcade: {
+    words: ['arcade', 'arkad', 'spelhall', 'pixel', 'insert coin'],
+    load: () => import('./arcade'),
+  },
   trek: { words: ['trek', 'engage'], load: () => import('./trek') },
   valentine: {
     words: ['love', 'valentine', 'hjärta', 'kärlek'],
