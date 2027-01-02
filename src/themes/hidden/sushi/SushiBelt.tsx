@@ -1,9 +1,9 @@
 import type { MouseEvent } from 'react'
 import { prefersReducedMotion } from '../../../hooks/useReducedMotion'
-import SushiPiece, { PIECE_COUNT } from './SushiPiece'
+import SushiPiece from './SushiPiece'
 
 /** Enough plates to cover a wide screen. They are there twice, so that the belt can start over unnoticed. */
-const PLATES = PIECE_COUNT * 2
+const PLATES = 12
 
 function hop({ currentTarget }: MouseEvent<HTMLSpanElement>) {
   if (prefersReducedMotion()) return
@@ -22,7 +22,7 @@ export default function SushiBelt() {
       <div className="belt-plates">
         {Array.from({ length: PLATES * 2 }, (_, i) => (
           <span key={i} className="belt-plate" onClick={hop}>
-            <SushiPiece index={i} className="belt-piece" />
+            <SushiPiece index={i % PLATES} className="belt-piece" />
           </span>
         ))}
       </div>

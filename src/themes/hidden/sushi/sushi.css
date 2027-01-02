@@ -290,20 +290,9 @@ html[data-theme='sushi'] :is(.timeline-content, .job-dialog) {
   border-radius: 30px;
 }
 
-/* Maki from the side: rolled in nori, with rice and filling at the end */
-html[data-theme='sushi'] .timeline-item:nth-child(2) .timeline-content {
-  --card: var(--nori);
-  --top: url('./pictures/top-maki.svg');
-  --color-primary: var(--tamago);
-}
-
-html[data-theme='sushi'] .timeline-item:nth-child(2) .timeline-content * {
-  color: var(--rice) !important;
-}
-
-html[data-theme='sushi'] .job-dialog-no-2 {
-  --card: #dfe6f2;
-  --top: url('./pictures/top-maki.svg');
+html[data-theme='sushi'] :is(.timeline-item:nth-child(2) .timeline-content, .job-dialog-no-2) {
+  --card: var(--tuna-light);
+  --top: url('./pictures/top-tuna.svg');
 }
 
 /* Tamago: egg, tied with a strip of nori */
@@ -425,95 +414,50 @@ html[data-theme='sushi'] .skill-tag:hover {
   background: var(--tamago-light);
 }
 
-/* Education: the cloths that hang over the door of a sushi bar, each with a crest */
+/* Education: a happy piece of sushi sits on the edge of each card */
+html[data-theme='sushi'] .education-grid {
+  margin-top: 9rem;
+}
+
 html[data-theme='sushi'] .education-card {
-  --cloth: var(--nori);
-  --crest: url('./pictures/crest-salmon.svg');
-  isolation: isolate;
-  padding: 8.25rem 2rem 6rem;
+  --happy: url('./pictures/happy-salmon.svg');
+  --happy-width: 160px;
+  padding: 4.5rem 2rem 2.5rem;
   overflow: visible;
-  color: var(--rice);
-  background: none;
+  background: var(--salmon-light);
   border: 0;
-  box-shadow: none;
+  border-radius: 36px;
 }
 
 html[data-theme='sushi'] .education-card:nth-child(2) {
-  --cloth: #a8363c;
-  --crest: url('./pictures/crest-maki.svg');
+  --happy: url('./pictures/happy-maki.svg');
+  background: var(--tamago-light);
 }
 
 html[data-theme='sushi'] .education-card:nth-child(3) {
-  --cloth: #3f6a3c;
-  --crest: url('./pictures/crest-onigiri.svg');
+  --happy: url('./pictures/happy-onigiri.svg');
+  background: var(--avocado-light);
 }
 
-html[data-theme='sushi'] .education-card :is(h3, p) {
-  color: var(--rice) !important;
-}
-
-html[data-theme='sushi'] .edu-description {
-  border-color: rgb(255 255 255 / 0.3);
-}
-
-/* The pole */
-html[data-theme='sushi'] .education-card::before {
-  content: '';
-  display: block;
-  position: absolute;
-  inset: 0 -14px auto;
-  width: auto;
-  height: 14px;
-  background: linear-gradient(#ecc48f 50%, #d3a066 0);
-  border-radius: 7px;
-  opacity: 1;
-  transform: none;
-}
-
-/* The cloth, which is cut open in two places at the bottom */
 html[data-theme='sushi'] .education-card::after {
-  --cut: 64px;
   content: '';
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 18px, var(--sea) 0 34px) 9px 14px / 100% 10px no-repeat,
-    var(--crest) 50% 42px / 76px no-repeat,
-    linear-gradient(
-      90deg,
-      rgb(0 0 0 / 0.12),
-      transparent 8% 30%,
-      rgb(0 0 0 / 0.12) 33.3%,
-      transparent 37% 63%,
-      rgb(0 0 0 / 0.12) 66.6%,
-      transparent 71% 92%,
-      rgb(0 0 0 / 0.12)
-    ),
-    var(--cloth);
-  mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - var(--cut)) no-repeat,
-    linear-gradient(
-        90deg,
-        #000 0 calc(33.3% - 3px),
-        transparent 0 calc(33.3% + 3px),
-        #000 0 calc(66.6% - 3px),
-        transparent 0 calc(66.6% + 3px),
-        #000 0
-      )
-      bottom / 100% calc(var(--cut) + 1px) no-repeat;
-  transform-origin: top;
-  transition: transform 0.5s ease;
+  bottom: calc(100% - 3.25rem);
+  left: calc(50% - var(--happy-width) / 2);
+  width: var(--happy-width);
+  aspect-ratio: 4 / 3;
+  background: var(--happy) center / contain no-repeat;
+  transform-origin: bottom;
+  transition: transform 0.4s ease;
 }
 
 @media (hover: hover) {
   html[data-theme='sushi'] .education-card:hover {
     transform: none;
-    box-shadow: none;
   }
 
   html[data-theme='sushi'] .education-card:hover::after {
-    transform: skewX(-1.5deg) scaleY(0.985);
+    transform: translateY(-10px) rotate(-5deg);
   }
 }
 
@@ -675,18 +619,18 @@ html[data-theme='sushi'] .footer {
     padding: 1.5rem 1rem 2.25rem;
   }
 
+  html[data-theme='sushi'] .education-grid {
+    gap: 5.5rem;
+    margin-top: 6rem;
+  }
+
   html[data-theme='sushi'] .education-card {
-    margin-inline: 14px;
-    padding: 7rem 1rem 4rem;
+    --happy-width: 120px;
+    padding: 3.5rem 1rem 1.75rem;
   }
 
   html[data-theme='sushi'] .education-card::after {
-    --cut: 40px;
-    background-size:
-      100% 10px,
-      60px,
-      auto,
-      auto;
+    bottom: calc(100% - 2.75rem);
   }
 
   .sushi-belt {

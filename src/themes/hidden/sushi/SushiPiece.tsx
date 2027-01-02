@@ -57,16 +57,23 @@ const PIECES: ReactNode[] = [
     />
     <path d="M15 11Q12 18 15 28M25 9Q22 16 25 25.500M35 11.500Q32 17 35 26.500" className="su-stripe" />
   </>,
+  // Tuna nigiri
+  <>
+    {RICE}
+    <path
+      d="M5 26C3 14 12 8 24 8H42C54 8 61 14 59 26C58 32 52 30 46 28Q32 24 18 28C12 30 6 32 5 26Z"
+      className="su-tuna"
+    />
+    <path d="M19 9Q14 17 17 27M32 8Q27 16 30 25M45 8.500Q40 16 43 26" className="su-stripe" />
+  </>,
 ]
-
-export const PIECE_COUNT = PIECES.length
 
 interface SushiPieceProps {
   index: number
   className: string
 }
 
-/** A piece of sushi. There are six kinds, and then they start over. */
+/** A piece of sushi. There are seven kinds, and then they start over. */
 export default function SushiPiece({ index, className }: SushiPieceProps) {
   return (
     <svg className={className} viewBox="0 0 64 48" aria-hidden="true" focusable="false">
