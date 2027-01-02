@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { prefersReducedMotion } from '../../hooks/useReducedMotion'
 import { useTimelineRoute } from '../../hooks/useTimelineRoute'
 import { useTranslation } from '../../hooks/useTranslation'
 import type { Translation } from '../../translations'
@@ -94,7 +95,10 @@ export default function HudBackground() {
       }
 
       if (clicksRef.current) clicksRef.current.textContent = String(clickCount)
-      if (sessionRef.current) sessionRef.current.textContent = formatTime(Date.now() - sessionStart)
+      const session = Date.now() - sessionStart
+      // A clock that ticks is also motion, so then it only counts the minutes
+      const shown = prefersReducedMotion() ? session - (session % 60_000) : session
+      if (sessionRef.current) sessionRef.current.textContent = formatTime(shown)
       if (sectionsRef.current) sectionsRef.current.textContent = `${visitedSections.size}/6`
     }
 

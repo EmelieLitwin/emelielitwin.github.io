@@ -1,5 +1,5 @@
 import { useEffect, useRef, type MouseEvent } from 'react'
-import { prefersReducedMotion } from '../../../hooks/useReducedMotion'
+import { useReducedMotion } from '../../../hooks/useReducedMotion'
 import { useSkyBehindHeader } from '../useSkyBehindHeader'
 import { createRocket, drawRocket, isBurntOut, SCENE } from './fireworks'
 import city from './pictures/city.webp'
@@ -17,7 +17,7 @@ export default function MidnightCity() {
   const canvas = useRef<HTMLCanvasElement>(null)
   const reflection = useRef<HTMLCanvasElement>(null)
   const launch = useRef<(x: number, y: number) => void>(undefined)
-  const isStill = prefersReducedMotion()
+  const isStill = useReducedMotion()
   useSkyBehindHeader(scene)
 
   useEffect(() => {
@@ -77,7 +77,7 @@ export default function MidnightCity() {
       observer.disconnect()
       cancelAnimationFrame(frame)
     }
-  }, [])
+  }, [isStill])
 
   const onClick = ({ clientX, clientY }: MouseEvent) => {
     if (!canvas.current) return

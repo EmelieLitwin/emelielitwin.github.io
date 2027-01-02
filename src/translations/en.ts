@@ -1,6 +1,10 @@
 export const en = {
   themePicker: {
+    open: 'Choose a theme or less motion',
     title: 'Choose a theme',
+    lessMotion: 'Less motion',
+    lessMotionHint: 'Stops the rain, the lines and everything else that moves by itself.',
+    lessMotionOnDevice: 'Your device already asks for it.',
     random: 'Random theme',
     surprise: 'Surprise me',
     names: {

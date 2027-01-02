@@ -1,7 +1,12 @@
+import { readdirSync } from 'node:fs'
 import type { Page } from '@playwright/test'
 
 export const DESKTOP = { width: 1440, height: 900 }
 export const PHONE = { width: 390, height: 844 }
+
+export const HIDDEN_THEMES = readdirSync('src/themes/hidden', { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name)
 
 interface Visit {
   theme?: string

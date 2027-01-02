@@ -1,0 +1,41 @@
+.motion-choice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--spacing-sm);
+  flex-shrink: 0;
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-xs) 0;
+  text-align: left;
+  border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.motion-choice input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  color: inherit;
+  accent-color: currentColor;
+}
+
+.motion-choice input:focus-visible {
+  outline: var(--focus-ring) solid currentColor;
+  outline-offset: 2px;
+}
+
+.motion-choice label {
+  padding: 0.6rem 0;
+  font-size: var(--font-size-100);
+  font-weight: var(--font-weight-semibold);
+}
+
+.motion-choice :is(input, label):not(:disabled) {
+  cursor: pointer;
+}
+
+.motion-choice p {
+  grid-column: 2;
+  margin: 0;
+  font-size: var(--font-size-90);
+  line-height: 1.4;
+}

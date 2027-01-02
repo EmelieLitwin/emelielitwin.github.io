@@ -2,7 +2,11 @@ import type { Translation } from './en'
 
 export const sv: Translation = {
   themePicker: {
+    open: 'Välj tema eller mindre rörelse',
     title: 'Välj tema',
+    lessMotion: 'Mindre rörelse',
+    lessMotionHint: 'Stoppar regnet, linjerna och allt annat som rör sig av sig självt.',
+    lessMotionOnDevice: 'Din enhet ber redan om det.',
     random: 'Slumpa tema',
     surprise: 'Överraska mig',
     names: {

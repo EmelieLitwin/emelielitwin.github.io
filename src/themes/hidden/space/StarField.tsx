@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { prefersReducedMotion } from '../../../hooks/useReducedMotion'
+import { useReducedMotion } from '../../../hooks/useReducedMotion'
 
 const COLORS = ['#ffffff', '#fff3c4', '#bfe9ff', '#ffc9d6']
 /** One star for this many square pixels. */
@@ -38,13 +38,13 @@ const createStar = (): Star => ({
  */
 export default function StarField() {
   const ref = useRef<HTMLCanvasElement>(null)
+  const still = useReducedMotion()
 
   useEffect(() => {
     const canvas = ref.current
     const context = canvas?.getContext('2d')
     if (!canvas || !context) return
 
-    const still = prefersReducedMotion()
     let stars: Star[] = []
     let shooting: ShootingStar[] = []
     let width = 0
@@ -124,7 +124,7 @@ export default function StarField() {
       window.removeEventListener('resize', resize)
       window.removeEventListener('click', shoot)
     }
-  }, [])
+  }, [still])
 
   return <canvas ref={ref} className="star-field" aria-hidden="true" />
 }

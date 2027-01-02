@@ -3,6 +3,7 @@ import { useTranslation } from '../../hooks/useTranslation'
 import { THEME_ICONS } from '../../themes/hidden/icons'
 import Dialog from './Dialog'
 import DiceIcon from '../pictures/DiceIcon'
+import MotionChoice from './MotionChoice'
 import './ThemePicker.css'
 
 const THEMES = Object.keys(THEME_ICONS) as Theme[]
@@ -48,6 +49,8 @@ export default function ThemePicker({ onClose }: { onClose: () => void }) {
           </button>
         </li>
       </ul>
+
+      <MotionChoice />
     </Dialog>
   )
 }

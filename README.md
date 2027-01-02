@@ -47,6 +47,7 @@ src/
 ├── translations/    All text, one file per language
 └── utils/           Safe localStorage access
 
+build/               Makes the styles for less motion count for the choice on the page too
 tests/               WCAG, screen reader, keyboard and tokens
 public/bikemap/      A separate app at emelielitwin.com/bikemap
 ```
@@ -78,12 +79,14 @@ The goal is WCAG 2.2 AA in every theme. Each push is tested in Chromium before i
 | `wcag.spec.ts`          | No errors from axe in any theme, both languages, phone and desktop. Fits at 400 % zoom |
 | `screen-reader.spec.ts` | Headings in order, pictures skipped, changes of theme and language read out            |
 | `keyboard.spec.ts`      | Everything can be reached, focus can be seen, dialogs keep it and give it back         |
+| `motion.spec.ts`        | The choice of less motion stops everything that moves by itself, in every theme        |
 | `tokens.spec.ts`        | Every token that is used exists                                                        |
 
 Tools find far from everything, so a new part also needs a try with a real screen reader.
 
-**Known gap:** the lines in the light theme and the rain in the dark one go on for more than five seconds without a way to
-stop them on the page (WCAG 2.2.2). They do stop when the device asks for less motion.
+**Motion:** everything that moves by itself stops when the device asks for less motion, or with the choice behind the ✨ in the
+footer. Write it once, under `@media (prefers-reduced-motion: reduce)`, and `build/less-motion.ts` makes it count for both.
+In code, use `useReducedMotion`.
 
 ## Deploy
 

@@ -21,8 +21,8 @@ export default function Footer() {
             type="button"
             className="footer-sparkles"
             aria-haspopup="dialog"
-            aria-label={t.themePicker.title}
-            title={t.themePicker.title}
+            aria-label={t.themePicker.open}
+            title={t.themePicker.open}
             onClick={() => setPicking(true)}
           >
             ✨

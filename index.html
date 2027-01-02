@@ -117,7 +117,7 @@
       }
     </script>
 
-    <!-- Set default theme to dark before page loads to prevent flash -->
+    <!-- Set the theme, and less motion if it was chosen, before page loads to prevent flash -->
     <script>
       ;(function () {
         const today = new Date()
@@ -127,6 +127,7 @@
           // Somebody who has chosen a theme keeps it, also on 14 February
           // main.tsx falls back to dark if the name is unknown
           theme = localStorage.getItem('theme') ?? theme
+          if (localStorage.getItem('motion') === 'less') document.documentElement.dataset.motion = 'less'
         } catch {
           // Site data is blocked, keep the default
         }
