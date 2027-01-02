@@ -9,7 +9,7 @@ import LevelMark from './LevelMark'
 import icon from './icon'
 import portrait from './portrait.webp'
 
-/** An arcade full of pixels. The jobs are levels, the skills are cartridges and the degrees are trophies. */
+/** An arcade full of pixels. The jobs are levels, the skills are handheld games and the degrees are claw machines. */
 export default {
   Hero: Cabinet,
   Effects: ArcadeEffects,
