@@ -370,37 +370,38 @@ html[data-theme='sunset'] .skill-category {
 }
 
 html[data-theme='sunset'] .skill-category .category-title {
-  /* On top of the wheel, in the middle */
+  /* In the hole in the middle */
   position: absolute;
   inset: 0;
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 34%;
+  width: 38%;
   aspect-ratio: 1;
   margin: auto;
-  color: #fff !important;
-  font-size: 1.25rem;
+  font-size: clamp(1rem, 5.6cqw, 1.3rem);
   font-weight: 800;
-  background: #000;
-  border-radius: 50%;
 }
 
 html[data-theme='sunset'] .skills-tags {
   --slices: 5;
+  --glass: url('./pictures/slice-5.svg');
+  --glass-on: url('./pictures/slice-5-on.svg');
   display: block;
   aspect-ratio: 1;
 }
 
 html[data-theme='sunset'] .skills-tags:has(:nth-child(6)) {
   --slices: 6;
+  --glass: url('./pictures/slice-6.svg');
+  --glass-on: url('./pictures/slice-6-on.svg');
 }
 
 html[data-theme='sunset'] .skill-tag {
   --slice: calc(360deg / var(--slices));
   --angle: calc(var(--slice) * var(--nth));
-  --x: calc(34.5cqw * sin(var(--angle)));
-  --y: calc(-34.5cqw * cos(var(--angle)));
+  --x: calc(34.6cqw * sin(var(--angle)));
+  --y: calc(-34.6cqw * cos(var(--angle)));
   position: absolute;
   inset: 0;
   display: grid;
@@ -409,7 +410,6 @@ html[data-theme='sunset'] .skill-tag {
   height: 22cqw;
   margin: auto;
   padding: 0;
-  color: #fff;
   font-size: clamp(0.78rem, 3.6cqw, 0.9rem);
   line-height: 1.25;
   white-space: normal;
@@ -420,36 +420,25 @@ html[data-theme='sunset'] .skill-tag {
   translate: var(--x) var(--y);
 }
 
-/* The slice is as large as the wheel, and all but its own part is cut away */
+/* A slice of glass. The picture is as large as the wheel, with the slice at the top, and turns into place */
 html[data-theme='sunset'] .skill-tag::before {
   content: '';
   position: absolute;
   inset: calc(50% - 50cqw);
   z-index: -1;
-  background: rgb(0 0 0 / 0.84);
-  border-radius: 50%;
-  mask:
-    conic-gradient(
-      from calc(var(--angle) - var(--slice) / 2 + 0.7deg),
-      transparent,
-      #000 0.5deg calc(var(--slice) - 1.9deg),
-      transparent calc(var(--slice) - 1.4deg)
-    ),
-    radial-gradient(closest-side, transparent 38%, #000 38.5%);
-  mask-composite: intersect;
+  background: var(--glass) center / 100%;
+  rotate: var(--angle);
   translate: calc(-1 * var(--x)) calc(-1 * var(--y));
-  transition: background-color 0.2s ease;
   pointer-events: none;
 }
 
 html[data-theme='sunset'] .skill-tag:hover {
-  color: #000;
   background: none;
   transform: none;
 }
 
 html[data-theme='sunset'] .skill-tag:hover::before {
-  background: #fff;
+  background-image: var(--glass-on);
 }
 
 html[data-theme='sunset'] .skill-tag:nth-child(1) {
