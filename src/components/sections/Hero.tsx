@@ -2,7 +2,7 @@ import './Hero.css'
 import { useTheme } from '../../hooks/useTheme'
 import { useTranslation } from '../../hooks/useTranslation'
 import Mascot from '../ui/Mascot'
-import NeonHand from '../ui/NeonHand'
+import NeonRain from '../ui/NeonRain'
 import TypingAnimation from '../ui/TypingAnimation'
 import WaveIcon from '../ui/WaveIcon'
 import HudCallouts from '../ui/HudCallouts'
@@ -15,10 +15,11 @@ export default function Hero() {
   return (
     <section className="hero" id="hero" aria-labelledby="hero-title">
       <HudLines section="hero" />
+      {theme === 'dark' && <NeonRain />}
       <div className="hero-content">
         <div className="hero-text">
           <p className="hero-greeting">
-            {theme === 'dark' ? <NeonHand /> : <WaveIcon />}
+            <WaveIcon />
             {t.hero.greeting}
           </p>
 

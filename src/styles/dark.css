@@ -96,6 +96,10 @@ html[data-theme='dark'] :is(.typing-animation, .typing-text) {
   display: none;
 }
 
+[data-theme='dark'] .wave-icon {
+  filter: none;
+}
+
 [data-theme='dark'] .unicorn-glow {
   display: none;
 }
@@ -151,6 +155,21 @@ html[data-theme='dark'] .btn-secondary:hover {
 
 [data-theme='dark'] .hud-heart {
   filter: drop-shadow(0 0 8px var(--neon-pink)) drop-shadow(0 0 20px var(--neon-pink));
+}
+
+/* The menu is white, with just a little light around it */
+
+[data-theme='dark'] :is(.nav-links a, .mobile-menu-links a) {
+  text-shadow: 0 0 10px rgba(190, 236, 255, 0.55);
+}
+
+[data-theme='dark'] .menu-button {
+  text-shadow: 0 0 10px rgba(190, 236, 255, 0.55);
+}
+
+[data-theme='dark'] .menu-button svg,
+[data-theme='dark'] .hamburger {
+  filter: drop-shadow(0 0 5px rgba(190, 236, 255, 0.6));
 }
 
 /* Cards */

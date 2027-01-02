@@ -12,6 +12,29 @@
   overflow: visible;
 }
 
+.neon-sign .neon-filter {
+  width: 0;
+  height: 0;
+}
+
+/* The light from the sign on the street */
+.neon-sign::before {
+  content: '';
+  position: absolute;
+  top: 78%;
+  left: 50%;
+  width: 230%;
+  height: 44%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--neon-pink) 9%, transparent),
+    color-mix(in srgb, var(--neon-cyan) 5%, transparent) 55%,
+    transparent
+  );
+  clip-path: inset(15% 0 0);
+  translate: -50%;
+}
+
 .neon-tubes {
   transform: scaleX(-1);
 }
@@ -20,8 +43,8 @@
 .neon-sign .neon-reflection {
   inset: 70% 0 auto;
   height: 100%;
-  opacity: 0.4;
-  filter: blur(5px);
+  opacity: 0.6;
+  filter: url('#wet-street');
   transform: scale(-1, -1);
   mask-image: linear-gradient(to top, transparent 15%, #000 17%, transparent 62%);
 }

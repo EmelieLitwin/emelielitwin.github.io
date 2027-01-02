@@ -19,6 +19,14 @@ function Tubes({ className }: { className: string }) {
 export default function NeonUnicorn() {
   return (
     <div className="neon-sign">
+      {/* Breaks up the mirror image, as on wet asphalt */}
+      <svg className="neon-filter" aria-hidden="true">
+        <filter id="wet-street" x="-10%" width="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.006 0.035" numOctaves="2" seed="4" />
+          <feDisplacementMap in="SourceGraphic" scale="20" xChannelSelector="R" yChannelSelector="G" />
+          <feGaussianBlur stdDeviation="4 2.5" />
+        </filter>
+      </svg>
       <Tubes className="neon-tubes" />
       <Tubes className="neon-reflection" />
     </div>
