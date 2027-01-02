@@ -360,7 +360,7 @@ export const en = {
   contact: {
     title: "Let's Connect",
     intro:
-      'I am happy to talk about design systems, accessibility and AI. Send me an email or find me on LinkedIn.',
+      'I am happy to talk about design systems, accessibility and AI. Send me an email or contact me on LinkedIn.',
     email: 'Email',
     linkedin: 'LinkedIn',
     resume: 'Resume',

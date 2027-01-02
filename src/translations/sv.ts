@@ -370,7 +370,7 @@ export const sv: Translation = {
 
   contact: {
     title: 'Kontakta mig',
-    intro: 'Jag pratar gärna om designsystem, tillgänglighet och AI. Mejla mig eller hitta mig på LinkedIn.',
+    intro: 'Jag pratar gärna om designsystem, tillgänglighet och AI. Mejla eller kontakta mig på LinkedIn.',
     email: 'E-post',
     linkedin: 'LinkedIn',
     resume: 'CV',
