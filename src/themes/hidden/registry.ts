@@ -37,6 +37,10 @@ const THEMES = {
     words: ['arcade', 'arkad', 'spelhall', 'pixel', 'insert coin'],
     load: () => import('./arcade'),
   },
+  funfair: {
+    words: ['tivoli', 'funfair', 'carnival', 'cirkus', 'circus', 'popcorn', 'karusell'],
+    load: () => import('./funfair'),
+  },
   trek: { words: ['trek', 'engage'], load: () => import('./trek') },
   valentine: {
     words: ['love', 'valentine', 'hjärta', 'kärlek'],

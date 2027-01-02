@@ -5,6 +5,7 @@ import beach from './beach/icon'
 import boba from './boba/icon'
 import christmas from './christmas/icon'
 import easter from './easter/icon'
+import funfair from './funfair/icon'
 import halloween from './halloween/icon'
 import icecream from './icecream/icon'
 import midsummer from './midsummer/icon'
@@ -38,6 +39,7 @@ export const THEME_ICONS: Record<Theme, string> = {
   sunset,
   boba,
   arcade,
+  funfair,
   trek,
   valentine,
   easter,
