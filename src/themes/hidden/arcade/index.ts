@@ -3,7 +3,6 @@ import '@fontsource-variable/outfit'
 import './arcade.css'
 import type { HiddenTheme } from '../types'
 import ArcadeEffects from './ArcadeEffects'
-import ArcadeRow from './ArcadeRow'
 import Cabinet from './Cabinet'
 import LevelMark from './LevelMark'
 import icon from './icon'
@@ -14,7 +13,6 @@ export default {
   Hero: Cabinet,
   Effects: ArcadeEffects,
   JobMark: LevelMark,
-  FooterExtra: ArcadeRow,
   portrait,
   icon,
 } satisfies HiddenTheme
